@@ -55,7 +55,6 @@ in
 
     # Native CLI/MCP commands rewrite this file, so keep the working profile
     # writable and seed a minimal default (direct DeepSeek + opt-out of sharing).
-    xdg.configFile."dotfiles/templates/opencode-cli.json".source = cliDefaults;
 
     # Back up and migrate only shared composer keys; unrelated CLI settings survive.
     home.activation.mergeOpencodeCli = lib.hm.dag.entryAfter [ "seedAgentProfiles" ] ''

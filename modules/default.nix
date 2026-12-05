@@ -33,10 +33,7 @@ let
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
 in
 {
-  imports = [
-    ./_seed.nix
-  ]
-  ++ (import ../lib/import-category.nix {
+  imports = (import ../lib/import-category.nix {
     inherit lib;
     dir = ./.;
   });
