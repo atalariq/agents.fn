@@ -42,7 +42,7 @@ in
   });
 
   options.agentsNix = {
-    core.enable = lib.mkEnableOption "the agentic core toolset (crit, rtk, tirith, CodeGraph, Tokscale)";
+    core.enable = lib.mkEnableOption "the agentic core toolset (rtk, tirith, CodeGraph, Tokscale)";
   };
 
   config = lib.mkIf cfg.core.enable {
@@ -53,23 +53,18 @@ in
       agentPackages.codegraph
       agentPackages.rtk
       agentPackages.tokscale
-      # crit reviews a plan or a diff inside the harness that produced it.
-      agentPackages.crit
       pkgs.tirith
       # Repository-scoped MCP server; the project configs below name it.
       pkgs.mcp-nixos
     ];
 
     home.sessionVariables = {
-      CRIT_NO_UPDATE_CHECK = "1";
       # Config already disables telemetry; the variable blocks it even if a
       # runtime edit enables it again.
       RTK_TELEMETRY_DISABLED = "1";
     };
 
     xdg.configFile = {
-      # crit authentication and review state remain writable; seed only absent.
-      "dotfiles/templates/crit.json".text = builtins.toJSON { share_targets = [ ]; };
       # RTK owns writable state; Linux gets the whole settings dir, while
       "rtk" = lib.mkIf isLinux {
         source = ./config/rtk;
