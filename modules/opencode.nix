@@ -63,7 +63,7 @@ in
       defaults=${lib.escapeShellArg "${cliDefaults}"}
       if [[ -f "$target" ]]; then
         # jq keeps the last duplicate key; refuse before any backup or write.
-        run ${pkgs.python3}/bin/python ${../../../../scripts/agents/json-profile-check.py} --opencode "$target" || {
+        run ${pkgs.python3}/bin/python ${../scripts/json-profile-check.py} --opencode "$target" || {
           printf 'opencode profile migration refused: invalid JSON in %s\n' "$target" >&2
           exit 1
         }

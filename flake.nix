@@ -68,6 +68,24 @@
 
       formatter = forAllSystems (system: (pkgsFor system).nixfmt);
 
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = pkgsFor system;
+        in
+        {
+          default = pkgs.mkShell {
+            packages = with pkgs; [
+              just
+              nixd
+              nixfmt
+              gitleaks
+              python3
+            ];
+          };
+        }
+      );
+
       checks = forAllSystems (
         system:
         let
@@ -85,6 +103,10 @@
                   home.stateVersion = "26.05";
                   agentsNix.core.enable = true;
                   agentsNix.pi.enable = true;
+                  agentsNix.opencode.enable = true;
+                  agentsNix.codex.enable = true;
+                  agentsNix.claude.enable = true;
+                  agentsNix.antigravity.enable = true;
                 }
               ];
             }).activationPackage;
