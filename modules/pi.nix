@@ -1,0 +1,59 @@
+{
+  config,
+  agentsNixInputs,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  package = agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi;
+  # Tirith embeds its Pi adapter in the binary. The snapshot is the v0.5.0
+  # adapter with the binary path templated; regenerating from the binary is not
+  # possible in the build sandbox (it refuses a non-root-owned executable).
+  # Refresh it when tirith is upgraded, then rebuild the guard.
+  tirithPiGuard = pkgs.writeText "tirith-guard.ts" (
+    builtins.replaceStrings [ "@TIRITH_BIN@" ] [ "${pkgs.tirith}/bin/tirith" ] (
+      builtins.readFile ./config/tirith/pi-guard.ts
+    )
+  );
+in
+{
+  options.agentsNix.pi.enable = lib.mkEnableOption "pi configuration";
+
+  config = lib.mkIf config.agentsNix.pi.enable {
+    home.packages = [ package ];
+
+    # The package stays outside the store so Pi can load it after /reload.
+    # extensions/, themes/, prompts/ and skills/ are declared by package.json.
+    home.file.".pi/packages/dotfiles".source = ./config/pi;
+    # Agent types are read from the agent directory, not from a package
+    # manifest, so link the reviewed reviewer definition.
+    home.file.".pi/agent/agents/reviewer.md".source = ./config/pi/agents/reviewer.md;
+    # Core extensions are separate from the resource package: Pi auto-loads
+    # files in this directory. RTK is rewrite-only; Tirith enforces blocks.
+    home.file.".pi/agent/extensions/rtk.ts" = lib.mkIf config.agentsNix.core.enable {
+      source = "${
+        agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.rtk
+      }/libexec/rtk/hooks/pi/rtk.ts";
+    };
+    home.file.".pi/agent/extensions/tirith-guard.ts" = lib.mkIf config.agentsNix.core.enable {
+      source = tirithPiGuard;
+    };
+
+    home.file.".local/bin/pi" = lib.mkIf config.agentsNix.secretspec.enable {
+      source = import ../lib/agent-wrapper.nix {
+        inherit pkgs lib;
+        manifest = "${config.xdg.configHome}/agents/secretspec.toml";
+        inherit package;
+        name = "pi";
+        scope = "pi";
+        # One Tirith decision per tool call, and a checker that is missing,
+        # late or unreadable allows the call with a stderr notice instead of
+        # blocking on infrastructure. A verdict still blocks. Only this
+        # process gets the switch; it is not exported to the session, so a
+        # bare `pi` from the store keeps upstream's fail-closed default.
+        extraEnv.TIRITH_FAIL_OPEN = "1";
+      };
+    };
+  };
+}

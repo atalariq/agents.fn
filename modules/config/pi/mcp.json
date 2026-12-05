@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "agent-browser": {
+      "args": [
+        "mcp"
+      ],
+      "command": "agent-browser"
+    },
+    "aven": {
+      "args": [
+        "mcp"
+      ],
+      "command": "aven"
+    },
+    "codegraph": {
+      "args": [
+        "serve",
+        "--mcp"
+      ],
+      "command": "codegraph"
+    },
+    "context7": {
+      "headers": {
+        "Authorization": "Bearer ${CONTEXT7_API_KEY}"
+      },
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}

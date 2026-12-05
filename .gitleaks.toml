@@ -1,0 +1,6 @@
+title = "agents.nix public tree"
+[extend]
+useDefault = true
+[allowlist]
+description = "Fixture values used only in documentation and tests"
+paths = ['''README.md''']

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "app.editor.external": "ctrl+g",
+  "tui.input.newLine": "shift+enter",
+  "tui.input.submit": "enter"
+}

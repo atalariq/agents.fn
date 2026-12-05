@@ -1,0 +1,30 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultModel": "deepseek-v4.1-flash",
+  "defaultProjectTrust": "ask",
+  "defaultProvider": "opencode-go",
+  "defaultTools": [
+    "+codemode"
+  ],
+  "enableAnalytics": false,
+  "enabledModels": [
+    "opencode-go/deepseek-v4.1-flash",
+    "opencode-go/qwen4-max",
+    "opencode-go/mimo-v2.6-flash"
+  ],
+  "hideThinkingBlock": true,
+  "packages": [
+    "npm:@narumitw/pi-plan-mode@0.63.1",
+    "npm:pi-web-access@0.48.0",
+    "npm:@narumitw/pi-lsp@0.49.12",
+    "npm:@tintinweb/pi-subagents@0.26.3",
+    "npm:pi-tidy@0.12.0"
+  ],
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "theme": "flexoki/everforest",
+  "tidy": {
+    "icons": true
+  }
+}

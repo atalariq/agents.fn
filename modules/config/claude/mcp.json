@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "agent-browser": {
+      "args": [
+        "mcp"
+      ],
+      "command": "agent-browser",
+      "type": "stdio"
+    },
+    "aven": {
+      "args": [
+        "mcp"
+      ],
+      "command": "aven",
+      "type": "stdio"
+    },
+    "codegraph": {
+      "args": [
+        "serve",
+        "--mcp"
+      ],
+      "command": "codegraph",
+      "type": "stdio"
+    },
+    "context7": {
+      "headers": {
+        "Authorization": "Bearer ${CONTEXT7_API_KEY}"
+      },
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}
