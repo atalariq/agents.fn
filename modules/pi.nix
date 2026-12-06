@@ -18,7 +18,16 @@ let
   );
 in
 {
-  options.agentsNix.pi.enable = lib.mkEnableOption "pi configuration";
+  options.agentsNix.pi = {
+    enable = lib.mkEnableOption "pi configuration";
+
+    # The mise shim on this machine recurses instead of failing, so the LSP
+    # server never starts. Put the Nix build ahead of the shim for the launcher
+    # only; the session shell keeps its own toolchain. The option reaches the
+    # SecretSpec launcher, which is the only supported way to start Pi here; a
+    # store binary does not get this PATH.
+    rustAnalyzer.enable = lib.mkEnableOption "a Nix rust-analyzer on the Pi launcher PATH";
+  };
 
   config = lib.mkIf config.agentsNix.pi.enable {
     home.packages = [ package ];
@@ -55,6 +64,9 @@ in
         inherit package;
         name = "pi";
         scope = "pi";
+        pathPackages = lib.optionals config.agentsNix.pi.rustAnalyzer.enable [
+          pkgs.rust-analyzer
+        ];
         # One Tirith decision per tool call, and a checker that is missing,
         # late or unreadable allows the call with a stderr notice instead of
         # blocking on infrastructure. A verdict still blocks. Only this
