@@ -4,6 +4,10 @@
 Checks the directory/name match, a non-empty front-loaded description, and that
 every manual-only skill also carries the Codex policy file. Exits non-zero on
 the first broken skill so CI can fail fast.
+
+It also rejects a plain scalar containing `: `. Pi parses frontmatter as YAML,
+where `description: a plan: b` is a nested mapping and the whole skill is
+dropped with a parse warning, so the check catches what a textual reader cannot.
 """
 
 import sys
@@ -24,12 +28,18 @@ def frontmatter(text):
     key = None
     for line in block:
         if line.startswith((" ", "\t")) and key:
+            if ": " in line:
+                raise SystemExit(f"unquoted ': ' in {key} continuation; quote the value")
             data[key] += " " + line.strip()
             continue
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
         key = key.strip()
+        if ": " in value and not value.lstrip().startswith(('"', "'")):
+            raise SystemExit(
+                f"unquoted ': ' in {key}; YAML reads it as a nested mapping and Pi drops the skill"
+            )
         data[key] = value.strip().strip('"').strip("'")
     return data
 
