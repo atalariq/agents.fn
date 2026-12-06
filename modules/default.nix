@@ -33,10 +33,12 @@ let
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
 in
 {
-  imports = (import ../lib/import-category.nix {
-    inherit lib;
-    dir = ./.;
-  });
+  imports = (
+    import ../lib/import-category.nix {
+      inherit lib;
+      dir = ./.;
+    }
+  );
 
   options.agentsNix = {
     core.enable = lib.mkEnableOption "the agentic core toolset (rtk, tirith, CodeGraph, Tokscale)";
