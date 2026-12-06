@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Interview the user relentlessly about a plan or design to reach a shared, unambiguous understanding before building. Use when the user wants to stress-test a plan, says "grill me", "interrogate this", "poke holes", "help me think this through", or presents a design/architecture/decision that has unresolved dependencies. Ask exactly one question at a time — with your recommended answer — and wait for feedback before continuing. More systematic than brainstorming: you're resolving a decision tree, not generating ideas.
+description: Interview the user relentlessly about a plan or design to reach a shared, unambiguous understanding before building. Use when the user wants to stress-test a plan, says "grill me", "interrogate this", "poke holes", "help me think this through", or presents a design/architecture/decision that has unresolved dependencies. Ask exactly one question at a time — with your recommended answer — and wait for feedback before continuing. More systematic than brainstorming — you're resolving a decision tree, not generating ideas.
 ---
 
 # Grilling

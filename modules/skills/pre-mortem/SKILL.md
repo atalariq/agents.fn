@@ -1,6 +1,6 @@
 ---
 name: pre-mortem
-description: Assume a plan has already failed and work backwards to find the causes. Use when the user presents a plan, proposal, or decision they're about to execute — especially before they commit. Trigger on "pre-mortem", "what could go wrong", "red team this", "find the holes", "stress test this plan", or any time the user seems ready to move forward without examining failure modes. More rigorous than brainstorming risks: you're narrating a past failure, not predicting a future one.
+description: Assume a plan has already failed and work backwards to find the causes. Use when the user presents a plan, proposal, or decision they're about to execute — especially before they commit. Trigger on "pre-mortem", "what could go wrong", "red team this", "find the holes", "stress test this plan", or any time the user seems ready to move forward without examining failure modes. More rigorous than brainstorming risks — you're narrating a past failure, not predicting a future one.
 ---
 
 # Pre-Mortem
