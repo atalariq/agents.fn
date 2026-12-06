@@ -102,6 +102,7 @@
                   home.homeDirectory = "/home/test";
                   home.stateVersion = "26.05";
                   agentsNix.core.enable = true;
+                  agentsNix.skills.enable = true;
                   agentsNix.pi.enable = true;
                   agentsNix.opencode.enable = true;
                   agentsNix.codex.enable = true;
