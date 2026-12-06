@@ -17,7 +17,9 @@ let
   ) (builtins.attrNames skills);
   risky = [
     "deliver"
+    "finish-branch"
     "card-approve"
+    "card-import"
   ];
   install =
     base: prefix:

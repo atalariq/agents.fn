@@ -1,0 +1,33 @@
+---
+name: research
+description: >-
+  Researches a question from primary sources and writes a short, cited note.
+  Use for “research this,” “find upstream evidence,” or when a report or
+  decision needs several sources synthesized. Use source-audit for a verdict
+  on a particular source.
+---
+
+# Research
+
+1. **Bound the question.** State what the note needs to answer and which
+   version, platform, date range, or language matters. For repository behavior,
+   start with the pinned revision and the relevant source or tests.
+2. **Collect evidence.** Read primary sources first: upstream source,
+   versioned docs, standards, release notes, or original studies and data. Use
+   secondary sources to find leads or fill a named gap. For each consequential
+   claim, capture the URL (a permalink when available), publication or revision
+   date, and a short passage or precise locator. Mark undated sources and
+   record when you accessed them. A search snippet is a lead, not a citation.
+3. **Weigh sources.** Check who can speak to the claim, how they know, and
+   whether their evidence fits the target version or context. Look for
+   independent corroboration when a claim is disputed or would change the
+   decision. Explain material conflicts and name unavailable evidence.
+4. **Write the note.** Lead with the answer. Separate **Findings** (observed
+   facts with citations), **Inference** (what follows and under which
+   assumptions), and **Open questions** (what evidence would resolve them).
+   Put citations beside the claims they support. Save Markdown at the
+   requested or documented research path; otherwise return the note in chat.
+
+Before handing off, reread each material finding against its cited passage.
+Narrow unsupported claims or move them to **Open questions**, with the
+evidence needed to resolve them.

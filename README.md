@@ -58,10 +58,15 @@ for headless services. Harness logins that use OAuth stay native to each tool.
 
 ## Skills
 
-The first build/deliver wave is in `modules/skills/`: `ship`, `handoff-read`,
-`handoff-write`, `triage`, `to-spec`, `to-tickets`, `implement`, `tdd`,
-`verify`, `review-diff`, `make-pr-easy-to-review`, `deliver`, `retro`, plus the
-`learn` and `anki` routers. `grill-me` is a thin alias for `grilling`.
+The library in `modules/skills/` covers the build loop and the learning loop.
+Build: `ship`, `handoff-read`, `handoff-write`, `triage`, `to-spec`,
+`to-tickets`, `implement`, `tdd`, `verify`, `review-diff`,
+`make-pr-easy-to-review`, `deliver`, `retro`, `research`, `architect`,
+`writing-plans`, `review-plan`, `diagnose`, `deslop`, `finish-branch`.
+Learning: `learn` and `anki` routers, `placement`, `teach`, `quiz`,
+`teach-back`, `learning-evidence`, `spaced-review`, `card-candidate`,
+`card-formulate`, `card-approve`, `card-import`. `grill-me` is a thin alias for
+`grilling`.
 
 `agentsNix.skills.enable` installs the same tree into `~/.agents/skills`
 (OpenCode, Codex), `~/.claude/skills` when Claude is enabled, and
