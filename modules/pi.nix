@@ -25,7 +25,15 @@ in
 
     # The package stays outside the store so Pi can load it after /reload.
     # extensions/, themes/, prompts/ and skills/ are declared by package.json.
-    home.file.".pi/packages/dotfiles".source = ./config/pi;
+    # The repository skill directory lives one level above this module, so
+    # copy the package and point skills at the store tree explicitly instead
+    # of preserving a relative symlink that would resolve against the store.
+    home.file.".pi/packages/dotfiles".source = pkgs.runCommand "agents-pi-package" { } ''
+      cp -r ${./config/pi} "$out"
+      chmod -R u+w "$out"
+      rm -f "$out/skills"
+      ln -s ${./skills} "$out/skills"
+    '';
     # Agent types are read from the agent directory, not from a package
     # manifest, so link the reviewed reviewer definition.
     home.file.".pi/agent/agents/reviewer.md".source = ./config/pi/agents/reviewer.md;
