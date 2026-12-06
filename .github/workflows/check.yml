@@ -11,6 +11,7 @@ jobs:
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
+      - run: python3 scripts/check-skills.py
       - run: nix flake check --no-build
       - run: nix fmt -- --check flake.nix modules lib
   public:

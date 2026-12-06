@@ -1,13 +1,13 @@
 ---
 name: retro
-description: Close a work item with evidence and capture one improvement for the next run.
+description: Records a work item's outcome, evidence, and one improvement for the next run.
 disable-model-invocation: true
 ---
 
 # Retro
 
-On explicit invocation, use the work item's acceptance criteria, delivered
-artifact, and actual check output. Write a short closeout:
+Run only when the user explicitly invokes `retro`. Use the work item's
+acceptance criteria, delivered artifact, and check output to write a closeout:
 
 - **Outcome:** For each acceptance criterion, say what was met, unmet, or
   unverified. Point to the evidence.
@@ -18,11 +18,12 @@ artifact, and actual check output. Write a short closeout:
 - **Improvement:** Choose one concrete environment or skill change that
   addresses the friction. Say whether it was made or proposed.
 
-Record the closeout on the existing Aven item by default. If the improvement
-belongs in docs or a skill change, link that path when it is already in scope;
-otherwise record the proposal in the note. If no Aven item exists, use a
-relevant docs or skill path only within the approved scope. If recording is
-blocked, return the draft and say what prevented saving it.
+Record the closeout as a note on the existing Aven item by default; leave task
+status unchanged. Without an Aven item, use the approved closeout path or
+return the closeout in chat. Link an improvement already made within scope;
+otherwise record it as a proposal. If saving is blocked, return the draft and
+say why.
 
-Stop when the evidence, one improvement, and the actual Aven ref or file path
-are reported. Keep unmet acceptance criteria visible in the closeout.
+Done when each criterion has a status and evidence or a named gap, one
+improvement is recorded, and the note's Aven ref or file path is reported if
+saved.

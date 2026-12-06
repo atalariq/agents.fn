@@ -1,6 +1,6 @@
 # Markdown handoff format
 
-Use these headings for new handoffs. Repository identity travels across machines; the checkout path only locates a copy. Prefer workspace-relative paths and label any machine-local absolute path. Use paths relative to the worktree for changed files.
+Use these headings for new handoff files. In a task note, keep the applicable fields and omit details already on the task. Repository identity travels across machines; the checkout path only locates a copy. Prefer workspace-relative paths and label any machine-local absolute path. Use paths relative to the worktree for changed files.
 
 ```markdown
 # Handoff: <task title>

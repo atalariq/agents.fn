@@ -21,5 +21,5 @@ description: Develops behavior test-first with a red-green-refactor loop. Use fo
 3. **Refactor.** Simplify only where the change benefits. Preserve behavior and
    rerun the same checks. Repeat from red for the next distinct behavior.
 
-Report the test path, the red command and observed failure, and the green
-results after the final edit.
+Report the test path, the red command and observed failure, and the commands
+and observed results from the final green run.

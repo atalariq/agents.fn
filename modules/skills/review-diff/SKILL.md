@@ -5,12 +5,13 @@ description: Reviews a patch against its base and reports severity-ranked findin
 
 # Review Diff
 
-1. Establish the review boundary: use the requested baseline, otherwise the
-   merge base with the PR target or documented target branch. Record the base
-   SHA and the reviewed head or working state. Read the actual diff. For a
-   local review, inspect staged and unstaged changes separately so they cannot
-   cancel in a combined diff, and read in-scope untracked files explicitly.
-   If the base cannot be resolved, state the limitation.
+1. Establish the review boundary. Use the requested baseline if supplied.
+   Otherwise use the merge base with the PR or documented target for a branch
+   review, or HEAD for an uncommitted-only review. Record the base SHA and the
+   reviewed head or working state. Read the diff against that base, or state
+   why it cannot be resolved. For worktree changes, also inspect staged and
+   unstaged changes separately so they cannot cancel, and read in-scope
+   untracked files.
 2. Read the acceptance criteria, changed hunks, and enough surrounding code
    and callers to verify each concern. Review for:
    - Correctness and regressions: broken contracts, existing data, error

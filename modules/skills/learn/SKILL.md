@@ -6,8 +6,9 @@ disable-model-invocation: true
 
 # Learn
 
-On explicit invocation, match the learner's current goal to one skill. Name
-it, state its exit condition, and stop for the learner to invoke it.
+Run only when the learner explicitly invokes `learn`. Match the current
+goal to one installed skill, name its exit condition, and stop for the
+learner to invoke it (`/skill:<name>` in Pi). If a route is unavailable, say so.
 
 | Current goal | Available skill | Exit condition |
 | --- | --- | --- |
@@ -15,9 +16,9 @@ it, state its exit condition, and stop for the learner to invoke it.
 | Test recall or application | `quiz-me` | The quiz ends with a diagnosis of strengths and gaps. |
 | Explain a concept back in your own words | `feynman` | The learner's explanation holds up, or the remaining gap is named. |
 
-Use a planned P0 route only after confirming its skill is installed. Otherwise
-name the missing skill and recommend the listed fallback only if it fits the
-learner's goal.
+The following routes are planned and not bundled here. Recommend the named
+skill only if it is installed separately. Otherwise name the gap and offer
+the fallback only if it fits the goal and is installed.
 
 | Current goal | P0 skill | Exit condition | Fallback |
 | --- | --- | --- | --- |

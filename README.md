@@ -56,14 +56,18 @@ add those substituters itself.
 contains no values; values live in the owner's provider (Bitwarden) or in SOPS
 for headless services. Harness logins that use OAuth stay native to each tool.
 
-## Skills status
+## Skills
 
-The shared library currently ships the skills that existed in the old
-`atalariq/skills` repository: `decide`, `grilling`, `pre-mortem`,
-`source-audit`, `teach-me`, `quiz-me`, `flashcard-draft`, `session-save`,
-`session-load`, `feynman`, `ideation`, `writing-skills`, plus `coordinator` and
-`dispatch`. The full P0 taxonomy from the migration plan is still being written;
-this repository does not claim those skills exist yet.
+The first build/deliver wave is in `modules/skills/`: `ship`, `handoff-read`,
+`handoff-write`, `triage`, `to-spec`, `to-tickets`, `implement`, `tdd`,
+`verify`, `review-diff`, `make-pr-easy-to-review`, `deliver`, `retro`, plus the
+`learn` and `anki` routers. `grill-me` is a thin alias for `grilling`.
+
+`agentsNix.skills.enable` installs the same tree into `~/.agents/skills`
+(OpenCode, Codex), `~/.claude/skills` when Claude is enabled, and
+`~/.gemini/config/skills` when Antigravity is enabled. Manual-only skills are
+not installed for Antigravity and carry `agents/openai.yaml` for Codex.
+`scripts/check-skills.py` validates names, descriptions and that policy file.
 
 ## License
 

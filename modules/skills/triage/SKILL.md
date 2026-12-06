@@ -1,8 +1,8 @@
 ---
 name: triage
 description: >-
-  "Triage this Aven task", "triage this issue", or "triage this message".
-  Turns one queue item into an agent-ready brief with a readiness decision.
+  Triages an Aven task, issue, or message into a brief with write scope,
+  acceptance criteria, and a readiness decision.
 ---
 
 # Triage a queue item

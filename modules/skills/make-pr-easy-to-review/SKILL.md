@@ -12,15 +12,9 @@ description: Makes an existing branch or PR easier to review by mapping its diff
    of hiding them in a squash.
 2. Default to notes and a proposed commit sequence. Rewrite history only
    after the owner explicitly approves the named branch, commit range, and
-   plan. Use a clean worktree and coordinate with any other writer. Record
-   the original head and its tree ID (`git rev-parse 'HEAD^{tree}'`), and keep
-   a local recovery ref before rewriting.
-3. After a rewrite, compare the new tip's tree ID with the saved ID; they must
-   match exactly. Inspect the new history with `git log --stat`, confirm the
-   intended base and commit boundaries, and rerun relevant checks. If the
-   tree differs or checks fail, stop and report the discrepancy and recovery
-   ref. Pushing, including any separately approved force-push, is owner-only.
-4. Write reviewer notes: **TL;DR**, **Start here** (entry paths or commits and
+   plan. For an approved rewrite, follow [history rewrite checks](references/history-rewrite.md)
+   before touching history. Pushing is owner-only.
+3. Write reviewer notes: **TL;DR**, **Start here** (entry paths or commits and
    reading order), **Mechanical changes**, and **Risks and evidence**
    (migration or rollout concerns, checks, and gaps). Report whether history
    changed and, if so, the tree comparison and check results.

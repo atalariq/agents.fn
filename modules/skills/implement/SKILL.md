@@ -19,8 +19,8 @@ description: Implements the smallest safe code or configuration change for an ag
    hunks; leave unrelated refactors for another task.
 4. Run the focused checks through the affected entry point. Rerun them after
    cleanup. If a cleanup edit breaks a check, undo only that edit and rerun;
-   preserve existing work. Use `verify` when the task calls for full
-   acceptance evidence.
+   preserve existing work. Leave push, activation, and deployment to the owner.
+   Use `verify` when the task calls for full acceptance evidence.
 
 Finish with the change and its paths, the commands and relevant check output,
 and any known gaps. A patch by itself is incomplete.

@@ -6,34 +6,30 @@ disable-model-invocation: true
 
 # Ship
 
-On explicit invocation, use the current artifact (Aven item, spec, diff, check
-output, or handoff) to name one next skill and its exit condition. Give the user
-the command to invoke it (`/skill:<name>` in Pi) and stop. If the skill is
-unavailable, report the gap. Check installed skill files when in doubt; the
-model-visible list may omit user-invoked skills.
+Run only when the user explicitly invokes `ship`. Use the current artifact to
+name one next skill and its exit condition, then stop for the user to invoke
+it (`/skill:<name>` in Pi). If the skill is unavailable, report the gap. Check
+installed skill files when in doubt; the visible list can omit manual skills.
 
 | Current artifact or state | Next skill | Exit condition |
 | --- | --- | --- |
-| Raw request or bug report | `triage` | The Aven item has a disposition and a next action. |
+| Raw request or bug report | `triage` | A brief records readiness and the next action or unblock step. |
 | Triaged work that still needs a spec | `to-spec` | The spec records scope, acceptance criteria, and any decisions still open. |
-| Buildable spec that needs splitting | `to-tickets` | Aven has actionable tickets with acceptance criteria and dependencies. |
-| Ready ticket or small change with clear acceptance criteria | `implement` (`tdd` for a test-first slice) | A diff addresses the acceptance criteria for the selected work. |
-| Diff without current check evidence | `verify` | Applicable checks pass on this diff, with results recorded. |
-| Verified diff without a review | `review-diff` | Findings are recorded and blocking findings are resolved. |
+| Buildable spec that needs splitting | `to-tickets` | Draft tickets cover the spec's acceptance checks and record dependencies. |
+| Ready test-first slice | `tdd` | The test fails for the intended reason before the fix and passes after the final edit. |
+| Other ready ticket or small change with clear acceptance criteria | `implement` | The scoped change and focused check results or gaps are reported. |
+| Diff without current check evidence | `verify` | Each criterion has a result or an explicit verification gap. |
+| Verified diff without a review | `review-diff` | Findings or a no-findings result are recorded against the reviewed diff. |
 | Reviewed diff headed for a PR, without a reviewer brief | `make-pr-easy-to-review` | The brief explains the change, where to start, and how to verify it. |
-| Verified, reviewed diff ready for delivery | `deliver` | Local `main` is updated after required checks when repo rules allow, and the handoff names the result and any owner-only action. |
+| Verified, reviewed candidate that needs a release checklist | `deliver` | The owner has the checklist, exact commands where known, and any approval or evidence gaps. |
 | Delivery outcome recorded | `retro` | The outcome, checks, and one improvement are recorded at a named location. |
 
-Use the latest valid evidence. A regression or blocking review finding sends
-the work back to `implement` or `tdd`. An updated diff needs fresh `verify`
-and `review-diff` evidence before `deliver`. If a required check is blocked by
-the environment, report the blocker. A ready ticket can enter at `implement`;
-local-only delivery skips the PR brief.
+Use evidence for the current diff. For a regression or blocking review
+finding, choose `tdd` if the fix needs test-first proof; otherwise choose
+`implement`. If required evidence or approval is blocked, report what would
+unblock it and who can act. If only local `main` integration remains, point to
+the repository's integration step after checks when permitted; do not perform
+it. Local-only work skips the PR brief and release checklist unless requested.
 
-At a session boundary, recommend `handoff-write` when leaving work; the exit
-is a saved handoff with the artifact and open step. Recommend `handoff-read`
-when resuming; the exit is locating that artifact and identifying the open step.
-
-If the next action needs an owner decision or extends the approved scope, state
-what needs approval and stop. Push, activation, and deploy are owner-only;
-hand back the exact command for the owner to run when known.
+At a session boundary, name `handoff-write` to save the artifact and open
+step, or `handoff-read` to reconcile an incoming handoff with the checkout.

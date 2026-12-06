@@ -1,15 +1,14 @@
 ---
 name: handoff-write
 description: >-
-  "Write a handoff file" or "update the handoff file".
-  Records worktree state, check evidence, and the next action in a Markdown
-  checkpoint for another session.
+  Records worktree state, check evidence, and the next action for another
+  session. Use to write or update a task handoff in a file or task note.
 ---
 
 # Write a handoff
 
 1. **Collect.** Verify the checkout and task identity. Distinguish work done in this session from inherited edits. Copy exact commands, outcomes, and relevant output from available receipts. Label prior reported results with their source and unrun checks with their reason. Use `unknown` for missing evidence; never reconstruct output.
-2. **Write.** Use the [handoff format](references/handoff-format.md). Pick one next action and name who can take it. Give owner-only steps with the exact command or action, where to perform it, and the expected result when known. Keep credentials, private logs, and runtime state out of the file.
-3. **Save.** Use the requested repo-local or workspace path if project policy allows it; otherwise use the project's documented private handoff location. If there is no convention, use `.handoffs/<task-ref-or-slug>.md` under the workspace root when it is outside source control or already ignored. If no private destination is available, ask for one. Replace an existing handoff only when asked to update it. Leave staging and publication to the owner.
+2. **Write.** Use the [handoff format](references/handoff-format.md). Pick one next action and name who can take it. Give owner-only steps with the exact command or action, where to perform it, and the expected result when known. Keep credentials, private logs, and runtime state out of the handoff.
+3. **Save.** Use the requested destination if project policy allows it; otherwise follow the project's documented private handoff location, such as a note on the existing Aven task. Append a task note; replace an existing file only when asked to update it. If no approved destination is available, return the draft and say where saving was blocked. Leave staging and publication to the owner.
 
-Done when the saved file can be read back, its path is reported, and a fresh session can tell what changed, what was checked, who worked on it, and what to do next.
+Done when the saved handoff can be read back, its path or task ref is reported, and a fresh session can tell what changed, what was checked, who worked on it, and what to do next.

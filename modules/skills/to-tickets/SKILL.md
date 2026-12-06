@@ -1,9 +1,8 @@
 ---
 name: to-tickets
 description: >-
-  "Split this spec into tickets".
-  Drafts executable cards with a single writer per scope, acceptance evidence,
-  and dependency order.
+  Splits a spec into draft tickets with a single writer per scope, acceptance
+  checks, and dependency order.
 ---
 
 # Split a spec into tickets
