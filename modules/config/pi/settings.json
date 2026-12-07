@@ -35,6 +35,6 @@
     "icons": true
   },
   "extensions": [
-    "/home/user/.local/share/opencode-console/cli/pi-extension.js"
+    "~/.local/share/opencode-console/cli/pi-extension.js"
   ]
 }
