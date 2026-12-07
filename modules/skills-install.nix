@@ -9,12 +9,12 @@
 }:
 let
   cfg = config.agentsNix.skills;
-  categories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./skills);
+  categories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../skills);
   entries = lib.concatLists (
     lib.mapAttrsToList (
       category: _:
       let
-        group = ./skills + "/${category}";
+        group = ../skills + "/${category}";
         children = lib.filterAttrs (_: type: type == "directory") (builtins.readDir group);
       in
       lib.mapAttrsToList (slug: _: {

@@ -70,7 +70,7 @@ than running them. The routing table is in [reference.md](reference.md).
 
 ## Adding a skill
 
-Add one directory under `modules/skills/<group>/<slug>/` with a `SKILL.md`. The
+Add one directory under `skills/<group>/<slug>/` with a `SKILL.md`. The
 frontmatter needs `name` and `description`; add
 `disable-model-invocation: true` if the skill must not be chosen by a model.
 `python3 scripts/check-skills.py` validates the shape. Keep the slug identical to the directory name:

@@ -1,0 +1,25 @@
+{
+  "name": "agents-nix",
+  "description": "Owner-reviewed agent skills, harness config and workflow docs",
+  "owner": {
+    "name": "Atalariq Barra Hadinugraha",
+    "url": "https://github.com/atalariq"
+  },
+  "plugins": [
+    {
+      "name": "agents-nix",
+      "source": ".",
+      "description": "Shared skills from atalariq/agents.nix, grouped by use case",
+      "category": "workflow",
+      "skills": [
+        "./skills/discover",
+        "./skills/plan",
+        "./skills/build",
+        "./skills/release",
+        "./skills/handoff",
+        "./skills/study",
+        "./skills/write"
+      ]
+    }
+  ]
+}

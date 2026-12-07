@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "defaultModel": "atalariq/auto",
+  "defaultModel": "bifrost/auto",
   "defaultProjectTrust": "ask",
   "defaultProvider": "opencode-go",
   "defaultTools": [
@@ -11,7 +11,7 @@
   ],
   "enableAnalytics": false,
   "enabledModels": [
-    "atalariq/auto",
+    "bifrost/auto",
     "opencode-go/deepseek-v4.1-flash",
     "opencode-go/qwen4-max",
     "opencode-go/mimo-v2.6-flash"
@@ -22,9 +22,10 @@
     "npm:pi-web-access@0.48.0",
     "npm:@narumitw/pi-lsp@0.49.14",
     "npm:pi-multi-skills@1.2.2",
-    "npm:@tintinweb/pi-subagents@0.26.3",
     "npm:pi-tidy@0.12.0",
-    "npm:@narumitw/pi-tool@0.4.8"
+    "npm:@narumitw/pi-tool@0.4.8",
+    "npm:pi-bifrost@0.5.0",
+    "npm:pi-subagents@0.90.0"
   ],
   "terminal": {
     "showTerminalProgress": true
@@ -32,5 +33,8 @@
   "theme": "flexoki/everforest",
   "tidy": {
     "icons": true
-  }
+  },
+  "extensions": [
+    "/home/user/.local/share/opencode-console/cli/pi-extension.js"
+  ]
 }

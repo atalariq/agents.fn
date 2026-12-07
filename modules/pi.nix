@@ -43,7 +43,7 @@ in
       cp -r ${./config/pi/package.json} "$out/package.json"
       cp -r ${./config/pi/extensions} "$out/extensions"
       cp -r ${./config/pi/themes} "$out/themes"
-      ln -s ${./skills} "$out/skills"
+      ln -s ${../skills} "$out/skills"
     '';
 
     # Pi reads user instructions from the agent directory. Keep one source with

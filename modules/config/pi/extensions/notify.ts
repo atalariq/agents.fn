@@ -13,6 +13,8 @@
 //   - top-level subagents notify when they finish, if they ran at least
 //     PI_NOTIFY_SUBAGENT_MIN_MS (default 5 s); nested and workflow agents do not,
 //     because their parent reports them
+//   - both subagent package event families are accepted, so switching between
+//     them keeps notifications working
 //   - kitty gets OSC 99 with o=unfocused, so a focused window is not interrupted
 //
 // Environment:
@@ -126,7 +128,16 @@ export default function (pi: ExtensionAPI) {
         );
       }
     };
+    const asyncReport = (raw: unknown) => {
+      const event = raw as { agent?: string; state?: string; success?: boolean; parentWorkflowRunId?: string };
+      if (event.parentWorkflowRunId) return;
+      if (!tui) return;
+      const label = event.agent ?? "subagent";
+      if (event.state === "complete") sendNotification(`${repo || "Pi"} · ${label}`, "selesai");
+      else if (event.state === "failed") sendNotification(`${repo || "Pi"} · ${label} gagal`, "berhenti");
+    };
     pi.events.on("subagents:completed", report("completed"));
     pi.events.on("subagents:failed", report("failed"));
+    pi.events.on("subagent:async-complete", asyncReport);
   }
 }

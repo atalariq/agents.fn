@@ -4,9 +4,9 @@ Facts, not advice. For the reasoning, read [explanation.md](explanation.md).
 
 ## Skill groups
 
-Skills live at `modules/skills/<group>/<slug>/SKILL.md`, and the slug is what
+Skills live at `skills/<group>/<slug>/SKILL.md`, and the slug is what
 `/skill:<name>` selects. The group is a reading aid; every harness still sees
-the flat slug. `modules/skills-archive/` holds retired skills and is not
+the flat slug. `skills-archive/` holds retired skills and is not
 installed.
 
 | Group | Skills |
@@ -99,7 +99,7 @@ See [approved work](approved-work.md).
 | `modules/config/<harness>/` | adapter-specific instructions and settings snapshots |
 | `modules/config/pi/extensions/` | the router and other Pi extensions |
 | `modules/config/pi/agents/` | subagent role definitions |
-| `modules/skills/` | the skill library |
+| `skills/` | the skill library |
 | `scripts/snapshot.py` | the only writer between a runtime profile and its snapshot |
 | `scripts/check-skills.py` | skill frontmatter and policy validation |
 

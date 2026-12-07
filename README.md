@@ -45,7 +45,7 @@ add those substituters itself.
 |---|---|
 | `modules/` | Home Manager modules for the core tools and each harness |
 | `modules/config/` | MCP maps, harness settings, Tirith/RTK policies, the SecretSpec manifest |
-| `modules/skills/` | Shared agent skills (Pi loads them as a package) |
+| `skills/` | Shared agent skills (Pi loads them as a package) |
 | `modules/workers/` | Worker registry contract |
 | `lib/` | Category import helper and the harness launcher |
 | `scripts/check-public.sh` | Forbidden-path/string and secret guard |
@@ -58,7 +58,7 @@ for headless services. Harness logins that use OAuth stay native to each tool.
 
 ## Skills
 
-`modules/skills/` is grouped by use case, and the group is only for
+`skills/` is grouped by use case, and the group is only for
 navigation. Pi selects a skill by its slug, not by its folder.
 
 | Group | Skills |
@@ -72,7 +72,7 @@ navigation. Pi selects a skill by its slug, not by its folder.
 | `write/` | `writing-skills` |
 
 The usual path is `ideation`/`decide`, then `grilling` and `writing-plans`,
-then `implement` or `handoff-write`. `modules/skills-archive/` holds retired
+then `implement` or `handoff-write`. `skills-archive/` holds retired
 skills; nothing there is installed.
 
 `agentsNix.skills.enable` installs the same tree into `~/.agents/skills`

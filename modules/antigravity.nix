@@ -12,7 +12,7 @@
 let
   cfg = config.agentsNix.antigravity;
   package = agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli;
-  skillsPath = toString (./skills);
+  skillsPath = toString (../skills);
   agentsSnapshot = import ../lib/home-manager/agents-snapshot.nix {
     inherit pkgs lib;
     root = toString ../.;
