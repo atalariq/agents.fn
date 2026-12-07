@@ -20,7 +20,7 @@ steps and never write.
 | --- | --- | --- |
 | A raw request with no clear outcome | `ideation` | - |
 | Two or more options already named | `decide` | Do not generate more options. |
-| A decision with open edge cases | `grilling` | - |
+| A plan with open decisions | `grilling` | Stop for each round and for separate plan confirmation. |
 | A closed decision without testable acceptance | `to-spec` | - |
 | A spec without slices | `to-tickets` | - |
 | A bug whose cause is unknown | `diagnose` | Do not design a fix first. |

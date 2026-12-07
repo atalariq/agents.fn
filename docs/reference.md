@@ -14,7 +14,7 @@ directory does not change, so installers and relative links stay stable.
 `architect`, `implement`, `tdd`, `verify`, `review-diff`, `diagnose`, `deslop`,
 `make-pr-easy-to-review`, `deliver`, `finish-branch`, `handoff-read`,
 `handoff-write`, `retro`, `research`, `source-audit`, `pre-mortem`, `decide`,
-`grilling`, `grill-me`, `ideation`.
+`grilling`, `grill-me`, `ideation`, `steelman`.
 
 `grill-me` is a thin alias for `grilling`. `research` and `source-audit` answer
 "what do the sources say" and "is this source trustworthy" respectively; they
@@ -50,11 +50,11 @@ are shared with Engineering. There is no separate directory set.
 These carry `disable-model-invocation: true`, so a model cannot choose them:
 
 `ship`, `deliver`, `finish-branch`, `retro`, `learn`, `anki`, `card-approve`,
-`card-import`, `pitch-jury`, `grill-me`.
+`card-import`, `pitch-jury`, `grill-me`, `steelman`, `research-plan`,
+`interview-guide`, `usability-test-plan`, `usability-test-analysis`.
 
-`deliver`, `finish-branch`, `retro`, `learn`, `anki`, `card-approve`,
-`card-import` and `pitch-jury` are also not installed for Antigravity, which has
-no invocation-hiding mechanism.
+These skills are not installed for Antigravity, which has no invocation-hiding
+mechanism.
 
 ## `ship` routing
 
@@ -66,7 +66,7 @@ model-invokable steps itself, in order, stopping at the listed gates.
 | Raw request or bug report | `triage` | scope or readiness is unclear |
 | Unclear outcome | `ideation` | the request would widen |
 | Named alternatives | `decide` | the owner must choose |
-| Decision with open edge cases | `grilling` | a question needs the owner |
+| Plan with open decisions | `grilling` | a round needs answers or the final plan needs separate confirmation |
 | Closed decision | `to-spec` | acceptance cannot be made testable |
 | Buildable spec | `to-tickets` | two tickets would write one file |
 | Unknown cause | `diagnose` | the cause needs owner data |

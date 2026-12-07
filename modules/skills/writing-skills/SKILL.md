@@ -5,10 +5,8 @@ description: Author or review a SKILL.md so it triggers reliably and stays lean.
 
 # Writing Skills
 
-Prompt-driven skill. The full cited rationale lives in
-[`docs/authoring-skills.md`](../../../docs/authoring-skills.md) — this is the
-working protocol. When authoring, follow the numbered process; when reviewing,
-run the checklist in step 4 against the existing file.
+Prompt-driven skill. When authoring, follow the numbered process; when
+reviewing, run the checklist in step 4 against the existing file.
 
 ## Process
 
@@ -49,13 +47,14 @@ are the only text preloaded before the skill triggers. Write it to these rules:
 - [ ] Only functional frontmatter keys
 - [ ] Body <80 lines, what-to-do not why, no anti-pattern sections, no auto-chain
 - [ ] Heavy detail in `references/`
-- [ ] Passes markdownlint
+- [ ] Passes the repository's skill validation
 
 ### 5. Register and validate
 
-Add the skill to `skills.sh.json`, the README table, and `CONTEXT.md`. Then run
-the checks `.github/workflows/validate-skills.yml` runs in CI (§9 of the
-guideline lists them).
+In `agents.nix`, follow `docs/how-to.md` under “Adding a skill” and list new
+skills in `docs/reference.md`. Run `python3 scripts/check-skills.py` from the
+repository root; the other CI checks are in `.github/workflows/check.yml`.
+For another repository, use its own registration and validation rules.
 
 ### 6. Wrap up
 

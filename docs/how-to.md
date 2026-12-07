@@ -19,7 +19,7 @@ skill is a procedure the agent follows. They compose, in either order.
 | --- | --- | --- |
 | The outcome is still unclear | `ideation` | Explore before naming a solution. |
 | Two or three options are already named | `decide` | Compare what exists; do not generate more options. |
-| The decision exists but edge cases are open | `grilling` | One question at a time until the edges are closed. |
+| A plan has open decisions or dependencies | `grilling` | Resolve independent decisions in rounds; defer questions that depend on an answer. |
 | The decision is closed and needs testable acceptance | `to-spec` | Turn the decision into criteria a check can fail. |
 | A spec needs slices with one writer each | `to-tickets` | Split by scope, not by file count. |
 | The change is small and already clear | `implement` or `tdd` | Do not run a planning ritual over a one-file fix. |
@@ -35,6 +35,21 @@ approve the shape before the work.
 Inside Plan Mode you can still run `to-spec` on what you found; it returns a
 draft and writes no file. Save the draft after leaving Plan Mode. Plan Mode
 outranks every other instruction, including `ship`.
+
+## Running a grilling interview
+
+Use `grilling` when there is a plan to interrogate. `/skill:grill-me` is its
+manual alias in Pi. The interview first checks facts from available sources,
+then asks a short round of independent questions with a recommended “yes” for
+each. It waits for your answers and recalculates what can be asked next. A
+question whose recommendation depends on an earlier answer waits for a later
+round.
+
+“Yes” to a question settles that decision only. At the end, the interview
+summarizes the scope, acceptance checks and any deferred risks, then asks you
+to confirm the plan separately. It does not start implementation. In Pi Plan
+Mode, use [free discussion](pi-loadout.md#plan) for the interview; confirmation
+does not lift Plan Mode's read-only boundary.
 
 ## Shipping a change
 
