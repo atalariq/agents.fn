@@ -6,7 +6,20 @@
   ...
 }:
 let
-  package = agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi;
+  agentPackages = agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  package = agentPackages.pi;
+  rtkPiHook = pkgs.runCommand "rtk-plan-aware.ts" { } ''
+    hook=${agentPackages.rtk}/libexec/rtk/hooks/pi/rtk.ts
+    anchor='      if (cmd.startsWith("rtk ")) return'
+    if [ "$(grep -Fxc "$anchor" "$hook")" != 1 ]; then
+      echo 'RTK Pi hook changed: review the Plan-aware rewrite guard' >&2
+      exit 1
+    fi
+    printf '%s\n' 'import { planMode } from "${./config/pi/lib/plan-state.ts}";' > "$out"
+    guarded=$(printf '%s\n%s' '      if (planMode(ctx.sessionManager?.getBranch()) !== "normal") return' "$anchor")
+    substitute "$hook" guarded.ts --replace-fail "$anchor" "$guarded"
+    cat guarded.ts >> "$out"
+  '';
   # Tirith embeds its Pi adapter in the binary. The snapshot is the v0.5.0
   # adapter with the binary path templated; regenerating from the binary is not
   # possible in the build sandbox (it refuses a non-root-owned executable).
@@ -47,9 +60,7 @@ in
     # Core extensions are separate from the resource package: Pi auto-loads
     # files in this directory. RTK is rewrite-only; Tirith enforces blocks.
     home.file.".pi/agent/extensions/rtk.ts" = lib.mkIf config.agentsNix.core.enable {
-      source = "${
-        agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.rtk
-      }/libexec/rtk/hooks/pi/rtk.ts";
+      source = rtkPiHook;
     };
     home.file.".pi/agent/extensions/tirith-guard.ts" = lib.mkIf config.agentsNix.core.enable {
       source = tirithPiGuard;
