@@ -6,7 +6,7 @@ example is a documentation link that is wrong. Substitute your own.
 ## 0. Start from the repository, not from memory
 
 ```sh
-cd ~/Repos/agents.nix
+cd /path/to/agents.nix
 git status --short
 just check          # or: python3 scripts/check-skills.py
 ```

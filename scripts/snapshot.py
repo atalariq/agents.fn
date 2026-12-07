@@ -72,7 +72,7 @@ SPECS: tuple[FileSpec, ...] = (
         fmt="json",
         keys=("$schema", "model", "update", "share", "default_agent", "providers"),
         server_map=("mcp", "servers"),
-        servers=("context7", "codegraph", "aven", "agent-browser"),
+        servers=("context7", "codegraph", "agent-browser"),
     ),
     FileSpec(
         client="codex",
@@ -81,7 +81,7 @@ SPECS: tuple[FileSpec, ...] = (
         fmt="toml",
         keys=("approval_policy", "web_search", "model", "model_provider", "tui.vim_mode_default", "tui.keymap"),
         server_map=("mcp_servers",),
-        servers=("context7", "codegraph", "aven", "agent-browser"),
+        servers=("context7", "codegraph", "agent-browser"),
     ),
     FileSpec(
         client="claude",
@@ -113,7 +113,7 @@ SPECS: tuple[FileSpec, ...] = (
         snapshot=CONFIG / "pi/mcp.json",
         fmt="json",
         server_map=("mcpServers",),
-        servers=("context7", "codegraph", "aven", "agent-browser"),
+        servers=("context7", "codegraph", "agent-browser"),
     ),
     FileSpec(
         client="pi",

@@ -15,12 +15,12 @@ let
   names = builtins.filter (
     name: (skills.${name} == "directory") && (builtins.pathExists (./skills + "/${name}/SKILL.md"))
   ) (builtins.attrNames skills);
-  risky = [
-    "deliver"
-    "finish-branch"
-    "card-approve"
-    "card-import"
-  ];
+  manual = builtins.filter (
+    name:
+    lib.hasInfix "\ndisable-model-invocation: true\n" (
+      builtins.readFile (./skills + "/${name}/SKILL.md")
+    )
+  ) names;
   install =
     base: prefix:
     (lib.listToAttrs (
@@ -39,7 +39,7 @@ in
       // lib.optionalAttrs config.agentsNix.claude.enable (install ".claude/skills" "")
       // lib.optionalAttrs config.agentsNix.antigravity.enable (
         builtins.removeAttrs (install ".gemini/config/skills" "") (
-          map (name: ".gemini/config/skills/${name}") risky
+          map (name: ".gemini/config/skills/${name}") manual
         )
       );
   };

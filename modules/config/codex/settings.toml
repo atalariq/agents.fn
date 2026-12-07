@@ -15,10 +15,6 @@ insert_newline = ["shift-enter"]
 command = "codegraph"
 args = ["serve", "--mcp"]
 
-[mcp_servers.aven]
-command = "aven"
-args = ["mcp"]
-
 [mcp_servers.agent-browser]
 args = ["mcp"]
 command = "agent-browser"

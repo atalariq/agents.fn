@@ -7,13 +7,6 @@
       "command": "agent-browser",
       "type": "stdio"
     },
-    "aven": {
-      "args": [
-        "mcp"
-      ],
-      "command": "aven",
-      "type": "stdio"
-    },
     "codegraph": {
       "args": [
         "serve",

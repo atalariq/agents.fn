@@ -6,12 +6,6 @@
       ],
       "command": "agent-browser"
     },
-    "aven": {
-      "args": [
-        "mcp"
-      ],
-      "command": "aven"
-    },
     "codegraph": {
       "args": [
         "serve",

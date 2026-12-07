@@ -7,6 +7,8 @@ you have, not by the order it is listed.
 - **Which planning skill, and do I need Plan Mode?** → this page, below
 - **What each skill is for, and how routing works** → [reference.md](reference.md)
 - **Why the gates exist and what they do not promise** → [explanation.md](explanation.md)
+- **Approve once, dispatch, and carry the task to another machine** → [approved-work.md](approved-work.md)
+- **Coordinate a change across people and agents** → [multiplayer.md](multiplayer.md)
 
 ## Skill or Plan Mode first?
 

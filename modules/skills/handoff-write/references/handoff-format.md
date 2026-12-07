@@ -6,7 +6,7 @@ Use these headings for new handoff files. In a task note, keep the applicable fi
 # Handoff: <task title>
 
 - Repository: <canonical URL or unambiguous slug; workspace name for non-repo work>
-- Task: <actual Aven ref, issue link, or none>
+- Task: <project task ref, issue link, or none>
 - Worktree: <path and anchor, e.g. `.` relative to workspace root>
 - Branch: <branch, detached, or none>
 - Revision: <HEAD at handoff; include the base if needed to locate committed changes>

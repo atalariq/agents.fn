@@ -6,7 +6,11 @@ color: blue
 tools: read, grep, find, ls
 model: opencode-go/deepseek-v4.1-flash
 thinking: low
-max_turns: 25
+max_turns: 20
+isolated: true
+inherit_context: false
+persist_session: false
+output_transcript: false
 prompt_mode: replace
 ---
 

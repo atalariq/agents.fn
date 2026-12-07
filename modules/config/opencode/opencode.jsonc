@@ -10,13 +10,6 @@
         ],
         "type": "local"
       },
-      "aven": {
-        "command": [
-          "aven",
-          "mcp"
-        ],
-        "type": "local"
-      },
       "codegraph": {
         "codemode": false,
         "command": [

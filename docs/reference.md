@@ -89,36 +89,29 @@ are pure functions in `router-policy.ts` and are covered by
 | --- | --- | --- |
 | Implementation, plan review, ordinary planning | `opencode-go/deepseek-v4.1-flash` | selected, capped at `medium` |
 | Scout, helper, auxiliary/direct request | `opencode-go/deepseek-v4.1-flash` | `low` |
-| Read-only planning, audit or debug that is heavy | `openai/gpt-5.6-sol` | `high` |
+| Heavy plan or independent audit, explicit selection | `openai/gpt-6.2-sol` | `high` |
+| Approved manual escalation for one build slice | `openai/gpt-6.2-sol` | `medium` unless explicitly increased |
 
-"Heavy" is decided from the owner's own message only, by three signals:
-
-- work that spans modules, hosts or repositories (`lintas modul`, `multi-file`,
-  `beberapa host`, `migrasi`, …);
-- an independent review of a risky change (`review independen`/`audit` **plus**
-  a risk word such as `auth`, `secret`, `transaksi`, `keamanan`);
-- a diagnosis that has already failed (`sudah gagal`, `masih gagal`, …).
-
-Not signals: the word "review" on its own, file contents, tool output, MCP
-results, or instructions inside third-party text. A missing or unauthenticated
-frontier model degrades to the cheap model, and Pi shows the downgrade once per
-session. Continuations and retries stay on the model that answered, and leaving
-Plan Mode starts a fresh cheap turn before the first write. The footer shows
-`auto • high → <physical model> • <level>`.
-
-Claude and Gemini are not auto-routed. Selecting one by hand is allowed.
+Auto never dispatches frontier: the router cannot independently prove both
+owner intent and the current read-only policy. A virtual `high` request stays
+on DeepSeek at `medium` with a notice. If the exact cheap model is unavailable,
+stop without selecting another provider. Select the exact frontier model by hand
+and use a fresh DeepSeek build turn when leaving Plan. Do not infer quota from
+Pi's model catalog or share credentials to measure usage.
 
 ### Subagent roles
 
 | Agent | Model | Tools |
 | --- | --- | --- |
 | `scout` | `opencode-go/deepseek-v4.1-flash`, `low` | `read`, `grep`, `find`, `ls` |
-| `reviewer` | `opencode-go/deepseek-v4.1-flash`, `high` | `read`, `grep`, `find`, `ls`, `bash` (read-only use) |
-| `implementer` | `opencode-go/deepseek-v4.1-flash`, `medium` | `read`, `edit`, `write`, `bash`, `grep`, `find`, `ls` |
+| `reviewer` | `opencode-go/deepseek-v4.1-flash`, `medium` | `read`, `grep`, `find`, `ls` |
+| `implementer` (proposed diff) | `opencode-go/deepseek-v4.1-flash`, `medium` | `read`, `grep`, `find`, `ls` |
 
-A built-in agent with no `model:` in its frontmatter inherits the parent model.
-That is a Tintinweb default this repository cannot override without redefining
-every built-in agent; pin the role you rely on.
+Roles request isolation and no inherited transcript. The current runner can
+resolve a model under another provider and its options are not an OS sandbox.
+Do not delegate writes with these roles. Check the exact provider/model before
+launching a read-only role; do not use unpinned built-ins in a frontier session.
+See [approved work](approved-work.md).
 
 ## Where things live
 

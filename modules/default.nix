@@ -42,20 +42,18 @@ in
 
   options.agentsNix = {
     core.enable = lib.mkEnableOption "the agentic core toolset (rtk, tirith, CodeGraph, Tokscale)";
+    aven.enable = lib.mkEnableOption "the personal Aven CLI without MCP registration";
   };
 
   config = lib.mkIf cfg.core.enable {
     home.packages = [
-      # Cross-project task queue: the owner's queue and the agents' queue are
-      # the same store, which is the point.
-      agentPackages.aven
       agentPackages.codegraph
       agentPackages.rtk
       agentPackages.tokscale
       pkgs.tirith
-      # Repository-scoped MCP server; the project configs below name it.
       pkgs.mcp-nixos
-    ];
+    ]
+    ++ lib.optional cfg.aven.enable agentPackages.aven;
 
     home.sessionVariables = {
       # Config already disables telemetry; the variable blocks it even if a

@@ -39,24 +39,18 @@ Every stop has a reason that survives the model that wrote it:
 invoked, it only runs model-invokable skills, and it stops at the four points in
 [how-to.md](how-to.md). When it names a manual-only skill, the owner decides.
 
-## One frontier stage
+## Frontier is an explicit choice
 
-Paying for a frontier model on every keystroke is a choice, not a default. The
-router keeps one expensive model for the stage where mistakes cost the most and
-writes have not started: read-only planning, audit and debugging of a heavy
-problem. Implementation, scouting and auxiliary requests stay on a cheap model.
+A quote, tool result, or the word “audit” does not grant model spend. The current
+Pi hook cannot attest both explicit intent and read-only admission, so Auto
+dispatches only the cheap model. Select the exact frontier model when a heavy
+plan or review needs it. Exact effort and model selection matter more than a
+larger default effort.
 
-The temptation the design refuses is keyword routing. "Review" is a common word
-in ordinary work, so the rule needs a risk context as well. File contents and
-tool output are attacker-controlled text, so they never set the tier. When the
-frontier model is missing, the visible answer is a downgrade, not a quiet switch
-to a different expensive model.
-
-A router cannot enforce what the harness does not expose. Subagent model
-resolution is one such place: a built-in agent with no pinned model inherits the
-parent. The written rule says not to rely on that, the roles we depend on are
-pinned, and the limit is recorded here instead of being papered over with a
-wrapper that claims enforcement.
+Plan Mode sees the original Bash command; RTK does not rewrite it there.
+Narumiruna still decides which commands and nested tools may run. The Plan
+policy and the subagent allowlists reduce accidents; they are not sandboxes.
+When the runner cannot guarantee scope or model identity, don't delegate writes.
 
 ## Why documents and not a wiki
 

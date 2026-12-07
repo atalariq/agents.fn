@@ -18,8 +18,7 @@ weaken it.
 - State the decision and the alternative you rejected, with the cost you
   accepted. A choice with no stated cost is not a decision yet.
 - One intent per change. Do not bundle a cleanup, a refactor and a fix.
-- Escalate a choice that changes scope, touches owner data, or needs an
-  owner-only command: prepare it, then hand over the exact command.
+- If new evidence changes the approved scope, acceptance, cost, or permissions, pause that slice. If only the approach changes, record why and continue.
 
 ## Evidence
 
@@ -32,11 +31,10 @@ weaken it.
 
 ## Approval
 
-- Routine work inside the scope you were given does not need repeated approval.
-- Ask before: leaving the scope, deleting data, publishing, pushing, deploying,
-  activating a system, editing a secret, or spending money.
-- Written approval covers the change it names. Any edit to an approved artifact
-  needs a fresh approval.
+- An approved brief binds repository, base revision, target branch, write paths, acceptance, and stop conditions. Within it, implement, test, independently review, and fix without asking again.
+- Where project rules permit, stage named paths, sign the commit normally, and fast-forward the named local branch after verifying the candidate. Stop on divergence, changed base, owner overlap, or signing failure.
+- Use a session checklist by default; read or update a durable tracker only when the repository and task are explicitly in scope.
+- Deletion, publication or push, activation or deploy, privileged actions, secret changes, and new spending require their own authority. A brief from another repo or device grants none of these.
 
 ## Communication
 

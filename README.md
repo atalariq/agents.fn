@@ -12,7 +12,7 @@ and OpenCode are supported as compatibility paths.
 
   imports = [ inputs.agents-nix.homeManagerModules.default ];
   agentsNix = {
-    core.enable = true;   # Aven, CodeGraph, RTK, Tirith and the worker registry
+    core.enable = true;   # CodeGraph, RTK, Tirith and the worker registry
     secretSpec.enable = true;
     pi.enable = true;
     opencode.enable = true;
