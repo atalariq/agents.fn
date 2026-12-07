@@ -38,17 +38,24 @@ in
   config = lib.mkIf config.agentsNix.pi.enable {
     home.packages = [ package ];
 
-    # The package stays outside the store so Pi can load it after /reload.
-    # extensions/, themes/, prompts/ and skills/ are declared by package.json.
-    # The repository skill directory lives one level above this module, so
-    # copy the package and point skills at the store tree explicitly instead
-    # of preserving a relative symlink that would resolve against the store.
     home.file.".pi/packages/dotfiles".source = pkgs.runCommand "agents-pi-package" { } ''
-      cp -r ${./config/pi} "$out"
-      chmod -R u+w "$out"
-      rm -f "$out/skills"
+      mkdir "$out"
+      cp -r ${./config/pi/package.json} "$out/package.json"
+      cp -r ${./config/pi/extensions} "$out/extensions"
+      cp -r ${./config/pi/lib} "$out/lib"
+      cp -r ${./config/pi/prompts} "$out/prompts"
+      cp -r ${./config/pi/themes} "$out/themes"
       ln -s ${./skills} "$out/skills"
     '';
+
+    home.activation.seedPiPlanPolicy = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      target="$HOME/.pi/agent/pi-plan-mode.json"
+      if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+        run mkdir -p "$HOME/.pi/agent"
+        run install -m 0600 ${./config/pi/lib/pi-plan-mode.json} "$target"
+      fi
+    '';
+
     # Agent types are read from the agent directory, not from a package
     # manifest, so link each reviewed role definition. Every file pins its own
     # model and tool allowlist; see docs/reference.md for the role table. A new

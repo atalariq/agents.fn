@@ -4,7 +4,10 @@
   "defaultProjectTrust": "ask",
   "defaultProvider": "opencode-go",
   "defaultTools": [
-    "+codemode"
+    "+codemode",
+    "+grep",
+    "+find",
+    "+ls"
   ],
   "enableAnalytics": false,
   "enabledModels": [
