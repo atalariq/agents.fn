@@ -46,7 +46,9 @@ weaken it.
 - Name a file path or a commit only when the reader needs it to act. Do not
   paste hashes, unit names or command lines to prove you worked.
 - Keep paragraphs short. Use a small table only when comparing real options.
-- Match the owner's language. If they write Indonesian, answer in Indonesian.
+- Match the owner's language in chat. If they write Indonesian, answer in
+  Indonesian. The codebase stays English regardless: code, comments, commit
+  messages and documentation.
 - Say what is still unproven in one plain sentence instead of a list of
   caveats. Never imply a check ran when it did not.
 - At the end of a piece of work: what changed, what you ran, what is open, and
