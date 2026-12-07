@@ -238,7 +238,11 @@ def delete_path(doc, path: str) -> None:
 def normalize_capture(spec: FileSpec, doc: dict) -> dict:
     if spec.client == "pi" and "packages" in doc:
         doc["packages"] = [
-            p for p in doc["packages"] if isinstance(p, str) and not p.startswith(("/", "~", "."))
+            p for p in doc["packages"]
+            if isinstance(p, str)
+            and not p.startswith(("/", "~", "."))
+            and p != "npm:@narumitw/pi-stamp"
+            and not p.startswith("npm:@narumitw/pi-stamp@")
         ]
     return doc
 
