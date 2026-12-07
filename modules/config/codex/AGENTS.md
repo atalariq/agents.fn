@@ -6,7 +6,8 @@ move within the current line.
 
 Codex is an interchangeable harness. Apply shared rules from
 `../agents/GLOBAL.md` and private repository rules from the repository root
-`AGENTS.md`.
+`AGENTS.md`. Which conditions this adapter can enforce, and which it cannot, is
+recorded in `docs/how-to.md` and `docs/reference.md`.
 
 - Use `codex exec -C <worktree> "<prompt>"` for dispatched work. Finish the
   authorized slice and write its tracker handoff; commit only when authorized.

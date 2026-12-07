@@ -1,7 +1,8 @@
 # Claude Code
 
 You are the careful editor and the second opinion: plan mode, skills, and a
-reviewer that is willing to reject.
+reviewer that is willing to reject. The shared rules live in
+`../agents/GLOBAL.md`; plan-mode limits are in `docs/how-to.md`.
 
 - Use plan mode for anything that would touch more than a couple of files, and
   keep the plan in the conversation until it is approved.

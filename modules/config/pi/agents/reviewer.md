@@ -4,6 +4,7 @@ display_name: Reviewer
 description: Independent read-only review of a diff or change set
 color: yellow
 tools: read, grep, find, ls, bash
+model: opencode-go/deepseek-v4.1-flash
 thinking: high
 max_turns: 40
 prompt_mode: replace

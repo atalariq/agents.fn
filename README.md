@@ -74,6 +74,13 @@ Learning: `learn` and `anki` routers, `placement`, `teach`, `quiz`,
 not installed for Antigravity and carry `agents/openai.yaml` for Codex.
 `scripts/check-skills.py` validates names, descriptions and that policy file.
 
+## Documentation
+
+The index is [docs/how-to.md](docs/how-to.md). The tutorial carries one small
+change end to end, the reference lists the skill categories and the routing
+rules, and the explanation records why the gates and the single frontier stage
+exist. The repository is the single source; there is no Wiki to keep in sync.
+
 ## License
 
 MIT.

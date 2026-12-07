@@ -15,6 +15,11 @@ Enter submits, Shift+Enter inserts a newline, and Ctrl+G opens the external
 editor. Up/Down navigate multi-line prompt history; Home/End move within the
 current prompt line.
 
+## Docs
+
+Shared rules are in `../agents/GLOBAL.md`. Skill categories, the `ship` routing
+table and the model policy are in `docs/reference.md`.
+
 ## Local workflow
 
 Shared rules are in `GLOBAL.md`; private repository specifics are in the root

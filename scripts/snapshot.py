@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare, capture and apply agent runtime configuration.
 
-The repository file under `modules/home-manager/programs/agentic/config/` is
+The repository file under `modules/config/` is
 both the starter snapshot and the approved copy. Runtime stays writable and
 tool-owned; this script is the only thing that moves data between the two.
 
@@ -45,7 +45,7 @@ except ModuleNotFoundError:  # read-only commands still work with tomllib
 
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = Path("modules/home-manager/programs/agentic/config")
+CONFIG = Path("modules/config")
 STATE_DIR = Path(os.environ.get("XDG_STATE_HOME", HOME / ".local/state")) / "agents-snapshot"
 
 # A key is a dotted path. `*` copies the whole document (small, secret-free
@@ -126,6 +126,22 @@ SPECS: tuple[FileSpec, ...] = (
         client="pi",
         runtime=HOME / ".pi/agent/keybindings.json",
         snapshot=CONFIG / "pi/keybindings.json",
+        fmt="json",
+        whole=True,
+    ),
+    # Plugin preferences that hold a model choice, not a secret. They are
+    # whole documents so a new upstream key is carried over on capture.
+    FileSpec(
+        client="pi",
+        runtime=HOME / ".pi/agent/pi-btw.json",
+        snapshot=CONFIG / "pi/pi-btw.json",
+        fmt="json",
+        whole=True,
+    ),
+    FileSpec(
+        client="pi",
+        runtime=HOME / ".pi/agent/slye.json",
+        snapshot=CONFIG / "pi/slye.json",
         fmt="json",
         whole=True,
     ),

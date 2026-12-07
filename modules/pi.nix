@@ -44,8 +44,13 @@ in
       ln -s ${./skills} "$out/skills"
     '';
     # Agent types are read from the agent directory, not from a package
-    # manifest, so link the reviewed reviewer definition.
+    # manifest, so link each reviewed role definition. Every file pins its own
+    # model and tool allowlist; see docs/reference.md for the role table. A new
+    # role needs one line here: home.file paths cannot be generated in the same
+    # attribute set.
     home.file.".pi/agent/agents/reviewer.md".source = ./config/pi/agents/reviewer.md;
+    home.file.".pi/agent/agents/scout.md".source = ./config/pi/agents/scout.md;
+    home.file.".pi/agent/agents/implementer.md".source = ./config/pi/agents/implementer.md;
     # Core extensions are separate from the resource package: Pi auto-loads
     # files in this directory. RTK is rewrite-only; Tirith enforces blocks.
     home.file.".pi/agent/extensions/rtk.ts" = lib.mkIf config.agentsNix.core.enable {
