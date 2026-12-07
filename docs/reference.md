@@ -2,59 +2,37 @@
 
 Facts, not advice. For the reasoning, read [explanation.md](explanation.md).
 
-## Skill categories
+## Skill groups
 
-Every skill is one directory under `modules/skills/<slug>/`, and the slug is
-what `/skill:<name>` selects. Categories are a reading aid; the physical
-directory does not change, so installers and relative links stay stable.
+Skills live at `modules/skills/<group>/<slug>/SKILL.md`, and the slug is what
+`/skill:<name>` selects. The group is a reading aid; every harness still sees
+the flat slug. `modules/skills-archive/` holds retired skills and is not
+installed.
 
-### Engineering
+| Group | Skills |
+|---|---|
+| `discover` | `ideation`, `decide`, `research`, `source-audit`, `triage` |
+| `plan` | `grilling`, `pre-mortem`, `steelman`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `to-tickets` |
+| `build` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
+| `release` | `ship`, `deliver`, `finish-branch` |
+| `handoff` | `handoff-read`, `handoff-write`, `retro` |
+| `study` | `learn`, `anki`, `placement`, `teach`, `quiz`, `teach-back`, `feynman`, `learning-evidence`, `spaced-review`, `card-candidate`, `card-formulate`, `card-approve`, `card-import` |
+| `write` | `writing-skills` |
 
-`ship`, `triage`, `to-spec`, `to-tickets`, `writing-plans`, `review-plan`,
-`architect`, `implement`, `tdd`, `verify`, `review-diff`, `diagnose`, `deslop`,
-`make-pr-easy-to-review`, `deliver`, `finish-branch`, `handoff-read`,
-`handoff-write`, `retro`, `research`, `source-audit`, `pre-mortem`, `decide`,
-`grilling`, `grill-me`, `ideation`, `steelman`.
-
-`grill-me` is a thin alias for `grilling`. `research` and `source-audit` answer
-"what do the sources say" and "is this source trustworthy" respectively; they
-are not review skills.
-
-### Learning
-
-`learn`, `anki` (routers), `placement`, `teach`, `quiz`, `teach-back`,
-`learning-evidence`, `spaced-review`, `card-candidate`, `card-formulate`,
-`card-approve`, `card-import`, `feynman`.
-
-### Design & Creative
-
-`usability-test-plan`, `usability-test-analysis`, `interview-guide`,
-`pitch-jury`.
-
-`pitch-jury` builds a pitch from the event rubric outward and labels every claim
-as measured, indication or hypothesis. `pitch-jury` and `deliver` are the two
-places where the difference between "I prepared it" and "someone approved it"
-matters most.
-
-### Productivity
-
-`handoff-read`, `handoff-write`, `retro` appear here as well; the directories
-are shared with Engineering. There is no separate directory set.
-
-### Writing
-
-`writing-skills`.
+The default sequence is `ideation` or `decide`, then `grilling` and
+`writing-plans`, then `implement` or `handoff-write`. `research` and
+`source-audit` answer "what do the sources say" and "is this source
+trustworthy"; neither is a code review.
 
 ### Manual-only skills
 
-These carry `disable-model-invocation: true`, so a model cannot choose them:
+These carry `disable-model-invocation: true`, so only you can start them:
 
 `ship`, `deliver`, `finish-branch`, `retro`, `learn`, `anki`, `card-approve`,
-`card-import`, `pitch-jury`, `grill-me`, `steelman`, `research-plan`,
-`interview-guide`, `usability-test-plan`, `usability-test-analysis`.
+`card-import`, `steelman`.
 
-These skills are not installed for Antigravity, which has no invocation-hiding
-mechanism.
+They are not installed for Antigravity, which has no way to hide them from the
+model.
 
 ## `ship` routing
 

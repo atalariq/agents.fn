@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
-import { planMode } from "../modules/config/pi/lib/plan-state.ts";
+import { planMode } from "../modules/config/pi/extensions/lib/plan-state.ts";
 
 const mode = (enabled: unknown) => ({ type: "custom", customType: "plan-mode-state", data: { enabled } });
 

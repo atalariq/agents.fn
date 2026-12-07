@@ -38,8 +38,7 @@ outranks every other instruction, including `ship`.
 
 ## Running a grilling interview
 
-Use `grilling` when there is a plan to interrogate. `/skill:grill-me` is its
-manual alias in Pi. The interview first checks facts from available sources,
+Use `grilling` when there is a plan to interrogate. Run `/skill:grilling`. The interview first checks facts from available sources,
 then asks a short round of independent questions with a recommended “yes” for
 each. It waits for your answers and recalculates what can be asked next. A
 question whose recommendation depends on an earlier answer waits for a later
@@ -71,10 +70,8 @@ than running them. The routing table is in [reference.md](reference.md).
 
 ## Adding a skill
 
-Add one directory under `modules/skills/<slug>/` with a `SKILL.md`. The
+Add one directory under `modules/skills/<group>/<slug>/` with a `SKILL.md`. The
 frontmatter needs `name` and `description`; add
 `disable-model-invocation: true` if the skill must not be chosen by a model.
-`python3 scripts/check-skills.py` validates the shape. Keep the physical
-directory and the `/skill:<name>` slug, even when the skill is listed under a
-category in [reference.md](reference.md): installers, relative links and Pi's
-deduplication depend on both.
+`python3 scripts/check-skills.py` validates the shape. Keep the slug identical to the directory name:
+installers, relative links and Pi's deduplication depend on it.

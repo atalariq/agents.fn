@@ -1,9 +1,7 @@
 # Install the shared skill library into the paths each harness reads.
 #
-# One canonical tree, one route per harness: Pi uses its package, OpenCode and
-# Codex read ~/.agents/skills, Claude reads ~/.claude/skills, Antigravity reads
-# ~/.gemini/config/skills. Manual-only skills are not installed for
-# Antigravity, which has no invocation-hiding mechanism.
+# Skills live one level down, grouped by use case: `skills/<category>/<slug>/`.
+# The group is for navigation only; every harness still sees the flat slug.
 {
   config,
   lib,
@@ -11,24 +9,32 @@
 }:
 let
   cfg = config.agentsNix.skills;
-  skills = builtins.readDir ./skills;
-  names = builtins.filter (
-    name: (skills.${name} == "directory") && (builtins.pathExists (./skills + "/${name}/SKILL.md"))
-  ) (builtins.attrNames skills);
+  categories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./skills);
+  entries = lib.concatLists (
+    lib.mapAttrsToList (
+      category: _:
+      let
+        group = ./skills + "/${category}";
+        children = lib.filterAttrs (_: type: type == "directory") (builtins.readDir group);
+      in
+      lib.mapAttrsToList (slug: _: {
+        inherit slug;
+        path = group + "/${slug}";
+      }) (lib.filterAttrs (slug: _: builtins.pathExists (group + "/${slug}/SKILL.md")) children)
+    ) categories
+  );
   manual = builtins.filter (
-    name:
-    lib.hasInfix "\ndisable-model-invocation: true\n" (
-      builtins.readFile (./skills + "/${name}/SKILL.md")
-    )
-  ) names;
+    entry:
+    lib.hasInfix "\ndisable-model-invocation: true\n" (builtins.readFile (entry.path + "/SKILL.md"))
+  ) entries;
   install =
     base: prefix:
-    (lib.listToAttrs (
-      map (name: {
-        name = "${base}/${prefix}${name}";
-        value.source = ./skills + "/${name}";
-      }) names
-    ));
+    lib.listToAttrs (
+      map (entry: {
+        name = "${base}/${prefix}${entry.slug}";
+        value.source = entry.path;
+      }) entries
+    );
 in
 {
   options.agentsNix.skills.enable = lib.mkEnableOption "the shared skill library in the harness paths";
@@ -39,7 +45,7 @@ in
       // lib.optionalAttrs config.agentsNix.claude.enable (install ".claude/skills" "")
       // lib.optionalAttrs config.agentsNix.antigravity.enable (
         builtins.removeAttrs (install ".gemini/config/skills" "") (
-          map (name: ".gemini/config/skills/${name}") manual
+          map (entry: ".gemini/config/skills/${entry.slug}") manual
         )
       );
   };

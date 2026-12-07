@@ -1,5 +1,5 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { CHEAP, FRONTIER, chooseCheapEffort } from "../lib/router-policy.ts";
+import { CHEAP, FRONTIER, chooseCheapEffort } from "./lib/router-policy.ts";
 
 export default function router(pi: ExtensionAPI) {
 	pi.registerVirtualModel<{ notified: boolean }>({

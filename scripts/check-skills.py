@@ -47,7 +47,8 @@ def frontmatter(text):
 def main():
     failures = 0
     names = set()
-    for skill in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+    groups = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+    for skill in sorted(child for group in groups for child in group.iterdir() if child.is_dir()):
         file = skill / "SKILL.md"
         if not file.is_file():
             print(f"{skill.name}: missing SKILL.md", file=sys.stderr)

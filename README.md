@@ -58,15 +58,22 @@ for headless services. Harness logins that use OAuth stay native to each tool.
 
 ## Skills
 
-The library in `modules/skills/` covers the build loop and the learning loop.
-Build: `ship`, `handoff-read`, `handoff-write`, `triage`, `to-spec`,
-`to-tickets`, `implement`, `tdd`, `verify`, `review-diff`,
-`make-pr-easy-to-review`, `deliver`, `retro`, `research`, `architect`,
-`writing-plans`, `review-plan`, `diagnose`, `deslop`, `finish-branch`.
-Learning: `learn` and `anki` routers, `placement`, `teach`, `quiz`,
-`teach-back`, `learning-evidence`, `spaced-review`, `card-candidate`,
-`card-formulate`, `card-approve`, `card-import`. `grill-me` is a thin alias for
-`grilling`.
+`modules/skills/` is grouped by use case, and the group is only for
+navigation. Pi selects a skill by its slug, not by its folder.
+
+| Group | Skills |
+|---|---|
+| `discover/` | `ideation`, `decide`, `research`, `source-audit`, `triage` |
+| `plan/` | `grilling`, `pre-mortem`, `steelman`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `to-tickets` |
+| `build/` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
+| `release/` | `ship`, `deliver`, `finish-branch` |
+| `handoff/` | `handoff-read`, `handoff-write`, `retro` |
+| `study/` | `learn`, `anki`, `placement`, `teach`, `quiz`, `teach-back`, `feynman`, `learning-evidence`, `spaced-review`, `card-candidate`, `card-formulate`, `card-approve`, `card-import` |
+| `write/` | `writing-skills` |
+
+The usual path is `ideation`/`decide`, then `grilling` and `writing-plans`,
+then `implement` or `handoff-write`. `modules/skills-archive/` holds retired
+skills; nothing there is installed.
 
 `agentsNix.skills.enable` installs the same tree into `~/.agents/skills`
 (OpenCode, Codex), `~/.claude/skills` when Claude is enabled, and

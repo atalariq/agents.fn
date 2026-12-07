@@ -15,7 +15,7 @@ let
       echo 'RTK Pi hook changed: review the Plan-aware rewrite guard' >&2
       exit 1
     fi
-    printf '%s\n' 'import { planMode } from "${./config/pi/lib/plan-state.ts}";' > "$out"
+    printf '%s\n' 'import { planMode } from "${./config/pi/extensions/lib/plan-state.ts}";' > "$out"
     guarded=$(printf '%s\n%s' '      if (planMode(ctx.sessionManager?.getBranch()) !== "normal") return' "$anchor")
     substitute "$hook" guarded.ts --replace-fail "$anchor" "$guarded"
     cat guarded.ts >> "$out"
@@ -42,17 +42,19 @@ in
       mkdir "$out"
       cp -r ${./config/pi/package.json} "$out/package.json"
       cp -r ${./config/pi/extensions} "$out/extensions"
-      cp -r ${./config/pi/lib} "$out/lib"
-      cp -r ${./config/pi/prompts} "$out/prompts"
       cp -r ${./config/pi/themes} "$out/themes"
       ln -s ${./skills} "$out/skills"
     '';
+
+    # Pi reads user instructions from the agent directory. Keep one source with
+    # the other harnesses instead of a second copy.
+    home.file.".pi/agent/AGENTS.md".text = builtins.readFile ./config/agents/GLOBAL.md;
 
     home.activation.seedPiPlanPolicy = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       target="$HOME/.pi/agent/pi-plan-mode.json"
       if [ ! -e "$target" ] && [ ! -L "$target" ]; then
         run mkdir -p "$HOME/.pi/agent"
-        run install -m 0600 ${./config/pi/lib/pi-plan-mode.json} "$target"
+        run install -m 0600 ${./config/pi/pi-plan-mode.json} "$target"
       fi
     '';
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "defaultModel": "deepseek-v4.1-flash",
+  "defaultModel": "atalariq/auto",
   "defaultProjectTrust": "ask",
   "defaultProvider": "opencode-go",
   "defaultTools": [
@@ -11,6 +11,7 @@
   ],
   "enableAnalytics": false,
   "enabledModels": [
+    "atalariq/auto",
     "opencode-go/deepseek-v4.1-flash",
     "opencode-go/qwen4-max",
     "opencode-go/mimo-v2.6-flash"

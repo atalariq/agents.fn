@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import router from "../modules/config/pi/extensions/router.ts";
-import { CHEAP, FRONTIER, chooseCheapEffort } from "../modules/config/pi/lib/router-policy.ts";
+import { CHEAP, FRONTIER, chooseCheapEffort } from "../modules/config/pi/extensions/lib/router-policy.ts";
 
 test("defaults to medium, with a low path for scouts and helpers", () => {
 	assert.equal(chooseCheapEffort("user", undefined), "medium");

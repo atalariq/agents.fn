@@ -4,11 +4,20 @@ These pins describe candidates, not packages to load. `modules/config/pi/setting
 
 ## Plan
 
-Start `/plan`, then press F2 before sending the first prompt to use free discussion. F2 does not change tool permissions. Use `grilling`, `ideation`, `decide`, or `writing-plans` as appropriate; the pinned Narumiruna 0.63.1 still requires both helpers and starts each new workflow in questionnaire mode.
+Start `/plan`. The pinned Narumiruna 0.63.1 opens every new workflow with
+questionnaires; press F2 (or use the `/plan` menu) for free discussion. That
+choice is per workflow and cannot be set as a default in `pi-plan-mode.json`.
+F2 does not change tool permissions.
 
-Home Manager seeds `pi-plan-mode.json` only when absent. On an existing profile, back up the file privately and replace only `defaultPlanTools` with the reviewed list in `modules/config/pi/lib/pi-plan-mode.json`; start a new workflow because Narumiruna freezes its selection. The package's inspection veto also denies a broader resumed selection; restart rather than broadening the veto to match it. Activate `grep`, `find`, and `ls` via additive `defaultTools` entries if they are inactive in Pi.
+The owner-side `plan-inspection.ts` extension is retired. It injected a long
+contract into every plan turn and blocked ordinary read-only commands it did not
+recognise. Plan mode now uses the package's own policy with the reviewed
+`defaultPlanTools` list in `modules/config/pi/pi-plan-mode.json`. Widen that
+list deliberately and start a new workflow after editing it, because the
+package freezes the selection when the workflow starts.
 
-Use literal inspection pipelines and `rg --no-config` when a local ripgrep config is set. Start Git inspection with `git --no-optional-locks --no-pager log --oneline -5`. Where Git has no configured filters or fsmonitor, `git --no-optional-locks --no-pager status -sb` can inspect the worktree. Use `--no-ext-diff --no-textconv` with `diff` and add `--cached` to avoid worktree filters. The veto also rejects Git configurations that enable lazy fetch. RTK stays off in Plan and on in Normal. The veto and Narumiruna govern Pi tool calls, not the operating system or trusted extension internals. Generic resource readers, Codegraph and web tools are not in the initial list; approve only exact read-only implementations after provenance and payload checks. No Aven, PTY, test runners or workflow tools in Plan.
+RTK stays off in Plan and on in Normal. The policy covers Pi tool calls, not the
+operating system or trusted extension internals.
 
 ## Candidate pins (inactive)
 
