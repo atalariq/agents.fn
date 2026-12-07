@@ -11,10 +11,6 @@
   scope ? "agents",
   extraArgs ? [ ],
   extraEnv ? { },
-  # Put these tools before anything the session shell finds, so a harness
-  # subprocess (an LSP client, a formatter) resolves them without touching the
-  # user's shell PATH. Empty keeps the old behaviour for every caller.
-  pathPackages ? [ ],
 }:
 pkgs.writeShellScript "agent-${name}" ''
   set -eu
@@ -22,13 +18,10 @@ pkgs.writeShellScript "agent-${name}" ''
     lib.mapAttrsToList (key: value: "export ${key}=${lib.escapeShellArg value}") extraEnv
   )}
   export PATH=${
-    lib.makeBinPath (
-      [
-        pkgs.secretspec
-        pkgs.bitwarden-cli
-      ]
-      ++ pathPackages
-    )
+    lib.makeBinPath [
+      pkgs.secretspec
+      pkgs.bitwarden-cli
+    ]
   }:$PATH
   exec ${pkgs.secretspec}/bin/secretspec --file ${lib.escapeShellArg manifest} --reason "agent launch" run --scope ${scope} -- \
     ${package}/bin/${name} ${lib.escapeShellArgs extraArgs} "$@"
