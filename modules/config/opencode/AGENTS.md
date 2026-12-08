@@ -18,11 +18,16 @@ current prompt line.
 ## Docs
 
 Shared rules are in `../agents/GLOBAL.md`. Skill categories, the `ship` routing
-table and the model policy are in `docs/reference.md`.
+table, and the model policy are in `docs/reference.md`. The one-plan workflow
+is in `docs/how-to.md`.
 
 ## Local workflow
 
 Shared rules are in `GLOBAL.md`; private repository specifics are in the root
 `AGENTS.md`. In a repository checkout, read `docs/internal/agents.md` and
-`docs/README.md` for parallel coordination, handoffs and TUI behavior. Those
+`docs/README.md` for parallel coordination, handoffs, and TUI behavior. Those
 are repository paths, not paths relative to this deployed profile.
+
+OpenCode's Plan agent is optional. Use it when you want the harness to enforce
+a read-only boundary. The workflow itself is `grilling` for open decisions,
+`writing-plans` for the one plan, then `implement`, `verify`, and `review-diff`.

@@ -98,12 +98,14 @@ SPECS: tuple[FileSpec, ...] = (
         keys=(
             "defaultProvider",
             "defaultModel",
+            "defaultProjectTrust",
+            "defaultTools",
+            "enableAnalytics",
             "enabledModels",
             "theme",
             "quietStartup",
             "terminal",
             "tidy",
-            "hideThinkingBlock",
             "packages",
         ),
     ),
@@ -113,7 +115,7 @@ SPECS: tuple[FileSpec, ...] = (
         snapshot=CONFIG / "pi/mcp.json",
         fmt="json",
         server_map=("mcpServers",),
-        servers=("context7", "codegraph", "agent-browser"),
+        servers=("context7", "codegraph"),
     ),
     FileSpec(
         client="pi",
@@ -142,6 +144,27 @@ SPECS: tuple[FileSpec, ...] = (
         client="pi",
         runtime=HOME / ".pi/agent/slye.json",
         snapshot=CONFIG / "pi/slye.json",
+        fmt="json",
+        whole=True,
+    ),
+    FileSpec(
+        client="pi",
+        runtime=HOME / ".pi/agent/bifrost.json",
+        snapshot=CONFIG / "pi/bifrost.json",
+        fmt="json",
+        whole=True,
+    ),
+    FileSpec(
+        client="pi",
+        runtime=HOME / ".pi/agent/open-tui.json",
+        snapshot=CONFIG / "pi/open-tui.json",
+        fmt="json",
+        whole=True,
+    ),
+    FileSpec(
+        client="pi",
+        runtime=HOME / ".pi-lens/config.json",
+        snapshot=CONFIG / "pi/lens.json",
         fmt="json",
         whole=True,
     ),
@@ -383,7 +406,7 @@ def push(spec: FileSpec, args: argparse.Namespace) -> bool:
     state = load_state(args.state)
     entry = state["files"].get(state_key(spec))
 
-    if runtime_text is not None:
+    if runtime_text is not None and not args.force:
         if entry is None and runtime_sha != snapshot_sha:
             log(f"drift {spec.client}: runtime {spec.runtime} is not captured; run capture first")
             return False
@@ -400,6 +423,8 @@ def push(spec: FileSpec, args: argparse.Namespace) -> bool:
                     "run merge or capture"
                 )
                 return False
+    if runtime_text is not None and args.force:
+        log(f"force {spec.client}: replacing managed keys in {spec.runtime}")
 
     if spec.whole:
         merged = copy.deepcopy(snapshot)
@@ -682,7 +707,10 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--state", type=Path, default=STATE_DIR)
     parser.add_argument("--skills-path", default=os.environ.get("AGENTS_SKILLS_PATH"))
-    parser.add_argument("--pi-package", default=os.environ.get("AGENTS_PI_PACKAGE"))
+    parser.add_argument(
+        "--pi-package",
+        default=os.environ.get("AGENTS_PI_PACKAGE", str(HOME / ".pi/packages/dotfiles")),
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     status = sub.add_parser("status")
@@ -704,6 +732,11 @@ def main(argv: list[str]) -> int:
 
     push_cmd = sub.add_parser("push")
     push_cmd.add_argument("client", nargs="?", default="all")
+    push_cmd.add_argument(
+        "--force",
+        action="store_true",
+        help="replace managed keys even if the runtime changed since the last capture",
+    )
     push_cmd.set_defaults(func=cmd_push)
 
     merge = sub.add_parser("merge")

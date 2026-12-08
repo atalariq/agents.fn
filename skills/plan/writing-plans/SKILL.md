@@ -1,34 +1,48 @@
 ---
 name: writing-plans
 description: >-
-  Turns a spec into an ordered implementation plan with dependencies,
-  checkpoints, rollback, and owner gates. Use for “write the implementation
-  plan” or “how should we execute this spec?” Use to-tickets for draft cards.
+  Writes the one implementation plan that a cheaper builder can follow without
+  re-deciding intent. Use for "write the implementation plan", "turn this into
+  a brief", or after `grilling` settles the decisions. Use `to-spec` and
+  `to-tickets` only for a team or a multi-slice change.
 ---
 
-# Write an Implementation Plan
+# Write the plan
 
-1. **Anchor to the spec.** Link its path or version and any relevant ADRs,
-   runbooks, and repository gates. Carry forward scope, exclusions, and
-   acceptance criteria. Verify paths, commands, fixtures, and target
-   environments against the repository. State every assumption the plan
-   depends on. If a missing decision changes scope, behavior, or authority,
-   mark its dependent steps blocked and name who resolves it.
-2. **Sequence the work.** Use the repository's plan format or numbered
-   Markdown steps. For each step record the outcome, prerequisite IDs,
-   exact write paths, one writer or proposed owner, and the checkpoint:
-   command and working directory or repeatable procedure, expected result,
-   and which criterion it proves. Use existing documented commands; if a
-   check must be built, name the prerequisite and mark it pending. Put
-   prerequisites first and mark steps parallel only if they are independent
-   and have disjoint write paths. Serialize shared paths and name the handoff.
-3. **Place gates and rollback.** Put push, merge, deploy, and other
-   owner-only actions after their evidence checkpoints. Name the owner,
-   exact candidate, target, and required approval. For risky steps, state
-   the stop condition, recovery procedure
-   and last known good state, and how to verify recovery. Identify any
-   irreversible step before its gate; a code rollback may not restore data.
-4. **Check and hand off.** Account for every acceptance criterion with a
-   checkpoint or a blocker. Include the documented repository gate if one
-   exists. Save the plan at the requested or documented path, or return it
-   in chat. Suggest `review-plan` and stop at the plan.
+One plan, one file or message. The builder should be able to start from the
+plan alone, without the planning conversation.
+
+1. **Anchor.** Link the request, the decision record, the repository, the base
+   revision, and the target branch. Carry forward the scope, exclusions, and
+   acceptance criteria. State every assumption the plan depends on. If a
+   missing decision changes scope, behavior, or authority, mark the dependent
+   steps blocked and name who resolves it.
+2. **Write the brief.** Use these headings:
+   - **Goal.** The behavior the user will see, in one or two sentences.
+   - **Decisions.** What is settled, what was rejected, and why. This is the
+     part that stops the builder from re-litigating intent.
+   - **Write scope.** Exact paths the builder may change, and paths it must
+     leave alone.
+   - **Done looks like.** One concrete example of a correct result, and one
+     example of a result that looks plausible but is wrong.
+   - **Proof.** The command or procedure that distinguishes the two, run
+     through the real entry point. Name the working directory and expected
+     result. If a check must be built, say so and mark it pending.
+   - **Steps.** Ordered changes with one writer per scope. Put prerequisites
+     first. Mark steps parallel only when their write paths are disjoint.
+   - **Open items.** Unresolved decisions, owner-only actions, and risks.
+3. **Make it auditable.** Every acceptance criterion gets a proof. Every proof
+   names the command, the working directory, and the expected result. A check
+   that cannot fail is not a proof. Keep the plan short enough to review in one
+   sitting; move long examples to a linked file.
+4. **Review before handoff.** Read the plan as a builder who did not hear the
+   conversation. If a step needs a fact that is not in the plan or the repo,
+   add it or mark the step blocked. Run `review-plan` when the change is large
+   or the cost of a wrong start is high.
+5. **Hand off.** Give the builder the plan, not the full transcript. Name the
+   model and effort for the first attempt. Start with the cheaper model at
+   `high`; raise effort to `max` before switching models. Stop at the plan.
+
+For a team or a change that needs several tickets, `to-spec` writes the
+decision record and `to-tickets` slices it. The plan still carries the same
+proof and the same one-writer rule.

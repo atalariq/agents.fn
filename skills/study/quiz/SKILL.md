@@ -16,7 +16,7 @@ description: >-
 3. After each answer, briefly say what was correct, missing, or incorrect
    and why. Ask the next question only after that feedback. Progress from
    recall to explanation, application, then limits or failure modes. If
-   a prerequisite is missing, probe it once before going harder.
+   a prerequisite is missing, check it once before going harder.
 4. Stop after sampling those stages, at the agreed limit (five questions by
    default), or at the learner's request. Diagnose what the answers showed,
    the most important gap, what was aided or untested, and one practice task.

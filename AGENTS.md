@@ -1,0 +1,85 @@
+# AGENTS.md
+
+Public agent toolkit: Home Manager modules, harness config, shared skills, and
+the workflow docs for the `atalariq` machines. Private hosts, secrets, and the
+task queue live in the private dotfiles repository.
+
+Read `modules/config/agents/GLOBAL.md` first if it is not already in context.
+This file adds repository facts; it does not repeat the shared floor.
+
+## Behavior and tone
+
+- Reply in direct, casual-technical Indonesian. Keep code, comments, commit
+  messages, and docs in English.
+- No praise, no lecturing, no basic Nix explanations. State facts, diffs, and
+  blockers plainly.
+- Never invent a module path, option name, package name, or version. Read the
+  file or run the command that proves it.
+- If a requirement is ambiguous or needs an architectural choice, stop and ask
+  one short question. Routine config stays simple: no framework, dispatcher, or
+  registry.
+
+## Workflow
+
+1. **Locate and read.** Find the target files and read them before proposing or
+   editing. For skill work, read the skill and `docs/reference.md`.
+2. **Stage new files immediately.** Git flakes ignore untracked files. After
+   creating a file, run `git add -N <path>` before any `nix` command.
+3. **Check as you go.** Run `python3 scripts/check-skills.py` after skill
+   edits. Run `nix fmt -- --check flake.nix modules lib` after Nix edits. Do
+   not wait until the end to find a syntax error.
+4. **Shell split.** Commands you run use bash. Commands you print for the owner
+   use fish syntax.
+
+## Commands
+
+```sh
+python3 scripts/check-skills.py      # skill frontmatter and policy
+./scripts/check-public.sh            # forbidden paths, private data, secrets
+nix flake check --no-build           # evaluate the flake
+nix fmt -- --check flake.nix modules lib
+nix run .#pi -- --version            # standalone Pi
+```
+
+## Where to edit
+
+| Path | Holds | Rule |
+| --- | --- | --- |
+| `modules/config/agents/GLOBAL.md` | shared rules for every harness | Keep it path-free and tool-free |
+| `modules/config/<harness>/` | adapter instructions and settings | Harness-specific behavior only |
+| `modules/config/pi/` | Pi package list, settings, agents, extensions | One package per function; pin versions |
+| `skills/<group>/<slug>/` | shared skill library | Slug matches the directory; run the skill check |
+| `modules/skills-archive/` | retired skills | Not installed; keep for reference |
+| `docs/` | workflow docs | Start at `docs/how-to.md` |
+
+`modules/pi.nix` owns the Pi package and links. `scripts/snapshot.py` is the
+only writer between a runtime profile and its snapshot. Do not hand-copy a
+whole profile into the repo.
+
+## Facts that bite
+
+- **Pi has no Plan mode.** Use `grilling` for open decisions and
+  `writing-plans` for the one plan. OpenCode keeps its own Plan agent; the
+  workflow does not depend on it.
+- **One package per function.** Bifrost routes models; the native browser
+  extension replaces the browser MCP server in Pi. Do not leave two tools
+  active for the same job.
+- **Pinned packages.** A package without a version is not reproducible. Check
+  the published Pi peer range before adding one.
+- **Secrets stay out.** The snapshot tool scans before writing. Never put a
+  token, a private path, or a session log in a snapshot or a doc.
+- **Skills are installed flat.** The group folder is for navigation; the slug
+  is what every harness sees. Renaming a folder without the slug breaks
+  installers and links.
+
+## Before handoff
+
+Run the checks that cover the change:
+
+1. `python3 scripts/check-skills.py` for skill changes.
+2. `./scripts/check-public.sh` for any doc or config change.
+3. `nix flake check --no-build` and the format check for Nix changes.
+
+Report changed paths, the checks and their result, what is still open, and the
+next owner command in fish syntax. If a check cannot run, name the blocker.
+Pushing, activation, deploy, and secret changes stay with the owner.

@@ -15,7 +15,7 @@ description: >-
 2. For a new mission, define an observable goal and order the milestones by
    prerequisite. Give each milestone a practice task and a visible
    completion check. Use the placement starting point or ask one short
-   baseline prompt and wait for the answer. Confirm the plan and checkpoint
+   starting question and wait for the answer. Confirm the plan and checkpoint
    writes with the learner; verify the saved plan before treating it as
    resumable.
 3. Run one milestone at a time:

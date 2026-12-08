@@ -64,16 +64,18 @@ navigation. Pi selects a skill by its slug, not by its folder.
 | Group | Skills |
 |---|---|
 | `discover/` | `ideation`, `decide`, `research`, `source-audit`, `triage` |
-| `plan/` | `grilling`, `pre-mortem`, `steelman`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `to-tickets` |
+| `plan/` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `to-tickets` |
 | `build/` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
-| `release/` | `ship`, `deliver`, `finish-branch` |
+| `release/` | `ship` |
 | `handoff/` | `handoff-read`, `handoff-write`, `retro` |
 | `study/` | `learn`, `anki`, `placement`, `teach`, `quiz`, `teach-back`, `feynman`, `learning-evidence`, `spaced-review`, `card-candidate`, `card-formulate`, `card-approve`, `card-import` |
-| `write/` | `writing-skills` |
+| `write/` | `writing-skills`, `prose` |
 
-The usual path is `ideation`/`decide`, then `grilling` and `writing-plans`,
-then `implement` or `handoff-write`. `skills-archive/` holds retired
-skills; nothing there is installed.
+The usual path is `ideation`/`decide`, then `grilling` when a decision is still
+open, then `writing-plans`, then `implement` and `verify`, then `review-diff`.
+`handoff-write` closes a session that stops early. `to-spec` and `to-tickets`
+are for a team or a change with several writers. `modules/skills-archive/`
+holds retired skills; nothing there is installed.
 
 `agentsNix.skills.enable` installs the same tree into `~/.agents/skills`
 (OpenCode, Codex), `~/.claude/skills` when Claude is enabled, and
@@ -85,8 +87,8 @@ not installed for Antigravity and carry `agents/openai.yaml` for Codex.
 
 The index is [docs/how-to.md](docs/how-to.md). The tutorial carries one small
 change end to end, the reference lists the skill categories and the routing
-rules, and the explanation records why the gates and the single frontier stage
-exist. The repository is the single source; there is no Wiki to keep in sync.
+rules, and the explanation records why the workflow stops and the single
+frontier stage exist. The repository is the single source; there is no Wiki to keep in sync.
 
 ## License
 

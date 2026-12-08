@@ -5,6 +5,7 @@
   "defaultProvider": "opencode-go",
   "defaultTools": [
     "+codemode",
+    "+tool_search",
     "+grep",
     "+find",
     "+ls"
@@ -13,24 +14,27 @@
   "enabledModels": [
     "bifrost/auto",
     "opencode-go/deepseek-v4.1-flash",
+    "openai/gpt-6.2-sol",
     "opencode-go/qwen4-max",
     "opencode-go/mimo-v2.6-flash"
   ],
-  "hideThinkingBlock": true,
   "packages": [
-    "npm:@narumitw/pi-plan-mode@0.63.1",
-    "npm:pi-web-access@0.48.0",
-    "npm:@narumitw/pi-lsp@0.49.14",
-    "npm:pi-multi-skills@1.2.2",
-    "npm:pi-tidy@0.12.0",
-    "npm:@narumitw/pi-tool@0.4.8",
+    "npm:pi-agent-browser-native@0.9.65",
     "npm:pi-bifrost@0.5.0",
-    "npm:pi-subagents@0.90.0"
+    "npm:pi-btw@0.9.0",
+    "npm:pi-lens@4.6.0",
+    "npm:pi-multi-skills@1.2.2",
+    "npm:pi-open-tui@0.4.10",
+    "npm:pi-subagents@0.90.0",
+    "npm:pi-tidy@0.12.0",
+    "npm:pi-web-access@0.48.0",
+    "npm:@narumitw/pi-tool@0.4.8",
+    "npm:speak-like-you-eat@1.6.1"
   ],
   "terminal": {
     "showTerminalProgress": true
   },
-  "theme": "flexoki/everforest",
+  "theme": "everforest",
   "tidy": {
     "icons": true
   },

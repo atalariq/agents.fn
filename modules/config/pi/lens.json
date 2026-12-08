@@ -1,0 +1,28 @@
+{
+  "lens": {
+    "enabled": true
+  },
+  "lsp": {
+    "enabled": true
+  },
+  "format": {
+    "enabled": false
+  },
+  "autofix": {
+    "enabled": false
+  },
+  "actionableWarnings": {
+    "autoFix": {
+      "enabled": false
+    }
+  },
+  "readGuard": {
+    "enabled": true
+  },
+  "tests": {
+    "enabled": true
+  },
+  "delta": {
+    "enabled": true
+  }
+}

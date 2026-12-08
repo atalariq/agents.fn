@@ -12,8 +12,8 @@ description: >-
    with its integration target. Include staged and unstaged hunks and
    in-scope new files. Keep unrelated and pre-existing edits intact. If the
    base is unclear, resolve it before editing. Record current results for
-   the documented checks that exercise the changed behavior, or run a
-   baseline. Leave owner-only checks to the owner.
+   the documented checks that exercise the changed behavior, or record a
+   starting result. Leave owner-only checks to the owner.
 2. **Delete before adding.** In changed hunks, remove dead wrappers, redundant
    guards on trusted paths, and `any` casts when the real type suffices.
    Flatten needless nesting and follow nearby style.
@@ -33,5 +33,5 @@ description: >-
    material behavior cannot be verified, leave that cleanup out.
 
 Finish when each retained cleanup is inside the agreed diff and its relevant
-checks match the baseline. Report the cleaned paths, commands and results,
+checks match the starting result. Report the cleaned paths, commands and results,
 and any cleanup left out. Report behavior bugs separately.

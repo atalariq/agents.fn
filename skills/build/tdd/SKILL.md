@@ -11,7 +11,7 @@ description: Develops behavior test-first with a red-green-refactor loop. Use fo
    callers rely on. Keep the logic under test and its relevant collaborators
    real; use test doubles only at boundaries where they cannot hide the bug.
    Run the test before changing production code. Capture the failing
-   assertion and why it matches the missing behavior. A broken fixture,
+   assertion and why it matches the missing behavior. A broken setup,
    import error, or timeout is not red. If you cannot get a meaningful
    failure, report the blocker instead of claiming test-first evidence.
 2. **Green.** Make the smallest production change that satisfies the same

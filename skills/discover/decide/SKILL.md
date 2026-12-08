@@ -1,31 +1,34 @@
 ---
 name: decide
-description: Compare known alternatives and pick one with a structured trade-off analysis. Use when the user has two or more concrete options and needs to choose. Trigger on "help me decide", "which should I pick", "X vs Y", "compare these options", or any time the user is weighing named alternatives against each other.
+description: >-
+  Compares named alternatives and picks one with a trade-off analysis. Use when
+  the user has two or more concrete options and needs a choice. Trigger on
+  "help me decide", "which should I pick", "X vs Y", "compare these options",
+  or when a decision blocks the plan.
 argument-hint: "What are you deciding between?"
 ---
 
-# Decide — Choose Between Options
+# Decide
 
-Compare known alternatives and pick the best one.
+Pick one option and record why. This skill does not generate new options; use
+`ideation` for that.
 
-## Process
+1. **List the real options.** Use the options the user named. If an option is
+   vague, name what it would mean in practice before comparing it. Drop any
+   option that cannot be built or used in this context.
+2. **Ask what matters.** Use the user's criteria. If they have none, use the
+   defaults: fit with the current setup, cost, effort, risk, and how easy it is
+   to undo. Keep the list short.
+3. **Test the leading option.** Make the strongest good-faith case against it
+   (the steelman). Name the evidence that would change the choice. If the case
+   wins, switch. Do not keep a weak option to look balanced.
+4. **Recommend.** One line per option against the criteria, then one choice.
+   State the cost you accept and the option you reject. If the evidence is
+   missing, say which fact would settle it and who can supply it.
+5. **Record the decision.** Write the choice, the criteria, the rejected
+   options and why, and the date. Put it in the plan or the project's decision
+   record. A decision without a rejected alternative is not a decision yet.
 
-### 1. List options
-
-If the user hasn't listed them, ask: "What are the options?"
-
-### 2. Ask criteria
-
-"What matters most? (speed, cost, quality, simplicity, learning value, etc.)"
-
-### 3. Evaluate
-
-Compare each option against the criteria. One line per option, score or rank.
-
-### 4. Recommend
-
-Pick one option. State the choice and the rationale. Flag trade-offs.
-
-### 5. Wrap up
-
-Summarize: choice, why, and what to do next. Do not auto-chain.
+Stop at the recommendation. Do not start implementation or chain into another
+skill. For a decision with open dependencies, hand the remaining questions to
+`grilling`.

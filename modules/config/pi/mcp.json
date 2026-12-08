@@ -1,11 +1,5 @@
 {
   "mcpServers": {
-    "agent-browser": {
-      "args": [
-        "mcp"
-      ],
-      "command": "agent-browser"
-    },
     "codegraph": {
       "args": [
         "serve",

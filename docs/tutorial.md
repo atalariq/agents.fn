@@ -8,7 +8,7 @@ example is a documentation link that is wrong. Substitute your own.
 ```sh
 cd /path/to/agents.nix
 git status --short
-just check          # or: python3 scripts/check-skills.py
+python3 scripts/check-skills.py
 ```
 
 If the tree is dirty with work that is not yours, stop and say so. Do not
@@ -17,9 +17,14 @@ bundle your change with it.
 ## 1. Name the artifact you have
 
 The request is raw: "the README points at a page that does not exist". That is
-an unclear request, not a spec. Run `triage` (`/skill:triage`): it records the
-write scope, the acceptance check and a readiness decision. If it says the
+an unclear request, not a plan. Run `triage` (`/skill:triage`): it records the
+write scope, the acceptance check, and a readiness decision. If it says the
 request is small and clear, skip the rest of the planning.
+
+For a change that is not small, run `grilling` to settle the open decisions,
+then `writing-plans` to write the one plan. The plan carries the goal, the
+decisions, the write scope, an example of a correct result, an example of a
+plausible wrong result, and the proof. Read it once as the builder would.
 
 ## 2. Make the smallest change
 
@@ -55,12 +60,12 @@ when the owner's next step needs a command you may not run. The handoff names:
 
 - the files changed;
 - the checks run, with their result;
-- what is still open and which owner gate blocks it;
+- what is still open and which owner action blocks it;
 - the one next action, as an exact command.
 
-## 6. Stop at the owner gate
+## 6. Stop at the owner action
 
-Pushing, activating a host, deploying, editing a secret and unlocking a vault
+Pushing, activating a host, deploying, editing a secret, and unlocking a vault
 belong to the owner. Prepare them, print the command, and stop:
 
 ```sh
@@ -70,5 +75,5 @@ git commit -m "docs: point the README at the documentation index"
 ```
 
 `ship` (`/skill:ship`) does this whole sequence when you invoke it, but it does
-not run the manual-only skills (`deliver`, `retro`, `finish-branch`,
-`card-approve`, `card-import`) for you. It names them and stops.
+not run the manual-only skills (`retro`, `card-approve`, `card-import`) for
+you. It names them and stops.

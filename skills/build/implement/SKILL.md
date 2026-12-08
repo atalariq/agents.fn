@@ -1,26 +1,30 @@
 ---
 name: implement
-description: Implements the smallest safe code or configuration change for an agreed scope. Use for “implement this ticket,” “build this spec,” or “apply this fix” once the intended behavior is known.
+description: Implements the smallest safe code or configuration change for an agreed plan. Use for "implement this plan", "build this brief", or "apply this fix" once the intended behavior is known.
 ---
 
 # Implement
 
-1. Read the spec or ticket and the repository instructions. Name the expected
-   behavior, the write scope, and the focused check that will demonstrate it.
-   Inspect the working diff for existing edits. Keep one writer per scope; if
-   another writer owns the same paths, coordinate before editing.
-2. Trace the normal entry point and affected callers. Check whether removing
-   redundant logic or reusing an existing path solves the problem before
-   adding code. Write the smallest complete change, including necessary
-   callers and fixtures. Preserve behavior outside the requested change.
-   If the fix needs a wider scope, stop and explain why before expanding it.
-3. Inspect your own hunks. Trim dead branches, needless wrappers, and comments
-   that narrate the code. Keep cleanup behavior-preserving and inside those
-   hunks; leave unrelated refactors for another task.
-4. Run the focused checks through the affected entry point. Rerun them after
-   cleanup. If a cleanup edit breaks a check, undo only that edit and rerun;
-   preserve existing work. Leave push, activation, and deployment to the owner.
-   Use `verify` when the task calls for full acceptance evidence.
+1. **Read the plan and the repo.** Name the goal, the write scope, the
+   decisions already made, and the proof. Read the repository instructions and
+   the files in scope. Inspect the working diff for existing edits. Keep one
+   writer per scope; if another writer owns the same paths, stop and report it.
+2. **Check the plan against the code.** Confirm the paths, commands, and
+   assumptions still exist. If the plan is wrong about a fact, fix the plan or
+   report the mismatch before editing. If a better approach still meets the
+   same scope and proof, record why and continue.
+3. **Make the smallest complete change.** Trace the real entry point and
+   affected callers. Reuse an existing path before adding code. Include the
+   callers and setup the change needs. Preserve behavior outside the plan. If
+   the fix needs a wider scope, stop and explain why before expanding it.
+4. **Inspect your own work.** Trim dead branches, needless wrappers, and
+   comments that narrate the code. Keep cleanup inside your hunks. Leave
+   unrelated refactors for another task.
+5. **Prove it.** Run the plan's proof through the real entry point. Run the
+   focused checks again after cleanup. If a check cannot run, say so and name
+   the criterion left unproven. Do not add tests the plan did not ask for
+   unless the changed behavior has no coverage; add the smallest one that
+   exercises the behavior. Leave push, activation, and deployment to the owner.
 
-Finish with the change and its paths, the commands and relevant check output,
-and any known gaps. A patch by itself is incomplete.
+Finish with the change and its paths, the commands and relevant output, and any
+known gaps. A patch by itself is incomplete.

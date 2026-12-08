@@ -1,0 +1,31 @@
+---
+name: prose
+description: Rewrites or reviews prose in English, Indonesian, or mixed Indonesian-English so it reads like a person wrote it. Use for chat replies, docs, reports, READMEs, commit messages, and any draft that sounds like AI slop. Trigger on "make this sound human", "remove AI slop", "rewrite in Indonesian", "rapikan tulisannya", "ini kok kaku", or when text leans on stock AI phrases, forced triads, or empty closers.
+---
+
+# Prose
+
+Edit text, not code. Keep every fact, number, name, date, quote, citation,
+command, path, and code identifier. Match the writer's language and register.
+
+1. **Read the whole text once.** Mark the tells in `references/english.md`,
+   `references/indonesian.md`, or `references/mixed.md` for the language in
+   front of you. Check paragraph shape too: repeated closers, triads, and the
+   same transition after every section are tells at a larger scale.
+2. **Ask only when the text cannot be fixed without a fact.** If a claim needs
+   a detail you do not have, ask for it or write the plain version without it.
+   Never invent a number, name, quote, result, or citation.
+3. **Rewrite around the point.** State the claim directly. Cut the run-up, the
+   fake objection, and the closer that repeats the paragraph. Keep a contrast
+   when the reader actually believes the negative half. Vary sentence length.
+   Keep slang, asides, and mixed feelings that carry the writer's voice.
+4. **Check the facts.** Compare the rewrite against the source line by line. A
+   lost or changed fact is an error. Read the result aloud, then run the
+   checklist in the reference you used.
+5. **Return the final text.** In file mode, read the whole file first, write
+   only the final text, and leave code blocks, YAML, commands, and link targets
+   unchanged. Report which sections you covered.
+
+For UI copy and marketing text, load `antislop-copywriting` when it is
+installed. This skill covers the prose layer and the Indonesian and mixed
+cases that the English copy skills do not.

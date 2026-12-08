@@ -5,7 +5,7 @@ description: Propose a focused patch when a guarded writer is unavailable
 color: green
 tools: read, grep, find, ls
 model: opencode-go/deepseek-v4.1-flash
-thinking: medium
+thinking: high
 max_turns: 20
 isolated: true
 inherit_context: false

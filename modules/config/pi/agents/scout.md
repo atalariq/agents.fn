@@ -34,4 +34,4 @@ evidence from the files: paths, line numbers, and short verbatim excerpts.
 
 - One paragraph: the answer to the question.
 - A short list: `path:line` for each claim, with the excerpt that supports it.
-- Open questions, if any, each with the probe that would settle it.
+- Open questions, if any, each with the check that would settle it.

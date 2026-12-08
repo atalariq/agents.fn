@@ -5,7 +5,7 @@ description: Independent read-only review of a diff or change set
 color: yellow
 tools: read, grep, find, ls
 model: opencode-go/deepseek-v4.1-flash
-thinking: medium
+thinking: high
 max_turns: 20
 isolated: true
 inherit_context: false
