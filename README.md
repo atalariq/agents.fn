@@ -26,6 +26,13 @@ Standalone Pi:
 nix run github:atalariq/agents.nix#pi -- --version
 ```
 
+Claude Code reads the same skills from the marketplace declared in
+`.claude-plugin/marketplace.json`:
+
+```sh
+claude plugin install agents-nix --marketplace atalariq/agents.nix
+```
+
 ## Binary cache
 
 Harness packages come from
