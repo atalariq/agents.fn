@@ -38,6 +38,9 @@ own row. `extensions/ssh-host.ts` adds `on <host>` after the git segment only
 when `SSH_CONNECTION` is set, so a server session is recognizable without
 showing a hostname on the laptop. Set `AGENTS_SSH_HOST_LABEL=0` to drop it.
 
+Prompt snippets live in `snippets/` and are exposed by `extensions/snippets.ts`:
+`/snippet` lists them, `/snippet <name>` inserts one into the editor.
+
 ## Model choice and prompt cache
 
 `router/auto` is the default for short turns: the high and medium tiers use
@@ -74,6 +77,9 @@ session. Planning and review can still use `openai/gpt-6.2-sol` in OpenCode. If
 GPT writes in Pi while SLYE is on, the rewrite is still sent to DeepSeek.
 
 ## Host sessions
+
+`plannotator-tui` comes from llm-agents and is installed through
+`agentsNix.plannotator.enable`; it is a separate review TUI, not a Pi package.
 
 `herdr` (0.9.5 from nixpkgs 26.11) is installed on the the workstation and on
 the server. A Pi session that has to survive closing the terminal, or that has

@@ -51,6 +51,9 @@ in
     # the other harnesses instead of a second copy.
     home.file.".pi/agent/AGENTS.md".text = builtins.readFile ./config/agents/GLOBAL.md;
 
+    # Snippets are plain files the /snippet command lists at call time.
+    home.file.".pi/agent/snippets".source = ./config/pi/snippets;
+
     # Core extensions are separate from the resource package: Pi auto-loads
     # files in this directory. RTK is rewrite-only; Tirith enforces blocks.
     # Link the pinned package's RTK hook directly so the hook and the binary
