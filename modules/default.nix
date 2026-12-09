@@ -72,8 +72,7 @@ in
       "tirith/policy.yaml".source = ./config/tirith/policy.yaml;
       "tirith/gateway.yaml".source = ./config/tirith/gateway.yaml;
       # Worker registry: harness-neutral, read by whichever agent is routing.
-      # It belongs to the shared floor, not to any one client module, so a host
-      # that runs only Hermes still learns what else exists.
+      # It belongs to the shared floor, not to any one client module.
       "agents/workers".source = ./workers;
     };
 
