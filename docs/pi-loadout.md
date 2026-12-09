@@ -22,13 +22,21 @@ only the managed keys between them; see [reference.md](reference.md#pi-sync).
 
 ## Display and startup
 
-The starter profile uses the `gruvbox-material-dark` theme and
-`quietStartup: "header"`. The header and skill warnings stay visible; only the
-loaded-resource listing is condensed. Skills come from one place: Home Manager
-installs the shared library into `~/.agents/skills`, and the Pi package drops
-its own `skills` entry when that shared install is active. A Pi on its own keeps
-the skills inside the package. Do not silence a skill collision; two copies of
-the same slug are the defect.
+The starter profile uses the `gruvbox-material-dark` theme, with `flexoki` as
+the light alternative; `everforest` was removed because it reads too dim at
+the same terminal brightness. `quietStartup: "header"` keeps the header and
+skill warnings visible and condenses only the loaded-resource listing. Skills
+come from one place: Home Manager installs the shared library into
+`~/.agents/skills`, and the Pi package drops its own `skills` entry when that
+shared install is active. A Pi on its own keeps the skills inside the package.
+Do not silence a skill collision; two copies of the same slug are the defect.
+
+The footer is one quiet row: directory, branch and status, then model, context,
+and cost, with Nerd icons (`icons.mode: "nerd"`). Runtime detection, live tokens
+per second, and the detached-commit tag are off; extension statuses keep their
+own row. `extensions/ssh-host.ts` adds `on <host>` after the git segment only
+when `SSH_CONNECTION` is set, so a server session is recognizable without
+showing a hostname on the laptop. Set `AGENTS_SSH_HOST_LABEL=0` to drop it.
 
 ## Model choice and prompt cache
 
@@ -61,6 +69,14 @@ The default model is `opencode-go/deepseek-v4.1-flash`. A fresh profile starts
 with `enabled: false`: run `/slye` for one rewrite or `/slye on` for the current
 session. Planning and review can still use `openai/gpt-6.2-sol` in OpenCode. If
 GPT writes in Pi while SLYE is on, the rewrite is still sent to DeepSeek.
+
+## Host sessions
+
+`herdr` (0.9.5 from nixpkgs 26.11) is installed on the the workstation and on
+the server. A Pi session that has to survive closing the terminal, or that has
+to be picked up from another machine, runs inside a herdr pane instead of a bare
+SSH session. It stays owner-only; guest access goes through Pi Pocket, not
+herdr.
 
 ## MCP
 
