@@ -32,6 +32,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import tomllib
@@ -561,6 +562,7 @@ def render(doc, spec: FileSpec) -> list[str]:
 
 def cmd_diff(args: argparse.Namespace) -> int:
     changed = 0
+    lines: list[str] = []
     for spec in selected(args, args.client):
         runtime_text = read_text(spec.runtime)
         snapshot_text = read_text(args.root / spec.snapshot)
@@ -572,7 +574,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
         snapshot = parse(snapshot_text, spec.fmt)
         runtime_view = snapshot_view(runtime, spec)
         inject(spec, runtime_view, args)
-        lines = list(
+        spec_lines = list(
             difflib.unified_diff(
                 render(snapshot, spec),
                 render(runtime_view, spec),
@@ -580,9 +582,16 @@ def cmd_diff(args: argparse.Namespace) -> int:
                 tofile=str(spec.runtime),
             )
         )
-        if lines:
+        if spec_lines:
             changed += 1
-            sys.stdout.writelines(lines)
+            lines.extend(spec_lines)
+    if lines:
+        text = "".join(lines)
+        pager = None if args.no_pager or not sys.stdout.isatty() else shutil.which("delta")
+        if pager:
+            subprocess.run([pager], input=text, text=True, check=False)
+        else:
+            sys.stdout.write(text)
     return 1 if changed else 0
 
 
@@ -640,6 +649,22 @@ def flatten(doc, prefix: str = "") -> dict[str, object]:
     return result
 
 
+def inspect_pair(spec: FileSpec, snapshot, runtime_view) -> None:
+    editor = os.environ.get("VISUAL") or os.environ.get("EDITOR") or "vi"
+    name = Path(editor).name
+    if name not in { "nvim", "vim", "vi", "hx" }:
+        log(f"inspect: {editor} has no diff mode; continuing without it")
+        return
+    suffix = { "json": ".json", "toml": ".toml" }.get(spec.fmt, ".txt")
+    with tempfile.TemporaryDirectory() as tmp:
+        repo_file = Path(tmp) / f"repo{suffix}"
+        local_file = Path(tmp) / f"local{suffix}"
+        repo_file.write_text(dump(snapshot, spec.fmt), encoding="utf-8")
+        local_file.write_text(dump(runtime_view, spec.fmt), encoding="utf-8")
+        command = [editor, "-d", str(repo_file), str(local_file)] if name != "hx" else [editor, str(repo_file), str(local_file)]
+        subprocess.run(command, check=False)
+
+
 def cmd_merge(args: argparse.Namespace) -> int:
     if not sys.stdin.isatty():
         raise SystemExit("merge needs a terminal")
@@ -655,6 +680,8 @@ def cmd_merge(args: argparse.Namespace) -> int:
         runtime_view = snapshot_view(runtime, spec)
         repo = flatten(snapshot)
         local = flatten(runtime_view)
+        if args.inspect:
+            inspect_pair(spec, snapshot, runtime_view)
         merged = copy.deepcopy(runtime)
         for key in sorted(set(repo) | set(local)):
             if repo.get(key) == local.get(key):
@@ -669,9 +696,15 @@ def cmd_merge(args: argparse.Namespace) -> int:
                 if choice == "e":
                     break
             if choice == "r":
-                set_path(merged, key, repo[key], spec.fmt)
+                if key in repo:
+                    set_path(merged, key, repo[key], spec.fmt)
+                else:
+                    delete_path(merged, key)
             elif choice == "l":
-                set_path(merged, key, local.get(key), spec.fmt)
+                if key in local:
+                    set_path(merged, key, local[key], spec.fmt)
+                else:
+                    delete_path(merged, key)
             elif choice == "e":
                 editor = os.environ.get("EDITOR", "vi")
                 with tempfile.NamedTemporaryFile("w+", suffix=".txt", delete=False) as handle:
@@ -724,6 +757,7 @@ def main(argv: list[str]) -> int:
 
     diff = sub.add_parser("diff")
     diff.add_argument("client", nargs="?", default="all")
+    diff.add_argument("--no-pager", action="store_true", help="print the unified diff without delta")
     diff.set_defaults(func=cmd_diff)
 
     check = sub.add_parser("check")
@@ -745,6 +779,11 @@ def main(argv: list[str]) -> int:
 
     merge = sub.add_parser("merge")
     merge.add_argument("client")
+    merge.add_argument(
+        "--inspect",
+        action="store_true",
+        help="open both documents in the editor's diff view before the prompts",
+    )
     merge.set_defaults(func=cmd_merge)
 
     inject_cmd = sub.add_parser("inject")
