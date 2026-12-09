@@ -1,0 +1,14 @@
+# Local mirror of .github/workflows/check.yml. Run before pushing: the CI
+# failure that matters most (the public guard) is cheap to reproduce here.
+ci:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check-skills.py
+    python3 scripts/build-skill-bundles.py
+    nix flake check --no-build
+    nix fmt -- --check flake.nix modules lib
+    ./scripts/check-public.sh
+
+# The public guard alone; it needs gitleaks on PATH.
+ci-public:
+    ./scripts/check-public.sh

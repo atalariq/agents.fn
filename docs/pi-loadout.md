@@ -81,11 +81,11 @@ GPT writes in Pi while SLYE is on, the rewrite is still sent to DeepSeek.
 `plannotator-tui` comes from llm-agents and is installed through
 `agentsNix.plannotator.enable`; it is a separate review TUI, not a Pi package.
 
-`herdr` (0.9.5 from nixpkgs 26.11) is installed on the the workstation and on
-the server. A Pi session that has to survive closing the terminal, or that has
-to be picked up from another machine, runs inside a herdr pane instead of a bare
-SSH session. It stays owner-only; guest access goes through Pi Pocket, not
-herdr.
+`herdr` (0.9.5 from nixpkgs 26.11) ships from this toolkit with
+`agentsNix.herdr.enable`. A Pi session that has to survive closing the terminal,
+or that has to be picked up from another machine, runs inside a herdr pane
+instead of a bare SSH session. It stays owner-only; guest access goes through Pi
+Pocket, not herdr.
 
 ## MCP
 
