@@ -1,6 +1,11 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 # Reference values only. The runtime profile is user-owned and is never pushed
 # by activation; copy a key here when it should become a documented default.
+web_search = "cached"
+model = "gpt-6.2-sol"
+
+[tui]
+vim_mode_default = false
 
 [tui.keymap.global]
 open_external_editor = "ctrl-g"
@@ -10,9 +15,10 @@ command = "codegraph"
 args = ["serve", "--mcp"]
 
 [mcp_servers.agent-browser]
-args = ["mcp"]
 command = "agent-browser"
+args = ["mcp"]
 
 [mcp_servers.context7]
 url = "https://mcp.context7.com/mcp"
 bearer_token_env_var = "CONTEXT7_API_KEY"
+

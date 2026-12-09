@@ -89,13 +89,5 @@ in
       fi
     '';
 
-    home.file.".local/bin/opencode" = lib.mkIf config.agentsNix.secretspec.enable {
-      source = import ../lib/agent-wrapper.nix {
-        inherit pkgs lib;
-        manifest = "${config.xdg.configHome}/agents/secretspec.toml";
-        inherit package;
-        name = "opencode";
-      };
-    };
   };
 }

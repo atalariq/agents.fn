@@ -122,8 +122,11 @@ python3 scripts/snapshot.py status          # see which files differ
 python3 scripts/snapshot.py diff pi         # see the exact change
 python3 scripts/snapshot.py push pi         # apply repo -> runtime, with a backup
 python3 scripts/snapshot.py push pi --force # apply after reviewing a known drift
-python3 scripts/snapshot.py capture pi --write  # export runtime -> repo for review
+python3 scripts/snapshot.py pull pi --write    # copy runtime -> repo for review
 ```
+
+`pull` replaces the old `capture` name; `capture` still works and prints a
+deprecation notice.
 
 `agents-snapshot` is the same script when the Home Manager wrapper is
 installed. `push` refuses a runtime that changed since the last capture; use

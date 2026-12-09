@@ -67,6 +67,9 @@ in
       pkgs.tirith
       pkgs.mcp-nixos
       agentsSnapshot
+      # The doctor travels with the toolkit so it works as a plain command, not
+      # only through the repository's Justfile.
+      (pkgs.writeShellScriptBin "agents-doctor" (builtins.readFile ../scripts/agents-doctor.sh))
     ]
     ++ lib.optional cfg.aven.enable agentPackages.aven;
 

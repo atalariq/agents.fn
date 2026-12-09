@@ -12,3 +12,15 @@ ci:
 # The public guard alone; it needs gitleaks on PATH.
 ci-public:
     ./scripts/check-public.sh
+
+# Install the pre-push guard once per checkout.
+hooks:
+    git config core.hooksPath .githooks
+
+# Report the installed workflow state without changing anything.
+doctor:
+    ./scripts/agents-doctor.sh
+
+# Build the non-Nix archive for a machine without this repository.
+export-workflow:
+    ./scripts/export-workflow.sh

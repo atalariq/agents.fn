@@ -61,10 +61,56 @@
           imports = [ module ];
         };
 
-      packages = forAllSystems (system: {
-        default = llm-agents.packages.${system}.pi;
-        pi = llm-agents.packages.${system}.pi;
-      });
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = pkgsFor system;
+          agents = llm-agents.packages.${system};
+          # OpenCode splits config from state, so the package can seed a config
+          # directory and still keep auth and sessions writable in the home.
+          opencodeConfig = pkgs.runCommand "opencode-config" { } ''
+            mkdir -p "$out"
+            cp ${./modules/config/opencode/cli.json} "$out/cli.json"
+            cp ${./modules/config/opencode/opencode.jsonc} "$out/opencode.jsonc"
+            cp ${./modules/config/opencode/providers.json} "$out/providers.json"
+            cp ${./modules/config/opencode/AGENTS.md} "$out/AGENTS.md"
+          '';
+          harness =
+            args:
+            import ./packages/harness.nix (
+              {
+                inherit pkgs;
+                lib = nixpkgs.lib;
+              }
+              // args
+            );
+        in
+        {
+          default = agents.pi;
+          pi = agents.pi;
+          opencode = harness {
+            name = "opencode";
+            binary = "opencode2";
+            package = agents.opencode2;
+            seed = opencodeConfig;
+          };
+          codex = harness {
+            name = "codex";
+            binary = "codex";
+            package = agents.codex;
+          };
+          claude = harness {
+            name = "claude";
+            binary = "claude";
+            package = agents.claude-code;
+          };
+          herdr = pkgs.herdr;
+          plannotator = agents.plannotator-tui;
+          agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
+            builtins.readFile ./scripts/agents-doctor.sh
+          );
+        }
+      );
 
       formatter = forAllSystems (system: (pkgsFor system).nixfmt);
 

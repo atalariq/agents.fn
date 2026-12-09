@@ -6,12 +6,12 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
 patterns=(
-  'the server'
-  'workstation'
+  'clairvoyant'
+  'thinkpad-x13'
   'macmini-lab'
   'homelab-ts'
   'atalariq\.dev'
-  '/home/user'
+  '/home/atalariq'
   '/Users/praktikan'
   'dotfiles-pi'
   'sk-[A-Za-z0-9]{20,}'

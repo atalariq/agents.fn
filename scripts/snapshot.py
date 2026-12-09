@@ -596,6 +596,8 @@ def cmd_diff(args: argparse.Namespace) -> int:
 
 
 def cmd_capture(args: argparse.Namespace) -> int:
+    if getattr(args, "deprecated_capture", False):
+        log("capture is deprecated; use pull")
     for spec in selected(args, args.client):
         capture(spec, args)
     return 0
@@ -763,10 +765,15 @@ def main(argv: list[str]) -> int:
     check = sub.add_parser("check")
     check.set_defaults(func=cmd_check)
 
-    capture_cmd = sub.add_parser("capture")
+    pull_cmd = sub.add_parser("pull", help="copy the runtime profile into the repository")
+    pull_cmd.add_argument("client", nargs="?", default="all")
+    pull_cmd.add_argument("--write", action="store_true")
+    pull_cmd.set_defaults(func=cmd_capture, deprecated_capture=False)
+
+    capture_cmd = sub.add_parser("capture", help=argparse.SUPPRESS)
     capture_cmd.add_argument("client", nargs="?", default="all")
     capture_cmd.add_argument("--write", action="store_true")
-    capture_cmd.set_defaults(func=cmd_capture)
+    capture_cmd.set_defaults(func=cmd_capture, deprecated_capture=True)
 
     push_cmd = sub.add_parser("push")
     push_cmd.add_argument("client", nargs="?", default="all")
