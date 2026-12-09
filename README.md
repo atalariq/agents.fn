@@ -27,11 +27,50 @@ nix run github:atalariq/agents.nix#pi -- --version
 ```
 
 Claude Code reads the same skills from the marketplace declared in
-`.claude-plugin/marketplace.json`:
+`.claude-plugin/marketplace.json`, and the plugin manifest in
+`.claude-plugin/plugin.json` names the package `atalariq-agent-skills`:
+
+```text
+/plugin install atalariq-agent-skills --marketplace atalariq/agents.nix
+```
+
+From a shell instead, add the marketplace once and install by id:
 
 ```sh
-claude plugin install agents-nix --marketplace atalariq/agents.nix
+claude plugin marketplace add atalariq/agents.nix
+claude plugin install atalariq-agent-skills@atalariq-agent-skills
 ```
+
+The manifest sets no `version`, so Claude Code names each install by the commit
+SHA and every push reaches installed users. Add a `version` only when this repo
+starts cutting releases; setting one pins users to it until you change it.
+
+## Other hosts
+
+Every skill follows the open Agent Skills format, so the same folder works in
+any host that reads it. Pick the install path the host offers:
+
+| Host | How it gets the skills |
+|---|---|
+| Pi, OpenCode, Codex, Cursor, and 70 more | `npx skills add atalariq/agents.nix` |
+| Claude Code | the marketplace install above |
+| claude.ai, ChatGPT, Gemini Apps | upload one `dist/skills/<slug>.zip` per skill |
+
+The web apps take one skill at a time and want the skill folder at the top of
+the archive, so build the bundles first and upload the one you need:
+
+```sh
+python3 scripts/build-skill-bundles.py
+```
+
+claude.ai: `claude.ai/plugins` → Add → Upload. ChatGPT: Plugins → Skills → Add →
+Upload from your computer. Gemini: Customize → Skills → Create → Upload. The
+script refuses a skill that a host would reject, and the archives are build
+output, so `dist/` stays out of git.
+
+A skill marked `disable-model-invocation: true` stays manual in Claude Code and
+Pi. The web apps have no equivalent, so they can choose those skills from the
+description like any other.
 
 ## Binary cache
 
@@ -53,9 +92,12 @@ add those substituters itself.
 | `modules/` | Home Manager modules for the core tools and each harness |
 | `modules/config/` | MCP maps, harness settings, Tirith/RTK policies, the SecretSpec manifest |
 | `skills/` | Shared agent skills (Pi loads them as a package) |
+| `.claude-plugin/` | Plugin and marketplace manifests that name the package for Claude |
+| `skills.sh.json` | Groups the skills.sh page and the `npx skills` listing |
 | `modules/workers/` | Worker registry contract |
 | `lib/` | Category import helper and the harness launcher |
 | `scripts/check-public.sh` | Forbidden-path/string and secret guard |
+| `scripts/build-skill-bundles.py` | Per-skill ZIPs for the web chat uploads |
 
 ## Credentials
 
@@ -88,7 +130,8 @@ holds retired skills; nothing there is installed.
 (OpenCode, Codex), `~/.claude/skills` when Claude is enabled, and
 `~/.gemini/config/skills` when Antigravity is enabled. Manual-only skills are
 not installed for Antigravity and carry `agents/openai.yaml` for Codex.
-`scripts/check-skills.py` validates names, descriptions and that policy file.
+`scripts/check-skills.py` validates names, descriptions, that policy file, and
+that the three manifests still list every skill.
 
 ## Documentation
 

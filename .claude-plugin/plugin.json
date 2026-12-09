@@ -1,0 +1,30 @@
+{
+  "name": "atalariq-agent-skills",
+  "description": "Owner-reviewed agent skills for framing work, planning, building, releasing, handoff, study and writing.",
+  "author": {
+    "name": "Atalariq Barra Hadinugraha",
+    "url": "https://github.com/atalariq"
+  },
+  "homepage": "https://github.com/atalariq/agents.nix",
+  "repository": "https://github.com/atalariq/agents.nix",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "workflow",
+    "planning",
+    "tdd",
+    "code-review",
+    "research",
+    "writing",
+    "learning"
+  ],
+  "skills": [
+    "./skills/deliver",
+    "./skills/discover",
+    "./skills/handoff",
+    "./skills/plan",
+    "./skills/release",
+    "./skills/study",
+    "./skills/write"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Discover",
+      "description": "Frame the problem, gather evidence and audit a source before any code is written.",
+      "skills": [
+        "ideation",
+        "decide",
+        "research",
+        "source-audit",
+        "triage"
+      ]
+    },
+    {
+      "title": "Plan",
+      "description": "Settle the open decision, then turn it into a plan, a spec or a ticket set.",
+      "skills": [
+        "grilling",
+        "pre-mortem",
+        "architect",
+        "writing-plans",
+        "review-plan",
+        "to-spec",
+        "to-tickets"
+      ]
+    },
+    {
+      "title": "Deliver",
+      "description": "Implement, test, diagnose, review and verify the change.",
+      "skills": [
+        "implement",
+        "tdd",
+        "diagnose",
+        "deslop",
+        "verify",
+        "review-diff",
+        "make-pr-easy-to-review"
+      ]
+    },
+    {
+      "title": "Release",
+      "description": "Ship a reviewed change with the release checks.",
+      "skills": [
+        "ship"
+      ]
+    },
+    {
+      "title": "Handoff",
+      "description": "Close or resume a session that stops early, then look back on it.",
+      "skills": [
+        "handoff-read",
+        "handoff-write",
+        "retro"
+      ]
+    },
+    {
+      "title": "Study",
+      "description": "Learn, practise, quiz and review with dated evidence.",
+      "skills": [
+        "learn",
+        "placement",
+        "teach",
+        "quiz",
+        "teach-back",
+        "feynman",
+        "learning-evidence",
+        "spaced-review",
+        "card-candidate",
+        "card-formulate",
+        "card-approve",
+        "card-import",
+        "anki"
+      ]
+    },
+    {
+      "title": "Write",
+      "description": "Write skills and prose that read like a person wrote them.",
+      "skills": [
+        "writing-skills",
+        "prose"
+      ]
+    }
+  ]
+}
