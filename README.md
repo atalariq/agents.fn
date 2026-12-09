@@ -72,7 +72,7 @@ navigation. Pi selects a skill by its slug, not by its folder.
 |---|---|
 | `discover/` | `ideation`, `decide`, `research`, `source-audit`, `triage` |
 | `plan/` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `to-tickets` |
-| `build/` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
+| `deliver/` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release/` | `ship` |
 | `handoff/` | `handoff-read`, `handoff-write`, `retro` |
 | `study/` | `learn`, `anki`, `placement`, `teach`, `quiz`, `teach-back`, `feynman`, `learning-evidence`, `spaced-review`, `card-candidate`, `card-formulate`, `card-approve`, `card-import` |
