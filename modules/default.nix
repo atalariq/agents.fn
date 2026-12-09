@@ -50,6 +50,10 @@ in
       agentPackages.codegraph
       agentPackages.rtk
       agentPackages.tokscale
+      # Lens resolves language servers from PATH first. Its managed download of
+      # marksman aborts on NixOS because that .NET build cannot find ICU, so the
+      # nixpkgs build must win the lookup.
+      pkgs.marksman
       pkgs.tirith
       pkgs.mcp-nixos
     ]
