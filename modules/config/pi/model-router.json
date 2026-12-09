@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/yeliu84/pi-model-router/main/model-router.schema.json",
+  "autoPinFirstTurnDecision": false,
+  "classifierModel": "auto",
+  "maxSessionBudget": 2,
+  "profiles": {
+    "auto": {
+      "high": { "model": "openai/gpt-6.2-sol", "thinking": "high" },
+      "medium": { "model": "openai/gpt-6.2-sol", "thinking": "medium" },
+      "low": { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "off" }
+    }
+  }
+}

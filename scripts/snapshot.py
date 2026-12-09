@@ -149,8 +149,8 @@ SPECS: tuple[FileSpec, ...] = (
     ),
     FileSpec(
         client="pi",
-        runtime=HOME / ".pi/agent/bifrost.json",
-        snapshot=CONFIG / "pi/bifrost.json",
+        runtime=HOME / ".pi/agent/model-router.json",
+        snapshot=CONFIG / "pi/model-router.json",
         fmt="json",
         whole=True,
     ),
@@ -223,7 +223,7 @@ def dump(doc, fmt: str) -> str:
     return tomlkit.dumps(doc)
 
 
-def get_path(doc: dict, path: str):
+def get_path(doc: Mapping, path: str):
     current = doc
     for part in path.split("."):
         if not isinstance(current, Mapping) or part not in current:
@@ -249,7 +249,7 @@ def delete_path(doc, path: str) -> None:
     current = doc
     for part in parts[:-1]:
         current = current.get(part)
-        if not isinstance(current, Mapping):
+        if not isinstance(current, MutableMapping):
             return
     current.pop(parts[-1], None)
 
@@ -318,6 +318,8 @@ def merge_server_map(runtime, snapshot, spec: FileSpec) -> None:
     if not isinstance(existing, MutableMapping):
         set_path(runtime, ".".join(spec.server_map), {}, spec.fmt)
         existing = get_path(runtime, ".".join(spec.server_map))
+    if not isinstance(existing, MutableMapping):
+        return
     for name, value in incoming.items():
         if name not in spec.servers:
             continue
@@ -374,7 +376,9 @@ def capture(spec: FileSpec, args: argparse.Namespace) -> bool:
     if spec.server_map:
         incoming = get_path(runtime_view, ".".join(spec.server_map)) or {}
         if incoming:
-            target = get_path(merged, ".".join(spec.server_map)) or {}
+            target = get_path(merged, ".".join(spec.server_map))
+            if not isinstance(target, MutableMapping):
+                target = {}
             target.update(incoming)
             set_path(merged, ".".join(spec.server_map), target, spec.fmt)
 

@@ -13,7 +13,7 @@ only the managed keys between them; see [reference.md](reference.md#pi-sync).
 | `pi-multi-skills@1.2.2` | Skill loading for the shared library. |
 | `pi-tidy@0.12.0` | Collapses tool calls in the transcript. |
 | `@narumitw/pi-tool@0.4.8` | Tool inventory widget. |
-| `pi-bifrost@0.5.0` | Model routing. `bifrost/auto` is the default; exact models stay selectable. |
+| `@yeliu84/pi-model-router@0.5.9` | Model routing. `router/auto` is the default; each tier pins its own model and thinking level. |
 | `pi-subagents@0.90.0` | Async subagents from `nicobailon/pi-subagents`. The old Tintin package stays on disk but is not configured. |
 | `pi-open-tui@0.4.10` | Header, footer, and compact tool views. `open-tui.json` keeps the model, context, token, and cost rows and drops the runtime and live-speed repeats. |
 | `pi-btw@0.9.0` | Side conversations with read-only tools. |
@@ -40,7 +40,10 @@ showing a hostname on the laptop. Set `AGENTS_SSH_HOST_LABEL=0` to drop it.
 
 ## Model choice and prompt cache
 
-`bifrost/auto` is the default for short turns. For a long session, select
+`router/auto` is the default for short turns: the high and medium tiers use
+`openai/gpt-6.2-sol` with different thinking levels, and the low tier uses
+`opencode-go/deepseek-v4.1-flash` with thinking off. The profile caps a session
+at `maxSessionBudget` in `model-router.json`. For a long session, select
 `openai/gpt-6.2-sol` directly in `/model`; that pins the exact model instead of
 letting routing pick the last-used one. Keep one provider on a long session:
 switching models fragments the prompt cache, and returning does not re-cache

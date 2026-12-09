@@ -43,6 +43,7 @@ in
       cp ${packageManifest} "$out/package.json"
       cp -r ${./config/pi/extensions} "$out/extensions"
       cp -r ${./config/pi/themes} "$out/themes"
+      cp -r ${./config/pi/prompts} "$out/prompts"
       ${lib.optionalString (!skillsShared) ''ln -s ${../skills} "$out/skills"''}
     '';
 
