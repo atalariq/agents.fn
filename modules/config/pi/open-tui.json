@@ -1,6 +1,11 @@
 {
   "enabled": true,
   "footerCwdFormat": "auto",
+  "footerSegments": {
+    "gitCommit": false,
+    "liveTps": false,
+    "runtime": false
+  },
   "thinkingPeek": {
     "lines": 1
   }

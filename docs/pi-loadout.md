@@ -15,10 +15,31 @@ only the managed keys between them; see [reference.md](reference.md#pi-sync).
 | `@narumitw/pi-tool@0.4.8` | Tool inventory widget. |
 | `pi-bifrost@0.5.0` | Model routing. `bifrost/auto` is the default; exact models stay selectable. |
 | `pi-subagents@0.90.0` | Async subagents from `nicobailon/pi-subagents`. The old Tintin package stays on disk but is not configured. |
-| `pi-open-tui@0.4.10` | Header, footer, and compact tool views. |
+| `pi-open-tui@0.4.10` | Header, footer, and compact tool views. `open-tui.json` keeps the model, context, token, and cost rows and drops the runtime and live-speed repeats. |
 | `pi-btw@0.9.0` | Side conversations with read-only tools. |
-| `speak-like-you-eat@1.6.1` | Two rewrite cards per answer: Light and ELI5. Enabled in `slye.json`. |
+| `speak-like-you-eat@1.6.1` | Two rewrite cards per answer: Light and ELI5. Automatic rewriting is off in `slye.json`; the manual `/slye` command stays available. |
 | `pi-agent-browser-native@0.9.65` | Native `agent_browser` tool with a shared isolated profile. Replaces the `agent-browser` MCP server in Pi. |
+
+## Display and startup
+
+The starter profile uses the `gruvbox-material-dark` theme and
+`quietStartup: "header"`. The header and skill warnings stay visible; only the
+loaded-resource listing is condensed. Skills come from one place: Home Manager
+installs the shared library into `~/.agents/skills`, and the Pi package drops
+its own `skills` entry when that shared install is active. A Pi on its own keeps
+the skills inside the package. Do not silence a skill collision; two copies of
+the same slug are the defect.
+
+## Model choice and prompt cache
+
+`bifrost/auto` is the default for short turns. For a long session, select
+`openai/gpt-6.2-sol` directly in `/model`; that pins the exact model instead of
+letting routing pick the last-used one. Keep one provider on a long session:
+switching models fragments the prompt cache, and returning does not re-cache
+what changed. Pi caps Sol and Astra at 272K input tokens while OpenAI lists a
+larger window; above that boundary the provider bills the whole request at the
+higher rate. Compact at a subtask boundary rather than every few turns. Pool,
+classifier, and cache-lifetime changes are separate decisions.
 
 ## Retired or held
 
@@ -36,11 +57,10 @@ SLYE rewrites a completed answer into two companion cards. It does not improve
 the answer, plan the work, or change a questionnaire. The original answer stays
 in the transcript. On Pi, each eligible rewrite makes two provider requests.
 
-The default model is `opencode-go/deepseek-v4.1-flash`. Planning and review can
-still use `openai/gpt-6.2-sol` in OpenCode. If GPT writes in Pi while SLYE is
-on, the rewrite is still sent to DeepSeek. For a project that must stay on the
-original provider, add a project-level `slye.json` that disables automatic
-rewriting, or turn SLYE off for that session.
+The default model is `opencode-go/deepseek-v4.1-flash`. A fresh profile starts
+with `enabled: false`: run `/slye` for one rewrite or `/slye on` for the current
+session. Planning and review can still use `openai/gpt-6.2-sol` in OpenCode. If
+GPT writes in Pi while SLYE is on, the rewrite is still sent to DeepSeek.
 
 ## MCP
 

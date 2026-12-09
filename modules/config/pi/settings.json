@@ -31,10 +31,11 @@
     "npm:@narumitw/pi-tool@0.4.8",
     "npm:speak-like-you-eat@1.6.1"
   ],
+  "quietStartup": "header",
   "terminal": {
     "showTerminalProgress": true
   },
-  "theme": "everforest",
+  "theme": "gruvbox-material-dark",
   "tidy": {
     "icons": true
   },
