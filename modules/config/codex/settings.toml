@@ -1,16 +1,10 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 # Reference values only. The runtime profile is user-owned and is never pushed
 # by activation; copy a key here when it should become a documented default.
-approval_policy = "on-request"
-web_search = "cached"
-tui.vim_mode_default = false
-model = "gpt-6.2-sol"
 
 [tui.keymap.global]
 open_external_editor = "ctrl-g"
 
-[tui.keymap.composer]
-insert_newline = ["shift-enter"]
 [mcp_servers.codegraph]
 command = "codegraph"
 args = ["serve", "--mcp"]

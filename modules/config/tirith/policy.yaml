@@ -19,9 +19,6 @@ allow_bypass_env_noninteractive: false
 # Require explicit acknowledgement for warn findings in interactive mode
 strict_warn: false
 
-# Severity overrides per rule (e.g., shortened_url: LOW)
-severity_overrides: {}
-
 # URL patterns to always allow
 allowlist: []
 
@@ -46,3 +43,10 @@ blocklist: []
 # Glob patterns to ignore during scan
 scan:
   ignore_patterns: []
+
+# Severity overrides per rule (e.g., shortened_url: LOW)
+severity_overrides:
+  curl_pipe_shell: LOW
+  wget_pipe_shell: LOW
+  pipe_to_interpreter: LOW
+  shortened_url: LOW
