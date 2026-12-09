@@ -31,6 +31,16 @@ let
   agentPackages = agentsNixInputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
+  # Snapshot runs from the shell as well as activation, so the TOML writer and
+  # the repository paths travel with the command instead of depending on the
+  # ambient python3.
+  agentsSnapshot = import ../lib/home-manager/agents-snapshot.nix {
+    inherit pkgs lib;
+    root = toString ../.;
+    skillsPath = toString ../skills;
+    piPackage = "${config.home.homeDirectory}/.pi/packages/dotfiles";
+    script = ../scripts/snapshot.py;
+  };
 in
 {
   imports = (
@@ -56,6 +66,7 @@ in
       pkgs.marksman
       pkgs.tirith
       pkgs.mcp-nixos
+      agentsSnapshot
     ]
     ++ lib.optional cfg.aven.enable agentPackages.aven;
 

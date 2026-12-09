@@ -80,7 +80,9 @@
               nixd
               nixfmt
               gitleaks
-              python3
+              # snapshot.py writes TOML with tomlkit; the shell must match the
+              # agents-snapshot wrapper or `merge` refuses.
+              (python3.withPackages (ps: [ ps.tomlkit ]))
             ];
           };
         }
