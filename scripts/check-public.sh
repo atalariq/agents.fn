@@ -21,8 +21,20 @@ patterns=(
 )
 
 status=0
+
+# Scan what Git would publish, not the whole working tree: a live host links
+# ~/.pi/agent and ~/.pi-lens into this checkout, so session logs and auth
+# tokens sit here while staying ignored. Copying tracked files keeps the guard
+# honest about uncommitted edits without failing on runtime state.
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+while IFS= read -r -d '' f; do
+  mkdir -p "$tmp/$(dirname "$f")"
+  cp -a -- "$f" "$tmp/$f"
+done < <(git ls-files -z)
+
 for pattern in "${patterns[@]}"; do
-  if grep -rInE --exclude-dir=.git --exclude-dir=result --exclude=check-public.sh -- "$pattern" .; then
+  if grep -rInE --exclude=check-public.sh -- "$pattern" "$tmp"; then
     printf 'public check: forbidden pattern matched: %s\n' "$pattern" >&2
     status=1
   fi
@@ -31,7 +43,7 @@ done
 if ! command -v gitleaks >/dev/null 2>&1; then
   printf 'public check: gitleaks is required\n' >&2
   status=1
-elif ! gitleaks dir . --config .gitleaks.toml --redact --no-banner; then
+elif ! gitleaks dir "$tmp" --config .gitleaks.toml --redact --no-banner; then
   status=1
 fi
 
