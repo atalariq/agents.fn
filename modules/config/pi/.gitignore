@@ -1,0 +1,28 @@
+# This directory is also the runtime home when a host links ~/.pi/agent to
+# it. Ignore everything by default and allow only the files authored here, so
+# a session log, an npm cache or auth.json can never be staged by accident.
+
+*
+!.gitignore
+
+!settings.json
+!model-router.json
+!open-tui.json
+!web-search.json
+!keybindings.json
+!pi-btw.json
+!slye.json
+!lens.json
+!package.json
+!mcp.json
+
+!agents/
+!agents/**
+!extensions/
+!extensions/**
+!prompts/
+!prompts/**
+!snippets/
+!snippets/**
+!themes/
+!themes/**
