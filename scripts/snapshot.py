@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 try:
-    import tomlkit
+    import tomlkit  # type: ignore[import-not-found]  # optional: dev shell provides it
 except ModuleNotFoundError:  # read-only commands still work with tomllib
     tomlkit = None
 
