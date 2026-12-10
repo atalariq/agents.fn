@@ -1,0 +1,7 @@
+# This directory is also pi-lens' runtime home when a host links ~/.pi-lens
+# to it: caches, logs and probe files land next to the config. Ignore
+# everything except the config that is authored here.
+
+*
+!.gitignore
+!config.json

@@ -8,7 +8,7 @@ only the managed keys between them; see [reference.md](reference.md#pi-sync).
 
 | Package | Why it is here |
 | --- | --- |
-| `pi-lens@4.6.0` | LSP, linters, and type checks. Advisory mode: formatting and autofix are off in `lens.json`. Replaces `@narumitw/pi-lsp`. |
+| `pi-lens@4.6.0` | LSP, linters, and type checks. Advisory mode: formatting and autofix are off in `modules/config/pi-lens/config.json`. Replaces `@narumitw/pi-lsp`. |
 | `pi-web-access@0.48.0` | Web search and fetch. |
 | `pi-multi-skills@1.2.2` | Skill loading for the shared library. |
 | `pi-tidy@0.12.0` | Collapses tool calls in the transcript. |

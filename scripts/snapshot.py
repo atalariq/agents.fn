@@ -165,7 +165,7 @@ SPECS: tuple[FileSpec, ...] = (
     FileSpec(
         client="pi",
         runtime=HOME / ".pi-lens/config.json",
-        snapshot=CONFIG / "pi/lens.json",
+        snapshot=CONFIG / "pi-lens/config.json",
         fmt="json",
         whole=True,
     ),

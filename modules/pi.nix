@@ -80,21 +80,23 @@ in
           source = ./config/pi/extensions/tirith-guard.ts;
         };
 
-    # pi-lens writes this file from its own menu. Seed advisory defaults once,
-    # then leave the copy writable. Formatting and autofix stay off: the owner
-    # decides when a file is rewritten.
+    # pi-lens writes its config from its own menu. Without a checkout, seed
+    # advisory defaults once and leave the copy writable. Formatting and
+    # autofix stay off: the owner decides when a file is rewritten.
     home.activation.seedPiLensPolicy = lib.mkIf (piLive == null) (
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         target="$HOME/.pi-lens/config.json"
         if [ ! -e "$target" ] && [ ! -L "$target" ]; then
           run mkdir -p "$HOME/.pi-lens"
-          run install -m 0600 ${./config/pi/lens.json} "$target"
+          run install -m 0600 ${./config/pi-lens/config.json} "$target"
         fi
       ''
     );
 
-    home.file.".pi-lens/config.json" = lib.mkIf (piLive != null) {
-      source = mkLive "modules/config/pi/lens.json";
+    # On a live host the checkout is the whole directory, so caches and logs
+    # sit beside the config and stay untracked by config/pi-lens/.gitignore.
+    home.file.".pi-lens" = lib.mkIf (piLive != null) {
+      source = mkLive "modules/config/pi-lens";
     };
 
     # A live host reads themes, prompts and extensions from the linked
