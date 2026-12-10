@@ -24,5 +24,10 @@
   },
   "delta": {
     "enabled": true
+  },
+  "ui": {
+    "hideLspStatus": true,
+    "issuesStatus": false,
+    "compactWidget": true
   }
 }

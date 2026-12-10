@@ -5,9 +5,18 @@
   "maxSessionBudget": 2,
   "profiles": {
     "auto": {
-      "high": { "model": "openai/gpt-6.2-sol", "thinking": "high" },
-      "medium": { "model": "openai/gpt-6.2-sol", "thinking": "medium" },
-      "low": { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "off" }
+      "high": {
+        "model": "openai/gpt-6.2-sol",
+        "thinking": "high"
+      },
+      "medium": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "max"
+      },
+      "low": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "high"
+      }
     }
   }
 }

@@ -2,18 +2,18 @@
   "enabled": true,
   "footerCwdFormat": "auto",
   "footerSegments": {
-    "context": true,
-    "contextBar": true,
+    "context": false,
+    "contextBar": false,
     "cost": true,
     "cwd": true,
-    "extensionStatuses": true,
+    "extensionStatuses": false,
     "gitBranch": true,
     "gitCommit": false,
     "gitStatus": true,
     "hostname": false,
     "liveTps": false,
     "runtime": false,
-    "tokens": true
+    "tokens": false
   },
   "icons": {
     "mode": "nerd"
