@@ -3,8 +3,8 @@
 //
 // One file serves Pi CLI, Prime Agent, and OMP. All three expose the same
 // `pi.on("tool_call", ...)` pre-execution event and the same
-// `{ block: true, reason }` veto, so setup substitutes the two placeholders
-// below and writes the same bytes into each host's extension directory.
+// `{ block: true, reason }` veto, so the same bytes are written into each
+// host's extension directory.
 //
 // Like `openclaw-tirith-guard.ts`, this asset deliberately stays valid
 // JavaScript even though its extension is `.ts`: the hosts load it through a
@@ -32,7 +32,7 @@
 
 import { execFileSync } from "node:child_process";
 
-const TIRITH_BIN = "@TIRITH_BIN@";
+const TIRITH_BIN = process.env.TIRITH_BIN ?? "tirith";
 const TIRITH_INTEGRATION = "pi-cli";
 
 /** Tool names that carry a shell command string in `input.command`. */

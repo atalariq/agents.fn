@@ -6,6 +6,7 @@
 !.gitignore
 
 !settings.json
+!AGENTS.md
 !model-router.json
 !open-tui.json
 !web-search.json
