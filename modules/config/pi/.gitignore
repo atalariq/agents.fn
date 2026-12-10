@@ -21,6 +21,8 @@
 !agents/**
 !extensions/
 !extensions/**
+# pi-subagents writes its own settings here at runtime.
+extensions/subagent/
 !prompts/
 !prompts/**
 !snippets/
