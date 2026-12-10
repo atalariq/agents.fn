@@ -93,6 +93,35 @@ in
       ''
     );
 
+    # Older generations wrote these directories one file at a time. Convert
+    # them before the link step, or Home Manager writes store links through the
+    # directory symlink into the checkout. Runtime state is moved back inside
+    # the linked directory, where the .gitignore files keep it untracked.
+    home.activation.linkAgentDirs = lib.mkIf (piLive != null) (
+      lib.hm.dag.entryBefore [ "writeBoundary" ] ''
+        adopt_directory() {
+          target="$1"
+          checkout="$2"
+          runtime="$3"
+          if [ -L "$target" ] || [ ! -d "$target" ]; then
+            return 0
+          fi
+          run mv "$target" "$target.pre-link"
+          run ln -s "$checkout" "$target"
+          for name in $runtime; do
+            if [ -e "$target.pre-link/$name" ]; then
+              run mv "$target.pre-link/$name" "$target/$name"
+            fi
+          done
+          echo "adopt_directory: $target now links to $checkout; leftover backup at $target.pre-link"
+        }
+        adopt_directory "$HOME/.pi/agent" "${piLive}/modules/config/pi" \
+          "auth.json crashes.json models-store.json mcp-auth.json trust.json pi-tool.json sessions npm missions pi-subagents pi-web-access"
+        adopt_directory "$HOME/.pi-lens" "${piLive}/modules/config/pi-lens" \
+          "bin logs pip-tools projects rules tools instances.json orphan-backstop.json probe-cache.json bus-events.log cascade.log extension.log latency.log read-guard.log review-graph.log sessionstart.log tree-sitter.log word-index.log"
+      ''
+    );
+
     # On a live host the checkout is the whole directory, so caches and logs
     # sit beside the config and stay untracked by config/pi-lens/.gitignore.
     home.file.".pi-lens" = lib.mkIf (piLive != null) {
