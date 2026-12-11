@@ -1,24 +1,47 @@
 {
   "enabled": true,
-  "footerCwdFormat": "auto",
-  "footerSegments": {
-    "context": false,
-    "contextBar": false,
-    "cost": true,
-    "cwd": true,
-    "extensionStatuses": false,
-    "gitBranch": true,
-    "gitCommit": false,
-    "gitStatus": true,
-    "hostname": false,
-    "liveTps": false,
-    "runtime": false,
-    "tokens": false
-  },
+  "header": true,
+  "inlineFooter": true,
+  "copyButtons": true,
+  "settingsLanguage": "en",
+  "cursorStyle": "bar",
   "icons": {
     "mode": "nerd"
   },
+  "footerCwdFormat": "auto",
+  "footerSegments": {
+    "cwd": true,
+    "hostname": false,
+    "sessionName": false,
+    "gitBranch": true,
+    "gitStatus": true,
+    "gitCommit": false,
+    "runtime": false,
+    "context": true,
+    "contextBar": false,
+    "tokens": false,
+    "cost": true,
+    "liveTps": true,
+    "extensionSegments": true,
+    "extensionStatuses": true,
+    "capitalizeProviderName": true,
+    "nerdIconSpacing": false
+  },
+  "telemetry": {
+    "enabled": false,
+    "tps": true,
+    "ttft": true,
+    "duration": true,
+    "tokens": true,
+    "stalls": true,
+    "cost": true
+  },
   "thinkingPeek": {
     "lines": 1
+  },
+  "toolView": {
+    "mode": "compact",
+    "extensionTools": true,
+    "exclude": []
   }
 }

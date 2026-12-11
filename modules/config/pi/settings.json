@@ -13,10 +13,12 @@
   "enableAnalytics": false,
   "enabledModels": [
     "router/auto",
+    "opencode-go/muse-ember-1.1-free",
     "opencode-go/deepseek-v4.1-flash",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.2-astra",
-    "opencode-go/muse-ember-1.1-free"
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna"
   ],
   "packages": [
     "npm:pi-agent-browser-native@0.9.65",

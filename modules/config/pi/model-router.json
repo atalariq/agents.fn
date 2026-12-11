@@ -2,20 +2,139 @@
   "$schema": "https://raw.githubusercontent.com/yeliu84/pi-model-router/main/model-router.schema.json",
   "autoPinFirstTurnDecision": false,
   "classifierModel": "auto",
-  "maxSessionBudget": 2,
+  "phaseBias": 0.5,
+  "maxSessionBudget": 1.0,
+  "models": {
+    "astra": {
+      "model": "openai/gpt-6.2-astra",
+      "thinkingLevels": [
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "sol": {
+      "model": "openai/gpt-6.2-sol",
+      "thinkingLevels": [
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "terra": {
+      "model": "openai/gpt-6.2-sol",
+      "thinkingLevels": [
+        "medium",
+        "low",
+        "off"
+      ]
+    },
+    "luna": {
+      "model": "openai/gpt-6-luna",
+      "reasoning": false
+    },
+    "muse-ember": {
+      "model": "opencode-go/muse-ember-1.1-free",
+      "thinkingLevels": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low",
+        "minimal",
+        "off"
+      ]
+    },
+    "deepseek": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "thinkingLevels": [
+        "max",
+        "high",
+        "low"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "matches": [
+        "deploy",
+        "production",
+        "release"
+      ],
+      "tier": "high",
+      "reason": "Safety check for production tasks"
+    },
+    {
+      "matches": "changelog",
+      "tier": "low"
+    }
+  ],
   "profiles": {
     "auto": {
       "high": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "sol",
+        "thinking": "medium",
+        "fallbacks": [
+          "deepseek"
+        ]
+      },
+      "medium": {
+        "model": "deepseek",
+        "thinking": "max",
+        "fallbacks": [
+          "deepseek"
+        ]
+      },
+      "low": {
+        "model": "deepseek",
+        "thinking": "high",
+        "fallbacks": [
+          "luna"
+        ]
+      }
+    },
+    "deepseek": {
+      "high": {
+        "model": "deepseek",
+        "thinking": "max"
+      },
+      "medium": {
+        "model": "deepseek",
+        "thinking": "high"
+      },
+      "low": {
+        "model": "deepseek",
+        "thinking": "low"
+      }
+    },
+    "muse-ember": {
+      "high": {
+        "model": "muse-ember",
+        "thinking": "max"
+      },
+      "medium": {
+        "model": "muse-ember",
+        "thinking": "high"
+      },
+      "low": {
+        "model": "muse-ember",
+        "thinking": "low"
+      }
+    },
+    "openai": {
+      "high": {
+        "model": "astra",
         "thinking": "high"
       },
       "medium": {
-        "model": "opencode-go/deepseek-v4.1-flash",
-        "thinking": "max"
+        "model": "sol",
+        "thinking": "medium"
       },
       "low": {
-        "model": "opencode-go/deepseek-v4.1-flash",
-        "thinking": "high"
+        "model": "terra",
+        "thinking": "low"
       }
     }
   }
