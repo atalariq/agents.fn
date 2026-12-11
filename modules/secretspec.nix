@@ -17,6 +17,9 @@ in
     home.packages = [
       pkgs.secretspec
       pkgs.bitwarden-cli
+      # agents-unlock prefers this wrapper: the official CLI still gates
+      # desktop biometric unlock behind a server-side feature flag.
+      (pkgs.callPackage ../packages/bitwarden-cli-bio.nix { })
     ];
 
     # The user config holds defaults and provider aliases only. The manifest
