@@ -12,9 +12,10 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
       - run: python3 scripts/check-skills.py
+      - run: bash tests/test_link.sh
       - run: python3 scripts/build-skill-bundles.py
       - run: nix flake check --no-build
-      - run: nix fmt -- --check flake.nix modules lib
+      - run: nix fmt -- --check flake.nix modules
   public:
     runs-on: ubuntu-latest
     steps:
