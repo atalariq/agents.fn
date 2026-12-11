@@ -100,41 +100,33 @@ before launching a read-only role. See [approved work](approved-work.md).
 | Path | Contents |
 | --- | --- |
 | `modules/config/agents/GLOBAL.md` | the shared rules; pasted whole into a harness |
-| `modules/config/<harness>/` | adapter-specific instructions and settings snapshots |
+| `modules/config/<harness>/` | adapter-specific instructions and settings |
 | `modules/config/pi/extensions/` | Pi extensions that are not a package |
 | `modules/config/pi/agents/` | subagent role definitions |
 | `skills/` | the skill library |
-| `scripts/snapshot.py` | the only writer between a runtime profile and its snapshot |
+| `scripts/link.sh` | links tracked config into `$HOME`; no runtime data |
 | `scripts/check-skills.py` | skill frontmatter and policy validation |
 
-Installed skill paths: `~/.agents/skills` (OpenCode, Codex), `~/.claude/skills`
-(Claude, when enabled), `~/.gemini/config/skills` (Antigravity, when enabled and
-excluding the manual-only skills). Pi loads the library as a package.
+Installed skill paths: `~/.agents/skills` (OpenCode, Codex) and
+`~/.claude/skills` (Claude). Pi loads the library through `pi-multi-skills` or
+`npx skills add atalariq/agents.fn`.
 
-## Pi sync
+## Pi config and runtime
 
-`agents.nix` holds the pinned package list, the shared settings, and the
-skills. `~/.pi/agent` holds local preferences, logins, and sessions. The
-snapshot tool moves only the managed keys between them:
+`modules/config/pi/` holds the tracked config: settings, the model router, the
+package list, agents, extensions, prompts, snippets and themes.
+`~/.pi/agent/` holds the same config files as links, plus runtime data that is
+never tracked: `auth.json`, `mcp-auth.json`, `sessions/`, and plugin caches.
 
 ```sh
-python3 scripts/snapshot.py status          # see which files differ
-python3 scripts/snapshot.py diff pi         # see the exact change
-python3 scripts/snapshot.py push pi         # apply repo -> runtime, with a backup
-python3 scripts/snapshot.py push pi --force # apply after reviewing a known drift
-python3 scripts/snapshot.py pull pi --write    # copy runtime -> repo for review
+./scripts/link.sh --dry-run   # show which config files would be linked
+./scripts/link.sh             # link them
+./scripts/link.sh --undo      # remove only those links
 ```
 
-`pull` replaces the old `capture` name; `capture` still works and prints a
-deprecation notice.
-
-`agents-snapshot` is the same script when the Home Manager wrapper is
-installed. `push` refuses a runtime that changed since the last capture; use
-`--force` only after reading the diff and accepting the local loss. `capture`
-writes only the keys listed for that file, strips local package paths, and runs
-the secret scan before any write. `merge` is the interactive per-key choice.
-Review the Git diff before committing an export. Never copy the whole profile:
-logins, sessions, caches, and local paths stay out.
+Edit a tracked file in the checkout and restart Pi (or `/reload` for an
+extension). Do not copy the whole directory: a directory link would make Pi
+write sessions and auth into the repository.
 
 ## Checks
 
@@ -142,5 +134,5 @@ logins, sessions, caches, and local paths stay out.
 python3 scripts/check-skills.py
 ./scripts/check-public.sh
 nix flake check --no-build
-nix fmt -- --check flake.nix modules lib
+nix fmt -- --check flake.nix modules/config
 ```

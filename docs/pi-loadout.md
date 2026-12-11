@@ -1,8 +1,8 @@
 # Pi loadout
 
-`modules/config/pi/settings.json` is the starter and the package snapshot.
-`~/.pi/agent/settings.json` is the writable runtime. The snapshot tool moves
-only the managed keys between them; see [reference.md](reference.md#pi-sync).
+`modules/config/pi/settings.json` is the tracked starter; `scripts/link.sh`
+links it to `~/.pi/agent/settings.json`. Edit the tracked file and restart Pi.
+See [reference.md](reference.md#pi-config-and-runtime).
 
 ## Active packages
 
@@ -26,10 +26,11 @@ The starter profile uses the `gruvbox-material-dark` theme, with `flexoki` as
 the light alternative; `everforest` was removed because it reads too dim at
 the same terminal brightness. `quietStartup: "header"` keeps the header and
 skill warnings visible and condenses only the loaded-resource listing. Skills
-come from one place: Home Manager installs the shared library into
-`~/.agents/skills`, and the Pi package drops its own `skills` entry when that
-shared install is active. A Pi on its own keeps the skills inside the package.
-Do not silence a skill collision; two copies of the same slug are the defect.
+come from one place: install the shared library once with
+`npx skills add atalariq/agents.fn`, or point `pi-multi-skills` at this
+repository. The Pi package manifest no longer registers its own `skills` entry,
+so the same slug cannot load twice. Do not silence a skill collision; two
+copies of the same slug are the defect.
 
 The footer is one quiet row: directory, branch and status, then model, context,
 and cost, with Nerd icons (`icons.mode: "nerd"`). Runtime detection, live tokens
@@ -78,20 +79,20 @@ GPT writes in Pi while SLYE is on, the rewrite is still sent to DeepSeek.
 
 ## Host sessions
 
-`plannotator-tui` comes from llm-agents and is installed through
-`agentsNix.plannotator.enable`; it is a separate review TUI, not a Pi package.
-
-`herdr` (0.9.5 from nixpkgs 26.11) ships from this toolkit with
-`agentsNix.herdr.enable`. A Pi session that has to survive closing the terminal,
-or that has to be picked up from another machine, runs inside a herdr pane
-instead of a bare SSH session. It stays owner-only; guest access goes through Pi
-Pocket, not herdr.
+This toolkit no longer installs a separate review TUI or a session multiplexer.
+Run the harness in whatever pane or terminal survives the connection; Pi Pocket
+remains the guest path. Install those tools yourself if a workflow needs them,
+and add a recipe here only when the dependency has a real consumer.
 
 ## MCP
 
-`modules/config/pi/mcp.json` declares `codegraph` and `context7`. Aven is not in
-the global map. It is declared in the private dotfiles checkout at
-`~/.dotfiles/.pi/mcp.json`, so only sessions in that project see it:
+Pi uses `pi-mcp-adapter` to read shared project-root `.mcp.json` files.
+Its built-in MCP extension is disabled so only one extension connects to the
+servers. Project servers still require approval.
+
+`modules/config/pi/mcp.json` declares `context7` globally. Aven is not in that
+map. Declare it in a project's `.mcp.json` to use it only
+in that project:
 
 ```json
 {

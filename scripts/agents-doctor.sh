@@ -6,7 +6,7 @@ set -u
 status=0
 row() { printf '%-26s %s\n' "$1" "$2"; }
 
-for bin in pi herdr plannotator-tui agents-snapshot marksman; do
+for bin in pi opencode tirith aven; do
   if command -v "$bin" >/dev/null 2>&1; then
     row "$bin" "ok ($(command -v "$bin"))"
   else
@@ -20,7 +20,7 @@ agent_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
 if [ -f "$agent_dir/model-router.json" ]; then
   row "model-router.json" "ok"
 else
-  row "model-router.json" "missing; run agents-snapshot push pi"
+  row "model-router.json" "missing; run scripts/link.sh"
   status=1
 fi
 

@@ -14,6 +14,8 @@ cp "$root/modules/config/agents/GLOBAL.md" "$stage/workflow/pi/AGENTS.md"
 cp "$root/modules/config/pi/settings.json" "$stage/workflow/pi/settings.json"
 cp "$root/modules/config/pi/model-router.json" "$stage/workflow/pi/model-router.json"
 cp "$root/modules/config/pi/package.json" "$stage/workflow/pi/package.json"
+cp "$root/modules/config/pi/keybindings.json" "$stage/workflow/pi/keybindings.json"
+cp -R "$root/modules/config/pi/themes" "$stage/workflow/pi/themes"
 cp -R "$root/modules/config/pi/prompts" "$stage/workflow/pi/prompts"
 cp -R "$root/modules/config/pi/snippets" "$stage/workflow/pi/snippets"
 
@@ -22,7 +24,7 @@ cat > "$stage/workflow/INSTALL.md" <<'EOF'
 
 1. Install Pi: `curl -fsSL https://pi.dev/install.sh | sh` (or the npm command for your OS).
 2. Copy `pi/*` into `~/.pi/agent/`, and install the packages listed in `pi/settings.json` with `pi install`.
-3. Put `skills/` where your harness reads skills, or run `npx skills add atalariq/agents.nix`.
+3. Put `skills/` where your harness reads skills, or run `npx skills add atalariq/agents.fn`.
 4. Authenticate each model provider with `/login`. Secrets are not part of this archive.
 EOF
 

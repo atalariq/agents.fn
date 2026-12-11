@@ -77,21 +77,24 @@
         "model": "sol",
         "thinking": "medium",
         "fallbacks": [
-          "deepseek"
+          "astra",
+          "muse-ember"
         ]
       },
       "medium": {
         "model": "deepseek",
         "thinking": "max",
         "fallbacks": [
-          "deepseek"
+          "muse-ember",
+          "luna"
         ]
       },
       "low": {
         "model": "deepseek",
         "thinking": "high",
         "fallbacks": [
-          "luna"
+          "luna",
+          "muse-ember"
         ]
       }
     },

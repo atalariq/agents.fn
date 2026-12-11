@@ -6,8 +6,19 @@ ci:
     python3 scripts/check-skills.py
     python3 scripts/build-skill-bundles.py
     nix flake check --no-build
-    nix fmt -- --check flake.nix modules lib
+    nix fmt -- --check flake.nix modules/config
     ./scripts/check-public.sh
+
+# Link the agent config into $HOME without Nix.
+link:
+    ./scripts/link.sh
+
+unlink:
+    ./scripts/link.sh --undo
+
+# Installer contract: conflicts, idempotency, undo, path escapes.
+test:
+    bash tests/test_link.sh
 
 # The public guard alone. gitleaks comes from the dev shell, or from Nix when
 # the shell is not active.

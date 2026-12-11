@@ -9,7 +9,7 @@
     {
       "name": "atalariq-agent-skills",
       "source": "./",
-      "description": "Shared skills from atalariq/agents.nix, grouped by use case",
+      "description": "Shared skills from atalariq/agents.fn, grouped by use case",
       "category": "workflow",
       "tags": [
         "agent-skills",
@@ -21,8 +21,8 @@
         "writing",
         "learning"
       ],
-      "homepage": "https://github.com/atalariq/agents.nix",
-      "repository": "https://github.com/atalariq/agents.nix",
+      "homepage": "https://github.com/atalariq/agents.fn",
+      "repository": "https://github.com/atalariq/agents.fn",
       "license": "MIT"
     }
   ]

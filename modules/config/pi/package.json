@@ -1,17 +1,14 @@
 {
-  "name": "@atalariq/agents-nix-pi",
+  "name": "@atalariq/agents-fn-pi",
   "version": "0.2.0",
   "private": true,
-  "description": "Owner-reviewed Pi resources shared by agents.nix.",
+  "description": "Owner-reviewed Pi resources shared by agents.fn.",
   "keywords": [
     "pi-package"
   ],
   "pi": {
     "extensions": [
       "./extensions/*.ts"
-    ],
-    "skills": [
-      "./skills"
     ],
     "prompts": [
       "./prompts/*.md"

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Public agent toolkit: Home Manager modules, harness config, shared skills, and
+Public agent toolkit: harness config, shared skills, a small package set, and
 the workflow docs for the `atalariq` machines. Private hosts, secrets, and the
 task queue live in the private dotfiles repository.
 
@@ -26,7 +26,7 @@ This file adds repository facts; it does not repeat the shared floor.
 2. **Stage new files immediately.** Git flakes ignore untracked files. After
    creating a file, run `git add -N <path>` before any `nix` command.
 3. **Check as you go.** Run `python3 scripts/check-skills.py` after skill
-   edits. Run `nix fmt -- --check flake.nix modules lib` after Nix edits. Do
+   edits. Run `nix fmt -- --check flake.nix modules/config` after Nix edits. Do
    not wait until the end to find a syntax error.
 4. **Shell split.** Commands you run use bash. Commands you print for the owner
    use fish syntax.
@@ -37,8 +37,9 @@ This file adds repository facts; it does not repeat the shared floor.
 python3 scripts/check-skills.py      # skill frontmatter and policy
 ./scripts/check-public.sh            # forbidden paths, private data, secrets
 nix flake check --no-build           # evaluate the flake
-nix fmt -- --check flake.nix modules lib
+nix fmt -- --check flake.nix modules/config
 nix run .#pi -- --version            # standalone Pi
+bash tests/test_link.sh              # installer contract
 ```
 
 ## Where to edit
@@ -48,13 +49,15 @@ nix run .#pi -- --version            # standalone Pi
 | `modules/config/agents/GLOBAL.md` | shared rules for every harness | Keep it path-free and tool-free |
 | `modules/config/<harness>/` | adapter instructions and settings | Harness-specific behavior only |
 | `modules/config/pi/` | Pi package list, settings, agents, extensions | One package per function; pin versions |
+| `link-manifest.tsv` | source -> `$HOME` map | One owner per destination; config only |
+| `packages/aven.nix` | the only package recipe | Pin the upstream release and hash |
 | `skills/<group>/<slug>/` | shared skill library | Slug matches the directory; run the skill check |
 | `modules/skills-archive/` | retired skills | Not installed; keep for reference |
 | `docs/` | workflow docs | Start at `docs/how-to.md` |
 
-`modules/pi.nix` owns the Pi package and links. `scripts/snapshot.py` is the
-only writer between a runtime profile and its snapshot. Do not hand-copy a
-whole profile into the repo.
+`scripts/link.sh` owns the install paths; the private host's Hjem declarations
+use the same destinations. Harness binaries come from nixpkgs, except Aven.
+Do not hand-copy a whole runtime profile into the repository.
 
 ## Facts that bite
 
@@ -66,8 +69,8 @@ whole profile into the repo.
   active for the same job.
 - **Pinned packages.** A package without a version is not reproducible. Check
   the published Pi peer range before adding one.
-- **Secrets stay out.** The snapshot tool scans before writing. Never put a
-  token, a private path, or a session log in a snapshot or a doc.
+- **Secrets stay out.** Never put a token, a private path, or a session log in
+  the repository or an archive. Auth, sessions and MCP auth are runtime data.
 - **Skills are installed flat.** The group folder is for navigation; the slug
   is what every harness sees. Renaming a folder without the slug breaks
   installers and links.
