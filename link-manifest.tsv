@@ -18,7 +18,13 @@ modules/config/pi/pi-btw.json	.pi/agent/pi-btw.json
 modules/config/pi/slye.json	.pi/agent/slye.json
 modules/config/pi/web-search.json	.pi/agent/web-search.json
 modules/config/pi/agents	.pi/agent/agents
-modules/config/pi/extensions	.pi/agent/extensions
+modules/config/pi/extensions/lib	.pi/agent/extensions/lib
+modules/config/pi/extensions/notify.ts	.pi/agent/extensions/notify.ts
+modules/config/pi/extensions/snippets.ts	.pi/agent/extensions/snippets.ts
+modules/config/pi/extensions/ssh-host.ts	.pi/agent/extensions/ssh-host.ts
+modules/config/pi/extensions/tirith-guard.ts	.pi/agent/extensions/tirith-guard.ts
+modules/config/pi/extensions/title.ts	.pi/agent/extensions/title.ts
+modules/config/pi/extensions/pi-rtk-optimizer/config.json	.pi/agent/extensions/pi-rtk-optimizer/config.json
 modules/config/pi/prompts	.pi/agent/prompts
 modules/config/pi/snippets	.pi/agent/snippets
 modules/config/pi/themes	.pi/agent/themes
