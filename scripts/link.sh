@@ -21,6 +21,7 @@ mode="link"
 dry_run=0
 takeover_store=0
 allow_external_parents=0
+backup_real=0
 
 usage() {
   sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
@@ -32,6 +33,7 @@ while [[ $# -gt 0 ]]; do
     --dry-run) dry_run=1 ;;
     --undo) mode="undo" ;;
     --takeover-store) takeover_store=1 ;;
+    --backup-real) backup_real=1 ;;
     --allow-external-parents) allow_external_parents=1 ;;
     --manifest)
       [[ $# -ge 2 ]] || usage 1
@@ -180,7 +182,11 @@ if [[ $mode == link ]]; then
       continue
     fi
     if [[ -e $dst_abs ]]; then
-      add_conflict "occupied by a real file or directory: $rel"
+      if ((backup_real)); then
+        actions+=("backup|$rel|$src_abs")
+      else
+        add_conflict "occupied by a real file or directory: $rel"
+      fi
       continue
     fi
     if ((!allow_external_parents)) && external_parent "$(dirname "$dst_abs")"; then
@@ -225,6 +231,15 @@ for action in "${actions[@]}"; do
         mkdir -p "$(dirname "$dst_abs")"
         ln -s -- "$src_abs" "$dst_abs"
         printf 'linked   %s\n' "$rel"
+      fi
+      ;;
+    backup)
+      if ((dry_run)); then
+        printf 'backup   %s (move aside, then link)\n' "$rel"
+      else
+        mv -- "$dst_abs" "$dst_abs.pre-link.$(date -u +%Y%m%dT%H%M%SZ)"
+        ln -s -- "$src_abs" "$dst_abs"
+        printf 'backed up and linked %s\n' "$rel"
       fi
       ;;
     takeover)

@@ -51,7 +51,7 @@ are the only text preloaded before the skill triggers. Write it to these rules:
 
 ### 5. Register and validate
 
-In `agents.nix`, follow `docs/how-to.md` under “Adding a skill” and list new
+In `agents.fn`, follow `docs/how-to.md` under “Adding a skill” and list new
 skills in `docs/reference.md`. Run `python3 scripts/check-skills.py` from the
 repository root; the other CI checks are in `.github/workflows/check.yml`.
 For another repository, use its own registration and validation rules.

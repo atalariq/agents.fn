@@ -45,6 +45,18 @@ case_fresh_and_idempotent() {
   teardown
 }
 
+case_backup_real_is_explicit() {
+  setup
+  mkdir -p "$home/.config"
+  printf 'mine\n' >"$home/.config/app"
+  if run >/dev/null 2>&1; then fail "real file should conflict by default"; else pass; fi
+  run --backup-real >/dev/null
+  check "real file is kept as a timestamped backup" 'ls "$home"/.config/app.pre-link.* >/dev/null 2>&1'
+  check "backup contains the original content" 'grep -q mine "$home"/.config/app.pre-link.*'
+  check "destination is now the link" '[[ -L $home/.config/app ]]'
+  teardown
+}
+
 case_conflict_aborts_everything() {
   setup
   mkdir -p "$home/.config"
@@ -173,6 +185,7 @@ case_undo_from_manifest_removal() {
 }
 
 case_fresh_and_idempotent
+case_backup_real_is_explicit
 case_conflict_aborts_everything
 case_foreign_symlink_is_not_replaced
 case_dangling_foreign_symlink_conflicts
