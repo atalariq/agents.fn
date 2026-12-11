@@ -5,6 +5,11 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
+if ! command -v git >/dev/null 2>&1; then
+  printf 'public check: git is required\n' >&2
+  exit 1
+fi
+
 patterns=(
   'clairvoyant'
   'thinkpad-x13'
@@ -28,10 +33,18 @@ status=0
 # honest about uncommitted edits without failing on runtime state.
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+scanned=0
 while IFS= read -r -d '' f; do
   mkdir -p "$tmp/$(dirname "$f")"
   cp -a -- "$f" "$tmp/$f"
+  scanned=$((scanned + 1))
 done < <(git ls-files -z)
+
+# An empty scan would pass every pattern check; treat it as a failure instead.
+if [ "$scanned" -eq 0 ]; then
+  printf 'public check: git listed no tracked files to scan\n' >&2
+  exit 1
+fi
 
 for pattern in "${patterns[@]}"; do
   if grep -rInE --exclude=check-public.sh -- "$pattern" "$tmp"; then
@@ -40,10 +53,18 @@ for pattern in "${patterns[@]}"; do
   fi
 done
 
-if ! command -v gitleaks >/dev/null 2>&1; then
+# The guard runs from a plain shell too, so it borrows gitleaks through Nix
+# when the dev shell is not active. The CI workflow does the same.
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks dir "$tmp" --config .gitleaks.toml --redact --no-banner; then
+    status=1
+  fi
+elif command -v nix >/dev/null 2>&1; then
+  if ! nix run nixpkgs#gitleaks -- dir "$tmp" --config .gitleaks.toml --redact --no-banner; then
+    status=1
+  fi
+else
   printf 'public check: gitleaks is required\n' >&2
-  status=1
-elif ! gitleaks dir "$tmp" --config .gitleaks.toml --redact --no-banner; then
   status=1
 fi
 

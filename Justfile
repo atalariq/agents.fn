@@ -9,7 +9,8 @@ ci:
     nix fmt -- --check flake.nix modules lib
     ./scripts/check-public.sh
 
-# The public guard alone; it needs gitleaks on PATH.
+# The public guard alone. gitleaks comes from the dev shell, or from Nix when
+# the shell is not active.
 ci-public:
     ./scripts/check-public.sh
 
