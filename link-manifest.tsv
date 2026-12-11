@@ -30,7 +30,11 @@ modules/config/pi/snippets	.pi/agent/snippets
 modules/config/pi/themes	.pi/agent/themes
 modules/config/pi-lens/config.json	.pi-lens/config.json
 modules/config/tirith	.config/tirith
-modules/config/opencode	.config/opencode
+modules/config/opencode/AGENTS.md	.config/opencode/AGENTS.md
+modules/config/opencode/cli.json	.config/opencode/cli.json
+modules/config/opencode/opencode.jsonc	.config/opencode/opencode.jsonc
+modules/config/opencode/providers.json	.config/opencode/providers.json
+modules/config/opencode/plugins	.config/opencode/plugins
 modules/config/claude/CLAUDE.md	.claude/CLAUDE.md
 modules/config/claude/settings.json	.claude/settings.json
 modules/config/claude/mcp.json	.claude/mcp.json
