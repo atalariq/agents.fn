@@ -1,5 +1,28 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "compaction": {
+    "modelOverrides": {
+      "router/auto": {
+        "keepRecentTokens": 100000
+      },
+      "opencode-go/muse-ember-1.1-free": {
+        "keepRecentTokens": 100000
+      },
+      "opencode-go/deepseek-v4.1-flash": {
+        "keepRecentTokens": 100000
+      },
+      "openai/gpt-6.2-sol": {
+        "keepRecentTokens": 48000
+      },
+      "openai/gpt-6.3-astra": {
+        "keepRecentTokens": 48000
+      },
+      "openai/gpt-6.1-terra": {
+        "keepRecentTokens": 48000
+      }
+    },
+    "enabled": false
+  },
   "defaultModel": "router/auto",
   "defaultProjectTrust": "ask",
   "defaultProvider": "opencode-go",
@@ -7,41 +30,38 @@
     "+codemode",
     "+tool_search",
     "+grep",
-    "+find",
-    "+ls"
+    "-codegraph"
   ],
   "enableAnalytics": false,
-  "enabledModels": [
-    "router/auto",
-    "opencode-go/muse-ember-1.1-free",
-    "opencode-go/deepseek-v4.1-flash",
-    "openai/gpt-6.2-sol",
-    "openai/gpt-6.2-astra",
-    "openai/gpt-6.1-terra",
-    "openai/gpt-6-luna"
-  ],
   "packages": [
     "npm:pi-agent-browser-native@0.9.65",
     "npm:pi-btw@0.9.0",
     "npm:pi-lens@4.6.0",
     "npm:pi-mcp-adapter@7.0.1",
     "npm:@yeliu84/pi-model-router@0.5.9",
+    "npm:@narumitw/pi-analytics@0.50.8",
     "npm:@narumitw/pi-caffeinate@0.49.21",
     "npm:@narumitw/pi-progress@0.8.7",
-    "npm:pi-multi-skills@1.2.2",
-    "npm:pi-open-tui@0.4.10",
+    "npm:@narumitw/pi-usage@0.71.1",
+    "npm:@narumitw/pi-starship@0.70.0",
+    "npm:@narumitw/pi-inline@0.10.1",
+    "npm:@bopstack/pi-codegraph@0.2.0",
+    "npm:pi-freeflow@1.45.0",
     "npm:pi-subagents@0.90.0",
     "npm:pi-tidy@0.12.0",
     "npm:pi-web-access@0.48.0",
-    "npm:@narumitw/pi-tool@0.4.8",
     "npm:speak-like-you-eat@1.6.1",
-    "npm:pi-rtk-optimizer"
+    "npm:pi-rtk-optimizer@0.9.0"
   ],
   "quietStartup": "header",
   "terminal": {
-    "showTerminalProgress": true
+    "showTerminalProgress": true,
+    "clearOnShrink": false,
+    "showImages": false,
+    "imageWidthCells": 120
   },
-  "theme": "gruvbox-material-dark",
+  "theme": "system/system",
+  "tuiMode": "fullscreen",
   "tidy": {
     "icons": true
   },
@@ -60,9 +80,42 @@
     "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-tidy@0.12.0\",\"scope\":\"user\"}": "0.12.0",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:@narumitw/pi-tool@0.4.8\",\"scope\":\"user\"}": "0.4.8",
     "{\"source\":\"npm:pi-rtk-optimizer\",\"scope\":\"user\"}": "0.9.0",
-    "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1"
+    "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:@narumitw/pi-usage@0.71.1\",\"scope\":\"user\"}": "0.71.1",
+    "{\"source\":\"npm:@narumitw/pi-starship@0.70.0\",\"scope\":\"user\"}": "0.70.0",
+    "{\"source\":\"npm:@narumitw/pi-inline@0.10.1\",\"scope\":\"user\"}": "0.10.1",
+    "{\"source\":\"npm:pi-freeflow@1.45.0\",\"scope\":\"user\"}": "1.45.0"
   },
-  "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46"
+  "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
+  "showHardwareCursor": true,
+  "editorPaddingX": 0,
+  "outputPad": 0,
+  "autocompleteMaxVisible": 10,
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "transport": "auto",
+  "sessionShareDestination": "auto",
+  "cacheWarming": "idle",
+  "markdown": {
+    "mermaid": "final"
+  },
+  "collapseChangelog": true,
+  "doubleEscapeAction": "tree",
+  "treeFilterMode": "default",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "modelThinkingLevels": {
+    "opencode-go/deepseek-v4.1-flash": "high",
+    "openai/gpt-6.2-sol": "medium",
+    "openai/gpt-6.2-astra": "high",
+    "opencode-go/muse-ember-1.1-free": "high"
+  },
+  "fullscreenExitOutput": "resume-hint",
+  "fullscreenScrollbar": "hidden",
+  "fullscreenWheelScrollLines": "auto"
 }

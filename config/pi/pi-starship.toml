@@ -1,0 +1,35 @@
+format = "$directory$git_branch$git_status$fill$model$context$cost${extension_status.agents-nix:ssh-host}"
+
+[directory]
+format = "[$symbol $path]($style) "
+symbol = "\uf07b"
+style = "bold cyan"
+
+[git_branch]
+format = "[$symbol $branch]($style) "
+symbol = "\uf418"
+style = "purple"
+
+# Only the six states that appear in day-to-day work carry a glyph; the rest
+# keep the package default. Glyphs are Nerd Font codepoints, not emoji.
+[git_status]
+format = "([$all_status( $ahead_behind)]($style))"
+deleted = "\uf014$count"
+modified = "\uf044$count"
+untracked = "\uf128$count"
+staged = "\uf00c$count"
+ahead = "\uf062$count"
+behind = "\uf063$count"
+conflicted = "\uf071$count"
+
+[model]
+format = "[$symbol $model]($style) "
+symbol = "\u03c0"
+style = "bold blue"
+
+[context]
+format = "[$symbol $percentage]($style) "
+symbol = "\U000f035b"
+
+[cost]
+format = "[\\$$cost]($style) "

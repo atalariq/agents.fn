@@ -10,12 +10,12 @@ config/pi/mcp.json	.pi/agent/mcp.json
 config/pi/model-router.json	.pi/agent/model-router.json
 config/pi/keybindings.json	.pi/agent/keybindings.json
 config/pi/package.json	.pi/agent/package.json
-config/pi/open-tui.json	.pi/agent/open-tui.json
 config/pi/pi-btw.json	.pi/agent/pi-btw.json
 config/pi/slye.json	.pi/agent/slye.json
 config/pi/web-search.json	.pi/agent/web-search.json
 config/pi/agents	.pi/agent/agents
 config/pi/extensions/lib	.pi/agent/extensions/lib
+config/pi/extensions/multi-skills.ts	.pi/agent/extensions/multi-skills.ts
 config/pi/extensions/notify.ts	.pi/agent/extensions/notify.ts
 config/pi/extensions/snippets.ts	.pi/agent/extensions/snippets.ts
 config/pi/extensions/ssh-host.ts	.pi/agent/extensions/ssh-host.ts

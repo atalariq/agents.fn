@@ -8,7 +8,7 @@
 //   idle     π - <repo>
 //   working  <braille spinner> π - <task> - <repo>
 //   waiting  o π - <task> - <repo>
-//   done     ✓ π - <task> - <repo>
+//   done     <check> π - <task> - <repo>
 //
 // Environment:
 //   PI_TITLE=0            disable the title
@@ -53,17 +53,16 @@ export default function (pi: ExtensionAPI) {
     frame = 0;
   };
 
+  const glyphFor = (status: "idle" | "working" | "waiting" | "done"): string => {
+    if (status === "working") return `${SPINNER[frame % SPINNER.length]} `;
+    if (status === "waiting") return "o ";
+    if (status === "done") return "\uf00c ";
+    return "";
+  };
+
   const paint = (ctx: ExtensionContext, status: "idle" | "working" | "waiting" | "done") => {
     if (!isTui(ctx)) return;
-    const glyph =
-      status === "working"
-        ? `${SPINNER[frame % SPINNER.length]} `
-        : status === "waiting"
-          ? "o "
-          : status === "done"
-            ? "✓ "
-            : "";
-    setTitle(`${glyph}${baseTitle(pi, ctx, task)}`);
+    setTitle(`${glyphFor(status)}${baseTitle(pi, ctx, task)}`);
   };
 
   const startSpinner = (ctx: ExtensionContext) => {

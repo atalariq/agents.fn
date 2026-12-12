@@ -29,5 +29,8 @@
     "hideLspStatus": true,
     "issuesStatus": false,
     "compactWidget": true
+  },
+  "widget": {
+    "visible": false
   }
 }

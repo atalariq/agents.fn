@@ -6,7 +6,7 @@
   "maxSessionBudget": 1.0,
   "models": {
     "astra": {
-      "model": "openai/gpt-6.2-astra",
+      "model": "openai/gpt-6.3-astra",
       "thinkingLevels": [
         "xhigh",
         "high",
@@ -24,26 +24,10 @@
       ]
     },
     "terra": {
-      "model": "openai/gpt-6.2-sol",
+      "model": "openai/gpt-6.1-terra",
       "thinkingLevels": [
         "medium",
         "low",
-        "off"
-      ]
-    },
-    "luna": {
-      "model": "openai/gpt-6-luna",
-      "reasoning": false
-    },
-    "muse-ember": {
-      "model": "opencode-go/muse-ember-1.1-free",
-      "thinkingLevels": [
-        "max",
-        "xhigh",
-        "high",
-        "medium",
-        "low",
-        "minimal",
         "off"
       ]
     },
@@ -74,32 +58,6 @@
   "profiles": {
     "auto": {
       "high": {
-        "model": "sol",
-        "thinking": "medium",
-        "fallbacks": [
-          "astra",
-          "muse-ember"
-        ]
-      },
-      "medium": {
-        "model": "deepseek",
-        "thinking": "max",
-        "fallbacks": [
-          "muse-ember",
-          "luna"
-        ]
-      },
-      "low": {
-        "model": "deepseek",
-        "thinking": "high",
-        "fallbacks": [
-          "luna",
-          "muse-ember"
-        ]
-      }
-    },
-    "deepseek": {
-      "high": {
         "model": "deepseek",
         "thinking": "max"
       },
@@ -109,20 +67,6 @@
       },
       "low": {
         "model": "deepseek",
-        "thinking": "low"
-      }
-    },
-    "muse-ember": {
-      "high": {
-        "model": "muse-ember",
-        "thinking": "max"
-      },
-      "medium": {
-        "model": "muse-ember",
-        "thinking": "high"
-      },
-      "low": {
-        "model": "muse-ember",
         "thinking": "low"
       }
     },

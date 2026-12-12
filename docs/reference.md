@@ -107,8 +107,9 @@ before launching a read-only role. See [approved work](approved-work.md).
 | `scripts/check-skills.py` | skill frontmatter and policy validation |
 
 Installed skill paths: `~/.agents/skills` (OpenCode, Codex) and
-`~/.claude/skills` (Claude). Pi loads the library through `pi-multi-skills` or
-`npx skills add atalariq/agents.fn`.
+`~/.claude/skills` (Claude). Pi discovers the installed library in
+`~/.agents/skills`. The local multi-skills extension invokes skills Pi
+has already loaded; it does not install or discover them.
 
 ## Pi config and runtime
 
