@@ -50,3 +50,13 @@ severity_overrides:
   wget_pipe_shell: LOW
   pipe_to_interpreter: LOW
   shortened_url: LOW
+  non_ascii_path: LOW
+  non_standard_port: LOW
+  raw_ip_url: LOW
+protection_profile:
+  name: comfortable
+  owned_fields:
+  - severity_overrides.non_ascii_path
+  - severity_overrides.non_standard_port
+  - severity_overrides.raw_ip_url
+  version: 1
