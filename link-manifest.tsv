@@ -2,41 +2,38 @@
 # scripts/link.sh reads this file; the private host's Hjem declarations use the
 # same destinations. Only config is linked: auth, sessions, MCP auth and plugin
 # caches stay runtime data and are never part of this map.
-#
-# The canonical engine lives in atalariq/dotfiles/scripts/link.sh. Keep this
-# copy byte-identical.
 
-modules/config/agents/GLOBAL.md	.pi/agent/AGENTS.md
-modules/config/agents/workers	.config/agents/workers
-modules/config/pi/settings.json	.pi/agent/settings.json
-modules/config/pi/mcp.json	.pi/agent/mcp.json
-modules/config/pi/model-router.json	.pi/agent/model-router.json
-modules/config/pi/keybindings.json	.pi/agent/keybindings.json
-modules/config/pi/package.json	.pi/agent/package.json
-modules/config/pi/open-tui.json	.pi/agent/open-tui.json
-modules/config/pi/pi-btw.json	.pi/agent/pi-btw.json
-modules/config/pi/slye.json	.pi/agent/slye.json
-modules/config/pi/web-search.json	.pi/agent/web-search.json
-modules/config/pi/agents	.pi/agent/agents
-modules/config/pi/extensions/lib	.pi/agent/extensions/lib
-modules/config/pi/extensions/notify.ts	.pi/agent/extensions/notify.ts
-modules/config/pi/extensions/snippets.ts	.pi/agent/extensions/snippets.ts
-modules/config/pi/extensions/ssh-host.ts	.pi/agent/extensions/ssh-host.ts
-modules/config/pi/extensions/tirith-guard.ts	.pi/agent/extensions/tirith-guard.ts
-modules/config/pi/extensions/title.ts	.pi/agent/extensions/title.ts
-modules/config/pi/extensions/pi-rtk-optimizer/config.json	.pi/agent/extensions/pi-rtk-optimizer/config.json
-modules/config/pi/prompts	.pi/agent/prompts
-modules/config/pi/snippets	.pi/agent/snippets
-modules/config/pi/themes	.pi/agent/themes
-modules/config/pi-lens/config.json	.pi-lens/config.json
-modules/config/tirith	.config/tirith
-modules/config/opencode/AGENTS.md	.config/opencode/AGENTS.md
-modules/config/opencode/cli.json	.config/opencode/cli.json
-modules/config/opencode/opencode.jsonc	.config/opencode/opencode.jsonc
-modules/config/opencode/providers.json	.config/opencode/providers.json
-modules/config/opencode/plugins	.config/opencode/plugins
-modules/config/claude/CLAUDE.md	.claude/CLAUDE.md
-modules/config/claude/settings.json	.claude/settings.json
-modules/config/claude/mcp.json	.claude/mcp.json
-modules/config/codex/AGENTS.md	.codex/AGENTS.md
-modules/config/codex/settings.toml	.codex/settings.toml
+config/agents/GLOBAL.md	.pi/agent/AGENTS.md
+config/agents/workers	.config/agents/workers
+config/pi/settings.json	.pi/agent/settings.json
+config/pi/mcp.json	.pi/agent/mcp.json
+config/pi/model-router.json	.pi/agent/model-router.json
+config/pi/keybindings.json	.pi/agent/keybindings.json
+config/pi/package.json	.pi/agent/package.json
+config/pi/open-tui.json	.pi/agent/open-tui.json
+config/pi/pi-btw.json	.pi/agent/pi-btw.json
+config/pi/slye.json	.pi/agent/slye.json
+config/pi/web-search.json	.pi/agent/web-search.json
+config/pi/agents	.pi/agent/agents
+config/pi/extensions/lib	.pi/agent/extensions/lib
+config/pi/extensions/notify.ts	.pi/agent/extensions/notify.ts
+config/pi/extensions/snippets.ts	.pi/agent/extensions/snippets.ts
+config/pi/extensions/ssh-host.ts	.pi/agent/extensions/ssh-host.ts
+config/pi/extensions/tirith-guard.ts	.pi/agent/extensions/tirith-guard.ts
+config/pi/extensions/title.ts	.pi/agent/extensions/title.ts
+config/pi/extensions/pi-rtk-optimizer/config.json	.pi/agent/extensions/pi-rtk-optimizer/config.json
+config/pi/prompts	.pi/agent/prompts
+config/pi/snippets	.pi/agent/snippets
+config/pi/themes	.pi/agent/themes
+config/pi-lens/config.json	.pi-lens/config.json
+config/tirith	.config/tirith
+config/opencode/AGENTS.md	.config/opencode/AGENTS.md
+config/opencode/cli.json	.config/opencode/cli.json
+config/opencode/opencode.jsonc	.config/opencode/opencode.jsonc
+config/opencode/providers.json	.config/opencode/providers.json
+config/opencode/plugins	.config/opencode/plugins
+config/claude/CLAUDE.md	.claude/CLAUDE.md
+config/claude/settings.json	.claude/settings.json
+config/claude/mcp.json	.claude/mcp.json
+config/codex/AGENTS.md	.codex/AGENTS.md
+config/codex/settings.toml	.codex/settings.toml

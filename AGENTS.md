@@ -4,7 +4,7 @@ Public agent toolkit: harness config, shared skills, a small package set, and
 the workflow docs for the `atalariq` machines. Private hosts, secrets, and the
 task queue live in the private dotfiles repository.
 
-Read `modules/config/agents/GLOBAL.md` first if it is not already in context.
+Read `config/agents/GLOBAL.md` first if it is not already in context.
 This file adds repository facts; it does not repeat the shared floor.
 
 ## Behavior and tone
@@ -26,7 +26,7 @@ This file adds repository facts; it does not repeat the shared floor.
 2. **Stage new files immediately.** Git flakes ignore untracked files. After
    creating a file, run `git add -N <path>` before any `nix` command.
 3. **Check as you go.** Run `python3 scripts/check-skills.py` after skill
-   edits. Run `nix fmt -- --check flake.nix modules/config` after Nix edits. Do
+   edits. Run `nix fmt -- --check flake.nix config` after Nix edits. Do
    not wait until the end to find a syntax error.
 4. **Shell split.** Commands you run use bash. Commands you print for the owner
    use fish syntax.
@@ -37,7 +37,7 @@ This file adds repository facts; it does not repeat the shared floor.
 python3 scripts/check-skills.py      # skill frontmatter and policy
 ./scripts/check-public.sh            # forbidden paths, private data, secrets
 nix flake check --no-build           # evaluate the flake
-nix fmt -- --check flake.nix modules/config
+nix fmt -- --check flake.nix config
 nix run .#pi -- --version            # standalone Pi
 bash tests/test_link.sh              # installer contract
 ```
@@ -46,18 +46,18 @@ bash tests/test_link.sh              # installer contract
 
 | Path | Holds | Rule |
 | --- | --- | --- |
-| `modules/config/agents/GLOBAL.md` | shared rules for every harness | Keep it path-free and tool-free |
-| `modules/config/<harness>/` | adapter instructions and settings | Harness-specific behavior only |
-| `modules/config/pi/` | Pi package list, settings, agents, extensions | One package per function; pin versions |
+| `config/agents/GLOBAL.md` | shared rules for every harness | Keep it path-free and tool-free |
+| `config/<harness>/` | adapter instructions and settings | Harness-specific behavior only |
+| `config/pi/` | Pi package list, settings, agents, extensions | One package per function; pin versions |
 | `link-manifest.tsv` | source -> `$HOME` map | One owner per destination; config only |
 | `packages/aven.nix` | the only package recipe | Pin the upstream release and hash |
 | `skills/<group>/<slug>/` | shared skill library | Slug matches the directory; run the skill check |
-| `modules/skills-archive/` | retired skills | Not installed; keep for reference |
 | `docs/` | workflow docs | Start at `docs/how-to.md` |
 
 `scripts/link.sh` owns the install paths; the private host's Hjem declarations
-use the same destinations. Harness binaries come from nixpkgs, except Aven.
-Do not hand-copy a whole runtime profile into the repository.
+use the same destinations. Harnesses and workflow CLIs come from pinned
+nixpkgs; Aven uses the local recipe. Do not hand-copy a runtime profile into
+this repository.
 
 ## Facts that bite
 

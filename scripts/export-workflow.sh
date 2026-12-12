@@ -10,14 +10,14 @@ trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/workflow/pi" "$root/dist"
 cp -R "$root/skills" "$stage/workflow/skills"
-cp "$root/modules/config/agents/GLOBAL.md" "$stage/workflow/pi/AGENTS.md"
-cp "$root/modules/config/pi/settings.json" "$stage/workflow/pi/settings.json"
-cp "$root/modules/config/pi/model-router.json" "$stage/workflow/pi/model-router.json"
-cp "$root/modules/config/pi/package.json" "$stage/workflow/pi/package.json"
-cp "$root/modules/config/pi/keybindings.json" "$stage/workflow/pi/keybindings.json"
-cp -R "$root/modules/config/pi/themes" "$stage/workflow/pi/themes"
-cp -R "$root/modules/config/pi/prompts" "$stage/workflow/pi/prompts"
-cp -R "$root/modules/config/pi/snippets" "$stage/workflow/pi/snippets"
+cp "$root/config/agents/GLOBAL.md" "$stage/workflow/pi/AGENTS.md"
+cp "$root/config/pi/settings.json" "$stage/workflow/pi/settings.json"
+cp "$root/config/pi/model-router.json" "$stage/workflow/pi/model-router.json"
+cp "$root/config/pi/package.json" "$stage/workflow/pi/package.json"
+cp "$root/config/pi/keybindings.json" "$stage/workflow/pi/keybindings.json"
+cp -R "$root/config/pi/themes" "$stage/workflow/pi/themes"
+cp -R "$root/config/pi/prompts" "$stage/workflow/pi/prompts"
+cp -R "$root/config/pi/snippets" "$stage/workflow/pi/snippets"
 
 cat > "$stage/workflow/INSTALL.md" <<'EOF'
 # Workflow without Nix

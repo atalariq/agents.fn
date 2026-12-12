@@ -26,8 +26,10 @@ plan alone, without the planning conversation.
    - **Done looks like.** One concrete example of a correct result, and one
      example of a result that looks plausible but is wrong.
    - **Proof.** The command or procedure that distinguishes the two, run
-     through the real entry point. Name the working directory and expected
-     result. If a check must be built, say so and mark it pending.
+     through the real entry point. Name the working directory, the revision or
+     pin state it ran at (`git rev-parse HEAD`, `just dev-pins status`), and
+     the expected result. A proof whose revision is unstated does not count
+     yet. If a check must be built, say so and mark it pending.
    - **Steps.** Ordered changes with one writer per scope. Put prerequisites
      first. Mark steps parallel only when their write paths are disjoint.
    - **Open items.** Unresolved decisions, owner-only actions, and risks.

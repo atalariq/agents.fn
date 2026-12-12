@@ -15,7 +15,7 @@ jobs:
       - run: bash tests/test_link.sh
       - run: python3 scripts/build-skill-bundles.py
       - run: nix flake check --no-build
-      - run: nix fmt -- --check flake.nix modules
+      - run: nix fmt -- --check flake.nix config
   public:
     runs-on: ubuntu-latest
     steps:

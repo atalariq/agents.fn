@@ -5,6 +5,16 @@ package set the workflow actually uses. Pi is the primary harness; OpenCode is
 the second. There is no Home Manager module: the config is linked by a plain
 symlink installer, or declared by Hjem in the private host flake.
 
+## Prerequisites
+
+- `bash` and `git` for the installer and its tests, `python3` for the
+  maintenance scripts (`nix develop` or direnv provides it).
+- Nix is optional: only the flake outputs need it.
+- Nothing here needs Node; the Pi extension packages are installed by the
+  harness itself.
+- A project-local MCP server that needs `uvx` or `npx` uses the host runners.
+  A project pin only applies when the harness inherits the project environment.
+
 ## Install without Nix
 
 ```sh
@@ -44,6 +54,7 @@ nix run github:atalariq/agents.fn#aven -- --version
 | Output | What it is |
 |---|---|
 | `pi`, `opencode`, `codex`, `claude` | harness binaries from the pinned nixpkgs |
+| `rtk`, `codegraph`, `agent-browser` | workflow CLIs from the pinned nixpkgs |
 | `tirith` | the shell guard the Pi hook calls |
 | `aven` | the local task queue, built from `raine/aven` |
 | `config` | the tracked config tree, for a host that wants the store copy |
@@ -72,12 +83,12 @@ The archives are build output; `dist/` stays out of Git.
 ## Layout
 
 ```text
-modules/config/agents/GLOBAL.md   shared working rules, every harness
-modules/config/pi/                Pi settings, agents, extensions, themes
-modules/config/opencode/          OpenCode config and plugins
-modules/config/claude/            Claude Code settings
-modules/config/codex/             Codex settings
-modules/config/tirith/            shell guard policy
+config/agents/GLOBAL.md   shared working rules, every harness
+config/pi/                Pi settings, agents, extensions, themes
+config/opencode/          OpenCode config and plugins
+config/claude/            Claude Code settings
+config/codex/             Codex settings
+config/tirith/            shell guard policy
 link-manifest.tsv                 source -> $HOME map
 scripts/link.sh                   symlink installer with dry-run and undo
 packages/aven.nix                 Aven package recipe

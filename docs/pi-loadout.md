@@ -1,6 +1,6 @@
 # Pi loadout
 
-`modules/config/pi/settings.json` is the tracked starter; `scripts/link.sh`
+`config/pi/settings.json` is the tracked starter; `scripts/link.sh`
 links it to `~/.pi/agent/settings.json`. Edit the tracked file and restart Pi.
 See [reference.md](reference.md#pi-config-and-runtime).
 
@@ -8,7 +8,7 @@ See [reference.md](reference.md#pi-config-and-runtime).
 
 | Package | Why it is here |
 | --- | --- |
-| `pi-lens@4.6.0` | LSP, linters, and type checks. Advisory mode: formatting and autofix are off in `modules/config/pi-lens/config.json`. Replaces `@narumitw/pi-lsp`. |
+| `pi-lens@4.6.0` | LSP, linters, and type checks. Advisory mode: formatting and autofix are off in `config/pi-lens/config.json`. Replaces `@narumitw/pi-lsp`. |
 | `pi-web-access@0.48.0` | Web search and fetch. |
 | `pi-multi-skills@1.2.2` | Skill loading for the shared library. |
 | `pi-tidy@0.12.0` | Collapses tool calls in the transcript. |
@@ -90,7 +90,7 @@ Pi uses `pi-mcp-adapter` to read shared project-root `.mcp.json` files.
 Its built-in MCP extension is disabled so only one extension connects to the
 servers. Project servers still require approval.
 
-`modules/config/pi/mcp.json` declares `context7` globally. Aven is not in that
+`config/pi/mcp.json` declares `context7` globally. Aven is not in that
 map. Declare it in a project's `.mcp.json` to use it only
 in that project:
 

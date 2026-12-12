@@ -6,8 +6,7 @@ Facts, not advice. For the reasoning, read [explanation.md](explanation.md).
 
 Skills live at `skills/<group>/<slug>/SKILL.md`, and the slug is what
 `/skill:<name>` selects. The group is a reading aid; every harness still sees
-the flat slug. `modules/skills-archive/` holds retired skills and is not
-installed.
+the flat slug.
 
 | Group | Skills |
 |---|---|
@@ -99,10 +98,10 @@ before launching a read-only role. See [approved work](approved-work.md).
 
 | Path | Contents |
 | --- | --- |
-| `modules/config/agents/GLOBAL.md` | the shared rules; pasted whole into a harness |
-| `modules/config/<harness>/` | adapter-specific instructions and settings |
-| `modules/config/pi/extensions/` | Pi extensions that are not a package |
-| `modules/config/pi/agents/` | subagent role definitions |
+| `config/agents/GLOBAL.md` | the shared rules; pasted whole into a harness |
+| `config/<harness>/` | adapter-specific instructions and settings |
+| `config/pi/extensions/` | Pi extensions that are not a package |
+| `config/pi/agents/` | subagent role definitions |
 | `skills/` | the skill library |
 | `scripts/link.sh` | links tracked config into `$HOME`; no runtime data |
 | `scripts/check-skills.py` | skill frontmatter and policy validation |
@@ -113,7 +112,7 @@ Installed skill paths: `~/.agents/skills` (OpenCode, Codex) and
 
 ## Pi config and runtime
 
-`modules/config/pi/` holds the tracked config: settings, the model router, the
+`config/pi/` holds the tracked config: settings, the model router, the
 package list, agents, extensions, prompts, snippets and themes.
 `~/.pi/agent/` holds the same config files as links, plus runtime data that is
 never tracked: `auth.json`, `mcp-auth.json`, `sessions/`, and plugin caches.
@@ -134,5 +133,5 @@ write sessions and auth into the repository.
 python3 scripts/check-skills.py
 ./scripts/check-public.sh
 nix flake check --no-build
-nix fmt -- --check flake.nix modules/config
+nix fmt -- --check flake.nix config
 ```

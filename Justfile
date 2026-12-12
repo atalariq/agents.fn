@@ -6,7 +6,7 @@ ci:
     python3 scripts/check-skills.py
     python3 scripts/build-skill-bundles.py
     nix flake check --no-build
-    nix fmt -- --check flake.nix modules/config
+    nix fmt -- --check flake.nix config
     ./scripts/check-public.sh
 
 # Link the agent config into $HOME without Nix.

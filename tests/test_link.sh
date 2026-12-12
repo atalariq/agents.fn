@@ -33,6 +33,20 @@ teardown() { rm -rf "$case_dir"; }
 
 run() { (cd "$repo" && DOTFILES_TARGET="$home" bash ./scripts/link.sh "$@"); }
 
+case_real_manifest_dry_run() {
+  # The synthetic cases never read the tracked manifest, so a renamed source or
+  # a nested destination would only fail on the owner's machine.
+  setup
+  out="$(
+    cd "${script%/scripts/link.sh}" &&
+      DOTFILES_TARGET="$home" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+        bash scripts/link.sh --dry-run 2>&1
+  )"
+  check "the tracked manifest plans without conflicts" '[[ -n $out ]] && [[ $out != *"conflict"* ]]'
+  check "no source is missing from the tracked manifest" '[[ $out != *"missing source"* ]]'
+  teardown
+}
+
 case_fresh_and_idempotent() {
   setup
   run >/dev/null
@@ -162,6 +176,7 @@ case_spaces_in_paths() {
 }
 
 case_fresh_and_idempotent
+case_real_manifest_dry_run
 case_real_file_is_backed_up
 case_dangling_link_is_taken_over
 case_store_link_is_taken_over

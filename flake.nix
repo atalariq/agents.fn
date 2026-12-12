@@ -19,7 +19,6 @@
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
-        "x86_64-darwin"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
       pkgsFor =
@@ -28,12 +27,10 @@
           inherit system;
           config.allowUnfree = true;
         };
-      configTree = ./modules/config;
+      configTree = ./config;
     in
     {
-      # Harness packages come from nixpkgs. Only Aven needs a local recipe,
-      # because it is not packaged there. There is no package-set flake input:
-      # one nixpkgs pin is the whole dependency base.
+      # Use the pinned nixpkgs for CLI tools; only Aven has a local recipe.
       packages = forAllSystems (
         system:
         let
@@ -48,7 +45,12 @@
           opencode = pkgs.opencode;
           codex = pkgs.codex;
           claude = pkgs.claude-code;
-          tirith = pkgs.tirith;
+          inherit (pkgs)
+            agent-browser
+            codegraph
+            rtk
+            tirith
+            ;
           aven = pkgs.callPackage ./packages/aven.nix { };
           agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
             builtins.readFile ./scripts/agents-doctor.sh
