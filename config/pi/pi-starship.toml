@@ -1,4 +1,7 @@
-format = "$directory$git_branch$git_status$fill$model$context$cost${extension_status.agents-nix:ssh-host}"
+# Footer symbols use glyphs proven by pi-starship's own presets, plus plain
+# Unicode for the model. Git state glyphs stay at the package defaults until
+# this terminal's font is checked against the private-use codepoints.
+format = "$directory$git_branch$git_status$fill$model$thinking$context$cost${extension_status.agents-nix:ssh-host}"
 
 [directory]
 format = "[$symbol $path]($style) "
@@ -10,26 +13,24 @@ format = "[$symbol $branch]($style) "
 symbol = "\uf418"
 style = "purple"
 
-# Only the six states that appear in day-to-day work carry a glyph; the rest
-# keep the package default. Glyphs are Nerd Font codepoints, not emoji.
-[git_status]
-format = "([$all_status( $ahead_behind)]($style))"
-deleted = "\uf014$count"
-modified = "\uf044$count"
-untracked = "\uf128$count"
-staged = "\uf00c$count"
-ahead = "\uf062$count"
-behind = "\uf063$count"
-conflicted = "\uf071$count"
-
 [model]
 format = "[$symbol $model]($style) "
 symbol = "\u03c0"
 style = "bold blue"
 
+# Reasoning effort the router picked for the current turn.
+[thinking]
+format = "[$level]($style) "
+style = "bold purple"
+
+# Visible from the first token: the default hides values below 30%.
 [context]
-format = "[$symbol $percentage]($style) "
-symbol = "\U000f035b"
+format = "[ctx $percentage]($style) "
+
+[[context.display]]
+threshold = 0
+style = "cyan"
+hidden = false
 
 [cost]
 format = "[\\$$cost]($style) "
