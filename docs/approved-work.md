@@ -1,7 +1,7 @@
 # Approve the work once
 
 For a small known fix, work in Normal mode inside the requested scope.
-`ideation`, `grilling`, and `decide` can also run in Normal as conversation:
+`propose`, `grilling`, and `decide` can also run in Normal as conversation:
 installing a skill does not grant it permission to edit.
 
 For a migration, a risky change, or unsettled behavior, run `grilling` to

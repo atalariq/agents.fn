@@ -7,7 +7,7 @@ description: >-
   would falsify the whole thing. Use for "riset produk ini", "should we build
   this", "write a product brief", "analisa pasar", "how do we launch this", or
   before pricing or building anything for sale. Not for deciding what to work on
-  next; use ideation for that.
+  next; use propose for that.
 ---
 
 # Product brief

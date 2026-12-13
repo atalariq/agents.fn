@@ -16,7 +16,7 @@ Decide, plan, build, prove, deliver. Repeat.
 
 | Situation | Start with | Why |
 | --- | --- | --- |
-| The outcome is still unclear | `ideation` | Explore before naming a solution. |
+| The outcome is still unclear | `propose` | Explore before naming a solution. |
 | Two or three options are named | `decide` | Compare what exists; do not generate more. |
 | A decision has open dependencies | `grilling` | Settle independent questions in rounds. |
 | The decisions are settled | `writing-plans` | One plan a cheaper builder can follow. |
@@ -80,7 +80,7 @@ the skill that does the work and the gate that stops you from skipping it.
 
 | Step | Skill | Gate |
 | --- | --- | --- |
-| Narrow the question | `ideation`, then `grilling` | one answerable question, not a topic |
+| Narrow the question | `propose`, then `grilling` | one answerable question, not a topic |
 | Read the field | `research`, `source-audit` | every claim has a source you judged, not just found |
 | Design the method | `architect` | the rejected designs are written down with their cost |
 | Plan the writing | `writing-plans` | chapters have acceptance, not word counts |
@@ -95,7 +95,7 @@ editing pass fixes that.
 
 | Step | Skill | Gate |
 | --- | --- | --- |
-| Decide what to build | `ideation`, `decide` | the rejected option is named with its cost |
+| Decide what to build | `propose`, `decide` | the rejected option is named with its cost |
 | Scope the first slice | `triage`, then `writing-plans` | the slice has a proof, not a roadmap |
 | Build | `implement` or `tdd`, then `verify` | the real entry point ran |
 | Review | `review-diff` | an independent reader on another model family |
@@ -109,7 +109,7 @@ to build and how to prove it, not what is worth selling.
 | Step | Skill | Gate |
 | --- | --- | --- |
 | Find the claim | `research` or `source-audit` | the claim survives before it is written |
-| Choose the angle | `ideation` | one reader and one reason to read it |
+| Choose the angle | `propose` | one reader and one reason to read it |
 | Write | `prose-id` for Indonesian, `technical-writing` for docs and PR text, `prose-edit` for a draft in any language | the checker passes with `--ketat` |
 | Adapt the medium | `to-wa`, or the platform's own format | markup matches what the platform renders |
 | Close | `retro` | one change to the process, recorded |

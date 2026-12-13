@@ -10,7 +10,7 @@ the flat slug.
 
 | Group | Skills |
 |---|---|
-| `discover` | `ideation`, `decide`, `research`, `source-audit`, `adopt-skill`, `product-brief`, `triage` |
+| `discover` | `propose`, `decide`, `research`, `source-audit`, `adopt-skill`, `product-brief`, `triage` |
 | `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate` |
 | `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `design-ui`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release` | `ship` |
@@ -18,7 +18,7 @@ the flat slug.
 | `study` | `distill`, `card`, `card-approve` |
 | `write` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
 
-The default sequence is `ideation` or `decide`, then `grilling` when a decision
+The default sequence is `propose` or `decide`, then `grilling` when a decision
 is still open, then `writing-plans`, then `implement` and `verify`, then
 `review-diff`. `handoff-write` closes a session that stops early. `research` and
 `source-audit` answer "what do the sources say" and "is this source
@@ -45,7 +45,7 @@ model-invokable steps itself, in order, stopping at the listed points.
 | Artifact | Step | Stop when |
 | --- | --- | --- |
 | Raw request or bug report | `triage` | scope or readiness is unclear |
-| Unclear outcome | `ideation` | the request would widen |
+| Unclear outcome | `propose` | the request would widen |
 | Named alternatives | `decide` | the owner must choose |
 | Idea with open decisions | `grilling` | a round needs answers |
 | Settled decisions | `writing-plans` | acceptance cannot be made testable |

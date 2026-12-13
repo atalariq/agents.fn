@@ -11,7 +11,7 @@ argument-hint: "What are you deciding between?"
 # Decide
 
 Pick one option and record why. This skill does not generate new options; use
-`ideation` for that.
+`propose` for that.
 
 1. **List the real options.** Use the options the user named. If an option is
    vague, name what it would mean in practice before comparing it. Drop any

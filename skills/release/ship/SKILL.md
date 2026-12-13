@@ -15,7 +15,7 @@ step is model-invokable, do it.
 
 | What exists now | Start at | Skip because |
 | --- | --- | --- |
-| A raw request with no clear outcome | `ideation` | - |
+| A raw request with no clear outcome | `propose` | - |
 | Two or more options already named | `decide` | Do not generate more options. |
 | An idea with open decisions | `grilling` | Stop for each round. |
 | Settled decisions without a plan | `writing-plans` | One plan, not a spec ritual. |
@@ -26,7 +26,7 @@ step is model-invokable, do it.
 | Tickets that several writers must run | `orchestrate` | Assignment, isolation and merge; not another plan. |
 | A handoff from another session | `handoff-read` | Reconcile before doing anything else. |
 
-`ideation`, `decide`, `grilling`, `writing-plans`, `to-spec`,
+`propose`, `decide`, `grilling`, `writing-plans`, `to-spec`,
 `diagnose`, `tdd`, `implement`, `verify`, `review-diff`,
 `make-pr-easy-to-review`, `deslop`, `handoff-read`, and `handoff-write` are
 model-invokable, so run them. Manual-only skills stay manual: name them and
