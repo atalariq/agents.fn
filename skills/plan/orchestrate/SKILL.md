@@ -77,6 +77,11 @@ another lane's scope; that is how one broken change becomes two.
 If a lane misses its deadline with no report, treat it as failed. Silence is not
 progress, and a quiet lane blocks the merge while looking busy.
 
+Evidence carries the other way too. A lane that did not touch a check keeps its
+earlier passing result for that check; rerunning everything after every lane is
+how a merge takes an afternoon. An unavailable check is a coverage gap, never a
+pass and never "not applicable": name it in the report.
+
 ## 6. Merge
 
 Merge in dependency order, then run the integration proof on the merged result:
