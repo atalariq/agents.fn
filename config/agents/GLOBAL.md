@@ -36,6 +36,13 @@ weaken it.
 - An approved brief names the repository, starting revision, target branch,
   write paths, acceptance, and stop conditions. Within it, implement, test,
   review, and fix without asking again.
+- A new capability is proposed before it is built. State what it is, where it
+  attaches, and what it replaces or duplicates, then wait for a decision.
+  Building first and asking after is not a shortcut; it is a rewrite with the
+  owner's time spent on reviewing work they did not choose.
+- One decision per round. Do not bundle a rename, a new artifact, and a rule
+  change into one question, because a single answer cannot accept one and
+  refuse another.
 - Where project rules permit, stage named paths, sign the commit normally, and
   fast-forward the named local branch after verifying the candidate. Stop on
   divergence, a changed base, owner overlap, or signing failure.

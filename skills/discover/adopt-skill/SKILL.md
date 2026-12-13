@@ -49,7 +49,17 @@ memory of what exists.
 Prefer folding. Every new skill is a description competing for selection, and
 this library was cut from 38 to 32 for that reason.
 
-## 4. Apply, if adopting
+## 4. Pitch before you write
+
+Present the candidate as a card and wait for the owner's decision. Three lines:
+what it does, which existing skill it attaches to, and what it would replace or
+duplicate. A pitch that cannot name the neighbour is not ready.
+
+The answer is often "pass". A rejection is cheap; a skill the owner did not
+choose is a permanent description competing for selection. Write nothing until
+the pitch is accepted.
+
+## 5. Apply, if adopting
 
 1. Write it with `writing-skills`. It must stand alone: no path into another
    skill's directory, because each is uploaded on its own.
@@ -82,5 +92,6 @@ this library was cut from 38 to 32 for that reason.
 - The candidate, its source, and its license.
 - The mapping: each claim marked covered, partial, or missing, with the skill
   that covers it.
-- The decision, the rejected alternative, and what would change the choice.
-- For an adoption: the files touched and the checks that ran.
+- The pitch: what it does, where it attaches, what it replaces.
+- After the decision: the files touched, the checks that ran, and the rejected
+  alternative.
