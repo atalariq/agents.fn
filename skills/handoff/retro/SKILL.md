@@ -6,7 +6,12 @@ disable-model-invocation: true
 
 # Retro
 
-Run only when the user explicitly invokes `retro`. Use the work item's
+Run only when the user explicitly invokes `retro`. Two modes, chosen by what the
+user asks for.
+
+## One work item
+
+Use the work item's
 acceptance criteria, delivered artifact, and check output to write a closeout:
 
 - **Outcome:** For each acceptance criterion, say what was met, unmet, or
@@ -26,3 +31,20 @@ say why.
 Done when each criterion has a status and evidence or a named gap, one
 improvement is recorded, and the note's task ref or file path is reported if
 saved.
+
+## A date range
+
+When the user asks what got done over a period, read the commits they authored
+in that window and report a short status update. Resolve the window into
+concrete dates first and include the real range in the output.
+
+- Exclude merges and uncommitted changes. Read `git log` for the user's own
+  email, not for the branch.
+- Lead with the substantial behavior or architecture changes. Omit formatting,
+  import churn, and minor renames.
+- Describe what changed functionally. Do not infer why, and do not credit work
+  the user did not author.
+- Keep it to one short paragraph plus at most five bullets.
+
+This mode produces a status update, not a closeout: it does not decide whether
+anything was accepted, and it leaves task status alone.

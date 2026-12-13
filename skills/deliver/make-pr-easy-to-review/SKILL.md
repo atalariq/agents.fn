@@ -18,3 +18,6 @@ description: Makes an existing branch or PR easier to review by mapping its diff
    reading order), **Mechanical changes**, and **Risks and evidence**
    (migration or rollout concerns, checks, and gaps). Report whether history
    changed and, if so, the tree comparison and check results.
+4. **Write the body separately.** When the PR body, an issue, or a commit
+   message needs writing rather than reviewing, use `technical-writing`. This
+   skill owns what a reviewer must see; that one owns how the sentence reads.
