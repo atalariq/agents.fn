@@ -50,6 +50,27 @@ family from the builder.
 decision record and slices it into tickets. For one builder they add paperwork
 without adding proof. Use `writing-plans` instead.
 
+## Match the weight to the size
+
+Pick the plan by what could go wrong, not by habit. The same loop covers a
+one-file fix and a multi-week build; only the paperwork changes.
+
+| Size | Plan | What you are protecting |
+| --- | --- | --- |
+| One file, one writer, outcome obvious | none; go to `implement` or `tdd` | nothing a plan would add |
+| Several files, one writer | `writing-plans` | the builder's understanding of intent |
+| Several writers, or work that lands in slices | `to-spec`, which slices into tickets | writers colliding on one file |
+| You cannot describe the outcome yet | `grilling` first, then the plan | building the wrong thing well |
+| A competition, a deadline, or someone else's spec | the shortest plan that still names the proof | the one thing that cannot be rushed |
+
+Under time pressure, compress the plan and never the proof. A short plan with a
+real check beats a thorough plan with a hopeful one. Dropping the proof to hit a
+deadline is how a rushed change becomes a second, unplanned change.
+
+For a competition or a fixed brief, the acceptance comes from outside: read the
+judging criteria before writing the plan, and make the proof measure what the
+brief measures, not what is easy to check.
+
 ## No Plan mode in Pi
 
 Pi runs in Normal mode. Use `grilling` for the decision interview and

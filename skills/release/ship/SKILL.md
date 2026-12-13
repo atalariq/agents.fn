@@ -31,6 +31,10 @@ step is model-invokable, do it.
 model-invokable, so run them. Manual-only skills stay manual: name them and
 stop for the owner.
 
+Match the entry to the size. A one-file fix goes straight to `implement`; one
+writer with several files gets `writing-plans`; several writers or slices get
+`to-spec`. Under a deadline, shorten the plan and keep the proof.
+
 ## The loop
 
 1. **Prove before review.** A diff without current check evidence goes to
