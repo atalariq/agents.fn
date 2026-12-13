@@ -71,6 +71,56 @@ For a competition or a fixed brief, the acceptance comes from outside: read the
 judging criteria before writing the plan, and make the proof measure what the
 brief measures, not what is easy to check.
 
+## Three routes through the loop
+
+The loop is the same; the route depends on what you are making. Each row names
+the skill that does the work and the gate that stops you from skipping it.
+
+**A thesis, a paper, or coursework.**
+
+| Step | Skill | Gate |
+| --- | --- | --- |
+| Narrow the question | `ideation`, then `grilling` | one answerable question, not a topic |
+| Read the field | `research`, `source-audit` | every claim has a source you judged, not just found |
+| Design the method | `architect` | the rejected designs are written down with their cost |
+| Plan the writing | `writing-plans` | chapters have acceptance, not word counts |
+| Draft | `prose-id` | the academic references carry register and citation shape |
+| Review | `review-plan`, then `prose-edit` | a reader who did not see your notes can follow the argument |
+
+Start the literature matrix before the first paragraph. Writing first and
+sourcing later produces a document whose claims you cannot defend, and no
+editing pass fixes that.
+
+**A product or a business.**
+
+| Step | Skill | Gate |
+| --- | --- | --- |
+| Decide what to build | `ideation`, `decide` | the rejected option is named with its cost |
+| Scope the first slice | `triage`, then `writing-plans` | the slice has a proof, not a roadmap |
+| Build | `implement` or `tdd`, then `verify` | the real entry point ran |
+| Review | `review-diff` | an independent reader on another model family |
+| Release | `ship` | every stop condition is cleared by the owner |
+
+Pricing, positioning and market choice are outside this library. It decides how
+to build and how to prove it, not what is worth selling.
+
+**A piece of content.**
+
+| Step | Skill | Gate |
+| --- | --- | --- |
+| Find the claim | `research` or `source-audit` | the claim survives before it is written |
+| Choose the angle | `ideation` | one reader and one reason to read it |
+| Write | `prose-id` for Indonesian, `prose-edit` for a draft in any language | the checker passes with `--ketat` |
+| Adapt the medium | `to-wa`, or the platform's own format | markup matches what the platform renders |
+| Close | `retro` | one change to the process, recorded |
+
+There is no publishing cadence skill here. A schedule is a calendar, not a
+skill, and inventing one would add a gate nobody asked for.
+
+What the three routes share: a gate at the end of every row. A route without a
+gate is a wish list, which is why each table names one rather than a
+recommendation.
+
 ## No Plan mode in Pi
 
 Pi runs in Normal mode. Use `grilling` for the decision interview and
