@@ -1,5 +1,6 @@
 ---
 name: eli5
+license: MIT
 description: >-
   Explains an idea, a piece of code, or an error at the level a specific reader
   can follow, then names exactly where their grasp is still thin. Use whenever

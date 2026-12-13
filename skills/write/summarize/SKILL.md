@@ -1,5 +1,6 @@
 ---
 name: summarize
+license: See LICENSE.md in this directory. Upstream terms, not MIT.
 description: >-
   Summarizes a long document into an executive summary, key points and the
   implications for one reader's role. Use for "summarize this document",

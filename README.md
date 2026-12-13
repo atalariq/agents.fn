@@ -115,6 +115,24 @@ his work; this repository only reorganised the files, kept the research
 protocol and report as references, and made four behaviour-preserving edits to
 the checker: two set literals, one list comprehension, and one error path.
 
+`skills/write/eli5` is derived from [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5),
+MIT licensed; the license ships at `skills/write/eli5/LICENSE`. The body is
+upstream text and only the description was rewritten.
+
+`skills/write/summarize` is derived from
+[sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes),
+which is **not** MIT. It carries its own terms: use, modification and
+commercial application are allowed, while resale, removing attribution, and
+shipping it as a competing product for sale are not. Those terms ship at
+`skills/write/summarize/LICENSE.md` and are reproduced from the upstream
+license, which asks for credit under the collection's title,
+"Top 100 Claude Code Recipes for Knowledge Workers". The MIT license at the root
+of this repository does not cover that directory. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+`skills/write/to-wa` was written here from a prompt drafted with Gemini, and
+is covered by this repository's MIT license.
+
 The skill format, the progressive-disclosure layout and the description
 testing method follow the [Agent Skills specification](https://agentskills.io).
 
