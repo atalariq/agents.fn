@@ -87,3 +87,13 @@ different model family rather than a different person.
 - The lane table: paths, owner, base revision, proof.
 - What landed, what failed, and what is still open.
 - The integration proof result, and who reviewed.
+
+## Where this stops
+
+This skill ends at a reviewed integration candidate: every lane landed, the
+integration proof ran on the merged result, and someone other than the author
+reviewed it. It does not push, tag, announce, or run the release checklist.
+Hand the candidate to `ship`, which owns delivery and the owner-only stops.
+
+Re-review at that boundary only if the work moved after this skill finished. A
+candidate that has not changed does not need its proof run twice.

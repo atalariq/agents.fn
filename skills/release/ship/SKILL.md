@@ -23,6 +23,7 @@ step is model-invokable, do it.
 | A bug whose cause is unknown | `diagnose` | Do not design a fix first. |
 | A ready plan or a small clear change | `tdd` or `implement` | No plan ritual for a one-file fix. |
 | A diff that is ready for review | `verify`, then `review-diff` | Never implement it again. |
+| Tickets that several writers must run | `orchestrate` | Assignment, isolation and merge; not another plan. |
 | A handoff from another session | `handoff-read` | Reconcile before doing anything else. |
 
 `ideation`, `decide`, `grilling`, `writing-plans`, `to-spec`,
@@ -39,6 +40,10 @@ writer with several files gets `writing-plans`; several writers or slices get
 
 1. **Prove before review.** A diff without current check evidence goes to
    `verify` first. Run the plan's proof through the real entry point.
+Unless the work moved after the review, a reviewed integration candidate carries
+its evidence forward. Re-running the same proof on the same revision is a
+check that cannot fail, which is not proof.
+
 2. **Review the verified diff.** Use `review-diff`. A regression or blocking
    finding goes back to `tdd` when test-first proof is needed, otherwise to
    `implement`, then `verify` again.
