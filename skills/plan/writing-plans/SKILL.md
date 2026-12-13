@@ -42,7 +42,9 @@ plan alone, without the planning conversation.
    sitting; move long examples to a linked file. Write each proof row so that
    **exit 0 means pass** — negate a check that expects no output, or the runner
    will read success as failure. `python3 scripts/run-proof.py <plan.md>` runs the
-   table and returns non-zero when a row fails.
+   table and returns non-zero when a row fails. A host that installed only the
+   skills does not have that script, so the plan must stand without it: run each
+   row's command from its named directory and treat exit 0 as the pass.
 4. **Review before handoff.** Give the plan to a reviewer that never saw this
    conversation: a fresh context, and another model family when one is available
    and authorized. If a step needs a fact that is not in the plan or the repo,
@@ -63,5 +65,5 @@ proof and the same one-writer rule.
   such as a `grep` for a removed name, exits 1 on success and needs `!`.
 - A plan that names no working directory fails its own proof when the runner
   starts somewhere else. Name it even when every row shares one.
-- The pass-condition column is prose. `python3 scripts/run-proof.py <plan.md>`
-  runs the commands and prints that column; it does not grade it.
+- The pass-condition column is prose. A runner executes the commands and prints
+  that column; nothing grades it, and no tool should pretend to.
