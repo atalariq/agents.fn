@@ -6,10 +6,13 @@ the top of the ZIP, so the archive holds `<slug>/SKILL.md` rather than a bare
 `SKILL.md`. The file name is the slug, which is what every host keys on.
 
 Refuses a skill that a host would reject: a file type Gemini blocks, more than
-the file count it allows, or a size over the limit. Run it after editing a
-skill; the archives are build output and are not committed.
+the file count it allows, or a size over the limit. It also refuses a skill whose
+text points at another skill's directory, because the archive is uploaded on its
+own and that path will not exist. Run it after editing a skill; the archives
+are build output and are not committed.
 """
 
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -47,6 +50,26 @@ def skill_dirs():
                 yield skill
 
 
+# A backticked path whose first segment is a skill slug, e.g.
+# `placement/references/workspace.md`. A path starting with `references/`,
+# `scripts/` or `skills/` is internal and does not match, because those are not
+# slugs.
+FOREIGN_PATH = re.compile(r"`([a-z0-9][a-z0-9-]*)/[^`\n]+`")
+
+
+def cross_references(slugs):
+    """Backticked paths in one skill's text that point at another skill."""
+    problems = []
+    for skill in skill_dirs():
+        for path in sorted(skill.rglob("*.md")):
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                for match in FOREIGN_PATH.finditer(line):
+                    slug = match.group(1)
+                    if slug in slugs and slug != skill.name:
+                        problems.append((skill.name, path.relative_to(skill), number, slug))
+    return problems
+
+
 def packed_files(skill):
     files = []
     for path in sorted(skill.rglob("*")):
@@ -76,6 +99,18 @@ def write_archive(skill, files):
 
 
 def main():
+    slugs = {skill.name for skill in skill_dirs()}
+    problems = cross_references(slugs)
+    if problems:
+        for name, path, number, slug in problems:
+            print(
+                f"{name}: {path}:{number} reads `{slug}/` — a bundle is uploaded on "
+                f"its own, so a path into another skill will not resolve. Reference "
+                f"the other skill by name, or move the file into this skill.",
+                file=sys.stderr,
+            )
+        return 1
+
     if OUT.exists():
         for stale in OUT.glob("*.zip"):
             stale.unlink()
