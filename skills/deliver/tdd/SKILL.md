@@ -1,5 +1,6 @@
 ---
 name: tdd
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: Develops behavior test-first with a red-green-refactor loop. Use for “use TDD,” “write the failing test first,” or a regression fix that needs a test proving the original bug.
 ---
 

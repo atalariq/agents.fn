@@ -1,5 +1,6 @@
 ---
 name: implement
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: Implements the smallest safe code or configuration change for an agreed plan. Use for "implement this plan", "build this brief", or "apply this fix" once the intended behavior is known.
 ---
 
@@ -38,3 +39,11 @@ description: Implements the smallest safe code or configuration change for an ag
 
 Finish with the change and its paths, the commands and relevant output, and any
 known gaps. A patch by itself is incomplete.
+
+## Without a working copy
+
+This skill needs a filesystem and a shell. In a chat that has neither, say so
+once and then return a proposed diff with the checks it would need. Never
+describe a change as applied, and never invent command output. A patch nobody
+ran is a proposal, and calling it done is the one thing this skill cannot
+tolerate.

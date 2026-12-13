@@ -1,5 +1,6 @@
 ---
 name: deslop
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: >-
   Removes AI-generated code noise introduced in a diff while preserving
   behavior. Use for “deslop this patch,” “remove AI slop from this diff,”

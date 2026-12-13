@@ -1,5 +1,6 @@
 ---
 name: adopt-skill
+compatibility: Needs this repository checked out, because it compares against its own skill tree and scripts.
 description: >-
   Compares an external skill against this library and decides what, if anything,
   to take from it. Use for "should we adopt this skill", "compare this skill with

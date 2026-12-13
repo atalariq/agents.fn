@@ -31,6 +31,8 @@ Pick one option and record why. This skill does not generate new options; use
 5. **Record the decision.** Write the choice, the criteria, the rejected
    options and why, and the date. Put it in the plan or the project's decision
    record. A decision without a rejected alternative is not a decision yet.
+   Without a way to write a file, say the record is unsaved and return it in
+   chat; never say a record was written when there is nowhere to write it.
 
 Stop at the recommendation. Do not start implementation or chain into another
 skill. For a decision with open dependencies, hand the remaining questions to

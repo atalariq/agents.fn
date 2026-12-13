@@ -1,5 +1,6 @@
 ---
 name: review-diff
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: Reviews a patch against its base and the plan, and reports severity-ranked findings. Use for "review this diff", "review this branch against main", or a read-only review of staged or local changes.
 ---
 

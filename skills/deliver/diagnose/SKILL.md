@@ -1,5 +1,6 @@
 ---
 name: diagnose
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: >-
   Diagnoses an observed failure by reproducing and isolating its cause.
   Use for “debug this failure,” “why is this failing?” or an intermittent

@@ -1,5 +1,6 @@
 ---
 name: orchestrate
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: >-
   Splits agreed work into lanes, assigns each to a person or an agent, and runs
   them without two writers touching one file. Use for "orkestrasi tim", "bagi

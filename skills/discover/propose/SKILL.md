@@ -67,3 +67,7 @@ and do not write the plan.
 - "It would be cool" is not a problem statement. Ask what breaks today without it.
 - Do not challenge an idea the user has already shipped and is asking you to fix.
   That is `diagnose`, and re-litigating the decision wastes their time.
+- A challenge is worth nothing if the outcome is lost. Record the idea, the
+  objections and the decision wherever the conversation can hold them. With no
+  file access, say the record is unsaved and keep it in the reply; never claim a
+  decision was written down when nothing was.

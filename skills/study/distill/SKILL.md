@@ -22,6 +22,11 @@ note may be promoted. Follow it; this skill does not restate it.
 If there is no vault contract, work in the current directory and say so before
 the first write. Never invent a parallel directory tree beside an existing one.
 
+If there is no place to write at all — a chat window with no file access — say
+that at the start, teach the material, and return the outline and the flashcard
+block as text. Do not describe a note as saved, and do not tell the learner to
+"continue where we left off" in a conversation that has no memory.
+
 ## Work
 
 1. **Name the one thing.** Read the source and state, in one sentence, the idea
