@@ -36,7 +36,10 @@ plan alone, without the planning conversation.
 3. **Make it auditable.** Every acceptance criterion gets a proof. Every proof
    names the command, the working directory, and the expected result. A check
    that cannot fail is not a proof. Keep the plan short enough to review in one
-   sitting; move long examples to a linked file.
+   sitting; move long examples to a linked file. Write each proof row so that
+   **exit 0 means pass** — negate a check that expects no output, or the runner
+   will read success as failure. `python3 scripts/run-proof.py <plan.md>` runs the
+   table and returns non-zero when a row fails.
 4. **Review before handoff.** Give the plan to a reviewer that never saw this
    conversation: a fresh context, and another model family when one is available
    and authorized. If a step needs a fact that is not in the plan or the repo,

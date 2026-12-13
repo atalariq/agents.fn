@@ -112,7 +112,9 @@ ran.
 | `config/pi/agents/` | subagent role definitions |
 | `skills/` | the skill library |
 | `scripts/link.sh` | links tracked config into `$HOME`; no runtime data |
-| `scripts/check-skills.py` | skill frontmatter and policy validation |
+| `scripts/check-skills.py` | skill frontmatter, policy, and reference validation |
+| `scripts/build-skill-bundles.py` | one uploadable zip per skill; refuses a cross-skill path |
+| `scripts/run-proof.py` | runs a plan's Proof table and exits non-zero when a row fails |
 
 Installed skill paths: `~/.agents/skills` (OpenCode, Codex) and
 `~/.claude/skills` (Claude). Pi discovers the installed library in
