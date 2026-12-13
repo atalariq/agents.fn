@@ -87,13 +87,20 @@ usage.
 | Agent | Model | Tools |
 | --- | --- | --- |
 | `scout` | `opencode-go/deepseek-v4.1-flash`, `low` | `read`, `grep`, `find`, `ls` |
-| `reviewer` | `opencode-go/deepseek-v4.1-flash`, `high` | `read`, `grep`, `find`, `ls` |
+| `reviewer` | `openai/gpt-6.2-sol`, `medium` | `read`, `grep`, `find`, `ls` |
 | `implementer` (proposed diff) | `opencode-go/deepseek-v4.1-flash`, `high` | `read`, `grep`, `find`, `ls` |
 
 Roles request isolation and no inherited transcript. The current runner can
 resolve a model under another provider, and its options are not an OS sandbox.
 Do not delegate writes with these roles. Check the exact provider and model
 before launching a read-only role. See [approved work](approved-work.md).
+
+The reviewer is deliberately on a different family from the builder. Context
+isolation stops the reviewer from absorbing facts that only exist in the
+conversation; family isolation stops it from sharing the builder's blind spots,
+which a second pass on the same weights does not fix. `review-plan` and
+`review-diff` both ask for that split and ask the reviewer to say which families
+ran.
 
 ## Where things live
 

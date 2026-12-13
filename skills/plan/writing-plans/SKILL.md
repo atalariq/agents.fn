@@ -37,10 +37,12 @@ plan alone, without the planning conversation.
    names the command, the working directory, and the expected result. A check
    that cannot fail is not a proof. Keep the plan short enough to review in one
    sitting; move long examples to a linked file.
-4. **Review before handoff.** Read the plan as a builder who did not hear the
-   conversation. If a step needs a fact that is not in the plan or the repo,
-   add it or mark the step blocked. Run `review-plan` when the change is large
-   or the cost of a wrong start is high.
+4. **Review before handoff.** Give the plan to a reviewer that never saw this
+   conversation: a fresh context, and another model family when one is available
+   and authorized. If a step needs a fact that is not in the plan or the repo,
+   add it or mark the step blocked. Run `review-plan` when the change is large or
+   the cost of a wrong start is high. A plan that only makes sense next to the
+   conversation is not finished, however good the conversation was.
 5. **Hand off.** Give the builder the plan, not the full transcript. Name the
    model and effort for the first attempt. Start with the cheaper model at
    `high`; raise effort to `max` before switching models. Stop at the plan.

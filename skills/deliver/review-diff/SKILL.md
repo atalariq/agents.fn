@@ -11,6 +11,7 @@ description: Reviews a patch against its base and the plan, and reports severity
    reviewed head or working state. Read the diff against that base, or state
    why it cannot be resolved. For worktree changes, inspect staged and unstaged
    changes separately so they cannot cancel, and read in-scope untracked files.
+   Read the diff and the files; do not read the conversation that produced them.
 2. **Check the plan.** Read the plan's goal, write scope, decisions, and proof.
    Check that the diff does what the plan says, stays inside the write scope,
    and does not revive a rejected alternative. Check that the proof actually
@@ -27,8 +28,14 @@ description: Reviews a patch against its base and the plan, and reports severity
      repeat the code. Keep comments that explain a real constraint.
 4. **Report.** Leave files, the index, and history untouched. Report findings
    highest severity first: **severity, `path:line`**, triggering condition,
-   impact, and smallest fix. Lead with findings and omit praise. If there are
-   none, say so and name the scope and any verification limits.
+   impact, and smallest fix. Lead with findings and omit praise. Add two lists
+   the diff cannot produce about itself: **Missing** (behavior, caller, or check
+   the change does not cover, with the case that would expose it) and **Brought
+   from outside** (every fact you had to supply from the repository or your own
+   judgment). If there are none, say so and name the scope and any verification
+   limits. When another model family is available and authorized, have a fresh
+   context on it review the same diff and merge the findings; say which families
+   ran and which could not.
 
 For a change that is ready to merge, use `make-pr-easy-to-review` to shape the
 commits and the reviewer notes. Do not re-implement the change here.

@@ -36,8 +36,15 @@ rejected alternatives, the write scope, an example of a correct result, an
 example of a plausible wrong result, and the proof that tells them apart.
 
 A builder should be able to start from the plan alone. If the plan needs the
-planning conversation to make sense, it is not done. `review-plan` reads it as
-a new implementer and reports what is missing.
+planning conversation to make sense, it is not done.
+
+`review-plan` is how that gets tested, and the test only holds if the reader is
+truly outside: a fresh context that never sees the conversation, and another
+model family when one is available. A reviewer on the author's own weights
+shares the author's blind spots; a reviewer holding the conversation absorbs the
+gaps it was supposed to catch. That is why `review-plan` reports a **Missing**
+list rather than only a verdict, and why the reviewer role runs on a different
+family from the builder.
 
 `to-spec` exists for a team or a change with several writers: it writes the
 decision record and slices it into tickets. For one builder they add paperwork
