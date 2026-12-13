@@ -15,7 +15,7 @@ the flat slug.
 | `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release` | `ship` |
 | `handoff` | `handoff-read`, `handoff-write`, `retro` |
-| `study` | `learn`, `anki`, `placement`, `teach`, `quiz`, `teach-back`, `feynman`, `learning-evidence`, `spaced-review`, `card-candidate`, `card-formulate`, `card-approve`, `card-import` |
+| `study` | `distill`, `card`, `card-approve` |
 | `write` | `writing-skills`, `prose` |
 
 The default sequence is `ideation` or `decide`, then `grilling` when a decision
@@ -31,7 +31,7 @@ one builder, `writing-plans` is the plan.
 
 These carry `disable-model-invocation: true`, so only you can start them:
 
-`ship`, `retro`, `learn`, `anki`, `card-approve`, `card-import`.
+`ship`, `retro`, `card-approve`.
 
 They are not installed for Antigravity, which has no way to hide them from the
 model.
@@ -56,7 +56,7 @@ model-invokable steps itself, in order, stopping at the listed points.
 | Reviewed diff | `make-pr-easy-to-review` | the owner must push |
 | End of a session | `handoff-write` | an owner action blocks |
 
-Manual-only skills (`retro`, `card-approve`, `card-import`) are named, never run
+Manual-only skills (`retro`, `card-approve`) are named, never run
 by `ship`.
 
 ## Model routing

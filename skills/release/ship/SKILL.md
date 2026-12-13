@@ -56,9 +56,8 @@ Stop and say why at:
   purchase, or another owner-only action. Name the stop and who can clear it.
 - **Checkpoint.** The work is done or the session is ending.
 
-Manual-only hand-offs: `retro` (outcome and improvement),
-`card-approve`/`card-import` (learning cards). Name the exact command for the
-owner instead of running it.
+Manual-only hand-offs: `retro` (outcome and improvement), `card-approve`
+(learning cards). Name the exact command for the owner instead of running it.
 
 Never weaken SecretSpec, Tirith, or project trust to get a step through. A stop
 you cannot clear is a result, not an obstacle to route around.

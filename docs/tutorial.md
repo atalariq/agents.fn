@@ -75,5 +75,5 @@ git commit -m "docs: point the README at the documentation index"
 ```
 
 `ship` (`/skill:ship`) does this whole sequence when you invoke it, but it does
-not run the manual-only skills (`retro`, `card-approve`, `card-import`) for
+not run the manual-only skills (`retro`, `card-approve`) for
 you. It names them and stops.

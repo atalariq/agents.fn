@@ -57,21 +57,11 @@
     },
     {
       "title": "Study",
-      "description": "Learn, practise, quiz and review with dated evidence.",
+      "description": "Understand a source through questions, record what survives, and turn it into cards you review.",
       "skills": [
-        "learn",
-        "placement",
-        "teach",
-        "quiz",
-        "teach-back",
-        "feynman",
-        "learning-evidence",
-        "spaced-review",
-        "card-candidate",
-        "card-formulate",
-        "card-approve",
-        "card-import",
-        "anki"
+        "distill",
+        "card",
+        "card-approve"
       ]
     },
     {
