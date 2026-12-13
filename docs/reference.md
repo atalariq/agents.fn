@@ -10,9 +10,9 @@ the flat slug.
 
 | Group | Skills |
 |---|---|
-| `discover` | `ideation`, `decide`, `research`, `source-audit`, `triage` |
+| `discover` | `ideation`, `decide`, `research`, `source-audit`, `adopt-skill`, `triage` |
 | `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec` |
-| `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
+| `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `design-ui`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release` | `ship` |
 | `handoff` | `handoff-read`, `handoff-write`, `retro` |
 | `study` | `distill`, `card`, `card-approve` |

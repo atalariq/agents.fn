@@ -140,6 +140,11 @@ four layers that are other people's work: Diátaxis by Daniele Procida, the
 Google developer documentation style guide, ASD-STE100 Simplified Technical
 English, and Global English. No rule text is copied from those sources.
 
+`skills/deliver/design-ui` is reorganised from
+[craft](https://github.com/diego3g/craft) by Diego Fernandes, MIT, whose license
+ships beside it. It keeps that project's `DESIGN.md` contract, its states-first
+order, and its rule that a stop is never decided for the person.
+
 The skill format, the progressive-disclosure layout and the description
 testing method follow the [Agent Skills specification](https://agentskills.io).
 

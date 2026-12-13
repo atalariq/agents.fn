@@ -10,6 +10,7 @@
         "decide",
         "research",
         "source-audit",
+        "adopt-skill",
         "triage"
       ]
     },
@@ -33,6 +34,7 @@
         "tdd",
         "diagnose",
         "deslop",
+        "design-ui",
         "verify",
         "review-diff",
         "make-pr-easy-to-review"

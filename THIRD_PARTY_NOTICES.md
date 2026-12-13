@@ -10,6 +10,7 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/write/eli5/` | [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5) | MIT, © 2026 | `skills/write/eli5/LICENSE` |
 | `skills/write/summarize/` | [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes) | Custom terms, **not** MIT | `skills/write/summarize/LICENSE.md` |
 | `skills/write/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/write/technical-writing/LICENSE` |
+| `skills/deliver/design-ui/` | [diego3g/craft](https://github.com/diego3g/craft) | MIT, © 2026 Diego Fernandes | `skills/deliver/design-ui/LICENSE` |
 
 ## What the custom terms require
 
@@ -38,6 +39,11 @@ Each vendored skill keeps the upstream body. What changed:
   Diátaxis by Daniele Procida, the Google developer documentation style guide,
   ASD-STE100 Simplified Technical English, and Global English. No rule text is
   copied from any of them.
+- `design-ui`: reorganised from the craft skill. Keeps its `DESIGN.md` contract,
+  its states-first order, its token discipline and its rule that a stop is never
+  decided for the person. Drops its per-tool adapters, because this repository
+  renders to HTML rather than to five design tools, and its sub-skill fan-out,
+  because a bundled skill cannot call a sibling.
 
 If you take one of these directories out of this repository, take its license
 file with it.
