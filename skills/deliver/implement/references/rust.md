@@ -55,3 +55,16 @@ are the places it stays quiet and the reviewer does not.
 
 `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`. Run the same
 three the project already uses in CI, in that order, and report the exit codes.
+
+## Deeper source
+
+This file is the subset an agent gets wrong without being told. For breadth,
+[leonardomso/rust-skills](https://github.com/leonardomso/rust-skills) holds 268
+rules across 26 categories under MIT, and its examples are type-checked in CI.
+Read it, do not vendor it: it is maintained upstream, and duplicating it here
+would double the work of every Rust release.
+
+Its structure is worth copying if this file ever grows. `SKILL.md` is a
+one-line-per-rule index, each rule lives in its own file named by category
+prefix, and the reviewer pulls only the prefixes the code touches. Progressive
+disclosure, done at rule granularity.
