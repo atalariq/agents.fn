@@ -1,0 +1,50 @@
+[
+  {
+    "query": "review this plan before we build, tell me what would block a new engineer",
+    "should_trigger": true
+  },
+  {
+    "query": "cek plan ini, apa ada yang kurang sebelum dieksekusi",
+    "should_trigger": true
+  },
+  {
+    "query": "is this spec implementable as written, or does it leave decisions open?",
+    "should_trigger": true
+  },
+  {
+    "query": "read this plan as someone who never saw the conversation and list what is missing",
+    "should_trigger": true
+  },
+  {
+    "query": "sebelum mulai, tolong kritik rencana implementasi ini: apa yang tidak dijelaskan?",
+    "should_trigger": true
+  },
+  {
+    "query": "what does this plan fail to say that a builder would need?",
+    "should_trigger": true
+  },
+  {
+    "query": "review this diff before I push it, look for regressions",
+    "should_trigger": false
+  },
+  {
+    "query": "verify this change, run the checks and show me the output",
+    "should_trigger": false
+  },
+  {
+    "query": "what could go wrong with this plan? run a pre-mortem",
+    "should_trigger": false
+  },
+  {
+    "query": "turn these settled decisions into an implementation plan",
+    "should_trigger": false
+  },
+  {
+    "query": "find defects in this branch compared to main",
+    "should_trigger": false
+  },
+  {
+    "query": "explain this design doc to a new hire who has never seen the codebase",
+    "should_trigger": false
+  }
+]
