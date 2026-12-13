@@ -110,7 +110,7 @@ to build and how to prove it, not what is worth selling.
 | --- | --- | --- |
 | Find the claim | `research` or `source-audit` | the claim survives before it is written |
 | Choose the angle | `ideation` | one reader and one reason to read it |
-| Write | `prose-id` for Indonesian, `prose-edit` for a draft in any language | the checker passes with `--ketat` |
+| Write | `prose-id` for Indonesian, `technical-writing` for docs and PR text, `prose-edit` for a draft in any language | the checker passes with `--ketat` |
 | Adapt the medium | `to-wa`, or the platform's own format | markup matches what the platform renders |
 | Close | `retro` | one change to the process, recorded |
 

@@ -16,7 +16,7 @@ the flat slug.
 | `release` | `ship` |
 | `handoff` | `handoff-read`, `handoff-write`, `retro` |
 | `study` | `distill`, `card`, `card-approve` |
-| `write` | `prose-edit`, `prose-id`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
+| `write` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
 
 The default sequence is `ideation` or `decide`, then `grilling` when a decision
 is still open, then `writing-plans`, then `implement` and `verify`, then

@@ -9,6 +9,7 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/write/prose-id/` | [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) | MIT, © 2026 Alvin Indra | `skills/write/prose-id/LICENSE` |
 | `skills/write/eli5/` | [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5) | MIT, © 2026 | `skills/write/eli5/LICENSE` |
 | `skills/write/summarize/` | [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes) | Custom terms, **not** MIT | `skills/write/summarize/LICENSE.md` |
+| `skills/write/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/write/technical-writing/LICENSE` |
 
 ## What the custom terms require
 
@@ -32,6 +33,11 @@ Each vendored skill keeps the upstream body. What changed:
 - `eli5`: the frontmatter description was rewritten; the body is unchanged.
 - `summarize`: the frontmatter description was rewritten; the body and the
   `evals/` file are unchanged.
+- `technical-writing`: reorganised from the pstack skill into one file, keeping
+  its four layers and dropping what duplicated `prose-edit`. Those layers are
+  Diátaxis by Daniele Procida, the Google developer documentation style guide,
+  ASD-STE100 Simplified Technical English, and Global English. No rule text is
+  copied from any of them.
 
 If you take one of these directories out of this repository, take its license
 file with it.

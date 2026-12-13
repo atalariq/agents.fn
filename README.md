@@ -133,6 +133,13 @@ of this repository does not cover that directory. See
 `skills/write/to-wa` was written here from a prompt drafted with Gemini, and
 is covered by this repository's MIT license.
 
+`skills/write/technical-writing` is reorganised from the `technical-writing`
+skill in [pstack-claude](https://github.com/michael-denyer/pstack-claude) by
+Lauren Tan and Michael Denyer, MIT, whose license ships beside it. It rests on
+four layers that are other people's work: Diátaxis by Daniele Procida, the
+Google developer documentation style guide, ASD-STE100 Simplified Technical
+English, and Global English. No rule text is copied from those sources.
+
 The skill format, the progressive-disclosure layout and the description
 testing method follow the [Agent Skills specification](https://agentskills.io).
 
