@@ -11,6 +11,7 @@
         "research",
         "source-audit",
         "adopt-skill",
+        "product-brief",
         "triage"
       ]
     },
@@ -23,7 +24,8 @@
         "architect",
         "writing-plans",
         "review-plan",
-        "to-spec"
+        "to-spec",
+        "orchestrate"
       ]
     },
     {

@@ -128,3 +128,7 @@ it before adding it — see the decision in the triage note.
   instead of inventing one.
 - The gotchas list is the part that improves. A skill with none has not been
   used yet, or its corrections were never written down.
+- A colon inside a `>-` description block is read by YAML as a nested mapping,
+  and Pi drops the skill without a word. Write the sentence with a period
+  instead. This bit three times in one sitting, which is why the checker
+  rejects it by name.

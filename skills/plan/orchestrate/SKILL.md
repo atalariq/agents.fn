@@ -1,0 +1,89 @@
+---
+name: orchestrate
+description: >-
+  Splits agreed work into lanes, assigns each to a person or an agent, and runs
+  them without two writers touching one file. Use for "orkestrasi tim", "bagi
+  kerjaan ini", "run these in parallel", "who does what", or once a spec has
+  tickets and the work has to actually move. Not for slicing the work; use
+  to-spec for that.
+---
+
+# Orchestrate
+
+Takes tickets that already exist and runs them. Slicing is `to-spec`; this is
+assignment, isolation, handoff and merge.
+
+## 1. Lanes
+
+A lane is a unit of work with one writer and a disjoint write scope. Derive the
+lanes from the tickets' write paths, not from who is available: two tickets that
+touch one file are one lane, or an ordered handoff.
+
+State each lane's paths. If two lanes share a path, merge them or order them
+before anyone starts.
+
+## 2. Assignment
+
+| Lane kind | Give it to | Needs |
+| --- | --- | --- |
+| Mechanical, well-bounded, checkable | An agent | The proof command, and a worktree of its own |
+| Ambiguous, needs a judgement call | A person | The decision it must make, and the deadline |
+| Review, audit, adversarial read | A different model family than the author | The artifact only, never the transcript |
+
+Never assign a lane to an agent when the acceptance cannot be checked. An agent
+without a proof produces a plausible diff and a confident sentence, and the
+reviewer pays for both.
+
+## 3. Isolation
+
+- One writer per worktree or directory. Two agents in one checkout will overwrite
+  each other and neither will notice.
+- Each lane starts from the same approved base revision. Record it.
+- A shared file has one writer or an ordered handoff. There is no third option
+  that ends well.
+
+## 4. Handoff format
+
+Every lane returns the same four things, whatever it is:
+
+- the branch or commit, and the base it started from;
+- the proof command and its output, pasted, not summarised;
+- what it did not do, and why;
+- the one next action, or "ready to merge".
+
+A lane that returns a diff without its proof has not finished.
+
+## 5. Failure
+
+A lane that fails stops that lane, not the merge. Report it, keep the other
+lanes, and reassign or shrink the failed one. Never fix a failed lane by widening
+another lane's scope; that is how one broken change becomes two.
+
+If a lane misses its deadline with no report, treat it as failed. Silence is not
+progress, and a quiet lane blocks the merge while looking busy.
+
+## 6. Merge
+
+Merge in dependency order, then run the integration proof on the merged result:
+the checks that only make sense once every lane has landed.
+
+Review comes after the merge candidate exists and before it ships. The reviewer
+must not be the author of the lane it reviews, and on a small team that means a
+different model family rather than a different person.
+
+## Gotchas
+
+- Parallel lanes are only parallel when their write scopes are disjoint. Owners
+  being different does not make paths different.
+- An agent lane needs a worktree. Sharing one checkout is the most common way
+  this goes wrong, and it goes wrong silently.
+- A human lane with no deadline and no next-action field is a lane that will
+  finish after the release.
+- Do not merge before the integration proof, even when every lane passed alone.
+  Each lane proved its own scope; nobody proved they compose.
+
+## Output
+
+- The lane table: paths, owner, base revision, proof.
+- What landed, what failed, and what is still open.
+- The integration proof result, and who reviewed.

@@ -9,6 +9,11 @@ description: Implements the smallest safe code or configuration change for an ag
    decisions already made, and the proof. Read the repository instructions and
    the files in scope. Inspect the working diff for existing edits. Keep one
    writer per scope; if another writer owns the same paths, stop and report it.
+   Then load the stack reference for each language in scope:
+   [rust](references/rust.md), [go](references/go.md),
+   [js-ts](references/js-ts.md), [python](references/python.md),
+   [nix](references/nix.md), [shell](references/shell.md). Load only the ones
+   the change actually touches.
 2. **Check the plan against the code.** Confirm the paths, commands, and
    assumptions still exist. If the plan is wrong about a fact, fix the plan or
    report the mismatch before editing. If a better approach still meets the
