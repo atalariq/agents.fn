@@ -15,6 +15,7 @@ skills.sh page.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +28,36 @@ SKILLS_SH = ROOT / "skills.sh.json"
 # The `skills` CLI and skills.sh skip these directory names at every depth, so a
 # group or a skill with one of them is invisible to `npx skills add`.
 RESERVED_DIRS = {"build", "dist", "node_modules", "__pycache__"}
+
+# Two shapes of reference are checked for resolution: a Markdown link, and a
+# backticked path whose first segment names a directory that lives inside a
+# skill. A path like `docs/how-to.md` or `AGENTS.md` is repository- or
+# vault-relative on purpose, so it is skipped rather than guessed at.
+MARKDOWN_LINK = re.compile(r"\]\(([^)\s]+)\)")
+SKILL_PATH = re.compile(r"`((?:references|scripts|sumber|assets)/[^`\n]+)`")
+NOT_RELATIVE = ("http://", "https://", "mailto:", "#")
+
+
+def check_paths():
+    """A reference to a file inside a skill must resolve from where it is made."""
+    failures = 0
+    for path in sorted(SKILLS.rglob("*.md")):
+        if "__pycache__" in str(path):
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for pattern in (MARKDOWN_LINK, SKILL_PATH):
+                for match in pattern.finditer(line):
+                    target = match.group(1)
+                    if target.startswith(NOT_RELATIVE) or target.startswith("/"):
+                        continue
+                    relative = target.split("#", 1)[0]
+                    if relative and not (path.parent / relative).exists():
+                        print(
+                            f"{path.relative_to(ROOT)}:{number}: {target} does not resolve",
+                            file=sys.stderr,
+                        )
+                        failures += 1
+    return failures
 
 
 def frontmatter(text):
@@ -158,6 +189,7 @@ def main():
         if manual and not codex.is_file():
             print(f"{skill.name}: manual-only but no agents/openai.yaml", file=sys.stderr)
             failures += 1
+    failures += check_paths()
     failures += check_manifests(names)
     if failures:
         return 1

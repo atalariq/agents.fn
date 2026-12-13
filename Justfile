@@ -16,11 +16,13 @@ link:
 unlink:
     ./scripts/link.sh --undo
 
-# Installer contract and the bundle guard: conflicts, idempotency, undo, path
-# escapes, and cross-skill references.
+# Installer contract, the bundle guard and the path guard: conflicts,
+# idempotency, undo, path escapes, cross-skill references, and references that
+# do not resolve.
 test:
     bash tests/test_link.sh
     bash tests/test_skill_bundles.sh
+    bash tests/test_skill_paths.sh
 
 # The public guard alone. gitleaks comes from the dev shell, or from Nix when
 # the shell is not active.
