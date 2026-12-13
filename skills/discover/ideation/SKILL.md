@@ -17,7 +17,9 @@ write the plan.
    idea, check who already does it and whether the space is growing, saturated,
    or dead. For a personal tool, check what the user already has and what it
    costs to keep. Run at least one search before making a saturation or gap
-   claim.
+   claim. When the space needs more than one look, fan it out: one read-only
+   subagent per angle (who does it, what it costs, whether it is growing), each
+   returning a link and a date. You still make the call.
 3. **Recommend.** For an open question, suggest two or three concrete
    directions with effort estimates. For a specific idea, assess the problem,
    audience, alternatives, and risks, then give **build**, **pivot**, or

@@ -21,7 +21,10 @@ Pick one option and record why. This skill does not generate new options; use
    to undo. Keep the list short.
 3. **Test the leading option.** Make the strongest good-faith case against it
    (the steelman). Name the evidence that would change the choice. If the case
-   wins, switch. Do not keep a weak option to look balanced.
+   wins, switch. Do not keep a weak option to look balanced. When the comparison
+   rests on facts you do not have, send one read-only subagent per option rather
+   than reasoning from memory; a comparison built on guessed prices is a guess
+   with a table around it.
 4. **Recommend.** One line per option against the criteria, then one choice.
    State the cost you accept and the option you reject. If the evidence is
    missing, say which fact would settle it and who can supply it.

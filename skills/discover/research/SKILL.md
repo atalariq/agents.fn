@@ -24,6 +24,12 @@ description: >-
    paths, source, task text, or credentials as search queries. If offline, use
    locally pinned source or mark the claim unknown. Mark undated sources and
    record when you accessed them. A search snippet is a lead, not a citation.
+
+   **Fan out when the question spans sources.** Send one read-only subagent per
+   source, angle, or version, each returning a claim with its link, date, and
+   quotable passage. They collect; you still weigh, and you still write the note.
+   Parallel collection is faster, not wiser: two subagents reading the same
+   vendor page agree with each other, not with reality.
 3. **Weigh sources.** Check who can speak to the claim, how they know, and
    whether their evidence fits the target version or context. Look for
    independent corroboration when a claim is disputed or would change the
