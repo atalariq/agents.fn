@@ -64,3 +64,10 @@ the first write. Never invent a parallel directory tree beside an existing one.
 - The note path, and whether it is new or an update.
 - Which questions are settled and which are still open.
 - What the learner must write before the note can graduate.
+
+## Gotchas
+
+- Never fill an `A:` line. The empty answer is the gate; filling it moves the
+  note forward without the learner having done the work.
+- A vault with no `AGENTS.md` is not a vault with default rules. Ask where the
+  notes live, or work in the current directory and say so.

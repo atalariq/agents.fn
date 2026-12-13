@@ -25,3 +25,10 @@ description: Verifies acceptance with the repository checks and targeted runtime
 
 Keep source and configuration read-only unless fixes were authorized. Leave
 activation and deployment to the owner.
+
+## Gotchas
+
+- A config evaluation is not a build, and a build is not a running system. Three
+  kinds of evidence; say which one you have.
+- A check that cannot fail is not proof. If it passes on an empty file and on
+  the real one, it says nothing about the change.

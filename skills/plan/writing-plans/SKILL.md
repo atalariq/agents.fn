@@ -53,3 +53,12 @@ plan alone, without the planning conversation.
 For a team or a change that needs several tickets, `to-spec` writes the
 decision record and slices it into tickets. The plan still carries the same
 proof and the same one-writer rule.
+
+## Gotchas
+
+- Write each proof row so **exit 0 means pass**. A check that expects no output,
+  such as a `grep` for a removed name, exits 1 on success and needs `!`.
+- A plan that names no working directory fails its own proof when the runner
+  starts somewhere else. Name it even when every row shares one.
+- The pass-condition column is prose. `python3 scripts/run-proof.py <plan.md>`
+  runs the commands and prints that column; it does not grade it.

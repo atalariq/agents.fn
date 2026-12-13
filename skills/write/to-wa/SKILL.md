@@ -33,3 +33,11 @@ Jangan gunakan Markdown standar seperti **bold** atau # Heading. Gunakan sintaks
 - Gunakan bahasa Indonesia yang natural, lugas, dan sesuai konteks grup (hindari kata-kata klise AI seperti "Berikut adalah ringkasan..." atau "Semoga bermanfaat" kecuali diminta).
 - Pangkas basa-basi pembuka dan penutup dari teks asli.
 - Langsung berikan teks hasil jadi di dalam blok kode atau siap salin tanpa komentar tambahan.
+
+## Gotchas
+
+- WhatsApp does not render Markdown. `**bold**` and `# heading` arrive as
+  literal characters; only `*bold*`, `_italic_`, `~strike~` and triple backticks
+  work.
+- A long message is collapsed behind "read more" on a phone. If the first three
+  lines do not carry the point, it was not written for this medium.

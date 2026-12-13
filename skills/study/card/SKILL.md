@@ -40,3 +40,9 @@ Keep the card count small and the cards honest.
 - The import block, or the file path when written.
 - How many rows, which ones were refused and why.
 - The next action: import it, or answer the empty `A:` lines first.
+
+## Gotchas
+
+- A `Q:` with an empty `A:` is a question, not a card. Refuse it and name it.
+- The note is the source of truth. Copying cards into a second store creates two
+  answers to one question, and the stale one wins.

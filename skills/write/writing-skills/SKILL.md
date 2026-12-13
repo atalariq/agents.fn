@@ -117,3 +117,14 @@ it before adding it — see the decision in the triage note.
 - [ ] References one level deep, each with a stated trigger
 - [ ] Passes `python3 scripts/check-skills.py`
 - [ ] Third-party: license, provenance, notice row, scan
+
+## Gotchas
+
+- A description that names one intent will not fire on its sibling. Measured
+  here: "rewrites prose" fired at 0.33 on "check this text for AI tells" until
+  the audit case was named. Add the category, never the failing phrase.
+- A made-up example path in the body trips the repository's path check, because
+  a reader cannot tell an example from a real reference. Describe the file
+  instead of inventing one.
+- The gotchas list is the part that improves. A skill with none has not been
+  used yet, or its corrections were never written down.

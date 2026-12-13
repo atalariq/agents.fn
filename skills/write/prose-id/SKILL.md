@@ -66,3 +66,12 @@ Pilih satu kategori utama dari medium tempat teks akan tayang, lalu pinjam refer
 Dalam satu sesi, jangan baca ulang berkas yang sudah tersedia di konteks. Tabel referensi tiap skill menjelaskan kapan sebuah berkas diperlukan.
 
 Satu pengingat terakhir: paket ini menilai mutu dari spesifisitas. Kalimat yang bisa dipakai untuk topik apa pun adalah kalimat yang harus ditulis ulang, di kategori mana pun.
+
+## Gotchas
+
+- `scripts/periksa.py` exits 0 on a hard finding unless you pass `--ketat`. A
+  proof written as `periksa.py file.md` proves nothing.
+- The checker covers words and punctuation only. Specificity, unsourced claims
+  and register are not checked, and its last line says so.
+- This skill drafts. When the text already exists and needs fixing, `prose-edit`
+  is the door, and it carries the anti-slop references.

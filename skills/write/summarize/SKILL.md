@@ -43,3 +43,11 @@ references where the format allows.
 - Quote sparingly; a digest that is 40% quotation is not a digest.
 
 Full walkthrough, examples, and variations: `recipes/Recipe-004-Document-Summarization.md`.
+
+## Gotchas
+
+- A summary without the reader's role is generic and half as useful. Ask for the
+  role, why they are reading, and what they will do with it before reading the
+  document.
+- A file the tool cannot read is not a file it can summarise. Say what was
+  unreadable instead of reconstructing it from the filename.
