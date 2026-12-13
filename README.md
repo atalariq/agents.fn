@@ -145,6 +145,11 @@ English, and Global English. No rule text is copied from those sources.
 ships beside it. It keeps that project's `DESIGN.md` contract, its states-first
 order, and its rule that a stop is never decided for the person.
 
+`skills/plan/orchestrate` takes two rules from
+[supermatt](https://github.com/svyatov/supermatt) by svyatov, MIT: a lane that did
+not touch a check keeps its earlier result, and an unavailable check is a coverage
+gap rather than not-applicable.
+
 The skill format, the progressive-disclosure layout and the description
 testing method follow the [Agent Skills specification](https://agentskills.io).
 

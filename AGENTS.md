@@ -50,7 +50,7 @@ bash tests/test_link.sh              # installer contract
 | `config/<harness>/` | adapter instructions and settings | Harness-specific behavior only |
 | `config/pi/` | Pi package list, settings, agents, extensions | One package per function; pin versions |
 | `link-manifest.tsv` | source -> `$HOME` map | One owner per destination; config only |
-| `packages/aven.nix` | the only package recipe | Pin the upstream release and hash |
+| `packages/aven.nix` | the only package recipe | Pin the upstream release and hash; Linux takes the release binary, Darwin builds from source |
 | `skills/<group>/<slug>/` | shared skill library | Slug matches the directory; run the skill check |
 | `docs/` | workflow docs | Start at `docs/how-to.md` |
 
@@ -79,9 +79,11 @@ this repository.
 
 Run the checks that cover the change:
 
-1. `python3 scripts/check-skills.py` for skill changes.
-2. `./scripts/check-public.sh` for any doc or config change.
-3. `nix flake check --no-build` and the format check for Nix changes.
+1. `just test` for the installer, bundle, path, proof-runner and tooling
+   contracts.
+2. `python3 scripts/check-skills.py` for skill changes.
+3. `./scripts/check-public.sh` for any doc or config change.
+4. `nix flake check --no-build` and the format check for Nix changes.
 
 Report changed paths, the checks and their result, what is still open, and the
 next owner command in fish syntax. If a check cannot run, name the blocker.

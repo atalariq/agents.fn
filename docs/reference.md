@@ -86,7 +86,7 @@ usage.
 
 | Agent | Model | Tools |
 | --- | --- | --- |
-| `scout` | `opencode-go/deepseek-v4.1-flash`, `low` | `read`, `grep`, `find`, `ls` |
+| `scout` | `opencode-go/deepseek-v4.1-flash`, `low` | `read`, `grep`, `find`, `ls`, `web_search`, `fetch_content` |
 | `reviewer` | `openai/gpt-6.2-sol`, `medium` | `read`, `grep`, `find`, `ls` |
 | `implementer` (proposed diff) | `opencode-go/deepseek-v4.1-flash`, `high` | `read`, `grep`, `find`, `ls` |
 
