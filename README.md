@@ -56,7 +56,7 @@ nix run github:atalariq/agents.fn#aven -- --version
 | `pi`, `opencode`, `codex`, `claude` | harness binaries from the pinned nixpkgs |
 | `rtk`, `codegraph`, `agent-browser` | workflow CLIs from the pinned nixpkgs |
 | `tirith` | the shell guard the Pi hook calls |
-| `aven` | the local task queue, built from `raine/aven` |
+| `aven` | the local task queue, from the `raine/aven` release binary on Linux |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
