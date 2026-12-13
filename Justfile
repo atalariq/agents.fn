@@ -5,8 +5,8 @@ ci:
     set -euo pipefail
     python3 scripts/check-skills.py
     python3 scripts/build-skill-bundles.py
-    nix flake check --no-build
-    nix fmt -- --check flake.nix config
+    nix flake check --no-build --all-systems --quiet
+    git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
     ./scripts/check-public.sh
 
 # Link the agent config into $HOME without Nix.

@@ -145,6 +145,6 @@ write sessions and auth into the repository.
 ```sh
 python3 scripts/check-skills.py
 ./scripts/check-public.sh
-nix flake check --no-build
-nix fmt -- --check flake.nix config
+nix flake check --no-build --all-systems --quiet
+git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
 ```

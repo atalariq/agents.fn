@@ -26,7 +26,7 @@ This file adds repository facts; it does not repeat the shared floor.
 2. **Stage new files immediately.** Git flakes ignore untracked files. After
    creating a file, run `git add -N <path>` before any `nix` command.
 3. **Check as you go.** Run `python3 scripts/check-skills.py` after skill
-   edits. Run `nix fmt -- --check flake.nix config` after Nix edits. Do
+   edits. Run the format check below after Nix edits. Do
    not wait until the end to find a syntax error.
 4. **Shell split.** Commands you run use bash. Commands you print for the owner
    use fish syntax.
@@ -36,8 +36,8 @@ This file adds repository facts; it does not repeat the shared floor.
 ```sh
 python3 scripts/check-skills.py      # skill frontmatter and policy
 ./scripts/check-public.sh            # forbidden paths, private data, secrets
-nix flake check --no-build           # evaluate the flake
-nix fmt -- --check flake.nix config
+nix flake check --no-build --all-systems --quiet
+git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
 nix run .#pi -- --version            # standalone Pi
 bash tests/test_link.sh              # installer contract
 ```
