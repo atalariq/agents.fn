@@ -66,10 +66,14 @@
     },
     {
       "title": "Write",
-      "description": "Write skills and prose that read like a person wrote them.",
+      "description": "Draft and edit prose that reads like a person wrote it, in Indonesian or English.",
       "skills": [
-        "writing-skills",
-        "prose"
+        "prose",
+        "prose-id",
+        "to-wa",
+        "summarize",
+        "eli5",
+        "writing-skills"
       ]
     }
   ]

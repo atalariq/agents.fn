@@ -106,6 +106,26 @@ just ci            # skills, bundles, flake, format, public guard
 just doctor        # installed workflow state
 ```
 
+## Acknowledgements
+
+`skills/write/prose-id` is derived from [bahasa-skills](https://github.com/alvinindra/bahasa-skills)
+by Alvin Indra, MIT licensed. The license text ships with the skill at
+`skills/write/prose-id/LICENSE`. Its rule set and its `periksa.py` checker are
+his work; this repository only reorganised the files, kept the research
+protocol and report as references, and made four behaviour-preserving edits to
+the checker: two set literals, one list comprehension, and one error path.
+
+The skill format, the progressive-disclosure layout and the description
+testing method follow the [Agent Skills specification](https://agentskills.io).
+
+Design references that were read and not installed:
+[socratui](https://github.com/nodo-labs-uk/socratui),
+[learnharness](https://github.com/amosblomqvist/learnharness),
+[learn](https://github.com/amosblomqvist/learn),
+[brain-brew](https://github.com/jeprecated/brain-brew), and the
+[Elephant-Goldfish Model](https://egm.dev/), whose draft-and-fresh-review split
+shapes how `review-plan` gets used.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
