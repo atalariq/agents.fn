@@ -11,7 +11,7 @@ the flat slug.
 | Group | Skills |
 |---|---|
 | `discover` | `ideation`, `decide`, `research`, `source-audit`, `triage` |
-| `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `to-tickets` |
+| `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec` |
 | `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release` | `ship` |
 | `handoff` | `handoff-read`, `handoff-write`, `retro` |
@@ -24,7 +24,8 @@ is still open, then `writing-plans`, then `implement` and `verify`, then
 `source-audit` answer "what do the sources say" and "is this source
 trustworthy"; neither is a code review.
 
-`to-spec` and `to-tickets` are for a team or a change with several writers. For
+`to-spec` is for a team or a change with several writers: it writes the
+decision record and slices it into tickets. For
 one builder, `writing-plans` is the plan.
 
 ### Manual-only skills
@@ -48,7 +49,7 @@ model-invokable steps itself, in order, stopping at the listed points.
 | Named alternatives | `decide` | the owner must choose |
 | Idea with open decisions | `grilling` | a round needs answers |
 | Settled decisions | `writing-plans` | acceptance cannot be made testable |
-| Team or multi-slice spec | `to-spec`, then `to-tickets` | two tickets would write one file |
+| Team or multi-slice spec | `to-spec` | two tickets would write one file |
 | Unknown cause | `diagnose` | the cause needs owner data |
 | Ready plan | `tdd` or `implement` | the scope must change |
 | Diff without evidence | `verify` | a check cannot run |

@@ -19,13 +19,13 @@ step is model-invokable, do it.
 | Two or more options already named | `decide` | Do not generate more options. |
 | An idea with open decisions | `grilling` | Stop for each round. |
 | Settled decisions without a plan | `writing-plans` | One plan, not a spec ritual. |
-| A plan that needs a team or several slices | `to-spec`, then `to-tickets` | Only for multiple writers. |
+| A plan that needs a team or several slices | `to-spec` | Only for multiple writers. |
 | A bug whose cause is unknown | `diagnose` | Do not design a fix first. |
 | A ready plan or a small clear change | `tdd` or `implement` | No plan ritual for a one-file fix. |
 | A diff that is ready for review | `verify`, then `review-diff` | Never implement it again. |
 | A handoff from another session | `handoff-read` | Reconcile before doing anything else. |
 
-`ideation`, `decide`, `grilling`, `writing-plans`, `to-spec`, `to-tickets`,
+`ideation`, `decide`, `grilling`, `writing-plans`, `to-spec`,
 `diagnose`, `tdd`, `implement`, `verify`, `review-diff`,
 `make-pr-easy-to-review`, `deslop`, `handoff-read`, and `handoff-write` are
 model-invokable, so run them. Manual-only skills stay manual: name them and

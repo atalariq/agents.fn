@@ -15,15 +15,14 @@
     },
     {
       "title": "Plan",
-      "description": "Settle the open decision, then turn it into a plan, a spec or a ticket set.",
+      "description": "Settle the open decision, then turn it into a plan or a spec sliced into tickets.",
       "skills": [
         "grilling",
         "pre-mortem",
         "architect",
         "writing-plans",
         "review-plan",
-        "to-spec",
-        "to-tickets"
+        "to-spec"
       ]
     },
     {

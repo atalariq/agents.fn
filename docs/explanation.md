@@ -32,8 +32,9 @@ result, one example of a result that looks plausible but is wrong, and the proof
 that tells them apart. The builder reads the plan and the repository, not the
 planning conversation. The reviewer reads the same plan.
 
-`to-spec` and `to-tickets` are for a team or a change with several writers.
-They add coordination, not proof. For one builder they are paperwork, so the
+`to-spec` is for a team or a change with several writers: it writes the
+decision record and slices it into tickets. It adds coordination, not proof.
+For one builder it is paperwork, so the
 default is `writing-plans`.
 
 ## Effort before model

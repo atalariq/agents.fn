@@ -23,7 +23,18 @@ description: >-
    and working directory, or a repeatable manual procedure, plus the expected
    result. Add the example of a correct result and the example of a plausible
    wrong result. Label checks that still need to be built.
-4. **Review.** Read the draft as an implementer who did not hear the
+4. **Slice into tickets.** Split the spec into independently verifiable
+   outcomes. Give each one a title, a stable draft ID, the outcome, one owner or
+   proposed owner role, exact repo-relative write paths, and `Depends on` IDs.
+   Add **Acceptance** (command, working directory, expected result, or a
+   repeatable manual check), **Lane** (`ready` or `blocked`), **Evidence** (the
+   receipt to attach, marked pending until observed), and **Blocked reason** (the
+   unmet prerequisite and who can clear it, or `none`). Put prerequisites first.
+   Treat overlapping paths as shared scope: one writer, or an ordered handoff.
+   Mark tickets parallel only when their write scopes are disjoint and neither
+   needs the other's result. Check for cycles, and map every acceptance criterion
+   to at least one ticket. Skip this step when nobody else will pick the work up.
+5. **Review.** Read the draft as an implementer who did not hear the
    conversation. Fix gaps or name the remaining decision and its owner.
 
 Done when the spec is buildable without re-deciding scope or behavior, or is

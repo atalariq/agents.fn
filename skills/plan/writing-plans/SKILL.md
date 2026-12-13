@@ -3,8 +3,8 @@ name: writing-plans
 description: >-
   Writes the one implementation plan that a cheaper builder can follow without
   re-deciding intent. Use for "write the implementation plan", "turn this into
-  a brief", or after `grilling` settles the decisions. Use `to-spec` and
-  `to-tickets` only for a team or a multi-slice change.
+  a brief", or after `grilling` settles the decisions. Use `to-spec` only for a
+  team or a multi-slice change; it writes the spec and slices it into tickets.
 ---
 
 # Write the plan
@@ -46,5 +46,5 @@ plan alone, without the planning conversation.
    `high`; raise effort to `max` before switching models. Stop at the plan.
 
 For a team or a change that needs several tickets, `to-spec` writes the
-decision record and `to-tickets` slices it. The plan still carries the same
+decision record and slices it into tickets. The plan still carries the same
 proof and the same one-writer rule.

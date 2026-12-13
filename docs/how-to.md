@@ -20,7 +20,7 @@ Decide, plan, build, prove, deliver. Repeat.
 | Two or three options are named | `decide` | Compare what exists; do not generate more. |
 | A decision has open dependencies | `grilling` | Settle independent questions in rounds. |
 | The decisions are settled | `writing-plans` | One plan a cheaper builder can follow. |
-| A team or several slices | `to-spec`, then `to-tickets` | Coordination, not ritual. |
+| A team or several slices | `to-spec` | Coordination, not ritual. |
 | The change is small and clear | `implement` or `tdd` | Do not run a plan ritual over a one-file fix. |
 | A bug's cause is unknown | `diagnose` | Reproduce and isolate before proposing a fix. |
 | A diff is ready | `verify`, then `review-diff` | Prove it, then review it. |
@@ -39,9 +39,9 @@ A builder should be able to start from the plan alone. If the plan needs the
 planning conversation to make sense, it is not done. `review-plan` reads it as
 a new implementer and reports what is missing.
 
-`to-spec` and `to-tickets` exist for a team or a change with several writers.
-For one builder they add paperwork without adding proof. Use `writing-plans`
-instead.
+`to-spec` exists for a team or a change with several writers: it writes the
+decision record and slices it into tickets. For one builder they add paperwork
+without adding proof. Use `writing-plans` instead.
 
 ## No Plan mode in Pi
 
