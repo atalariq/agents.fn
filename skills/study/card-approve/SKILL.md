@@ -50,3 +50,9 @@ Run only when the collection owner directly invokes `card-approve` (in Pi:
 - Never edit the note, the block, or the approval record to make a check pass.
 - Importing writes to a collection the owner keeps. Stop rather than guess when
   the profile, deck, or mapping is ambiguous.
+
+## Gotchas
+
+- The desktop importer is one delivery path, not the only one. When AnkiWeb is
+  connected, cards can be sent without the desktop app, which is the path that
+  works when the collection is on another machine.

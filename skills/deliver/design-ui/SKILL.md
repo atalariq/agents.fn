@@ -72,6 +72,12 @@ which you judged.
   before changing anything.
 - Adding a state after the build is fine. Discovering it in review is the
   expensive version of the same work.
+- A correction you make twice becomes a `DESIGN.md` rule with its reason. Fixing
+  the screen without recording the rule means the next screen gets the same
+  correction.
+- Check the worst case, not the fixture you built: the longest plausible label,
+  the empty table, the 320px width, and 200% zoom. A layout that only holds on
+  your monitor is a layout that does not hold.
 
 ## Output
 

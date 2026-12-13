@@ -42,3 +42,13 @@ finding, or a "needs a person" and nothing else.
 
 The first four need a person. Say which ones you did, and say which ones you
 judged rather than measured.
+
+## Interaction, if there is motion
+
+- Reverse a transition mid-flight. A dialog that jumps on cancel was never
+  tested, only demoed.
+- Toggle rapidly. The final state must be the last one asked for, not the last
+  animation frame that won.
+- Escape closes and returns focus to where it came from.
+
+If the interface does not animate, skip this section and say so.

@@ -53,3 +53,10 @@ only when several tells appear together.
 - [ ] No em dashes outside code and ranges.
 - [ ] No bold on every list item.
 - [ ] Read aloud: it sounds like a person, not a template.
+
+## Two contradictions resolved
+
+- A dash is not replaced by parentheses. Both are asides, and swapping one for
+  the other keeps the same shape with a different costume. Use a period.
+- A colon mid-sentence is not a connector. It introduces a list or an example,
+  never "here comes the explanation". Use a period or a comma.

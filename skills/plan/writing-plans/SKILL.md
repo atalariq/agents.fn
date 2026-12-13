@@ -31,7 +31,10 @@ plan alone, without the planning conversation.
      the expected result. A proof whose revision is unstated does not count
      yet. If a check must be built, say so and mark it pending.
    - **Steps.** Ordered changes with one writer per scope. Put prerequisites
-     first. Mark steps parallel only when their write paths are disjoint.
+     first. Mark steps parallel only when their write paths are disjoint. State
+     the signatures or interfaces that adjacent steps must agree on, so two
+     steps written apart still fit. For a step that fixes a bug, say what fails
+     before the step and passes after it, and the commit that ends it.
    - **Open items.** Unresolved decisions, owner-only actions, and risks.
 3. **Make it auditable.** Every acceptance criterion gets a proof. Every proof
    names the command, the working directory, and the expected result. A check

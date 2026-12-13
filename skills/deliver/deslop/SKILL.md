@@ -35,3 +35,9 @@ description: >-
 Finish when each retained cleanup is inside the agreed diff and its relevant
 checks match the starting result. Report the cleaned paths, commands and results,
 and any cleanup left out. Report behavior bugs separately.
+
+## Gotchas
+
+- Run `git blame` before simplifying something that looks odd. Code that
+  survives a rewrite usually survived a bug; the fix is a comment naming the
+  constraint, not a deletion that brings the bug back.

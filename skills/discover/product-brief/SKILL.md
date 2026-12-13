@@ -51,7 +51,16 @@ One conversation with a real user beats ten market reports. Quote them.
 - **Falsification.** The one observation that would prove this brief wrong, and
   how cheaply you can get it.
 
-## 4. Stop
+## 4. Rank the assumptions
+
+List what the brief assumes and score each on impact times risk. Route the top
+one to the cheapest test that can move it, and give that test a metric and a
+threshold. An experiment with no number to beat is a conversation.
+
+Ask about past behaviour, not future intent. "What do you do today" beats "would
+you use this", because the first answer is a fact and the second is politeness.
+
+## 5. Stop
 
 A brief with no falsifiable claim is a wish with headings. Say so instead of
 dressing it up.

@@ -86,7 +86,9 @@ These are writing too. Every rule above applies except the Diátaxis modes.
   another way or leave it alone.
 - Product UI strings are not documentation. They follow the product's copy
   guidelines.
-- Prose polish is `prose-edit`; slop patterns are its references. This skill
-  owns structure and sentence load, not the anti-slop catalog.
+- Prose polish is not optional on a doc. Run `prose-edit` before shipping one;
+  its references hold the slop catalog, and this skill holds the structure.
+  A document that is well structured and full of tells is still a document
+  nobody trusts.
 - Every count, tree, or version claim must be true at the commit that lands it.
   Include the command that regenerates it.

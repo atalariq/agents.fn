@@ -32,3 +32,6 @@ activation and deployment to the owner.
   kinds of evidence; say which one you have.
 - A check that cannot fail is not proof. If it passes on an empty file and on
   the real one, it says nothing about the change.
+- When proving a new artifact is actually active, probe behaviour the old
+  artifact cannot produce. A check both versions pass proves the check runs, not
+  that the change landed.

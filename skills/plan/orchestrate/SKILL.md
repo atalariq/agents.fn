@@ -97,3 +97,9 @@ Hand the candidate to `ship`, which owns delivery and the owner-only stops.
 
 Re-review at that boundary only if the work moved after this skill finished. A
 candidate that has not changed does not need its proof run twice.
+
+## Gotchas
+
+- Keep a ledger: lane, owner, base revision, state, and the last proof result.
+  When the session dies mid-run, the ledger is the only thing that tells the
+  next one which lanes landed and which need redoing.

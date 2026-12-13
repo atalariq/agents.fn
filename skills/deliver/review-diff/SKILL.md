@@ -39,3 +39,9 @@ description: Reviews a patch against its base and the plan, and reports severity
 
 For a change that is ready to merge, use `make-pr-easy-to-review` to shape the
 commits and the reviewer notes. Do not re-implement the change here.
+
+## Gotchas
+
+- A new dependency is a review finding, not a detail. Check its maintenance
+  status, its license, and what it costs the bundle or the build. A package that
+  saves ten lines and adds an unmaintained transitive tree is a loss.
