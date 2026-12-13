@@ -1,6 +1,6 @@
 ---
 name: prose-edit
-description: Rewrites or reviews prose that already exists, in English, Indonesian, or mixed Indonesian-English, so it reads like a person wrote it. Use for chat replies, docs, reports, READMEs, commit messages, and any draft that sounds like AI slop. Trigger on "make this sound human", "remove AI slop", "rapikan tulisannya", "ini kok kaku", or when text leans on stock AI phrases, forced triads, or empty closers. Not for writing a new Indonesian text from nothing; use prose-id for that.
+description: Rewrites or reviews prose that already exists, in English, Indonesian, or mixed Indonesian-English, so it reads like a person wrote it. Use for chat replies, docs, reports, READMEs, commit messages, and any draft that sounds like AI slop. Trigger on "make this sound human", "remove AI slop", "rapikan tulisannya", "ini kok kaku", "cek tulisan ini", and when asked to audit a text for AI tells rather than to draft one. Also trigger when text leans on stock AI phrases, forced triads, or empty closers. Not for writing a new Indonesian text from nothing; use prose-id for that.
 ---
 
 # Prose edit
