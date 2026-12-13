@@ -1,9 +1,9 @@
 ---
-name: prose
-description: Rewrites or reviews prose in English, Indonesian, or mixed Indonesian-English so it reads like a person wrote it. Use for chat replies, docs, reports, READMEs, commit messages, and any draft that sounds like AI slop. Trigger on "make this sound human", "remove AI slop", "rewrite in Indonesian", "rapikan tulisannya", "ini kok kaku", or when text leans on stock AI phrases, forced triads, or empty closers.
+name: prose-edit
+description: Rewrites or reviews prose that already exists, in English, Indonesian, or mixed Indonesian-English, so it reads like a person wrote it. Use for chat replies, docs, reports, READMEs, commit messages, and any draft that sounds like AI slop. Trigger on "make this sound human", "remove AI slop", "rapikan tulisannya", "ini kok kaku", or when text leans on stock AI phrases, forced triads, or empty closers. Not for writing a new Indonesian text from nothing; use prose-id for that.
 ---
 
-# Prose
+# Prose edit
 
 Edit text, not code. Keep every fact, number, name, date, quote, citation,
 command, path, and code identifier. Match the writer's language and register.
@@ -26,6 +26,6 @@ command, path, and code identifier. Match the writer's language and register.
    only the final text, and leave code blocks, YAML, commands, and link targets
    unchanged. Report which sections you covered.
 
-For UI copy and marketing text, load `antislop-copywriting` when it is
-installed. This skill covers the prose layer and the Indonesian and mixed
-cases that the English copy skills do not.
+For Indonesian drafting from scratch, or for marketing and website copy that needs
+category rules, use `prose-id`. This skill covers the editing layer: the language it
+is handed, and the Indonesian and mixed cases that the English copy rules miss.
