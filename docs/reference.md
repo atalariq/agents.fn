@@ -115,6 +115,8 @@ ran.
 | `scripts/check-skills.py` | skill frontmatter, policy, and reference validation |
 | `scripts/build-skill-bundles.py` | one uploadable zip per skill; refuses a cross-skill path |
 | `scripts/run-proof.py` | runs a plan's Proof table and exits non-zero when a row fails |
+| `scripts/audit-skills.py` | reports the shape of every skill: size, description, references, scripts, evals, gotchas |
+| `scripts/eval-descriptions.py` | measures a description's trigger rate against its query set |
 
 Installed skill paths: `~/.agents/skills` (OpenCode, Codex) and
 `~/.claude/skills` (Claude). Pi discovers the installed library in
