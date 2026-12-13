@@ -42,6 +42,21 @@ reviewer pays for both.
 - A shared file has one writer or an ordered handoff. There is no third option
   that ends well.
 
+### How the isolation actually happens
+
+- An agent lane gets its own git worktree on its own branch, cut from the
+  recorded base. A subagent runner that offers per-child worktrees should be told
+  to use one; a lane sharing the caller's checkout is not isolated.
+- A worktree isolates files, not commits. The lane commits on its branch and
+  returns the branch name. It does not merge, and it does not push.
+- A read-only role needs no worktree, because it writes nothing. Sending a
+  read-only child to a worktree buys isolation from a risk that does not exist.
+- The coordinator merges, one lane at a time, in dependency order, and only from a
+  clean tree. Two merges at once collide on the index even when the files are
+  disjoint; that failure is silent until the index lock appears.
+- Keep the ledger outside the lanes: one row per lane, updated as each lands. A
+  ledger inside a worktree dies with the worktree.
+
 ## 4. Handoff format
 
 Every lane returns the same four things, whatever it is:

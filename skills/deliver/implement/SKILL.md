@@ -9,11 +9,16 @@ description: Implements the smallest safe code or configuration change for an ag
    decisions already made, and the proof. Read the repository instructions and
    the files in scope. Inspect the working diff for existing edits. Keep one
    writer per scope; if another writer owns the same paths, stop and report it.
-   Then load the stack reference for each language in scope:
-   [shell](references/shell.md), [python](references/python.md),
-   [nix](references/nix.md). These three are the stacks this repository ships
-   in. Another language is that project's concern: read its own style guide
-   there rather than carrying a copy here.
+   Then load the references for the change. Always read
+   [general](references/general.md). Read one language file per language in
+   scope: [rust](references/lang-rust.md), [go](references/lang-go.md),
+   [typescript](references/lang-ts.md), [python](references/lang-python.md),
+   [shell](references/lang-shell.md), [nix](references/lang-nix.md). Read one
+   role file per layer the change touches: [backend](references/role-backend.md),
+   [devops](references/role-devops.md), [security](references/role-security.md),
+   [sre](references/role-sre.md), [platform](references/role-platform.md).
+   A language outside this list is that project's concern; read its own style
+   guide there rather than carrying a copy here.
 2. **Check the plan against the code.** Confirm the paths, commands, and
    assumptions still exist. If the plan is wrong about a fact, fix the plan or
    report the mismatch before editing. If a better approach still meets the
