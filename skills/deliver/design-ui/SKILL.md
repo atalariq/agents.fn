@@ -42,6 +42,16 @@ data, and the one case this screen exists to handle. Say what the user sees and
 what they can do in each. A state you cannot describe is a product decision, not
 a layout problem: stop and ask.
 
+## Prototype only when a decision needs it
+
+This local addition is inspired by [Compound Engineering](https://github.com/everyinc/compound-engineering-plugin/tree/main/skills/ce-prototype), not the original craft skill.
+
+If a costly interaction decision is still open, use an authorized disposable
+prototype the owner can operate. A static sketch can answer a visual question,
+not what happens across actions or states. Keep the prototype out of production
+code and record the decision it settled, with a pointer to the evidence. If no
+one can try it, leave the interaction decision open rather than guessing.
+
 ## Build with the system's pieces
 
 - Reuse the existing components. A new component needs a reason the system

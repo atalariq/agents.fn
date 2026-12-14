@@ -92,6 +92,17 @@ everywhere, so a new stack reference only needs what is specific to it.
 - Stop and ask when the mismatch changes the public contract, the acceptance
   criteria, or the write scope.
 
+## Dependency provenance
+
+Before adding, upgrading, installing, or recommending a dependency as part of
+the change, start at the intended upstream project's official repository or
+documentation. Follow its published package name, namespace, and installation
+route to the registry, not the other way around. Check any available publisher
+verification against that identity. Pin only after confirming provenance; a
+pin does not authenticate an artifact. If the official source does not name
+the package or the artifact disagrees with it, stop that slice and report the
+mismatch. Do not install a lookalike or substitute another dependency silently.
+
 ## Checks
 
 Run the project's documented commands, from the directory they expect. Names

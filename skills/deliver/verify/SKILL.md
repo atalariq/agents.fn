@@ -14,7 +14,10 @@ description: Verifies acceptance with the repository checks and targeted runtime
 2. **Use the real entry point.** Run the behavior the user will use, not only a
    unit test or a config evaluation. For each criterion, state what you expect
    to see before running it. A green check that does not exercise the changed
-   path is not proof.
+   path is not proof. For a UI or CLI change, also exercise one existing user
+   flow through the same changed component or command path when one exists.
+   State what must stay unchanged before trying it, then record what actually
+   happened. If the flow exists but cannot run, report the gap.
 3. **Classify failures.** An expected negative test passes only when it rejects
    the intended input for the specified reason. Other failures are invocation,
    setup, implementation, infrastructure, or owner-only. Fix understood

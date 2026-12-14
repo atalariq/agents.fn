@@ -42,8 +42,9 @@ model.
 
 ## `ship` routing
 
-`ship` runs only when invoked. It reads the latest artifact and performs these
-model-invokable steps itself, in order, stopping at the listed points.
+`ship` runs only when invoked. It resumes at the first unfinished step for the
+approved artifact, carries forward evidence that still applies, and performs
+the remaining model-invokable steps without asking the owner to route them.
 
 | Artifact | Step | Stop when |
 | --- | --- | --- |
@@ -55,13 +56,31 @@ model-invokable steps itself, in order, stopping at the listed points.
 | Team or multi-slice spec | `to-spec` | two tickets would write one file |
 | Unknown cause | `diagnose` | the cause needs owner data |
 | Ready plan | `tdd` or `implement` | the scope must change |
-| Diff without evidence | `verify` | a check cannot run |
-| Verified diff | `review-diff` | a blocker is found |
-| Reviewed diff | `make-pr-easy-to-review` | the owner must push |
-| End of a session | `handoff-write` | an owner action blocks |
+| Diff without current evidence | `verify` | required proof cannot be obtained |
+| Verified diff without a current passing review | `review-diff` | required review cannot run or a material finding remains after correction |
+| Verified and reviewed candidate | Prepare the release, or hand off if prep is out of scope or already done | publication or a history rewrite needs separate approval |
+| End of a session | `handoff-write` (chat only if read-only or saving is not authorized) | an owner action blocks |
 
 Manual-only skills (`retro`, `card-approve`) are named, never run
-by `ship`.
+by `ship`. Starting it does not grant new permission to delegate, change
+model routes, spend, or publish.
+
+### Upstream ideas adopted
+
+These are local rules, not imported workflows or dependencies:
+
+- [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model):
+  the reader's restatement in `review-plan`, and handing the approved artifact
+  to a reviewer without the builder's conversation.
+- [Supermatt](https://github.com/svyatov/supermatt): adjacent runtime coverage in
+  `verify` and upstream-first dependency provenance in `implement`.
+- [Compound Engineering](https://github.com/everyinc/compound-engineering-plugin):
+  evidence checks before a review verdict, a runnable prototype for an open
+  interaction decision, independently developed architecture options when a
+  sketch cannot settle an expensive choice, and a recurrence test in `retro`.
+
+Repository-wide design drift audits, a managed glossary, and model-retuning
+benchmarks are deferred. They are separate jobs, not extra routing steps.
 
 ## Model routing
 

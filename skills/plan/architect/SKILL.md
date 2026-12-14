@@ -17,7 +17,13 @@ description: >-
    and state would live, what callers would have to know, and what changes
    for compatibility, operations, or recovery. Recommend the smallest
    option that satisfies the constraints. Name material unknowns, who can
-   resolve them, and any decisions that need owner approval.
+   resolve them, and any decisions that need owner approval. If two genuinely
+   different mechanisms remain too sketchy to compare and reversal would be
+   costly, have authorized independent reviewers develop proposals from the
+   same brief and criteria without seeing each other's work. Compare the
+   mechanisms against those criteria. If fewer than two usable proposals come
+   back, call the comparison incomplete; if proof or an owner choice is still
+   missing, leave it unresolved. A sketch does not prove runtime behavior.
 3. **Record the decision.** Use the repository's Markdown ADR format or
    these headings: **Context**, **Forces**, **Options**, **Decision**,
    **Consequences**, and **Rejected alternatives**. Give each rejection a

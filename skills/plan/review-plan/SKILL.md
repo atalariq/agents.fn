@@ -26,8 +26,11 @@ finding. Do not absorb it.
 
 ## Work
 
-1. **Read once as a stranger.** Keep a list of every question you had to answer
-   from memory, guesswork, or the repository instead of from the plan. That list
+1. **Read once as a stranger.** Before looking for defects, briefly restate the
+   user's expected behavior and the main implementation flow using only the
+   plan and its linked artifacts. If a link in that flow cannot be explained,
+   record what is missing rather than filling it in from the repository. Keep
+   a list of every question the plan made you answer from outside; that list
    is the main product of this review.
 2. **Walk the critical path.** Confirm prerequisites exist, proof precedes any
    owner-only action, and no two writers touch one file. Look for missing or

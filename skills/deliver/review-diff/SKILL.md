@@ -34,9 +34,37 @@ description: Reviews a patch against its base and the plan, and reports severity
    the change does not cover, with the case that would expose it) and **Brought
    from outside** (every fact you had to supply from the repository or your own
    judgment). If there are none, say so and name the scope and any verification
-   limits. When another model family is available and authorized, have a fresh
-   context on it review the same diff and merge the findings; say which families
-   ran and which could not.
+   limits.
+
+## Independent release assessment
+
+After verification, use one independent reviewer when the brief requires it,
+the owner asks for it, or the change puts a public contract, shared state, or
+a consequential migration at risk. Delegation and the model route must already
+be authorized. If a required independent pass cannot run, report it as missing;
+do not count self-review as a substitute.
+
+- Give a fresh, read-only reviewer the approved brief, the exact base and
+  candidate, the complete diff or an accessible copy (including in-scope
+  untracked files), and check evidence tied to that candidate. Leave out the
+  builder's transcript, rationale not in the approved artifacts, and verdict.
+- Prefer a verified different model family. Report the model and family that
+  actually ran if known, or say what could not be verified. A fresh context on
+  the same model is not a cross-family review.
+- Recheck material findings against the reviewed candidate. Distinguish
+  supported, refuted, and unresolved findings; silence, agreement, or a failed
+  reviewer does not settle a concern. On a revision after fixes, review the
+  fix diff and affected behavior; carry forward evidence only where it still
+  applies.
+- The coordinator writes the release assessment from the verified findings and
+  check evidence, regardless of the reviewer's report format. A reviewer label
+  such as `verdict: ship` is an opinion, not authority or the final assessment.
+  Give four short answers: **Confidence** (strength of evidence and biggest
+  gap), **Acceptance** (met, failed, or unproven criteria), **Worth keeping**
+  (one decision supported by evidence, or none), and **User impact** (observed
+  benefit, or not observed). End with **Ready**, **Fix first** for a material
+  defect, or **Insufficient evidence** for a missing required pass or material
+  unresolved claim. The verdict does not authorize edits or release.
 
 For a change that is ready to merge, use `make-pr-easy-to-review` to shape the
 commits and the reviewer notes. Do not re-implement the change here.

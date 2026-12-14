@@ -98,7 +98,7 @@ editing pass fixes that.
 | Decide what to build | `propose`, `decide` | the rejected option is named with its cost |
 | Scope the first slice | `triage`, then `writing-plans` | the slice has a proof, not a roadmap |
 | Build | `implement` or `tdd`, then `verify` | the real entry point ran |
-| Review | `review-diff` | an independent reader on another model family |
+| Review | `review-diff` | a release assessment for material changes, with a fresh reviewer when needed and authorized |
 | Release | `ship` | every stop condition is cleared by the owner |
 
 Pricing, positioning and market choice are outside this library. It decides how
@@ -112,7 +112,7 @@ to build and how to prove it, not what is worth selling.
 | Choose the angle | `propose` | one reader and one reason to read it |
 | Write | `prose-id` for Indonesian, `technical-writing` for docs and PR text, `prose-edit` for a draft in any language | the checker passes with `--ketat` |
 | Adapt the medium | `to-wa`, or the platform's own format | markup matches what the platform renders |
-| Close | `retro` | one change to the process, recorded |
+| Close | `retro` | one improvement backed by evidence, or a reason for none |
 
 There is no publishing cadence skill here. A schedule is a calendar, not a
 skill, and inventing one would add a gate nobody asked for.
@@ -147,16 +147,18 @@ remaining gaps, and the next action, if any. A confirmed decision goes to
 ## Shipping a change
 
 `ship` is manual: run it yourself (`/skill:ship` in Pi). When invoked, it reads
-the latest artifact on the branch, then runs the model-invokable steps that
-artifact needs, stopping at the points below. A small patch that is already
-clear goes straight to `implement` and `verify`; a bug that is not understood
-starts at `diagnose`; a diff that is ready to review is not re-implemented.
+the latest in-scope artifact and resumes at its first unfinished step without
+asking you to pick a skill. A clear small patch goes straight to `implement`
+and `verify`; an unknown bug starts at `diagnose`; a verified diff goes to
+`review-diff`. A supported blocker inside the approved scope goes back through
+fix, verification, and targeted review.
 
 `ship` stops, and hands back to you, when:
 
 - the next step would change the scope of the request;
-- the evidence needed for the next step is missing;
-- the step needs an owner-only action (push, activate, deploy, secret edit);
+- required evidence cannot be obtained or a material issue persists after correction;
+- the step needs a decision or new permission, including delegation, a new
+  model route, push, activation, deployment, or secret edits;
 - the work reaches its final checkpoint.
 
 `retro` stays manual. `ship` names it and stops rather than running it. The

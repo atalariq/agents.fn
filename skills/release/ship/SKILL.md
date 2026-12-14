@@ -6,24 +6,27 @@ disable-model-invocation: true
 
 # Ship
 
-Run only when the user explicitly invokes `ship`. Read the latest artifact on
-the branch, then perform the next relevant steps yourself, in order, until a
-stop below or the final checkpoint. Do not announce a plan and stop: if the
-step is model-invokable, do it.
+Run only when the user explicitly invokes `ship`. Read the latest in-scope
+artifact that matches the approved goal, checkout, and starting revision. Use
+it to enter at the first unfinished step. Run each relevant step yourself
+within the approved brief; do not ask the owner to choose the next skill or
+repeat a decision already on record. A draft is not approval to implement.
 
 ## Entering
 
 | What exists now | Start at | Skip because |
 | --- | --- | --- |
 | A raw request or bug report | `triage` | Scope or readiness is unclear. |
-| An idea the owner has already decided to build | `propose` | Argue before agreeing, not after. |
+| An unchecked idea without approved scope | `propose` | Challenge it before building. |
 | Two or more options already named | `decide` | Do not generate more options. |
 | An idea with open decisions | `grilling` | Stop for each round. |
 | Settled decisions without a plan | `writing-plans` | One plan, not a spec ritual. |
 | A plan that needs a team or several slices | `to-spec` | Only for multiple writers. |
 | A bug whose cause is unknown | `diagnose` | Do not design a fix first. |
 | A ready plan or a small clear change | `tdd` or `implement` | No plan ritual for a one-file fix. |
-| A diff that is ready for review | `verify`, then `review-diff` | Never implement it again. |
+| A diff without current proof | `verify` | Do not reimplement a finished diff. |
+| A diff with current proof but without a current passing review | `review-diff` | Do not repeat checks on an unchanged candidate. |
+| A candidate with current proof and a passing review | Prepare the release, or go straight to handoff if release prep is out of scope or already done. | Do not repeat checks or review on an unchanged candidate. |
 | Tickets that several writers must run | `orchestrate` | Assignment, isolation and merge; not another plan. |
 | A handoff from another session | `handoff-read` | Reconcile before doing anything else. |
 
@@ -41,30 +44,42 @@ writer with several files gets `writing-plans`; several writers or slices get
 
 1. **Prove before review.** A diff without current check evidence goes to
    `verify` first. Run the plan's proof through the real entry point.
-Unless the work moved after the review, a reviewed integration candidate carries
-its evidence forward. Re-running the same proof on the same revision is a
-check that cannot fail, which is not proof.
-
-2. **Review the verified diff.** Use `review-diff`. A regression or blocking
-   finding goes back to `tdd` when test-first proof is needed, otherwise to
-   `implement`, then `verify` again.
-3. **Prepare the release.** Name the candidate and base revision, the evidence
-   tied to each acceptance criterion, the artifacts, and the rollback trigger,
-   known-good version, and recovery check. Print the exact owner commands. Do
-   not run push, activation, deploy, secret edits, or other owner actions.
-4. **Close with a handoff.** Use `handoff-write`: what changed, the checks and
-   their result, what is still open, and the one next action.
+   Carry proof forward only where the candidate and the inputs that affect the
+   check still match. Rerun checks affected by a change, not every check by
+   default.
+2. **Review the verified diff.** Skip `review-diff` only if the recorded review
+   covers this exact base, candidate, and scope, includes any required independent
+   assessment, and leaves no material finding open. Otherwise run or complete the
+   missing review. When fixes are authorized, resolve a supported blocker within
+   the approved scope using `tdd` or `implement`, then verify and review the
+   affected change. For a read-only invocation, report the blocker without
+   editing. If the same material finding persists after one correction or a
+   required review is missing, stop and name what would unblock it. Do not treat
+   an unresolved finding as cleared or repeat an unchanged review.
+3. **Prepare the release.** For a branch or PR that needs reviewer notes, use
+   `make-pr-easy-to-review` without rewriting history. Name the candidate and
+   base revision, the evidence tied to each acceptance criterion, the artifacts,
+   and the rollback trigger, known-good version, and recovery check. Print the
+   exact owner commands. Do not run push, activation, deploy, secret edits, or
+   other owner actions.
+4. **Close with a handoff.** Use `handoff-write` for what changed, the checks
+   and their result, what is still open, and the one next action. Return it in
+   chat for a read-only invocation or when saving is not authorized. An
+   existing handoff destination is not permission to write to it.
 
 ## Stops
 
 Stop and say why at:
 
-- **Scope.** The next step would change what was asked for.
-- **Evidence.** A required check cannot run, or its result contradicts the
-  claim.
-- **Approval.** The step needs push, activation, deploy, a secret edit, a
-  purchase, or another owner-only action. Name the stop and who can clear it.
-- **Checkpoint.** The work is done or the session is ending.
+- **Scope.** The next step would change the approved goal, acceptance, or write
+  paths, or the starting revision or another writer's work no longer matches.
+- **Evidence.** Required proof or review is missing, or a material issue remains
+  after the in-scope correction. A fixable failure goes back through the loop.
+- **Approval.** An unresolved owner decision or new permission is needed.
+  Invoking `ship` does not authorize delegation, a new model route, spending,
+  push, activation, deployment, secret edits, or another owner-only action.
+- **Checkpoint.** The work is done or the session is ending. State the single
+  next owner action, if there is one; do not queue additional work by default.
 
 Manual-only hand-offs: `retro` (outcome and improvement), `card-approve`
 (learning cards). Name the exact command for the owner instead of running it.
