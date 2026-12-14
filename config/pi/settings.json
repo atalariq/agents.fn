@@ -35,7 +35,8 @@
     "npm:pi-subagents@0.90.0",
     "npm:pi-tidy@0.14.0",
     "npm:pi-web-access@0.48.0",
-    "npm:pi-starline@0.14.0"
+    "npm:pi-starline@0.14.0",
+    "npm:@opencode/console@0.1.18"
   ],
   "quietStartup": "header",
   "terminal": {
