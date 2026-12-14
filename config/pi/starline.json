@@ -1,0 +1,18 @@
+{
+  "pill": {
+    "segments": ["cwd", "git", "model", "thinking", "context", "cost", "extensionStatus"],
+    "separator": "powerline",
+    "bold": true,
+    "caps": "round"
+  },
+  "contextStyle": "text",
+  "contextThresholds": {
+    "warning": 70,
+    "error": 90
+  },
+  "features": {
+    "editor": true,
+    "statusLine": true,
+    "copyFriendly": false
+  }
+}

@@ -7,12 +7,10 @@
 
 !settings.json
 !AGENTS.md
-!model-router.json
-!pi-starship.toml
 !web-search.json
 !keybindings.json
 !pi-btw.json
-!slye.json
+!starline.json
 !package.json
 !mcp.json
 
@@ -20,8 +18,9 @@
 !agents/**
 !extensions/
 !extensions/**
-# pi-subagents writes its own settings here at runtime.
-extensions/subagent/
+# Track only pi-subagents' authored limits; runtime state in that folder stays ignored.
+extensions/subagent/*
+!extensions/subagent/config.json
 !prompts/
 !prompts/**
 !snippets/

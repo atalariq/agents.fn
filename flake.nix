@@ -18,7 +18,6 @@
       systems = [
         "x86_64-linux"
         "aarch64-linux"
-        "aarch64-darwin"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
       pkgsFor =
@@ -35,22 +34,25 @@
         system:
         let
           pkgs = pkgsFor system;
+          pi-runtime = pkgs.callPackage ./packages/pi-runtime.nix { };
         in
         {
           config = pkgs.runCommand "agents-config" { } ''
             mkdir -p "$out"
             cp -R ${configTree}/. "$out/"
           '';
-          pi = pkgs.pi-coding-agent;
-          opencode = pkgs.opencode;
-          codex = pkgs.codex;
-          claude = pkgs.claude-code;
-          inherit (pkgs)
-            agent-browser
-            codegraph
-            rtk
-            tirith
-            ;
+          inherit pi-runtime;
+          pi = pkgs.callPackage ./packages/pi.nix {
+            inherit pi-runtime;
+            configTree = ./config;
+            skillsTree = ./skills;
+          };
+          opencode = pkgs.callPackage ./packages/opencode.nix { };
+          codex = pkgs.callPackage ./packages/codex.nix { };
+          claude = pkgs.callPackage ./packages/claude.nix { };
+          agent-browser = pkgs.callPackage ./packages/agent-browser.nix { };
+          codegraph = pkgs.callPackage ./packages/codegraph.nix { };
+          rtk = pkgs.callPackage ./packages/rtk.nix { };
           aven = pkgs.callPackage ./packages/aven.nix { };
           herdr = pkgs.callPackage ./packages/herdr.nix { };
           agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
@@ -69,11 +71,16 @@
           # The package is the tracked config tree; runtime state (auth,
           # sessions, plugin caches) is ignored by Git and must not appear.
           config = self.packages.${system}.config;
-          link = pkgs.runCommand "link-tests" { nativeBuildInputs = [ pkgs.bash ]; } ''
-            cd ${self}
-            export HOME=$TMPDIR/home
-            mkdir -p "$HOME"
-            bash tests/test_link.sh
+          pi-profiles = pkgs.runCommand "pi-profile-tests" {
+            nativeBuildInputs = [
+              pkgs.bash
+              pkgs.coreutils
+              pkgs.python3
+            ];
+          } ''
+            bash ${self}/tests/test_pi_profiles.sh \
+              ${self.packages.${system}.pi}/bin/pi \
+              ${self.packages.${system}.pi-runtime}/bin/pi
             touch $out
           '';
         }

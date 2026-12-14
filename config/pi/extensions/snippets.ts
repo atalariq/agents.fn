@@ -1,6 +1,6 @@
 // Reusable prompt text that is inserted into the editor with /snippet.
 //
-// Snippets are plain Markdown files in ~/.pi/agent/snippets/. The command lists
+// Snippets are plain Markdown files in the Pi agent directory's snippets/. The command lists
 // them when called without an argument, so a new file needs no registration.
 //
 // Environment:
@@ -11,7 +11,9 @@ import { readdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const directory = process.env.AGENTS_SNIPPETS_DIR ?? join(homedir(), ".pi/agent/snippets");
+const directory =
+  process.env.AGENTS_SNIPPETS_DIR ??
+  join(process.env.PI_CODING_AGENT_DIR ?? join(homedir(), ".pi/agent"), "snippets");
 
 export default function (pi: ExtensionAPI) {
   pi.registerCommand("snippet", {

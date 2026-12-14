@@ -12,7 +12,6 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
       - run: python3 scripts/check-skills.py
-      - run: bash tests/test_link.sh
       - run: bash tests/test_skill_bundles.sh
       - run: bash tests/test_skill_paths.sh
       - run: bash tests/test_proof_runner.sh
