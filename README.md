@@ -49,6 +49,7 @@ aven doctor
 nix run github:atalariq/agents.fn#pi -- --version
 nix run github:atalariq/agents.fn#opencode -- --version
 nix run github:atalariq/agents.fn#aven -- --version
+nix run github:atalariq/agents.fn#herdr
 ```
 
 | Output | What it is |
@@ -57,11 +58,30 @@ nix run github:atalariq/agents.fn#aven -- --version
 | `rtk`, `codegraph`, `agent-browser` | workflow CLIs from the pinned nixpkgs |
 | `tirith` | the shell guard the Pi hook calls |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
+| `herdr` | terminal multiplexer with a bundled default config |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
 The flake has one input, `nixpkgs`. Aven is the only package that is not in
 nixpkgs, so it has a local recipe in `packages/aven.nix`.
+
+Herdr uses `HERDR_CONFIG_PATH` when set, then an existing
+`$XDG_CONFIG_HOME/herdr/config.toml` (normally `~/.config/herdr/config.toml`),
+then the bundled [config](config/herdr/config.toml). The bundled config
+uses the terminal palette and skips onboarding. It is read-only; copy it
+to your own config directory to edit it or use Herdr's settings UI.
+The launcher does not start Pi or install integrations.
+
+Press `Ctrl+b`, release it, then use:
+
+| Move between | Keys after the prefix |
+|---|---|
+| Panes | Arrow keys or `h/j/k/l` |
+| Tabs | `Shift+Left/Right` or `p/n`; `1–9` jumps to a tab |
+| Workspaces | `Shift+Up/Down`; `Shift+1–9` jumps to a workspace |
+| Agents | `Shift+a` / `a` for previous / next; `Alt+1–9` jumps to an agent |
+
+Use the cycling keys if your terminal does not report modified digits.
 
 ## Skills
 

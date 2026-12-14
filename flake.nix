@@ -30,7 +30,7 @@
       configTree = ./config;
     in
     {
-      # Use the pinned nixpkgs for CLI tools; only Aven has a local recipe.
+      # Use the pinned nixpkgs for CLI tools where available.
       packages = forAllSystems (
         system:
         let
@@ -52,6 +52,7 @@
             tirith
             ;
           aven = pkgs.callPackage ./packages/aven.nix { };
+          herdr = pkgs.callPackage ./packages/herdr.nix { };
           agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
             builtins.readFile ./scripts/agents-doctor.sh
           );
