@@ -84,5 +84,5 @@ Stop and say why at:
 Manual-only hand-offs: `retro` (outcome and improvement), `card-approve`
 (learning cards). Name the exact command for the owner instead of running it.
 
-Never weaken SecretSpec, Tirith, or project trust to get a step through. A stop
+Never weaken SecretSpec or project trust to get a step through. A stop
 you cannot clear is a result, not an obstacle to route around.

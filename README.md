@@ -1,9 +1,10 @@
 # agents.fn
 
 Portable agent configuration: shared skills, harness settings, and the small
-package set the workflow actually uses. Pi is the primary harness; OpenCode is
-the second. There is no Home Manager module: the config is linked by a plain
-symlink installer, or declared by Hjem in the private host flake.
+package set the workflow actually uses. Pi is the primary harness; OpenCode,
+Codex, and Claude Code remain available. There is no Home Manager module and no
+generic link manifest: Hjem declares the private host files, while the Pi
+launcher seeds its standalone profile from packaged defaults.
 
 ## Prerequisites
 
@@ -17,24 +18,19 @@ symlink installer, or declared by Hjem in the private host flake.
 
 ## Install without Nix
 
-```sh
-git clone https://github.com/atalariq/agents.fn ~/agents.fn
-cd ~/agents.fn
-./scripts/link.sh --dry-run
-./scripts/link.sh
-```
-
-That links only config files: `~/.pi/agent/settings.json`, the extensions,
-prompts, themes, snippets, the shared `AGENTS.md`, and the OpenCode, Claude and
-Codex settings. Auth, sessions, MCP auth and plugin caches are runtime data and
-are never linked or packaged.
-
-Add the harness packages with the tool's own installer:
+There is no bulk linker. Build the portable workflow archive and copy the
+Pi resources into an agent directory:
 
 ```sh
-curl -fsSL https://pi.dev/install.sh | sh     # Pi
-npm install -g opencode                        # OpenCode
+./scripts/export-workflow.sh
+mkdir -p ~/.pi/agent
+tar -xzf dist/workflow.tar.gz -C "$HOME" --strip-components=1 workflow/pi
 ```
+
+Review the defaults before copying; an existing settings file should be merged,
+not overwritten. Auth, sessions, MCP auth, project trust and plugin caches are
+runtime data and are never included. Native installs of the harnesses use their
+own upstream installers.
 
 Aven is the task queue:
 
@@ -54,16 +50,19 @@ nix run github:atalariq/agents.fn#herdr
 
 | Output | What it is |
 |---|---|
-| `pi`, `opencode`, `codex`, `claude` | harness binaries from the pinned nixpkgs |
-| `rtk`, `codegraph`, `agent-browser` | workflow CLIs from the pinned nixpkgs |
-| `tirith` | the shell guard the Pi hook calls |
+| `pi` | Pi 1.10.0 launcher with a separate standalone profile seeded from packaged defaults |
+| `pi-runtime` | the raw Pi 1.10.0 binary with PATH tools, used for the daily profile |
+| `opencode`, `codex`, `claude` | harness binaries from pinned official Linux releases |
+| `rtk`, `codegraph`, `agent-browser` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
 | `herdr` | terminal multiplexer with a bundled default config |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
-The flake has one input, `nixpkgs`. Aven is the only package that is not in
-nixpkgs, so it has a local recipe in `packages/aven.nix`.
+The flake has one input, `nixpkgs`, for build tooling and helper packages. The
+workflow tools have their own version, release URL and per-architecture hash in
+`packages/`. They use upstream Linux binaries; Nix only patches dynamic loaders
+and wraps runtime dependencies, never compiles a replacement binary.
 
 Herdr uses `HERDR_CONFIG_PATH` when set, then an existing
 `$XDG_CONFIG_HOME/herdr/config.toml` (normally `~/.config/herdr/config.toml`),
@@ -108,10 +107,7 @@ config/pi/                Pi settings, agents, extensions, themes
 config/opencode/          OpenCode config and plugins
 config/claude/            Claude Code settings
 config/codex/             Codex settings
-config/tirith/            shell guard policy
-link-manifest.tsv                 source -> $HOME map
-scripts/link.sh                   symlink installer with dry-run and undo
-packages/aven.nix                 Aven package recipe
+packages/                 pinned Linux binary recipes and Pi launcher
 skills/                           shared skill library
 docs/                             workflow documentation
 ```
@@ -119,9 +115,7 @@ docs/                             workflow documentation
 ## Commands
 
 ```sh
-just link          # link config into $HOME
-just unlink        # remove only the links this map owns
-just test          # installer contract tests
+just test          # configuration and skill checks
 just ci            # skills, bundles, flake, format, public guard
 just doctor        # installed workflow state
 ```

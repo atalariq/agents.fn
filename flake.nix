@@ -71,18 +71,21 @@
           # The package is the tracked config tree; runtime state (auth,
           # sessions, plugin caches) is ignored by Git and must not appear.
           config = self.packages.${system}.config;
-          pi-profiles = pkgs.runCommand "pi-profile-tests" {
-            nativeBuildInputs = [
-              pkgs.bash
-              pkgs.coreutils
-              pkgs.python3
-            ];
-          } ''
-            bash ${self}/tests/test_pi_profiles.sh \
-              ${self.packages.${system}.pi}/bin/pi \
-              ${self.packages.${system}.pi-runtime}/bin/pi
-            touch $out
-          '';
+          pi-profiles =
+            pkgs.runCommand "pi-profile-tests"
+              {
+                nativeBuildInputs = [
+                  pkgs.bash
+                  pkgs.coreutils
+                  pkgs.python3
+                ];
+              }
+              ''
+                bash ${self}/tests/test_pi_profiles.sh \
+                  ${self.packages.${system}.pi}/bin/pi \
+                  ${self.packages.${system}.pi-runtime}/bin/pi
+                touch $out
+              '';
         }
       );
 

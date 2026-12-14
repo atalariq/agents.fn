@@ -84,83 +84,62 @@ benchmarks are deferred. They are separate jobs, not extra routing steps.
 
 ## Model routing
 
-Pi starts with Bifrost's `bifrost/auto`, which routes to
-`opencode-go/deepseek-v4.1-flash`. The builder starts at `high` effort. If the
-proof still fails after a review, raise the same model to `max` before changing
-models. Select `openai/gpt-6.2-sol` by hand for a heavy plan or an independent
-review, starting at `medium` and raising to `high` only when the cheaper pass
-misses something.
-
-OpenCode Go lists `low`, `high`, and `max` for DeepSeek V4.1 Flash. The
-provider maps `medium` and `xhigh` to `high`, so those two levels are not extra
-steps on this model.
-
-| Stage | Model | Effort |
-| --- | --- | --- |
-| Implementation, ordinary planning | `opencode-go/deepseek-v4.1-flash` | `high`, then `max` |
-| Scout, helper, auxiliary request | `opencode-go/deepseek-v4.1-flash` | `low` |
-| Heavy plan or independent audit | `openai/gpt-6.2-sol` | `medium`, then `high` |
-
-Do not infer quota from Pi's model catalog or share credentials to measure
-usage.
+Pi uses explicit models per role on the ThinkPad; there is no automatic routing
+extension. The main session selects its model directly. Scout, researcher, and
+tester use DeepSeek V4.1 Flash at low effort; implementer uses
+`openai/gpt-6.2-sol` at high effort; reviewer uses `openai/gpt-6.3-astra` at
+medium effort so it is independent from the builder. These are
+`subagents.agentOverrides`; the standalone profile strips them and inherits the
+user's selected model. A missing model fails the role without fallback.
 
 ### Subagent roles
 
-| Agent | Model | Tools |
+| Agent | Job | Main tools |
 | --- | --- | --- |
-| `scout` | `opencode-go/deepseek-v4.1-flash`, `low` | `read`, `grep`, `find`, `ls`, `web_search`, `fetch_content` |
-| `reviewer` | `openai/gpt-6.2-sol`, `medium` | `read`, `grep`, `find`, `ls` |
-| `implementer` (proposed diff) | `opencode-go/deepseek-v4.1-flash`, `high` | `read`, `grep`, `find`, `ls` |
+| `scout` | Read-only repository map, callers, impact | reads, Lens navigation, CodeGraph MCP |
+| `researcher` | External API and upstream checks | Context7 MCP, web research |
+| `implementer` | Approved changes in its own worktree | writes, shell, Lens, CodeGraph, Context7 |
+| `reviewer` | Independent review; may call researcher | read-only Lens and CodeGraph, researcher |
+| `tester` | Runs checks and reports evidence; no source edits | shell and read-only analysis |
 
-Roles request isolation and no inherited transcript. The current runner can
-resolve a model under another provider, and its options are not an OS sandbox.
-Do not delegate writes with these roles. Check the exact provider and model
-before launching a read-only role. See [approved work](approved-work.md).
-
-The reviewer is deliberately on a different family from the builder. Context
-isolation stops the reviewer from absorbing facts that only exist in the
-conversation; family isolation stops it from sharing the builder's blind spots,
-which a second pass on the same weights does not fix. `review-plan` and
-`review-diff` both ask for that split and ask the reviewer to say which families
-ran.
+The limits start at 3 active children, 8 spawns per run, and 24 per session.
+Reviewer is the only nested caller and may call researcher only. Tool allowlists
+are not an OS sandbox; use them on trusted projects and approved briefs.
 
 ## Where things live
 
 | Path | Contents |
 | --- | --- |
-| `config/agents/GLOBAL.md` | the shared rules; pasted whole into a harness |
+| `config/agents/GLOBAL.md` | the shared rules; copied or linked as harness instructions |
 | `config/<harness>/` | adapter-specific instructions and settings |
 | `config/pi/extensions/` | Pi extensions that are not a package |
-| `config/pi/agents/` | subagent role definitions |
+| `config/pi/agents/` | native subagent role definitions |
 | `skills/` | the skill library |
-| `scripts/link.sh` | links tracked config into `$HOME`; no runtime data |
+| `packages/` | pinned official Linux binaries and the standalone Pi launcher |
+| `scripts/export-workflow.sh` | non-Nix archive of config and skills |
 | `scripts/check-skills.py` | skill frontmatter, policy, and reference validation |
 | `scripts/build-skill-bundles.py` | one uploadable zip per skill; refuses a cross-skill path |
 | `scripts/run-proof.py` | runs a plan's Proof table and exits non-zero when a row fails |
 | `scripts/audit-skills.py` | reports the shape of every skill: size, description, references, scripts, evals, gotchas |
 | `scripts/eval-descriptions.py` | measures a description's trigger rate against its query set |
 
-Installed skill paths: `~/.agents/skills` (OpenCode, Codex) and
-`~/.claude/skills` (Claude). Pi discovers the installed library in
-`~/.agents/skills`. The local multi-skills extension invokes skills Pi
-has already loaded; it does not install or discover them.
+Installed skill paths: `~/.agents/skills` (OpenCode, Codex). Pi discovers the
+same library and the standalone launcher supplies the packaged copy explicitly.
 
 ## Pi config and runtime
 
-`config/pi/` holds the tracked config: settings, the model router, the
-package list, agents, extensions, prompts, snippets and themes.
-`~/.pi/agent/` holds the same config files as links, plus runtime data that is
-never tracked: `auth.json`, `mcp-auth.json`, `sessions/`, and plugin caches.
+`config/pi/` holds the tracked config: settings, package list, five role
+definitions, extensions, prompts, snippets, themes, MCP config, and the Starline
+footer. `~/.pi/agent/` holds ThinkPad links to those files plus runtime data that
+is never tracked: `auth.json`, `mcp-auth.json`, `sessions/`, and plugin caches.
+The ThinkPad accepts direct edits through Pi; review those changes as tracked
+working diffs.
 
-```sh
-./scripts/link.sh --dry-run   # show which config files would be linked
-./scripts/link.sh             # link them
-./scripts/link.sh --undo      # remove only those links
-```
-
-Edit a tracked file in the checkout and restart Pi (or `/reload` for an
-extension). Do not copy the whole directory: a directory link would make Pi
-write sessions and auth into the repository.
+`nix run .#pi` uses a separate standalone profile at
+`${XDG_STATE_HOME:-~/.local/state}/pi/standalone/agent`. It copies missing
+defaults once, leaves existing files alone, and never copies auth, sessions, or
+trust from `~/.pi/agent`. `--agent-dir` and `PI_CODING_AGENT_DIR` remain explicit
+overrides. `nix run .#pi-runtime` is the raw binary for a normal profile.
 
 ## Checks
 

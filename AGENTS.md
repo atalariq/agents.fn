@@ -39,7 +39,7 @@ python3 scripts/check-skills.py      # skill frontmatter and policy
 nix flake check --no-build --all-systems --quiet
 git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
 nix run .#pi -- --version            # standalone Pi
-bash tests/test_link.sh              # installer contract
+bash tests/test_pi_profiles.sh ...   # via flake check
 ```
 
 ## Where to edit
@@ -49,15 +49,14 @@ bash tests/test_link.sh              # installer contract
 | `config/agents/GLOBAL.md` | shared rules for every harness | Keep it path-free and tool-free |
 | `config/<harness>/` | adapter instructions and settings | Harness-specific behavior only |
 | `config/pi/` | Pi package list, settings, agents, extensions | One package per function; pin versions |
-| `link-manifest.tsv` | source -> `$HOME` map | One owner per destination; config only |
-| `packages/aven.nix` | the only package recipe | Pin the upstream release and hash; Linux takes the release binary, Darwin builds from source |
+| `packages/` | Linux binary recipes and Pi launcher | Pin version, official release asset and per-architecture hash; never compile an upstream binary |
 | `skills/<group>/<slug>/` | shared skill library | Slug matches the directory; run the skill check |
 | `docs/` | workflow docs | Start at `docs/how-to.md` |
 
-`scripts/link.sh` owns the install paths; the private host's Hjem declarations
-use the same destinations. Harnesses and workflow CLIs come from pinned
-nixpkgs; Aven uses the local recipe. Do not hand-copy a runtime profile into
-this repository.
+The private host's Hjem declarations own the daily ThinkPad paths. `nix run
+.#pi` seeds a separate standalone profile from the packaged defaults. Harnesses
+and workflow tools use the pinned official Linux releases in `packages/`. Do
+not hand-copy a runtime profile into this repository.
 
 ## Facts that bite
 
