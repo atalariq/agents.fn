@@ -18,8 +18,8 @@ Decide, plan, build, prove, deliver. Repeat.
 | --- | --- | --- |
 | The outcome is still unclear | `propose` | Explore before naming a solution. |
 | Two or three options are named | `decide` | Compare what exists; do not generate more. |
-| A decision has open dependencies | `grilling` | Settle independent questions in rounds. |
-| The decisions are settled | `writing-plans` | One plan a cheaper builder can follow. |
+| A branching request has open decisions | `grilling` | Keep the main question in focus and deepen only when needed. |
+| The decisions are settled and a plan is requested | `writing-plans` | One plan a cheaper builder can follow. |
 | A team or several slices | `to-spec` | Coordination, not ritual. |
 | The change is small and clear | `implement` or `tdd` | Do not run a plan ritual over a one-file fix. |
 | A bug's cause is unknown | `diagnose` | Reproduce and isolate before proposing a fix. |
@@ -133,16 +133,16 @@ does not require it; the plan and the proof are what keep the work honest.
 
 ## Running a grilling interview
 
-Use `grilling` when a decision still has open dependencies. The interview first
-checks facts from available sources, then asks a short round of independent
-questions with a recommended "yes" for each. It waits for your answers and
-recomputes what can be asked next. A question whose recommendation depends on
-an earlier answer waits for a later round.
+For a branching request with open decisions, `grilling` starts by stating the
+goal it inferred, what it will focus on, and any assumption that matters. It
+answers what it safely can, parks side topics, and normally asks at most one
+question that changes the decision. It goes deeper when choices are costly to
+undo or depend on each other. A clear, reversible change needs no interview.
 
-"Yes" to a question settles that decision only. At the end, the interview
-summarizes the goal, the settled decisions, the rejected alternatives, and the
-deferred risks, then hands the summary to `writing-plans`. It does not start
-implementation.
+A helper can compare options or surface risks, but its answer returns to the
+open decision; it is not approval. The interview closes with settled choices,
+remaining gaps, and the next action, if any. A confirmed decision goes to
+`writing-plans` only when a plan is requested, not straight to implementation.
 
 ## Shipping a change
 

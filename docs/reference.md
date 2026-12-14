@@ -18,10 +18,13 @@ the flat slug.
 | `study` | `distill`, `card`, `card-approve` |
 | `write` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
 
-The default sequence is `propose` or `decide`, then `grilling` when a decision
-is still open, then `writing-plans`, then `implement` and `verify`, then
-`review-diff`. `handoff-write` closes a session that stops early. `research` and
-`source-audit` answer "what do the sources say" and "is this source
+Use `grilling` for a branching request with open decisions. It can use
+`propose`, `decide`, `pre-mortem`, or `architect` for a bounded question, then
+return to the open decision. Use `writing-plans` after confirmation when a
+plan is requested. For an authorized change, use `implement`, then `verify`
+before `review-diff`. Use `handoff-write` when a handoff is needed;
+closing a session does not itself grant permission to save one. `research`
+and `source-audit` answer "what do the sources say" and "is this source
 trustworthy"; neither is a code review.
 
 `to-spec` is for a team or a change with several writers: it writes the
