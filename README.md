@@ -45,7 +45,8 @@ aven doctor
 nix run github:atalariq/agents.fn#pi -- --version
 nix run github:atalariq/agents.fn#opencode -- --version
 nix run github:atalariq/agents.fn#aven -- --version
-nix run github:atalariq/agents.fn#herdr
+nix run github:atalariq/agents.fn#herdr-core -- --version
+nix run github:atalariq/agents.fn#herdr-app -- --version
 ```
 
 | Output | What it is |
@@ -55,7 +56,8 @@ nix run github:atalariq/agents.fn#herdr
 | `opencode`, `codex`, `claude` | harness binaries from pinned official Linux releases |
 | `rtk`, `codegraph`, `agent-browser` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
-| `herdr` | terminal multiplexer with a bundled default config |
+| `herdr-core` | persistent terminal and agent backend (`hc`), from the pinned nixpkgs |
+| `herdr-app` | desktop client for `herdr-core`, from the pinned nixpkgs |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
@@ -64,23 +66,18 @@ workflow tools have their own version, release URL and per-architecture hash in
 `packages/`. They use upstream Linux binaries; Nix only patches dynamic loaders
 and wraps runtime dependencies, never compiles a replacement binary.
 
-Herdr uses `HERDR_CONFIG_PATH` when set, then an existing
-`$XDG_CONFIG_HOME/herdr/config.toml` (normally `~/.config/herdr/config.toml`),
-then the bundled [config](config/herdr/config.toml). The bundled config
-uses the terminal palette and skips onboarding. It is read-only; copy it
-to your own config directory to edit it or use Herdr's settings UI.
-The launcher does not start Pi or install integrations.
+Herdr runs as two programs. `herdr-core` (`hc`) keeps terminals alive and is the
+`#herdr-core` output; `herdr-app` is the GPU desktop window and the `#herdr-app`
+output. The flake no longer ships the terminal multiplexer (`herdr` TUI) or its
+bundled `config/herdr/config.toml`; a host that still wants the TUI takes it from
+nixpkgs directly.
 
-Press `Ctrl+b`, release it, then use:
-
-| Move between | Keys after the prefix |
-|---|---|
-| Panes | Arrow keys or `h/j/k/l` |
-| Tabs | `Shift+Left/Right` or `p/n`; `1–9` jumps to a tab |
-| Workspaces | `Shift+Up/Down`; `Shift+1–9` jumps to a workspace |
-| Agents | `Shift+a` / `a` for previous / next; `Alt+1–9` jumps to an agent |
-
-Use the cycling keys if your terminal does not report modified digits.
+`hc` reads `~/.config/herdr-core/config.toml`; the app keeps its own home at
+`~/.config/herdr-app`. The app needs a desktop session and a working Vulkan
+driver on Linux. Neither output starts Pi or installs agent integrations: the
+app only shows Pi as working, blocked, or done once something reports state
+through OSC 7501. Herdr mobile connects to `herdr-core` over SSH (or Tailscale)
+from the phone, not to the TUI.
 
 ## Skills
 

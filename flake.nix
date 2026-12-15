@@ -54,7 +54,8 @@
           codegraph = pkgs.callPackage ./packages/codegraph.nix { };
           rtk = pkgs.callPackage ./packages/rtk.nix { };
           aven = pkgs.callPackage ./packages/aven.nix { };
-          herdr = pkgs.callPackage ./packages/herdr.nix { };
+          herdr-core = pkgs.herdr-core;
+          herdr-app = pkgs.herdr-desktop;
           agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
             builtins.readFile ./scripts/agents-doctor.sh
           );
