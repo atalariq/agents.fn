@@ -114,5 +114,6 @@
       }
     }
   },
-  "lastChangelogVersion": "1.10.0"
+  "lastChangelogVersion": "1.10.0",
+  "hideThinkingBlock": false
 }
