@@ -3,7 +3,7 @@ name: reviewer
 display_name: Reviewer
 description: Independent read-only review of a diff, brief and evidence
 color: yellow
-tools: read, grep, find, ls, lens_diagnostics, symbol_search, read_symbol, read_enclosing, project_report, module_report, lsp_navigation, ast_grep_search, mcp:codegraph, mcp:context7, subagent
+tools: read, grep, find, ls, lens_diagnostics, symbol_search, read_symbol, read_enclosing, project_report, module_report, lsp_navigation, ast_grep_search, mcp:codegraph, subagent
 model: inherit
 thinking: medium
 max_turns: 24

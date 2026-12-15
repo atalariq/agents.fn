@@ -3,7 +3,7 @@ name: researcher
 display_name: Researcher
 description: Verifies external API, documentation and source claims against pinned versions
 color: cyan
-tools: read, grep, find, ls, web_search, fetch_content, get_search_content, source_check, mcp:context7
+tools: read, grep, find, ls, web_search, fetch_content, get_search_content, source_check
 model: inherit
 thinking: low
 max_turns: 20
