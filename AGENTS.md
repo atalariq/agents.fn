@@ -68,6 +68,10 @@ not hand-copy a runtime profile into this repository.
   active for the same job.
 - **Pinned packages.** A package without a version is not reproducible. Check
   the published Pi peer range before adding one.
+- **Portable stays portable.** Fix host behavior in host config, not with a new
+  runtime package. Do not add a platform-specific dependency to a shared
+  runtime such as `packages/pi-runtime.nix` when a host setting solves it; a
+  terminal option like `window_alert_on_bell no` belongs in the host dotfiles.
 - **Secrets stay out.** Never put a token, a private path, or a session log in
   the repository or an archive. Auth, sessions and MCP auth are runtime data.
 - **Skills are installed flat.** The group folder is for navigation; the slug
