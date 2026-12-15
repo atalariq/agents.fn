@@ -15,7 +15,6 @@ auth, project trust, and npm caches stay in the profile that owns them.
 | `pi-mcp-adapter@7.0.1` | The only MCP client. Shared `.mcp.json` files work with Claude Code; built-in MCP stays disabled. |
 | `pi-web-access@0.48.0` | Web search, source fetching, and evidence collection. |
 | `pi-subagents@0.90.0` | Background delegation and worktree isolation for the native Pi roles. |
-| `pi-btw@0.9.0` | Side conversations with read-only tools. |
 | `pi-agent-browser-native@0.9.65` | Native browser tool with a shared isolated profile instead of the MCP server. |
 | `@opencode/console@0.1.18` | Console integration, inactive until a profile signs in to a workspace. |
 
