@@ -14,7 +14,7 @@ the flat slug.
 | `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate` |
 | `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `design-ui`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release` | `ship` |
-| `handoff` | `handoff-read`, `handoff-write`, `retro` |
+| `handoff` | `handoff-read`, `handoff-write`, `retro`, `standup` |
 | `study` | `distill`, `card`, `card-approve` |
 | `write` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
 

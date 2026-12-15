@@ -51,11 +51,12 @@
     },
     {
       "title": "Handoff",
-      "description": "Close or resume a session that stops early, then look back on it.",
+      "description": "Close or resume a session, look back on it, and prepare the daily standup.",
       "skills": [
         "handoff-read",
         "handoff-write",
-        "retro"
+        "retro",
+        "standup"
       ]
     },
     {
