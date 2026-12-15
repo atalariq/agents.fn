@@ -16,11 +16,19 @@ let
       cp -R "$dir" "$out/$(basename "$dir")"
     done
   '';
-  defaults = "${configTree}/pi";
   standaloneSettings = runCommand "pi-standalone-settings.json" {
     nativeBuildInputs = [ jq ];
   } ''
-    jq 'del(.subagents.agentOverrides)' ${defaults}/settings.json > "$out"
+    jq 'del(.subagents.agentOverrides)' ${configTree}/pi/settings.json > "$out"
+  '';
+  defaults = runCommand "pi-defaults" { } ''
+    mkdir -p "$out"
+    cp -R ${configTree}/pi/. "$out/"
+    rm -f "$out/.gitignore" "$out/settings.json"
+    cp ${standaloneSettings} "$out/settings.json"
+    cp ${configTree}/agents/GLOBAL.md "$out/AGENTS.md"
+    cp -R ${skills} "$out/skills"
+    chmod -R u+w "$out"
   '';
 in
 writeShellApplication {
@@ -49,29 +57,7 @@ writeShellApplication {
 
     export PI_CODING_AGENT_DIR="$agent"
     mkdir -p "$agent"
-
-    seed() {
-      local source="$1" destination="$agent/$2"
-      [[ ! -e "$destination" ]] || return 0
-      mkdir -p "$(dirname "$destination")"
-      cp -R --no-preserve=mode "$source" "$destination"
-      chmod -R u+w "$destination"
-    }
-
-    seed ${standaloneSettings} settings.json
-    seed ${defaults}/keybindings.json keybindings.json
-    seed ${defaults}/mcp.json mcp.json
-    seed ${defaults}/package.json package.json
-    seed ${defaults}/pi-btw.json pi-btw.json
-    seed ${defaults}/starline.json starline.json
-    seed ${defaults}/web-search.json web-search.json
-    seed ${defaults}/agents agents
-    seed ${defaults}/prompts prompts
-    seed ${defaults}/snippets snippets
-    seed ${defaults}/themes themes
-    seed ${defaults}/extensions extensions
-    seed ${configTree}/agents/GLOBAL.md AGENTS.md
-    seed ${skills} skills
+    cp -R --no-preserve=mode --update=none ${defaults}/. "$agent"/
 
     exec ${pi-runtime}/bin/pi --no-skills --skill "$agent/skills" "$@"
   '';

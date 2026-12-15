@@ -10,9 +10,9 @@
 !web-search.json
 !keybindings.json
 !pi-btw.json
-!starline.json
 !package.json
 !mcp.json
+!mcp-adapter.json
 
 !agents/
 !agents/**

@@ -24,7 +24,6 @@ test "$(cat "$home/.pi/agent/auth.json")" = 'owner auth sentinel'
 
 agent="$state/pi/standalone/agent"
 test -f "$agent/AGENTS.md"
-test -f "$agent/starline.json"
 test -f "$agent/extensions/subagent/config.json"
 test -f "$agent/extensions/rtk.ts"
 test ! -e "$agent/auth.json"
@@ -34,18 +33,16 @@ test -f "$agent/agents/tester.md"
 test "$(find "$agent/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)" -gt 20
 
 python3 - "$agent" <<'PY'
-import json, pathlib, sys
+import json, pathlib, re, sys
 agent = pathlib.Path(sys.argv[1])
 settings = json.loads((agent / "settings.json").read_text())
 assert settings["compaction"]["enabled"] is True
 assert settings["subagents"]["disableBuiltins"] is True
 assert "agentOverrides" not in settings["subagents"]
-packages = "\n".join(settings["packages"])
-for retired in ("model-router", "pi-freeflow", "pi-codegraph", "pi-rtk-optimizer",
-                "pi-progress", "pi-inline", "pi-caffeinate", "speak-like-you-eat"):
-    assert retired not in packages, retired
-assert "pi-starline@" in packages
-assert "pi-analytics@" in packages
+pin = re.compile(r"npm:(?:@[^/]+/)?[^@]+@[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$")
+assert settings["packages"]
+for package in settings["packages"]:
+    assert pin.fullmatch(package), f"package is not pinned to an exact npm version: {package}"
 limits = json.loads((agent / "extensions/subagent/config.json").read_text())
 assert limits["globalConcurrencyLimit"] == 3
 assert limits["maxSubagentSpawnsPerRun"] == 8

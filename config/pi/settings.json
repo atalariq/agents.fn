@@ -33,9 +33,7 @@
     "npm:pi-mcp-adapter@7.0.1",
     "npm:@narumitw/pi-analytics@0.50.8",
     "npm:pi-subagents@0.90.0",
-    "npm:pi-tidy@0.14.0",
     "npm:pi-web-access@0.48.0",
-    "npm:pi-starline@0.14.0",
     "npm:@opencode/console@0.1.18"
   ],
   "quietStartup": "header",
@@ -47,9 +45,6 @@
   },
   "theme": "system/system",
   "tuiMode": "fullscreen",
-  "tidy": {
-    "icons": true
-  },
   "extensions": [
     "-builtin:mcp"
   ],
@@ -60,7 +55,8 @@
     "{\"source\":\"npm:pi-tidy@0.12.0\",\"scope\":\"user\"}": "0.12.0",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"npm:@narumitw/pi-analytics@0.50.8\",\"scope\":\"user\"}": "0.50.8"
+    "{\"source\":\"npm:@narumitw/pi-analytics@0.50.8\",\"scope\":\"user\"}": "0.50.8",
+    "{\"source\":\"npm:pi-tidy@0.14.0\",\"scope\":\"user\"}": "0.14.0"
   },
   "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
   "showHardwareCursor": true,
@@ -118,5 +114,6 @@
         "thinking": "low"
       }
     }
-  }
+  },
+  "lastChangelogVersion": "1.10.0"
 }
