@@ -70,7 +70,9 @@ A user turn goes to a classifier model when one is authenticated (Jev via
 and threshold heuristics. `heavy` covers high-trust work such as agent skills,
 agent rules, security, credentials, secrets, and trust. `direct` requests
 (compaction summaries, extension calls) use the `quick` tier. Thinking is
-per-candidate; the selected virtual thinking level is a ceiling.
+per-candidate; the selected virtual thinking level is a ceiling. While a
+virtual profile is active, a widget above the editor shows the physical
+model, thinking level, and phase of the most recent routed request.
 
 Role overrides (`subagents.agentOverrides`): `scout`, `researcher`, and `tester`
 run `opencode-go/deepseek-v4.1-flash` at low; `implementer` runs the same model

@@ -9,7 +9,9 @@ import router, {
   effectiveThinking,
   loadConfig,
   mergeConfig,
+  pendingWidgetLine,
   routeRequest,
+  widgetLineForRoute,
 } from "../config/pi/extensions/model-router.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -442,6 +444,76 @@ test("default state stays unchanged when the same phase is chosen", async () => 
   });
   assert.equal(result.model.id, "muse-ember-1.1-free");
   assert.equal(result.state, undefined);
+});
+
+test("widget line names the routed physical model, thinking, and phase", async () => {
+  const planned = request({ messages: [user("plan the refactor of the router module")] });
+  const plannedRoute = await routeRequest(planned, ctx(), cfg, "auto");
+  assert.equal(
+    widgetLineForRoute("auto", planned, plannedRoute),
+    "router/auto → opencode-go/muse-ember-1.1-free · xhigh · planning",
+  );
+
+  const sticky = request({
+    reason: "continuation",
+    state: { phase: "implementation" },
+    previous: previous("opencode-go", "muse-ember-1.1-free", "high"),
+    messages: [user("fix X"), tool("bash")],
+  });
+  const stickyRoute = await routeRequest(sticky, ctx(), cfg, "auto");
+  assert.equal(
+    widgetLineForRoute("auto", sticky, stickyRoute),
+    "router/auto → opencode-go/muse-ember-1.1-free · high · implementation",
+  );
+
+  const direct = request({ reason: "direct" });
+  const directRoute = await routeRequest(direct, ctx(), cfg, "auto");
+  assert.match(widgetLineForRoute("auto", direct, directRoute), /· direct$/);
+  assert.equal(pendingWidgetLine("openai"), "router/openai → no routed model yet");
+});
+
+test("extension paints the widget on route and clears it for a physical model", async () => {
+  const registered = [];
+  const handlers = {};
+  router({
+    registerVirtualModel: (definition) => registered.push(definition),
+    on: (name, handler) => {
+      handlers[name] = handler;
+    },
+  });
+  const painted = [];
+  const uiCtx = (model) => ({
+    ...ctx(),
+    hasUI: true,
+    model,
+    ui: { setWidget: (key, lines) => painted.push([key, lines]) },
+  });
+
+  await handlers.session_start({}, uiCtx({ provider: "router", id: "auto" }));
+  assert.deepEqual(painted.at(-1), ["model-router", ["router/auto → no routed model yet"]]);
+
+  const routed = await registered[0].route(
+    request({ messages: [user("rotate the security credentials")] }),
+    uiCtx({ provider: "router", id: "auto" }),
+  );
+  assert.equal(routed.model.id, "gpt-6.2-sol");
+  assert.deepEqual(painted.at(-1), ["model-router", ["router/auto → openai/gpt-6.2-sol · high · heavy"]]);
+
+  await handlers.model_select(
+    { model: { provider: "openai", id: "gpt-6.2-sol" } },
+    uiCtx({ provider: "openai", id: "gpt-6.2-sol" }),
+  );
+  assert.deepEqual(painted.at(-1), ["model-router", undefined]);
+
+  const brokenCtx = uiCtx({ provider: "router", id: "auto" });
+  brokenCtx.ui.setWidget = () => {
+    throw new Error("no tui");
+  };
+  const stillRouted = await registered[0].route(
+    request({ messages: [user("fix the login bug")] }),
+    brokenCtx,
+  );
+  assert.equal(stillRouted.model.id, "muse-ember-1.1-free");
 });
 
 test("classifier heavy reaches the ultimate model when sol has no credentials", async () => {

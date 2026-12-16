@@ -26,6 +26,13 @@
 // extensions also switch continuations: an active pi-goal-loop goal or a
 // pi-intercom `custom_message` wake -> implementation; an open pi-tasklist
 // list -> implementation unless the state is still planning.
+//
+// While a virtual profile is the active model, a one-line widget above the
+// editor names the physical model, thinking level, and phase of the most
+// recent routed request (`router/auto → openai/gpt-6.2-sol · high · heavy`).
+// It shows a pending line before the first request and clears when a
+// physical model is selected instead. Painting is best effort: a widget
+// failure never breaks routing.
 
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -87,6 +94,8 @@ export interface RouterConfig {
 export interface RouterState {
   phase: Phase;
 }
+
+export const ROUTER_WIDGET_KEY = "model-router";
 
 const PHASES: readonly Phase[] = ["planning", "implementation", "quick", "review", "heavy"];
 const ROUTE_KEYS = ["planning", "implementation", "quick", "review", "heavy", "direct"] as const;
@@ -931,15 +940,69 @@ export async function routeRequest(
   return routeTo(ctx, cfg, profileName, decision.phase, selected, changed ? decision : undefined);
 }
 
+function modelRef(model: { provider?: string; id?: string } | undefined): string {
+  if (!model?.id) return "unknown";
+  return model.provider ? `${model.provider}/${model.id}` : model.id;
+}
+
+/** One-line widget text for a routed request: profile, physical model, thinking, phase. */
+export function widgetLineForRoute(
+  profileName: string,
+  request: Pick<ModelRouteRequest<RouterState>, "reason" | "state">,
+  route: ModelRoute<RouterState>,
+): string {
+  const phase = route.state?.phase ?? request.state?.phase;
+  const label = phase ?? request.reason;
+  return `router/${profileName} → ${modelRef(route.model)} · ${route.thinkingLevel} · ${label}`;
+}
+
+export function pendingWidgetLine(profileName: string): string {
+  return `router/${profileName} → no routed model yet`;
+}
+
+function paintWidget(ctx: ExtensionContext, line: string | undefined): void {
+  try {
+    if (!ctx.hasUI || typeof ctx.ui?.setWidget !== "function") return;
+    ctx.ui.setWidget(ROUTER_WIDGET_KEY, line ? [line] : undefined);
+  } catch {
+    // the widget is informational only; routing must not fail because of it
+  }
+}
+
 export default function modelRouter(pi: ExtensionAPI): void {
   const cfg = loadConfig();
+  let lastProfile: string | undefined;
+  let lastLine: string | undefined;
+
+  const paintForActiveModel = (ctx: ExtensionContext, model: { provider?: string; id?: string } | undefined) => {
+    if (model?.provider !== cfg.provider || !model.id) {
+      paintWidget(ctx, undefined);
+      return;
+    }
+    const profileName = String(model.id);
+    paintWidget(ctx, profileName === lastProfile && lastLine ? lastLine : pendingWidgetLine(profileName));
+  };
+
+  if (typeof pi.on === "function") {
+    pi.on("session_start", async (_event: { reason: string }, ctx: ExtensionContext) =>
+      paintForActiveModel(ctx, ctx.model));
+    pi.on("model_select", async (event: { model: { provider?: string; id?: string } }, ctx: ExtensionContext) =>
+      paintForActiveModel(ctx, event.model));
+  }
+
   for (const [profileName, profile] of Object.entries(cfg.profiles)) {
     pi.registerVirtualModel<RouterState>({
       provider: cfg.provider,
       id: profileName,
       name: profile.name,
       thinkingLevels: cfg.thinkingLevels,
-      route: (request, ctx) => routeRequest(request, ctx, cfg, profileName, pi),
+      route: async (request: ModelRouteRequest<RouterState>, ctx: ExtensionContext) => {
+        const result = await routeRequest(request, ctx, cfg, profileName, pi);
+        lastProfile = profileName;
+        lastLine = widgetLineForRoute(profileName, request, result);
+        paintWidget(ctx, lastLine);
+        return result;
+      },
     });
   }
 }

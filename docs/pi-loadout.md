@@ -104,7 +104,10 @@ Routing per request:
   `routes.direct`.
 - Thinking is automatic per candidate. The selected virtual thinking level is
   a ceiling (`modelThinkingLevels["router/auto"] = "max"` lets each candidate
-  decide).
+  decide). While a virtual profile is active, a one-line widget above the
+  editor shows the most recent routed request
+  (`router/auto → openai/gpt-6.2-sol · high · heavy`) and a pending line
+  before the first request; it clears when a physical model is selected.
 - A tier walks its groups and picks the first candidate whose model is in the
   catalog, is not virtual, and has configured credentials. The request errors
   only when no candidate in the chain is usable. Unknown or malformed config
