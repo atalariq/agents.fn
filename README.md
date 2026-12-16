@@ -6,6 +6,10 @@ Codex, and Claude Code remain available. There is no Home Manager module and no
 generic link manifest: Hjem declares the private host files, while the Pi
 launcher seeds its standalone profile from packaged defaults.
 
+For a short pitch to a team, [`docs/workflow-deck.typ`](docs/workflow-deck.typ)
+is a Typst deck; compile it with a local `typst` install. Contribution rules
+are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Prerequisites
 
 - `bash` and `git` for the installer and its tests, `python3` for the
@@ -160,6 +164,13 @@ order, and its rule that a stop is never decided for the person.
 [supermatt](https://github.com/svyatov/supermatt) by svyatov, MIT: a lane that did
 not touch a check keeps its earlier result, and an unavailable check is a coverage
 gap rather than not-applicable.
+
+`skills/deliver/implement` and `skills/deliver/review-diff` fold in rules from
+[ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert, MIT,
+© 2026 DietrichGebert: the ordered reuse ladder, the `shortcut:` marker
+convention, lean review findings, and the whole-repo audit path. Only those
+rules and paths were rewritten here; its other skills, hooks, and plugin
+packaging were not copied.
 
 The skill format, the progressive-disclosure layout and the description
 testing method follow the [Agent Skills specification](https://agentskills.io).

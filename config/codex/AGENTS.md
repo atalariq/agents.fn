@@ -13,7 +13,7 @@ recorded in `docs/how-to.md` and `docs/reference.md`.
   authorized slice and write its tracker handoff; commit only when authorized.
 - Prefer one coherent patch over many small ones, and keep the tree buildable
   between commits.
-- If an owner-only decision or capability is required, pause that slice and
+- If a maintainer-only decision or capability is required, pause that slice and
   report the exact blocker and verified evidence.
 - Your session state does not survive anything. The tracker and the branch are
   the memory.

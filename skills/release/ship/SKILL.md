@@ -9,7 +9,7 @@ disable-model-invocation: true
 Run only when the user explicitly invokes `ship`. Read the latest in-scope
 artifact that matches the approved goal, checkout, and starting revision. Use
 it to enter at the first unfinished step. Run each relevant step yourself
-within the approved brief; do not ask the owner to choose the next skill or
+within the approved brief; do not ask the maintainer to choose the next skill or
 repeat a decision already on record. A draft is not approval to implement.
 
 ## Entering
@@ -34,7 +34,7 @@ repeat a decision already on record. A draft is not approval to implement.
 `diagnose`, `tdd`, `implement`, `verify`, `review-diff`,
 `make-pr-easy-to-review`, `deslop`, `handoff-read`, and `handoff-write` are
 model-invokable, so run them. Manual-only skills stay manual: name them and
-stop for the owner.
+stop for the maintainer.
 
 Match the entry to the size. A one-file fix goes straight to `implement`; one
 writer with several files gets `writing-plans`; several writers or slices get
@@ -60,8 +60,8 @@ writer with several files gets `writing-plans`; several writers or slices get
    `make-pr-easy-to-review` without rewriting history. Name the candidate and
    base revision, the evidence tied to each acceptance criterion, the artifacts,
    and the rollback trigger, known-good version, and recovery check. Print the
-   exact owner commands. Do not run push, activation, deploy, secret edits, or
-   other owner actions.
+   exact maintainer commands. Do not run push, activation, deploy, secret edits, or
+   other maintainer actions.
 4. **Close with a handoff.** Use `handoff-write` for what changed, the checks
    and their result, what is still open, and the one next action. Return it in
    chat for a read-only invocation or when saving is not authorized. An
@@ -75,14 +75,14 @@ Stop and say why at:
   paths, or the starting revision or another writer's work no longer matches.
 - **Evidence.** Required proof or review is missing, or a material issue remains
   after the in-scope correction. A fixable failure goes back through the loop.
-- **Approval.** An unresolved owner decision or new permission is needed.
+- **Approval.** An unresolved maintainer decision or new permission is needed.
   Invoking `ship` does not authorize delegation, a new model route, spending,
-  push, activation, deployment, secret edits, or another owner-only action.
+  push, activation, deployment, secret edits, or another maintainer-only action.
 - **Checkpoint.** The work is done or the session is ending. State the single
-  next owner action, if there is one; do not queue additional work by default.
+  next maintainer action, if there is one; do not queue additional work by default.
 
 Manual-only hand-offs: `retro` (outcome and improvement), `card-approve`
-(learning cards). Name the exact command for the owner instead of running it.
+(learning cards). Name the exact command for the maintainer instead of running it.
 
 Never weaken SecretSpec or project trust to get a step through. A stop
 you cannot clear is a result, not an obstacle to route around.

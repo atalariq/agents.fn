@@ -1,6 +1,6 @@
 # History rewrite checks
 
-1. Before rewriting, confirm the branch and range still match the owner's
+1. Before rewriting, confirm the branch and range still match the maintainer's
    approval. Use a clean worktree, coordinate with any other writer, and save
    the original head in a local recovery ref. Record the original tree ID
    (`git rev-parse 'HEAD^{tree}'`).

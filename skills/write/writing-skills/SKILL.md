@@ -19,7 +19,7 @@ overhead with a maintenance cost.
 
 State the job in one sentence, without "and". A skill that needs "and" is two
 skills, or a coherent unit that has not been named yet. Confirm the job with the
-owner before writing.
+maintainer before writing.
 
 ## 2. Write the description first
 
@@ -95,13 +95,16 @@ rejects a reference that does not resolve, so a moved file cannot leave a dead
 path behind. `docs/how-to.md` carries the rest.
 
 Use `compatibility` when the skill needs a tool, a shell, or a Python version.
-Use `disable-model-invocation: true` when only the owner may start it, and ship
-its `agents/openai.yaml` with it.
+Use `disable-model-invocation: true` when the model must not start the skill and
+a human invokes it by name, and ship its `agents/openai.yaml` with it.
 
-**For a skill that is not yours:** record where it came from, ship its license
-file beside it, and add a row to `THIRD_PARTY_NOTICES.md`. If the terms are not
-MIT, say so there rather than inheriting the repository's license silently. Scan
-it before adding it — see the decision in the triage note.
+**For material that is not yours:** record where it came from and add a row to
+`THIRD_PARTY_NOTICES.md`. A vendored or copied skill ships its license file
+beside it and follows the credit its terms require; a rule folded into an
+existing skill needs no separate license file and is credited in both
+`THIRD_PARTY_NOTICES.md` and `README.md`. If the terms are not MIT, say so
+there rather than inheriting the repository's license silently. Scan it before
+adding it — see the decision in the triage note.
 
 ## Review checklist
 

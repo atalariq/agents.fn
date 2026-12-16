@@ -66,8 +66,8 @@ everywhere, so a new stack reference only needs what is specific to it.
 - Preserve the usual setup, run and test commands unless changing them is part of
   the task.
 - Keep new services, credentials and generated state opt-in where possible.
-- Use disposable local state for checks that mutate data, so the owner's working
-  environment survives.
+- Use disposable local state for checks that mutate data, so the maintainer's
+  working environment survives.
 - Do not require CI, deployment or privileged access for feedback that can run
   locally.
 

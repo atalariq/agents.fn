@@ -11,9 +11,9 @@ description: Makes an existing branch or PR easier to review by mapping its diff
    commits that each make sense on their own. Flag unrelated changes instead
    of hiding them in a squash.
 2. Default to notes and a proposed commit sequence. Rewrite history only
-   after the owner explicitly approves the named branch, commit range, and
+   after the maintainer explicitly approves the named branch, commit range, and
    plan. For an approved rewrite, follow [history rewrite checks](references/history-rewrite.md)
-   before touching history. Pushing is owner-only.
+   before touching history. Pushing is maintainer-only.
 3. Write reviewer notes: **TL;DR**, **Start here** (entry paths or commits and
    reading order), **Mechanical changes**, and **Risks and evidence**
    (migration or rollout concerns, checks, and gaps). Report whether history

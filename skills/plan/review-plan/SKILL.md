@@ -33,7 +33,7 @@ finding. Do not absorb it.
    a list of every question the plan made you answer from outside; that list
    is the main product of this review.
 2. **Walk the critical path.** Confirm prerequisites exist, proof precedes any
-   owner-only action, and no two writers touch one file. Look for missing or
+   maintainer-only action, and no two writers touch one file. Look for missing or
    circular dependencies, scope creep, and gaps in compatibility or rollback.
 3. **Test the proof.** For each acceptance criterion, check that the procedure
    reaches the real entry point and has a pass condition that separates a
@@ -41,7 +41,7 @@ finding. Do not absorb it.
    pair really distinguishes them, and that every command exists at the stated
    revision or has a step that creates it.
 4. **Prefer a different model family.** When another family is available and
-   the owner has authorized it, hand the artifact to a fresh-context reviewer on
+   the maintainer has authorized it, hand the artifact to a fresh-context reviewer on
    that family and merge its findings with yours. The same weights produce the
    same blind spots, and a second pass on the same model does not fix that. Say
    which families reviewed and which could not run.

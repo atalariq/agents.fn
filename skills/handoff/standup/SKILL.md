@@ -13,7 +13,7 @@ description: >-
 
 Produce a short standup from evidence: yesterday’s movement, today’s
 commitments, and real blockers. Accountability is the point, so every claim
-comes from a commit, task, or the owner’s own statement; nothing is invented.
+comes from a commit, task, or the person’s own statement; nothing is invented.
 
 1. **Fix the window.** Default to the last working day: yesterday, or Friday
    when today is Monday. Use the requested date or range when given. Identify
@@ -29,18 +29,19 @@ comes from a commit, task, or the owner’s own statement; nothing is invented.
 3. **Collect today’s commitments.** Use current state, not guesses: `aven`
    active and ready tasks (`aven list --status active -A`, `--ready`), recent
    handoff notes, and open branches or PRs. Name unfinished items from
-   yesterday as carried over. When no task source exists, ask the owner for the
-   top one to three commitments; do not derive them from yesterday’s commits.
-4. **Name blockers.** Read `aven list --blocked -A` and the owner’s own
+   yesterday as carried over. When no task source exists, ask the person whose
+   work is being reported for the top one to three commitments; do not derive
+   them from yesterday’s commits.
+4. **Name blockers.** Read `aven list --blocked -A` and the person’s own
    statement. If there are none, say “none”; do not manufacture blockers.
-5. **Write the report.** Output three sections in the owner’s language, short
+5. **Write the report.** Output three sections in the requester’s language, short
    enough for chat. Use `to-wa` when it goes to WhatsApp.
    - **Yesterday** — results grouped by project, each tied to a commit, PR, or
      task ref in parentheses. Commit messages are raw evidence; turn them into
      outcomes instead of listing every hash.
-   - **Today** — the planned items, each tied to a task or the owner’s words.
+   - **Today** — the planned items, each tied to a task or the person’s words.
    - **Blockers** — real blockers and what would unblock each one.
-   Keep the report in chat unless the owner asks for a file. End with one line
+   Keep the report in chat unless the requester asks for a file. End with one line
    naming what must be reported done next time. Where evidence is missing, say
    so instead of filling the gap.
 

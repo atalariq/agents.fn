@@ -37,7 +37,7 @@ proves the same destructive command is blocked through `bash` and `bg_run`.
 
 `config/pi/agents/` defines five native Pi roles: `scout`, `researcher`,
 `implementer`, `reviewer`, and `tester`. Built-in external worker profiles are
-disabled. The Pi main session owns planning and design with the owner.
+disabled. The Pi main session owns planning and design with the maintainer.
 
 ThinkPad settings select explicit models and thinking levels per role in
 `subagents.agentOverrides`: `scout`, `researcher`, and `tester` run
@@ -201,14 +201,14 @@ to take effect on the ThinkPad.
 ## Display
 
 Pi uses the installed `pi-zentui@0.35.0` as the chosen UI (the other candidates
-were tried and skipped; the owner will not build an own UI now). Custom theme
+were tried and skipped; the maintainer will not build an own UI now). Custom theme
 files are dropped; `settings.json` uses Pi's system light/dark themes. Starline
 and Tidy are removed from the active package list, and `config/pi/starline.json`
 is no longer linked by Hjem.
 
 ## Evaluated, not adopted
 
-Sweep decisions (rejected runners-up skipped on the owner's call):
+Sweep decisions (rejected runners-up skipped on the maintainer's call):
 
 - UI: `pi-zentui@0.35.0` chosen after trying the other candidates and installed
   as the active UI; own dependency-free UI cancelled.
@@ -216,7 +216,7 @@ Sweep decisions (rejected runners-up skipped on the owner's call):
 - The model router is the local `model-router.ts` extension, not a package.
 - Awesome-list picks (`@plannotator/pi-extension`,
   `@juicesharp/rpiv-ask-user-question`, `pi-sandbox`, `pi-context-view`, …)
-  were skipped on the owner's call.
+  were skipped on the maintainer's call.
 
 ## Retired
 

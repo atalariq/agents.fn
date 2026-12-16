@@ -43,7 +43,7 @@ Phases map onto skills that already exist; no new phase commands:
 | implement | `implement` / `tdd` | diff on the named branch |
 | validate | `verify` | checks named in the task note with results |
 | review | `review-diff` | findings recorded, blockers fixed or accepted |
-| land | `ship` (manual, owner-started) | owner approval for push/publish |
+| land | `ship` (manual, maintainer-started) | maintainer approval for push/publish |
 
 Aven label contract (labels are the state, nothing else writes them):
 
@@ -56,12 +56,12 @@ Gate rules, if built:
 
 1. Only a dedicated `flow_transition` extension tool may add/remove
    `flow/*` labels. Direct `aven edit` label changes stay possible for
-   the owner (no bash interception), but the tool refuses transitions
+   the maintainer (no bash interception), but the tool refuses transitions
    whose evidence is missing: `review-passed` requires a verify result
    and a review note on the task; `done` requires `review-passed`.
-2. Landing (`git push`, PR creation) is already owner-only through the
+2. Landing (`git push`, PR creation) is already maintainer-only through the
    `ship` skill. The gate adds one check there: refuse to prepare a push
-   for a change whose task lacks `flow/review-passed`, unless the owner
+   for a change whose task lacks `flow/review-passed`, unless the maintainer
    explicitly overrides in the same command.
 3. Retry cap: reuse the existing subagent spawn caps; no per-attempt
    counter in v1.

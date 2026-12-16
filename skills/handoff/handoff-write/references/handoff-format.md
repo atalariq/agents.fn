@@ -25,7 +25,7 @@ Use these headings for new handoff files. In a task note, keep the applicable fi
 ## Remaining work
 - <Unfinished item or dependency.>
 
-## Owner-only steps
+## Maintainer-only steps
 - <Exact command or action, location, and expected result.>
 
 ## Next action

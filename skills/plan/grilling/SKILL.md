@@ -39,7 +39,7 @@ reversible work that is already authorized does not need an interview.
    briefly, then tie them to the same open decision and say what would settle
    it. Keep the helper read-only and in chat unless separate authority exists;
    reading a skill does not authorize delegation, a saved artifact, or a build.
-   A recommendation is not the owner's answer.
+   A recommendation is not the maintainer's answer.
 5. **Close at the confirmed outcome.** Keep unanswered decisions open. Capture
    settled choices, rejected alternatives, and any deferred risks that matter.
    State the result, the remaining gap, and one next action or none. Move to
@@ -52,4 +52,4 @@ reversible work that is already authorized does not need an interview.
 - Parked is not decided. Return to the main question before offering to reopen
   a side topic.
 - A helper can finish its analysis while the parent decision is still open.
-  Ask the owner for that decision rather than ending at the helper's verdict.
+  Ask the maintainer for that decision rather than ending at the helper's verdict.

@@ -35,7 +35,7 @@ plan alone, without the planning conversation.
      the signatures or interfaces that adjacent steps must agree on, so two
      steps written apart still fit. For a step that fixes a bug, say what fails
      before the step and passes after it, and the commit that ends it.
-   - **Open items.** Unresolved decisions, owner-only actions, and risks.
+   - **Open items.** Unresolved decisions, maintainer-only actions, and risks.
 3. **Make it auditable.** Every acceptance criterion gets a proof. Every proof
    names the command, the working directory, and the expected result. A check
    that cannot fail is not a proof. Keep the plan short enough to review in one

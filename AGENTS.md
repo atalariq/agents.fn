@@ -1,16 +1,16 @@
 # AGENTS.md
 
-Public agent toolkit: harness config, shared skills, a small package set, and
-the workflow docs for the `atalariq` machines. Private hosts, secrets, and the
-task queue live in the private dotfiles repository.
+Public agent toolkit: shared working rules, harness config, skills, and the
+small pinned package set the workflow uses. Host-specific paths, secrets, and
+task queues live outside this repository.
 
 Read `config/agents/GLOBAL.md` first if it is not already in context.
 This file adds repository facts; it does not repeat the shared floor.
 
 ## Behavior and tone
 
-- Reply in direct, casual-technical Indonesian. Keep code, comments, commit
-  messages, and docs in English.
+- Match the language of the person you are talking to. Keep code, comments,
+  commit messages, and docs in English.
 - No praise, no lecturing, no basic Nix explanations. State facts, diffs, and
   blockers plainly.
 - Never invent a module path, option name, package name, or version. Read the
@@ -28,8 +28,8 @@ This file adds repository facts; it does not repeat the shared floor.
 3. **Check as you go.** Run `python3 scripts/check-skills.py` after skill
    edits. Run the format check below after Nix edits. Do
    not wait until the end to find a syntax error.
-4. **Shell split.** Commands you run use bash. Commands you print for the owner
-   use fish syntax.
+4. **Shell split.** Commands you run use bash. Commands you print for the
+   maintainer use fish syntax.
 
 ## Commands
 
@@ -53,10 +53,10 @@ bash tests/test_pi_profiles.sh ...   # via flake check
 | `skills/<group>/<slug>/` | shared skill library | Slug matches the directory; run the skill check |
 | `docs/` | workflow docs | Start at `docs/how-to.md` |
 
-The private host's Hjem declarations own the daily ThinkPad paths. `nix run
-.#pi` seeds a separate standalone profile from the packaged defaults. Harnesses
-and workflow tools use the pinned official Linux releases in `packages/`. Do
-not hand-copy a runtime profile into this repository.
+Host path wiring belongs to the host's own configuration. `nix run .#pi` seeds
+a standalone profile from the packaged defaults. Harnesses and workflow tools
+use the pinned official Linux releases in `packages/`. Do not hand-copy a
+runtime profile into this repository.
 
 ## Facts that bite
 
@@ -66,7 +66,6 @@ not hand-copy a runtime profile into this repository.
 - **One package per function.** Bifrost routes models; the native browser
   extension replaces the browser MCP server in Pi. Do not leave two tools
   active for the same job.
-- **Aven tasks.** Use workspace `default`, project `dotfiles` for this repository's Aven tasks; never create a new workspace for them.
 - **Pinned packages.** A package without a version is not reproducible. Check
   the published Pi peer range before adding one.
 - **Portable stays portable.** Fix host behavior in host config, not with a new
@@ -90,8 +89,9 @@ Run the checks that cover the change:
 4. `nix flake check --no-build` and the format check for Nix changes.
 
 Report changed paths, the checks and their result, what is still open, and the
-next owner command in fish syntax. If a check cannot run, name the blocker.
-Pushing, activation, deploy, and secret changes stay with the owner.
+next maintainer command in fish syntax. If a check cannot run, name the
+blocker. Pushing, activation, deploy, and secret changes stay with the
+maintainer.
 
 <!-- CODEGRAPH_START -->
 ## CodeGraph

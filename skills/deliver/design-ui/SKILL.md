@@ -47,7 +47,7 @@ a layout problem: stop and ask.
 This local addition is inspired by [Compound Engineering](https://github.com/everyinc/compound-engineering-plugin/tree/main/skills/ce-prototype), not the original craft skill.
 
 If a costly interaction decision is still open, use an authorized disposable
-prototype the owner can operate. A static sketch can answer a visual question,
+prototype the maintainer can operate. A static sketch can answer a visual question,
 not what happens across actions or states. Keep the prototype out of production
 code and record the decision it settled, with a pointer to the evidence. If no
 one can try it, leave the interaction decision open rather than guessing.
@@ -76,7 +76,7 @@ which you judged.
 ## Gotchas
 
 - A value read from a screenshot is an estimate. Say so, or read the token.
-- Never decide a stop for the owner to save a round trip. The question costs
+- Never decide a stop for the maintainer to save a round trip. The question costs
   seconds; guessing wrong costs the rebuild.
 - "Make it look better" is not a brief. Name the one thing the screen is for
   before changing anything.

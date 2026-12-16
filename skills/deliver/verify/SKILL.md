@@ -20,7 +20,7 @@ description: Verifies acceptance with the repository checks and targeted runtime
    happened. If the flow exists but cannot run, report the gap.
 3. **Classify failures.** An expected negative test passes only when it rejects
    the intended input for the specified reason. Other failures are invocation,
-   setup, implementation, infrastructure, or owner-only. Fix understood
+   setup, implementation, infrastructure, or maintainer-only. Fix understood
    invocation errors and rerun. Do not hide a blocked check.
 4. **Report.** For each criterion, give the exact command and exit code or
    manual procedure, plus relevant output or observation, tied to the
@@ -33,7 +33,7 @@ description: Verifies acceptance with the repository checks and targeted runtime
    completion claim, and needs no prior pass to open.
 
 Keep source and configuration read-only unless fixes were authorized. Leave
-activation and deployment to the owner.
+activation and deployment to the maintainer.
 
 ## Gotchas
 

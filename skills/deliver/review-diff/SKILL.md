@@ -1,14 +1,17 @@
 ---
 name: review-diff
 compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
-description: Reviews a patch against its base and the plan, and reports severity-ranked findings. Use for "review this diff", "review this branch against main", or a read-only review of staged or local changes.
+description: Reviews a local patch against its base and plan, or audits a local checkout, and reports severity-ranked findings. Use for "review this diff", "review this branch against main", "audit this codebase", "review the whole repo", "what can I delete", or a read-only review of staged or local changes. Not for researching an external repository or deciding whether to adopt one.
 ---
 
 # Review diff
 
-1. **Establish the boundary.** Use the requested starting point if supplied.
-   Otherwise use the merge base with the PR or documented target for a branch
-   review, or HEAD for an uncommitted-only review. Record the base SHA and the
+1. **Establish the boundary.** For a whole-repo audit, follow [repo
+   audit](references/repo-audit.md) and stop there; the patch steps below and
+   the release assessment do not apply. Otherwise use the
+   requested starting point if supplied, or the merge base with the PR or
+   documented target for a branch review, or HEAD for an uncommitted-only
+   review. Record the base SHA and the
    reviewed head or working state. Read the diff against that base, or state
    why it cannot be resolved. For worktree changes, inspect staged and unstaged
    changes separately so they cannot cancel, and read in-scope untracked files.
@@ -27,6 +30,13 @@ description: Reviews a patch against its base and the plan, and reports severity
      exercising the affected path.
    - Diff noise: unrelated changes, dead code, redundant guards, comments that
      repeat the code. Keep comments that explain a real constraint.
+   - Lean: dead code, unused options, speculative features, an abstraction with
+     one implementation, a dependency doing what the standard library or
+     platform already does, near-copies that must change together. Every
+     finding needs a concrete case; style taste is not one. A `shortcut:`
+     comment that names its limit is a decision, not a finding, only while it
+     still meets the approved contract and expected load. Report correctness,
+     security, accessibility, and evidence gaps regardless.
 4. **Report.** Leave files, the index, and history untouched. Report findings
    highest severity first: **severity, `path:line`**, triggering condition,
    impact, and smallest fix. Lead with findings and omit praise. Add two lists
@@ -39,7 +49,7 @@ description: Reviews a patch against its base and the plan, and reports severity
 ## Independent release assessment
 
 After verification, use one independent reviewer when the brief requires it,
-the owner asks for it, or the change puts a public contract, shared state, or
+the maintainer asks for it, or the change puts a public contract, shared state, or
 a consequential migration at risk. Delegation and the model route must already
 be authorized. If a required independent pass cannot run, report it as missing;
 do not count self-review as a substitute.

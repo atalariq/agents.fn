@@ -15,14 +15,14 @@ description: >-
 2. **Bound.** Write a brief with **Source**, **Outcome**, **Scope** (including
    exclusions), **Write paths** (repo-relative, or `none`), **Acceptance**
    (command, working directory, expected result), **Dependencies** (real refs
-   or links), and **Owner actions** (who must do what and when). For work
+   or links), and **Required actions** (who must do what and when). For work
    without automation, give a repeatable manual check and a pass condition.
    Flag unverified commands or unresolved paths.
 3. **Decide.** Lead with `Ready` if an agent can start within the brief;
    `Blocked` if a missing input, decision, permission, dependency, or acceptance
    criterion prevents a safe start; `Defer` if the work is deliberately
-   postponed. Name the first action, the exact unblock action and its owner, or
-   the condition for revisiting.
+   postponed. Name the first action, the exact unblock action and who can clear
+   it, or the condition for revisiting.
 
 Done when a new agent could take the ready slice without guessing what it may
 edit or how to prove success. Return the brief in chat or at the requested

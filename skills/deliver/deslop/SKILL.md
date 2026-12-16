@@ -14,7 +14,7 @@ description: >-
    in-scope new files. Keep unrelated and pre-existing edits intact. If the
    base is unclear, resolve it before editing. Record current results for
    the documented checks that exercise the changed behavior, or record a
-   starting result. Leave owner-only checks to the owner.
+   starting result. Leave maintainer-only checks to the maintainer.
 2. **Delete before adding.** In changed hunks, remove dead wrappers, redundant
    guards on trusted paths, and `any` casts when the real type suffices.
    Flatten needless nesting and follow nearby style.

@@ -1,7 +1,7 @@
 # Third-party notices
 
-The root [LICENSE](LICENSE) is MIT and covers this repository. Three vendored
-skill directories carry work by someone else, and one of them is not MIT. This
+The root [LICENSE](LICENSE) is MIT and covers this repository. Some skill
+directories carry work by someone else, and one of them is not MIT. This
 file lists them so a reader does not have to infer it from the tree.
 
 | Path | Upstream | License | Ship with |
@@ -11,6 +11,7 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/write/summarize/` | [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes) | Custom terms, **not** MIT | `skills/write/summarize/LICENSE.md` |
 | `skills/write/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/write/technical-writing/LICENSE` |
 | `skills/deliver/design-ui/` | [diego3g/craft](https://github.com/diego3g/craft) | MIT, © 2026 Diego Fernandes | `skills/deliver/design-ui/LICENSE` |
+| `skills/deliver/implement/`, `skills/deliver/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
 
 ## What the custom terms require
 
@@ -44,6 +45,12 @@ Each vendored skill keeps the upstream body. What changed:
   decided for the person. Drops its per-tool adapters, because this repository
   renders to HTML rather than to five design tools, and its sub-skill fan-out,
   because a bundled skill cannot call a sibling.
+- `implement`, `review-diff`: rules folded in from ponytail: the ordered
+  reuse ladder, the `shortcut:` marker convention, lean review findings, and
+  the whole-repo audit path. The skills keep their own structure and wording;
+  the folded rules are credited here and in `README.md`, with no license file
+  shipped beside them.
 
-If you take one of these directories out of this repository, take its license
-file with it.
+If you take a vendored skill directory out of this repository, take its license
+file with it. The folded rules in `implement` and `review-diff` carry their
+credit above.

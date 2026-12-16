@@ -45,29 +45,33 @@ memory of what exists.
 | --- | --- | --- |
 | Fold in | Partial: one rule, one gotcha, one reference file | Edits an existing trigger; no new entry point |
 | New skill | Missing, and the job is distinct enough that folding would create a mode branch | One more thing to choose between, forever |
-| Reject | Covered, or the license forbids it, or it needs a tool the owner will not install | Nothing now, and a record of why |
+| Reject | Covered, or the license forbids it, or it needs a tool the maintainer will not install | Nothing now, and a record of why |
 
 Prefer folding. Every new skill is a description competing for selection, and
 this library was cut from 38 to 32 for that reason.
 
 ## 4. Pitch before you write
 
-Present the candidate as a card and wait for the owner's decision. Three lines:
+Present the candidate as a card and wait for the maintainer's decision. Three lines:
 what it does, which existing skill it attaches to, and what it would replace or
 duplicate. A pitch that cannot name the neighbour is not ready.
 
-The answer is often "pass". A rejection is cheap; a skill the owner did not
+The answer is often "pass". A rejection is cheap; a skill the maintainer did not
 choose is a permanent description competing for selection. Write nothing until
 the pitch is accepted.
 
 ## 5. Apply, if adopting
 
-1. Write it with `writing-skills`. It must stand alone: no path into another
-   skill's directory, because each is uploaded on its own.
-2. Ship its license file beside it, add a row to `THIRD_PARTY_NOTICES.md`, and
-   credit it in `README.md` when the terms ask for attribution.
-3. Register the slug in `skills.sh.json` and the group table in
-   `docs/reference.md`.
+1. Write the result with `writing-skills`. A new skill must stand alone: no
+   path into another skill's directory, because each is uploaded on its own.
+2. For a new skill, register its slug in `skills.sh.json` and the group table
+   in `docs/reference.md`.
+3. Credit and license:
+   - Vendored or copied material: ship its license file beside the skill, add
+     a row to `THIRD_PARTY_NOTICES.md`, and credit it in `README.md` when the
+     terms ask.
+   - A rule folded into an existing skill: no new slug and no separate license
+     file; credit it in both `THIRD_PARTY_NOTICES.md` and `README.md`.
 4. Run `python3 scripts/check-skills.py`. It rejects frontmatter that Pi would
    silently drop, an unresolvable reference, and a manifest that disagrees with
    the tree.
@@ -81,7 +85,7 @@ the pitch is accepted.
 - Two skills for one trigger is the failure this library exists to avoid. If the
   candidate and an existing skill would both fire on the same prompt, one of
   them has to lose, and it is usually the new one.
-- A candidate that needs a tool the owner will not install is not adoptable,
+- A candidate that needs a tool the maintainer will not install is not adoptable,
   however good the idea. Take the idea, leave the dependency.
 - Copying the body wholesale imports its assumptions and its maintenance. Take
   the rule, write the trigger for this library.

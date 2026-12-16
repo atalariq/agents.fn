@@ -16,7 +16,7 @@ description: >-
    a recommendation; mark the spec as a draft until it is settled.
 2. **Design.** Use the repository's decision-record format if it has one.
    Cover **Problem** (who needs what and why), **Constraints** (scope,
-   exclusions, compatibility, owner actions), **Alternatives** (viable options
+   exclusions, compatibility, maintainer actions), **Alternatives** (viable options
    and trade-offs), **Decision** (chosen behavior and why), **Consequences**
    (cost, operational change, rollback), and **Acceptance**.
 3. **Make acceptance testable.** For each criterion, give a repository command

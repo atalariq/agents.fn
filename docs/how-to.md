@@ -7,7 +7,9 @@ in [pi-loadout.md](pi-loadout.md).
 ## When to use a skill
 
 In Pi, run `/skill:<name>` (or mention `$<name>` in prose). `ship`, `retro`,
-and `card-approve` are manual-only: only the owner starts them.
+and `card-approve` are manual-only: the model never starts them. `ship` and
+`retro` wait for explicit user invocation; `card-approve` waits for the Anki
+collection owner.
 
 ### Discover — before committing to work
 
@@ -43,7 +45,7 @@ and `card-approve` are manual-only: only the owner starts them.
 | `deslop` | A diff carries AI-generated noise; clean it without changing behavior. |
 | `design-ui` | A page, screen, or flow needs a design before code. |
 | `verify` | A diff needs acceptance evidence from real entry points. |
-| `review-diff` | A patch needs severity-ranked findings against its base and plan. |
+| `review-diff` | A patch needs severity-ranked findings against its base and plan; a whole repo can get a ranked read-only audit. |
 | `make-pr-easy-to-review` | A branch/PR needs a diff map and a clearer commit story. |
 
 ### Release, handoff, study, write
@@ -165,5 +167,5 @@ wanted; the workflow does not depend on it.
 ## Adding a skill
 
 Add `skills/<group>/<slug>/SKILL.md`. Frontmatter needs `name` and
-`description`; add `disable-model-invocation: true` for owner-only skills. The
+`description`; add `disable-model-invocation: true` for manual-only skills. The
 slug must match its directory. Run `python3 scripts/check-skills.py`.

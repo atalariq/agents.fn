@@ -1,7 +1,7 @@
 ---
 name: implement
 compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
-description: Implements the smallest safe code or configuration change for an agreed plan. Use for "implement this plan", "build this brief", or "apply this fix" once the intended behavior is known.
+description: Implements the smallest safe code or configuration change for an agreed plan. Use for "implement this plan", "build this brief", "apply this fix", "simplest solution", or "yagni" once the intended behavior is known.
 ---
 
 # Implement
@@ -25,17 +25,25 @@ description: Implements the smallest safe code or configuration change for an ag
    report the mismatch before editing. If a better approach still meets the
    same scope and proof, record why and continue.
 3. **Make the smallest complete change.** Trace the real entry point and
-   affected callers. Reuse an existing path before adding code. Include the
-   callers and setup the change needs. Preserve behavior outside the plan. If
-   the fix needs a wider scope, stop and explain why before expanding it.
+   affected callers. Before adding code, take the first option that fully
+   works: skip what does not need to exist; reuse a helper, component, or
+   pattern the codebase already has; use the standard library or a platform
+   feature; use an installed dependency; write one line a reader gets at a
+   glance; otherwise the minimum that works. Include the callers and setup the
+   change needs. Preserve behavior outside the plan. Never trim validation at
+   trust boundaries, error handling, security, or accessibility to make the
+   change smaller. If the fix needs a wider scope, stop and explain why before
+   expanding it.
 4. **Inspect your own work.** Trim dead branches, needless wrappers, and
-   comments that narrate the code. Keep cleanup inside your hunks. Leave
-   unrelated refactors for another task.
+   comments that narrate the code. A deliberate shortcut leaves one comment,
+   `shortcut: <the limit>, <when to upgrade>`, so it cannot quietly become
+   permanent. Keep cleanup inside your hunks. Leave unrelated refactors for
+   another task.
 5. **Prove it.** Run the plan's proof through the real entry point. Run the
    focused checks again after cleanup. If a check cannot run, say so and name
    the criterion left unproven. Do not add tests the plan did not ask for
    unless the changed behavior has no coverage; add the smallest one that
-   exercises the behavior. Leave push, activation, and deployment to the owner.
+   exercises the behavior. Leave push, activation, and deployment to the maintainer.
 
 Finish with the change and its paths, the commands and relevant output, and any
 known gaps. A patch by itself is incomplete.

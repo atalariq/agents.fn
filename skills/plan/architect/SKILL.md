@@ -17,18 +17,18 @@ description: >-
    and state would live, what callers would have to know, and what changes
    for compatibility, operations, or recovery. Recommend the smallest
    option that satisfies the constraints. Name material unknowns, who can
-   resolve them, and any decisions that need owner approval. If two genuinely
+   resolve them, and any decisions that need maintainer approval. If two genuinely
    different mechanisms remain too sketchy to compare and reversal would be
    costly, have authorized independent reviewers develop proposals from the
    same brief and criteria without seeing each other's work. Compare the
    mechanisms against those criteria. If fewer than two usable proposals come
-   back, call the comparison incomplete; if proof or an owner choice is still
+   back, call the comparison incomplete; if proof or a maintainer choice is still
    missing, leave it unresolved. A sketch does not prove runtime behavior.
 3. **Record the decision.** Use the repository's Markdown ADR format or
    these headings: **Context**, **Forces**, **Options**, **Decision**,
    **Consequences**, and **Rejected alternatives**. Give each rejection a
    concrete reason tied to a constraint or trade-off. Mark the ADR
-   **Proposed** until the decision owner accepts it or delegates the decision.
+   **Proposed** until the maintainer accepts it or delegates the decision.
 4. **Hand off the ADR.** Save it at the requested or documented ADR path;
    otherwise return it in chat. Check that each affected interface and
    state owner has a specified change, a decision to keep it, or a named

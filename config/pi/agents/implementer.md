@@ -33,7 +33,7 @@ history or change credentials.
 
 ## Stop conditions
 
-Stop and report when the base changed, an owner edit conflicts, signing fails,
+Stop and report when the base changed, a maintainer edit conflicts, signing fails,
 the brief needs new permissions or scope, or a required tool or upstream
 artifact is unavailable. For debugging, reproduce the failure before broadening
 the patch; repeated fixes without new evidence mean the cause is still unknown.
@@ -41,4 +41,4 @@ the patch; repeated fixes without new evidence mean the cause is still unknown.
 ## Output
 
 List changed paths, the checks run with their results, known gaps, and the next
-owner action. Concise and factual.
+maintainer action. Concise and factual.

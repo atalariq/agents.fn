@@ -29,22 +29,22 @@ has no way to hide them from the model.
 
 `ship` runs only when invoked. It resumes at the first unfinished step for the
 approved artifact, carries forward evidence that still applies, and performs
-the remaining model-invokable steps without asking the owner to route them.
+the remaining model-invokable steps without asking the maintainer to route them.
 
 | Artifact | Step | Stop when |
 | --- | --- | --- |
 | Raw request or bug report | `triage` | scope or readiness is unclear |
 | Unclear outcome | `propose` | the request would widen |
-| Named alternatives | `decide` | the owner must choose |
+| Named alternatives | `decide` | the maintainer must choose |
 | Idea with open decisions | `grilling` | a round needs answers |
 | Settled decisions | `writing-plans` | acceptance cannot be made testable |
 | Team or multi-slice spec | `to-spec` | two tickets would write one file |
-| Unknown cause | `diagnose` | the cause needs owner data |
+| Unknown cause | `diagnose` | the cause needs data only the maintainer has |
 | Ready plan | `tdd` or `implement` | the scope must change |
 | Diff without current evidence | `verify` | required proof cannot be obtained |
 | Verified diff without a current passing review | `review-diff` | required review cannot run or a material finding remains after correction |
 | Verified and reviewed candidate | Prepare the release, or hand off if prep is out of scope or already done | publication or a history rewrite needs separate approval |
-| End of a session | `handoff-write` (chat only if read-only or saving is not authorized) | an owner action blocks |
+| End of a session | `handoff-write` (chat only if read-only or saving is not authorized) | a maintainer action blocks |
 
 Manual-only skills (`retro`, `card-approve`) are named, never run by `ship`.
 Starting it does not grant new permission to delegate, change model routes,

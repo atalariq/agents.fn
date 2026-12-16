@@ -10,7 +10,7 @@ description: >-
 # Diagnose
 
 1. **Reproduce.** Use the normal entry point in an authorized local or test
-   environment. If the reproducer needs an owner-only action, give the owner
+   environment. If the reproducer needs a maintainer-only action, give the maintainer
    the exact input and ask for its output. Record the revision or working
    state, environment, exact command or input,
    expected result, and observed result. Find the smallest case that still
@@ -19,7 +19,7 @@ description: >-
 2. **Classify.** An expected negative test passes only when the intended
    input is rejected for the intended reason. Check invocation and setup
    before blaming implementation; verify environment and dependency failures
-   before calling them infrastructure. Label missing owner-only access as a
+   before calling them infrastructure. Label missing maintainer-only access as a
    blocker. If the class is uncertain, name the observation that would
    distinguish it.
 3. **Isolate.** Compare with a known-good case and change one variable at a
