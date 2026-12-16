@@ -5,7 +5,6 @@
   autoPatchelfHook,
   makeDesktopItem,
   copyDesktopItems,
-  patchelf,
   stdenv,
   fontconfig,
   freetype,
@@ -46,8 +45,8 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems
-    patchelf
   ];
+  appendRunpaths = map (pkg: "${pkg}/lib") dlopenLibs;
   buildInputs = [
     stdenv.cc.cc.lib
     fontconfig
@@ -89,10 +88,6 @@ stdenvNoCC.mkDerivation {
     install -Dm644 "$root/THIRD-PARTY-NOTICES" "$out/share/licenses/herdr-desktop/THIRD-PARTY-NOTICES"
     rm -rf "$out/libexec-tmp"
     runHook postInstall
-  '';
-
-  postFixup = ''
-    patchelf --add-rpath ${lib.makeLibraryPath dlopenLibs} $out/bin/herdr-app
   '';
 
   meta = {
