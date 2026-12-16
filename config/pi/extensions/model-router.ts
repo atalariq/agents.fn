@@ -101,40 +101,36 @@ const PHASES: readonly Phase[] = ["planning", "implementation", "quick", "review
 const ROUTE_KEYS = ["planning", "implementation", "quick", "review", "heavy", "direct"] as const;
 
 // The `auto` preset keeps planning and implementation on 1M-context models
-// (opencode-go deepseek-v4.1-flash and muse-ember-1.1); OpenAI models are
-// reserved for review and heavy/high-trust work in this preset.
+// (opencode-go hy4-flash, muse-ember-1.1, and deepseek-v4.1-flash); OpenAI
+// models are reserved for review and heavy/high-trust work in this preset.
 const AUTO_TIERS: Record<string, TierConfig> = {
   quick: {
     chain: [
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "medium" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "low" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "medium" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "medium" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "low" }],
     ],
   },
   plan: {
     chain: [
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "xhigh" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "xhigh" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "xhigh" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
     ],
   },
   implement: {
     chain: [
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "high" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "high" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "high" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "high" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "high" }],
     ],
   },
   review: {
     chain: [
       [{ model: "openai/gpt-6.2-sol", thinking: "high" }],
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "max" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "max" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
       [{ model: "openai/gpt-6.2-astra", thinking: "high" }],
     ],
   },
@@ -147,30 +143,39 @@ const AUTO_TIERS: Record<string, TierConfig> = {
 };
 
 const OPENCODE_GO_TIERS: Record<string, TierConfig> = {
-  quick: AUTO_TIERS.quick,
-  plan: {
+  quick: {
     chain: [
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "xhigh" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "medium" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "medium" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "low" }],
     ],
   },
-  implement: AUTO_TIERS.implement,
+  plan: {
+    chain: [
+      [{ model: "opencode-go/hy4-flash", thinking: "xhigh" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "xhigh" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
+    ],
+  },
+  implement: {
+    chain: [
+      [{ model: "opencode-go/hy4-flash", thinking: "high" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "high" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "high" }],
+    ],
+  },
   review: {
     chain: [
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "max" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "max" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
     ],
   },
   heavy: {
     chain: [
-      [
-        { model: "opencode-go/muse-ember-1.1", thinking: "max" },
-        { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
-      ],
+      [{ model: "opencode-go/hy4-flash", thinking: "max" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
+      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
     ],
   },
 };

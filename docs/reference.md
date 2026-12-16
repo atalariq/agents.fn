@@ -52,17 +52,18 @@ spend, or publish.
 
 ## Model routing
 
-The main session default is the physical model
-`opencode-go/deepseek-v4.1-flash`. Optional router profiles are selected with
-`/model router/auto`, `/model router/opencode-go`, or `/model router/openai`
-(config: `config/pi/extensions/model-router/config.json`). In `router/auto`:
+The main session default is the virtual `router/auto` model
+(`defaultProvider: router`, `defaultModel: auto`). Profiles are also selected
+with `/model router/auto`, `/model router/opencode-go`, or `/model
+router/openai` (config: `config/pi/extensions/model-router/config.json`). In
+`router/auto`:
 
 | Phase | Chain (candidate groups; `/` interchangeable, `>` fallback) |
 | --- | --- |
-| `quick` | `muse-ember:medium / deepseek-v4.1-flash:low` |
-| `plan` | `muse-ember:xhigh / deepseek-v4.1-flash:max` (1M context) |
-| `implement` | `muse-ember:high / deepseek-v4.1-flash:high` (1M context) |
-| `review` | `gpt-6.2-sol:high > muse-ember:max / deepseek-v4.1-flash:max > gpt-6.2-astra:high` |
+| `quick` | `hy4-flash:medium > muse-ember:medium > deepseek-v4.1-flash:low` |
+| `plan` | `hy4-flash:xhigh > muse-ember:xhigh > deepseek-v4.1-flash:max` (1M context) |
+| `implement` | `hy4-flash:high > muse-ember:high > deepseek-v4.1-flash:high` (1M context) |
+| `review` | `gpt-6.2-sol:high > hy4-flash:max > muse-ember:max > deepseek-v4.1-flash:max > gpt-6.2-astra:high` |
 | `heavy` | `gpt-6.2-sol:high > gpt-6.2-astra:high` |
 
 A user turn goes to a classifier model when one is authenticated (Jev via

@@ -70,16 +70,16 @@ fallbacks (`>`). Every candidate carries its own model and thinking level.
 The `auto` preset (planning and implementation stay on 1M-context models;
 OpenAI is reserved for review and heavy/high-trust work):
 
-- `quick`: muse-ember medium / deepseek-flash low
-- `plan`: muse-ember xhigh / deepseek-flash max
-- `implement`: muse-ember high / deepseek-flash high
-- `review`: gpt-6.2-sol high > muse-ember max / deepseek-flash max > gpt-6.2-astra high
+- `quick`: hy4-flash medium > muse-ember medium > deepseek-flash low
+- `plan`: hy4-flash xhigh > muse-ember xhigh > deepseek-flash max
+- `implement`: hy4-flash high > muse-ember high > deepseek-flash high
+- `review`: gpt-6.2-sol high > hy4-flash max > muse-ember max > deepseek-flash max > gpt-6.2-astra high
 - `heavy`: gpt-6.2-sol high > gpt-6.2-astra high
 
-muse-ember leads each interchangeable group so it is tested first; swap the
-entries inside a group to fall back to deepseek-flash. `opencode-go` and
-`openai` presets keep the same phase shape on their provider's models (the
-`opencode-go` heavy tier stays on deepseek/muse; `openai` heavy uses
+hy4-flash leads each opencode-go chain; muse-ember is the first fallback and
+deepseek-flash the second. `opencode-go` and `openai` presets keep the same
+phase shape on their provider's models (the `opencode-go` heavy tier uses the
+same hy4-flash > muse-ember > deepseek-flash chain; `openai` heavy uses
 sol/astra).
 
 Routing per request:
@@ -113,11 +113,12 @@ Routing per request:
   only when no candidate in the chain is usable. Unknown or malformed config
   fields fall back to the built-in defaults.
 
-The tracked default stays the physical model `opencode-go/deepseek-v4.1-flash`:
-`pi-btw` creates its own child session with the parent's selected model and does
-not load the parent's router extension, so a virtual default breaks `/btw`.
-Select the router per session with `/model router/auto` (or `router/opencode-go`
-/ `router/openai`).
+The tracked default is `router/auto` (`defaultProvider: "router"`,
+`defaultModel: "auto"`). `pi-btw` creates its own child session with the
+parent's selected model and loads no extensions, so the virtual router is not
+registered there; use `/btw:model` (or select a physical model) if `/btw` fails
+with the virtual default. Profiles remain selectable per session with
+`/model router/auto` (or `router/opencode-go` / `router/openai`).
 
 ## Tools, context, and caching
 

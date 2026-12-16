@@ -71,8 +71,9 @@ collection owner.
 
 | Need | Use | Notes |
 | --- | --- | --- |
-| Automatic model routing | `/model router/auto` (presets: `router/opencode-go`, `router/openai`) | Phases `quick`/`plan`/`implement`/`review`/`heavy`; planning+implement default 1M models; OpenAI for review/heavy; config in `config/pi/extensions/model-router/config.json`. |
-| Default session model | `opencode-go/deepseek-v4.1-flash` | Physical default; router stays opt-in per session because `/btw` cannot load it. || Side question without polluting the session | `/btw` | Tool-capable sub-session overlay. While streaming, first Esc aborts, second dismisses. |
+| Automatic model routing | `/model router/auto` (presets: `router/opencode-go`, `router/openai`) | Phases `quick`/`plan`/`implement`/`review`/`heavy`; `hy4-flash` primary with `muse-ember` then `deepseek-v4.1-flash` fallbacks; OpenAI for review/heavy; config in `config/pi/extensions/model-router/config.json`. |
+| Default session model | `router/auto` | Virtual default; `/btw` loads no extensions, so use `/btw:model` or select a physical model if it fails. |
+| Side question without polluting the session | `/btw` | Tool-capable sub-session overlay. While streaming, first Esc aborts, second dismisses. |
 | Keep working until a condition is verified | `/goal <condition>` (`--cost`, `--time`) | Pairs with tasklist; Escape pauses; goal active forces router `implement`. |
 | Task list across compaction | `/tasks`, `alt+t`, `todo` tool | Cleared after two untouched prompts; stays while a goal is set. |
 | Talk to another Pi session / hand over | `pi-intercom`: Alt+M, `/intercom`, `/alias`, `intercom` tool, `/handover` | Planner-worker flow: `send` tasks, `ask` clarifications, `reply`; config in `config/pi/intercom/config.json`. |
