@@ -10,8 +10,8 @@
 !web-search.json
 !keybindings.json
 !package.json
-!mcp.json
 !mcp-adapter.json
+!hermes-memory-config.json
 
 !agents/
 !agents/**
@@ -22,7 +22,5 @@ extensions/subagent/*
 !extensions/subagent/config.json
 !prompts/
 !prompts/**
-!snippets/
-!snippets/**
-!themes/
-!themes/**
+!intercom/
+!intercom/**

@@ -24,8 +24,8 @@ is in `docs/how-to.md`.
 ## Local workflow
 
 Shared rules are in `GLOBAL.md`; private repository specifics are in the root
-`AGENTS.md`. In a repository checkout, read `docs/internal/agents.md` and
-`docs/README.md` for parallel coordination, handoffs, and TUI behavior. Those
+`AGENTS.md`. In a repository checkout, read `docs/how-to.md` and
+`docs/reference.md` for the workflow paths, skill table, and Pi config. Those
 are repository paths, not paths relative to this deployed profile.
 
 OpenCode's Plan agent is optional. Use it when you want the harness to enforce

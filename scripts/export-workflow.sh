@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build the non-Nix copy of the workflow: skills, prompts, snippets, and the
-# Pi settings that do not need Nix. Secrets are never included.
+# Build the non-Nix copy of the workflow: skills, prompts, and the Pi config
+# that does not need Nix. Secrets are never included.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -14,14 +14,13 @@ cp "$root/config/agents/GLOBAL.md" "$stage/workflow/pi/AGENTS.md"
 cp "$root/config/pi/settings.json" "$stage/workflow/pi/settings.json"
 cp "$root/config/pi/package.json" "$stage/workflow/pi/package.json"
 cp "$root/config/pi/keybindings.json" "$stage/workflow/pi/keybindings.json"
-cp "$root/config/pi/mcp.json" "$stage/workflow/pi/mcp.json"
-cp "$root/config/pi/starline.json" "$stage/workflow/pi/starline.json"
+cp "$root/config/pi/mcp-adapter.json" "$stage/workflow/pi/mcp-adapter.json"
+cp "$root/config/pi/hermes-memory-config.json" "$stage/workflow/pi/hermes-memory-config.json"
 cp "$root/config/pi/web-search.json" "$stage/workflow/pi/web-search.json"
 cp -R "$root/config/pi/agents" "$stage/workflow/pi/agents"
 cp -R "$root/config/pi/extensions" "$stage/workflow/pi/extensions"
-cp -R "$root/config/pi/themes" "$stage/workflow/pi/themes"
+cp -R "$root/config/pi/intercom" "$stage/workflow/pi/intercom"
 cp -R "$root/config/pi/prompts" "$stage/workflow/pi/prompts"
-cp -R "$root/config/pi/snippets" "$stage/workflow/pi/snippets"
 
 cat > "$stage/workflow/INSTALL.md" <<'EOF'
 # Workflow without Nix

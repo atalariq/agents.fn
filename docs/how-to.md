@@ -1,174 +1,152 @@
 # How to choose a path
 
-The index for this repository's documentation. Pick the page by the question
-you have, not by the order it is listed.
+Start here. Facts, skill groups, and commands live in
+[reference.md](reference.md); the Pi loadout and its extension playbooks live
+in [pi-loadout.md](pi-loadout.md).
 
-- **One small change, start to finish** → [tutorial.md](tutorial.md)
-- **Which skill, and when to write a plan** → this page, below
-- **What each skill is for, and how routing works** → [reference.md](reference.md)
-- **Why the workflow is shaped this way** → [explanation.md](explanation.md)
-- **Approve once, dispatch, and carry the task to another machine** → [approved-work.md](approved-work.md)
-- **Coordinate a change across people and agents** → [multiplayer.md](multiplayer.md)
+## When to use a skill
+
+In Pi, run `/skill:<name>` (or mention `$<name>` in prose). `ship`, `retro`,
+and `card-approve` are manual-only: only the owner starts them.
+
+### Discover — before committing to work
+
+| Skill | When to use |
+| --- | --- |
+| `propose` | An idea you are about to commit to; challenge it before building. |
+| `decide` | Two or more named options need a trade-off and a pick. |
+| `grilling` | A branching request has open decisions; settle them without losing the main question. |
+| `triage` | A task, issue, or message needs scope, acceptance, readiness. |
+| `research` | A question needs a cited note from primary sources. |
+| `source-audit` | Pasted or linked content needs a reliability audit. |
+| `product-brief` | A product idea needs a fundable brief (problem, wedge, pricing, GTM). |
+| `adopt-skill` | An external skill should be compared against this library. |
+
+### Plan — before editing
+
+| Skill | When to use |
+| --- | --- |
+| `writing-plans` | Settled decisions need the one plan a cheaper builder can follow. |
+| `to-spec` | A team or several writers/slices need the decision record and tickets. |
+| `review-plan` | A plan needs a stranger's build-readiness review. |
+| `architect` | Boundaries or interfaces need an ADR. |
+| `pre-mortem` | An agreed plan needs failure modes before execution. |
+| `orchestrate` | Agreed work needs lanes and writers without file collisions. |
+
+### Deliver — change, prove, review
+
+| Skill | When to use |
+| --- | --- |
+| `implement` | An agreed brief or small clear change: make the smallest safe edit. |
+| `tdd` | Behavior should be driven by a failing test first. |
+| `diagnose` | An observed failure needs reproduction and a root cause. |
+| `deslop` | A diff carries AI-generated noise; clean it without changing behavior. |
+| `design-ui` | A page, screen, or flow needs a design before code. |
+| `verify` | A diff needs acceptance evidence from real entry points. |
+| `review-diff` | A patch needs severity-ranked findings against its base and plan. |
+| `make-pr-easy-to-review` | A branch/PR needs a diff map and a clearer commit story. |
+
+### Release, handoff, study, write
+
+| Skill | When to use |
+| --- | --- |
+| `ship` | Manual. Resume an approved request at its first unfinished step through verify, review, release prep, and handoff. |
+| `handoff-write` | Worktree state, evidence, and next action must survive to another session. |
+| `handoff-read` | Resuming from a handoff file or task note; reconcile before acting. |
+| `retro` | Manual. Record a work item's outcome and one next-run improvement. |
+| `standup` | An evidence-based standup report is requested. |
+| `distill` | A source should be learned by questions and written into a note. |
+| `card`, `card-approve` | Manual flashcards from a note (`card-approve` imports to Anki). |
+| `eli5` | An idea, code, or error needs an explanation at one reader's level. |
+| `summarize` | A long document needs an executive summary and implications. |
+| `prose-id` | New Indonesian text from nothing. |
+| `prose-edit` | Existing prose needs to sound human. |
+| `technical-writing` | READMEs, how-tos, references, PR text, commit messages. |
+| `to-wa` | A passage becomes a WhatsApp message. |
+| `writing-skills` | Authoring or reviewing a `SKILL.md`. |
+
+## When to use a Pi feature
+
+| Need | Use | Notes |
+| --- | --- | --- |
+| Automatic model routing | `/model router/auto` (presets: `router/opencode-go`, `router/openai`) | Phases `quick`/`plan`/`implement`/`review`/`heavy`; planning+implement default 1M models; OpenAI for review/heavy; config in `config/pi/extensions/model-router/config.json`. |
+| Default session model | `opencode-go/deepseek-v4.1-flash` | Physical default; router stays opt-in per session because `/btw` cannot load it. |
+| Side question without polluting the session | `/btw` | Tool-capable sub-session overlay. While streaming, first Esc aborts, second dismisses. |
+| Keep working until a condition is verified | `/goal <condition>` (`--cost`, `--time`) | Pairs with tasklist; Escape pauses; goal active forces router `implement`. |
+| Task list across compaction | `/tasks`, `alt+t`, `todo` tool | Cleared after two untouched prompts; stays while a goal is set. |
+| Talk to another Pi session / hand over | `pi-intercom`: Alt+M, `/intercom`, `/alias`, `intercom` tool, `/handover` | Planner-worker flow: `send` tasks, `ask` clarifications, `reply`; config in `config/pi/intercom/config.json`. |
+| Persistent memory across sessions | `pi-hermes-memory`: `memory_*` tools, `/memory-interview`, `/memory-pin` | Background review every 20 turns/30 tool calls on cheap model; config in `config/pi/hermes-memory-config.json`. |
+| Aven workspace state at session start | `aven-context` local extension | Injects the live `aven prime` tail (`## Local Conventions` onward) when open issues exist; skips child sessions, 5s timeout. |
+| Delegate work to native roles | `pi-subagents` (`subagent` tool, `/council`, …) | Roles: scout/researcher/implementer/reviewer/tester; limits in `config/pi/extensions/subagent/config.json`. |
+| Web research and evidence | `pi-web-access` (`web_search`, `fetch_content`, `source_check`) | Primary-source checks. |
+| Code navigation and diagnostics | `pi-lens` (LSP, lens tools, formatters) plus CodeGraph via `pi-mcp-adapter` | CodeGraph/Context7 come through MCP. |
+| Guardrails | `pi-warden` (`/warden`, `warden_remember`, `warden_loops`, `warden_recall`) | Blocks destructive commands, masks secrets, detects loops; `bg_run` is not guarded yet so `pi-background` is held out. |
+| Browser verification | `pi-agent-browser-native` | Shared isolated browser profile. |
+| Handoff brief template | `/implement-fresh [slug]` | Writes `docs/handoff/<slug>.md` and stops with the next command. |
 
 ## The loop
 
 Decide, plan, build, prove, deliver. Repeat.
 
-| Situation | Start with | Why |
-| --- | --- | --- |
-| The outcome is still unclear | `propose` | Explore before naming a solution. |
-| Two or three options are named | `decide` | Compare what exists; do not generate more. |
-| A branching request has open decisions | `grilling` | Keep the main question in focus and deepen only when needed. |
-| The decisions are settled and a plan is requested | `writing-plans` | One plan a cheaper builder can follow. |
-| A team or several slices | `to-spec` | Coordination, not ritual. |
-| The change is small and clear | `implement` or `tdd` | Do not run a plan ritual over a one-file fix. |
-| A bug's cause is unknown | `diagnose` | Reproduce and isolate before proposing a fix. |
-| A diff is ready | `verify`, then `review-diff` | Prove it, then review it. |
-| The session is ending | `handoff-write` | The next session needs the state and the proof. |
-
-`research` and `source-audit` supply evidence at any point. `ship` runs the
-whole sequence when you invoke it. `retro` closes a finished piece of work.
-
-## One plan, not a chain
-
-The plan is the handoff. It carries the goal, the decisions already made, the
-rejected alternatives, the write scope, an example of a correct result, an
-example of a plausible wrong result, and the proof that tells them apart.
-
-A builder should be able to start from the plan alone. If the plan needs the
-planning conversation to make sense, it is not done.
-
-`review-plan` is how that gets tested, and the test only holds if the reader is
-truly outside: a fresh context that never sees the conversation, and another
-model family when one is available. A reviewer on the author's own weights
-shares the author's blind spots; a reviewer holding the conversation absorbs the
-gaps it was supposed to catch. That is why `review-plan` reports a **Missing**
-list rather than only a verdict, and why the reviewer role runs on a different
-family from the builder.
-
-`to-spec` exists for a team or a change with several writers: it writes the
-decision record and slices it into tickets. For one builder they add paperwork
-without adding proof. Use `writing-plans` instead.
+For a branching request: infer the goal, ask only decision-changing
+questions, then plan (`writing-plans`) once decisions are settled. A small,
+clear, authorized change goes straight to `implement`, then `verify`, then
+`review-diff`. A handoff or release is a separate outcome from finishing the
+change.
 
 ## Match the weight to the size
 
-Pick the plan by what could go wrong, not by habit. The same loop covers a
-one-file fix and a multi-week build; only the paperwork changes.
-
-| Size | Plan | What you are protecting |
+| Size | Plan | You are protecting |
 | --- | --- | --- |
-| One file, one writer, outcome obvious | none; go to `implement` or `tdd` | nothing a plan would add |
+| One file, one writer, obvious outcome | none; go to `implement` or `tdd` | nothing a plan would add |
 | Several files, one writer | `writing-plans` | the builder's understanding of intent |
-| Several writers, or work that lands in slices | `to-spec`, which slices into tickets | writers colliding on one file |
-| You cannot describe the outcome yet | `grilling` first, then the plan | building the wrong thing well |
-| A competition, a deadline, or someone else's spec | the shortest plan that still names the proof | the one thing that cannot be rushed |
+| Several writers, or work in slices | `to-spec` (slices into tickets) | writers colliding on one file |
+| Outcome still unclear | `grilling` then the plan | building the wrong thing well |
+| Competition, deadline, someone else's brief | shortest plan that names the proof | the one thing that cannot be rushed |
 
-Under time pressure, compress the plan and never the proof. A short plan with a
-real check beats a thorough plan with a hopeful one. Dropping the proof to hit a
-deadline is how a rushed change becomes a second, unplanned change.
+Under time pressure, compress the plan and never the proof.
 
-For a competition or a fixed brief, the acceptance comes from outside: read the
-judging criteria before writing the plan, and make the proof measure what the
-brief measures, not what is easy to check.
+## Three common routes
 
-## Three routes through the loop
-
-The loop is the same; the route depends on what you are making. Each row names
-the skill that does the work and the gate that stops you from skipping it.
-
-**A thesis, a paper, or coursework.**
-
-| Step | Skill | Gate |
-| --- | --- | --- |
-| Narrow the question | `propose`, then `grilling` | one answerable question, not a topic |
-| Read the field | `research`, `source-audit` | every claim has a source you judged, not just found |
-| Design the method | `architect` | the rejected designs are written down with their cost |
-| Plan the writing | `writing-plans` | chapters have acceptance, not word counts |
-| Draft | `prose-id` | the academic references carry register and citation shape |
-| Review | `review-plan`, then `prose-edit` | a reader who did not see your notes can follow the argument |
-
-Start the literature matrix before the first paragraph. Writing first and
-sourcing later produces a document whose claims you cannot defend, and no
-editing pass fixes that.
-
-**A product or a business.**
-
-| Step | Skill | Gate |
-| --- | --- | --- |
-| Decide what to build | `propose`, `decide` | the rejected option is named with its cost |
-| Scope the first slice | `triage`, then `writing-plans` | the slice has a proof, not a roadmap |
-| Build | `implement` or `tdd`, then `verify` | the real entry point ran |
-| Review | `review-diff` | a release assessment for material changes, with a fresh reviewer when needed and authorized |
-| Release | `ship` | every stop condition is cleared by the owner |
-
-Pricing, positioning and market choice are outside this library. It decides how
-to build and how to prove it, not what is worth selling.
-
-**A piece of content.**
-
-| Step | Skill | Gate |
-| --- | --- | --- |
-| Find the claim | `research` or `source-audit` | the claim survives before it is written |
-| Choose the angle | `propose` | one reader and one reason to read it |
-| Write | `prose-id` for Indonesian, `technical-writing` for docs and PR text, `prose-edit` for a draft in any language | the checker passes with `--ketat` |
-| Adapt the medium | `to-wa`, or the platform's own format | markup matches what the platform renders |
-| Close | `retro` | one improvement backed by evidence, or a reason for none |
-
-There is no publishing cadence skill here. A schedule is a calendar, not a
-skill, and inventing one would add a gate nobody asked for.
-
-What the three routes share: a gate at the end of every row. A route without a
-gate is a wish list, which is why each table names one rather than a
-recommendation.
-
-## No Plan mode in Pi
-
-Pi runs in Normal mode. Use `grilling` for the decision interview and
-`writing-plans` for the plan. There is no read-only toggle to manage and no
-second tool policy to keep in sync.
-
-OpenCode has its own Plan agent. Use it when you want the harness to enforce a
-read-only boundary, for example while exploring a risky migration. The workflow
-does not require it; the plan and the proof are what keep the work honest.
+| Making | Chain |
+| --- | --- |
+| Thesis, paper, coursework | `propose`/`grilling` → `research`/`source-audit` → `architect` → `writing-plans` → `prose-id` → `review-plan` → `prose-edit` |
+| Product or business | `propose`/`decide` → `triage`/`writing-plans` → `implement`/`tdd` → `verify` → `review-diff` → `ship` |
+| Content | `research`/`source-audit` → `propose` → `prose-id`/`technical-writing`/`prose-edit` → `to-wa` → `retro` |
 
 ## Running a grilling interview
 
-For a branching request with open decisions, `grilling` starts by stating the
-goal it inferred, what it will focus on, and any assumption that matters. It
-answers what it safely can, parks side topics, and normally asks at most one
-question that changes the decision. It goes deeper when choices are costly to
-undo or depend on each other. A clear, reversible change needs no interview.
-
-A helper can compare options or surface risks, but its answer returns to the
-open decision; it is not approval. The interview closes with settled choices,
-remaining gaps, and the next action, if any. A confirmed decision goes to
-`writing-plans` only when a plan is requested, not straight to implementation.
+`grilling` states the inferred goal, its current focus, and any material
+assumption; answers what it safely can; parks side topics; and asks at most one
+decision-changing question. Go deeper only when choices are costly to undo or
+interdependent. A clear, reversible change needs no interview. A helper's
+answer returns to the open decision and is not approval. A confirmed decision
+goes to `writing-plans` only when a plan is requested.
 
 ## Shipping a change
 
-`ship` is manual: run it yourself (`/skill:ship` in Pi). When invoked, it reads
-the latest in-scope artifact and resumes at its first unfinished step without
-asking you to pick a skill. A clear small patch goes straight to `implement`
-and `verify`; an unknown bug starts at `diagnose`; a verified diff goes to
-`review-diff`. A supported blocker inside the approved scope goes back through
-fix, verification, and targeted review.
+`ship` is manual (`/skill:ship` in Pi). It reads the latest in-scope artifact
+and resumes at its first unfinished step without asking you to pick a skill. It
+stops and hands back when:
 
-`ship` stops, and hands back to you, when:
-
-- the next step would change the scope of the request;
-- required evidence cannot be obtained or a material issue persists after correction;
-- the step needs a decision or new permission, including delegation, a new
-  model route, push, activation, deployment, or secret edits;
+- the next step would change scope, acceptance, or write paths;
+- required evidence cannot be obtained or a material finding persists after one
+  in-scope correction;
+- a decision or new permission is needed (delegation, model route, push,
+  activation, deploy, secret edits);
 - the work reaches its final checkpoint.
 
-`retro` stays manual. `ship` names it and stops rather than running it. The
-routing table is in [reference.md](reference.md).
+`retro` stays manual; `ship` names it and stops. Full routing table is in
+[reference.md](reference.md).
+
+## No Plan mode in Pi
+
+Pi runs in Normal mode. Use `grilling` for decisions and `writing-plans` for
+the plan. OpenCode keeps its own Plan agent when a read-only boundary is
+wanted; the workflow does not depend on it.
 
 ## Adding a skill
 
-Add one directory under `skills/<group>/<slug>/` with a `SKILL.md`. The
-frontmatter needs `name` and `description`; add
-`disable-model-invocation: true` if the skill must not be chosen by a model.
-`python3 scripts/check-skills.py` validates the shape. Keep the slug identical
-to the directory name: installers, relative links, and Pi's deduplication
-depend on it.
+Add `skills/<group>/<slug>/SKILL.md`. Frontmatter needs `name` and
+`description`; add `disable-model-invocation: true` for owner-only skills. The
+slug must match its directory. Run `python3 scripts/check-skills.py`.

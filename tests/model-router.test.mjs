@@ -1,0 +1,469 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import router, {
+  DEFAULT_CONFIG,
+  continuationPhase,
+  effectiveThinking,
+  loadConfig,
+  mergeConfig,
+  routeRequest,
+} from "../config/pi/extensions/model-router.ts";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const configPath = join(here, "../config/pi/extensions/model-router/config.json");
+const cfg = mergeConfig(DEFAULT_CONFIG, JSON.parse(await readFile(configPath, "utf8")));
+
+const catalog = new Set([
+  "openai/gpt-6.2-sol",
+  "openai/gpt-6.2-astra",
+  "openai/gpt-6.3-astra",
+  "openai/gpt-6.1-terra",
+  "opencode-go/deepseek-v4.1-flash",
+  "opencode-go/muse-ember-1.1-free",
+]);
+
+function ctx({ unauthenticated = new Set(), branch = [], classifier = undefined } = {}) {
+  return {
+    modelRegistry: {
+      find: (provider, id) => {
+        if (!catalog.has(`${provider}/${id}`)) return undefined;
+        return { provider, id, api: "openai-completions" };
+      },
+      hasConfiguredAuth: (model) => !unauthenticated.has(`${model.provider}/${model.id}`),
+      ...(classifier ? classifier : {}),
+    },
+    sessionManager: { getBranch: () => branch },
+  };
+}
+
+const user = (text) => ({ role: "user", content: text, timestamp: 1 });
+const tool = (toolName, isError = false, details) => ({
+  role: "toolResult",
+  toolName,
+  content: [],
+  details,
+  isError,
+  timestamp: 2,
+});
+const previous = (provider, id, thinking) => ({
+  model: { provider, id, api: "openai-completions" },
+  thinkingLevel: thinking,
+});
+const request = (options) => ({
+  model: { provider: "router", id: "auto", api: "pi-virtual" },
+  thinkingLevel: "max",
+  reason: "user",
+  messages: [],
+  ...options,
+});
+
+async function route(options, context = ctx(), config = cfg, profile = "auto", api = undefined) {
+  return routeRequest(request(options), context, config, profile, api);
+}
+
+test("planning prompt stays on a 1M-context model (muse-ember xhigh)", async () => {
+  const result = await route({ messages: [user("plan the refactor of the router module")] });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "xhigh");
+  assert.deepEqual(result.state, { phase: "planning" });
+});
+
+test("continuation keeps the previous physical model and thinking", async () => {
+  const result = await route({
+    reason: "continuation",
+    state: { phase: "planning" },
+    previous: previous("opencode-go", "muse-ember-1.1-free", "xhigh"),
+    messages: [user("plan X"), tool("bash")],
+  });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "xhigh");
+  assert.equal(result.state, undefined);
+});
+
+test("first successful edit in planning switches continuation to implement once", async () => {
+  const result = await route({
+    reason: "continuation",
+    state: { phase: "planning" },
+    previous: previous("opencode-go", "muse-ember-1.1-free", "xhigh"),
+    messages: [user("plan X"), tool("edit")],
+  });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "high");
+  assert.deepEqual(result.state, { phase: "implementation" });
+});
+
+test("failed edit does not switch out of planning", async () => {
+  const result = await route({
+    reason: "continuation",
+    state: { phase: "planning" },
+    previous: previous("opencode-go", "muse-ember-1.1-free", "xhigh"),
+    messages: [user("plan X"), tool("edit", true)],
+  });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "xhigh");
+});
+
+test("retry stays pinned to the failed dispatch even after an edit", async () => {
+  const failed = { ...previous("opencode-go", "muse-ember-1.1-free", "xhigh"), message: { stopReason: "error" } };
+  const result = await route({
+    reason: "retry",
+    state: { phase: "planning" },
+    failed,
+    messages: [user("plan X"), tool("edit")],
+  });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "xhigh");
+});
+
+test("approval after planning switches to implementation", async () => {
+  const result = await route({ state: { phase: "planning" }, messages: [user("ok, go ahead")] });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.deepEqual(result.state, { phase: "implementation" });
+});
+
+test("short question takes quick with its medium thinking", async () => {
+  const result = await route({ messages: [user("what does this function do?")] });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "medium");
+  assert.equal(result.state.phase, "quick");
+});
+
+test("short action prompt defaults to implementation", async () => {
+  const result = await route({ messages: [user("fix the login bug")] });
+  assert.equal(result.state.phase, "implementation");
+  assert.equal(result.thinkingLevel, "high");
+});
+
+test("active pi-goal-loop goal forces implementation", async () => {
+  const goalBranch = [{ type: "custom", customType: "goal", data: { condition: "ship it" } }];
+  const result = await route({ messages: [user("continue")] }, ctx({ branch: goalBranch }));
+  assert.equal(result.state.phase, "implementation");
+  const cleared = await route(
+    { messages: [user("continue")] },
+    ctx({ branch: [{ type: "custom", customType: "goal", data: null }] }),
+  );
+  assert.notEqual(cleared.state?.phase, "planning");
+});
+
+test("goal switch also applies to a continuation", async () => {
+  const goalBranch = [{ type: "custom", customType: "goal", data: { condition: "ship it" } }];
+  const result = await route(
+    {
+      reason: "continuation",
+      state: { phase: "planning" },
+      previous: previous("opencode-go", "muse-ember-1.1-free", "xhigh"),
+      messages: [user("plan X"), tool("bash")],
+    },
+    ctx({ branch: goalBranch }),
+  );
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.deepEqual(result.state, { phase: "implementation" });
+});
+
+test("intercom custom-message wake switches continuation to implementation", async () => {
+  const intercomBranch = [
+    { type: "message", message: { role: "user", content: "working" } },
+    { type: "custom_message", customType: "intercom_message", content: "**From peer**", display: true },
+  ];
+  const result = await route(
+    {
+      reason: "continuation",
+      state: { phase: "planning" },
+      previous: previous("opencode-go", "muse-ember-1.1-free", "xhigh"),
+      messages: [user("plan X")],
+    },
+    ctx({ branch: intercomBranch }),
+  );
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.state.phase, "implementation");
+});
+
+test("open todo list keeps non-planning continuation in implementation", async () => {
+  const todoBranch = [
+    {
+      type: "message",
+      message: { role: "toolResult", toolName: "todo", isError: false, details: { todos: [{ content: "x", status: "pending" }] } },
+    },
+  ];
+  const result = await route(
+    {
+      reason: "continuation",
+      state: { phase: "quick" },
+      previous: previous("opencode-go", "muse-ember-1.1-free", "medium"),
+      messages: [user("what next?")],
+    },
+    ctx({ branch: todoBranch }),
+  );
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "high");
+  assert.equal(result.state.phase, "implementation");
+  assert.equal(continuationPhase([], ctx({ branch: todoBranch }), { phase: "planning" }), undefined);
+});
+
+test("intercom wake prompt on a user turn stays on implementation", async () => {
+  const result = await route({ messages: [user("New intercom message above.")] });
+  assert.equal(result.state.phase, "implementation");
+  assert.equal(result.thinkingLevel, "high");
+});
+
+test("selected thinking level is a ceiling per tier", async () => {
+  const low = await route({ thinkingLevel: "low", messages: [user("design the architecture")] });
+  assert.equal(low.model.id, "muse-ember-1.1-free");
+  assert.equal(low.thinkingLevel, "low");
+  const medium = await route({ thinkingLevel: "medium", messages: [user("design the architecture")] });
+  assert.equal(medium.thinkingLevel, "medium");
+  assert.equal(effectiveThinking("high", "max"), "high");
+});
+
+test("direct requests follow routes.direct without state", async () => {
+  const custom = mergeConfig(DEFAULT_CONFIG, {
+    routes: { direct: "plan" },
+  });
+  const result = await route({ reason: "direct" }, ctx(), custom);
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "xhigh");
+  assert.equal(result.state, undefined);
+  const defaultRoute = await route({ reason: "direct" });
+  assert.equal(defaultRoute.model.id, "muse-ember-1.1-free");
+  assert.equal(defaultRoute.thinkingLevel, "medium");
+});
+
+test("long single-block prompt plans, long pasted dump does not", async () => {
+  const brief = await route({ messages: [user("x".repeat(260))] });
+  assert.equal(brief.state.phase, "planning");
+  assert.equal(brief.model.id, "muse-ember-1.1-free");
+  const dumpText = Array.from({ length: 14 }, (_, i) => `line ${i} ${"x".repeat(30)}`).join("\n");
+  const dump = await route({ messages: [user(dumpText)] });
+  assert.equal(dump.state.phase, "implementation");
+});
+
+test("fallback skips models without configured credentials across chain groups", async () => {
+  const museDown = new Set(["opencode-go/muse-ember-1.1-free"]);
+  const plan = await route({ messages: [user("design the architecture")] }, ctx({ unauthenticated: museDown }));
+  assert.equal(plan.model.id, "deepseek-v4.1-flash");
+  assert.equal(plan.thinkingLevel, "max");
+
+  const implement = await route({ messages: [user("fix the bug")] }, ctx({ unauthenticated: museDown }));
+  assert.equal(implement.model.id, "deepseek-v4.1-flash");
+  assert.equal(implement.thinkingLevel, "high");
+
+  const quick = await route({ messages: [user("what is this?")] }, ctx({ unauthenticated: museDown }));
+  assert.equal(quick.model.id, "deepseek-v4.1-flash");
+  assert.equal(quick.thinkingLevel, "low");
+
+  const openaiDown = new Set(["openai/gpt-6.2-sol"]);
+  const review = await route({ messages: [user("review the diff")] }, ctx({ unauthenticated: openaiDown }));
+  assert.equal(review.model.id, "muse-ember-1.1-free");
+  assert.equal(review.thinkingLevel, "max");
+
+  const ultra = new Set([
+    "openai/gpt-6.2-sol",
+    "opencode-go/muse-ember-1.1-free",
+    "opencode-go/deepseek-v4.1-flash",
+  ]);
+  const reviewUltimate = await route({ messages: [user("review the diff")] }, ctx({ unauthenticated: ultra }));
+  assert.equal(reviewUltimate.model.id, "gpt-6.2-astra");
+  assert.equal(reviewUltimate.thinkingLevel, "high");
+});
+
+test("heavy/high-trust prompts use OpenAI and fall back to astra", async () => {
+  const heavy = await route({ messages: [user("edit the agent skill SKILL.md and agent rules")] });
+  assert.equal(heavy.state.phase, "heavy");
+  assert.equal(heavy.model.id, "gpt-6.2-sol");
+  assert.equal(heavy.thinkingLevel, "high");
+  const openaiDown = new Set(["openai/gpt-6.2-sol"]);
+  const fallback = await route({ messages: [user("rotate the security credentials")] }, ctx({ unauthenticated: openaiDown }));
+  assert.equal(fallback.state.phase, "heavy");
+  assert.equal(fallback.model.id, "gpt-6.2-astra");
+  assert.equal(fallback.thinkingLevel, "high");
+  const capped = await route({ thinkingLevel: "medium", messages: [user("update the agent skills policy")] });
+  assert.equal(capped.model.id, "gpt-6.2-sol");
+  assert.equal(capped.thinkingLevel, "medium");
+});
+
+test("profile presets route with their own tier tables", async () => {
+  const goPlan = await route({ messages: [user("design the architecture")] }, ctx(), cfg, "opencode-go");
+  assert.equal(goPlan.model.id, "muse-ember-1.1-free");
+  assert.equal(goPlan.thinkingLevel, "xhigh");
+  const goQuick = await route({ messages: [user("what is this?")] }, ctx(), cfg, "opencode-go");
+  assert.equal(goQuick.model.id, "muse-ember-1.1-free");
+  assert.equal(goQuick.thinkingLevel, "medium");
+  const goHeavy = await route({ messages: [user("update the agent skills policy")] }, ctx(), cfg, "opencode-go");
+  assert.equal(goHeavy.model.id, "muse-ember-1.1-free");
+  assert.equal(goHeavy.thinkingLevel, "max");
+  const openaiPlan = await route({ messages: [user("design the architecture")] }, ctx(), cfg, "openai");
+  assert.equal(openaiPlan.model.id, "gpt-6.2-sol");
+  assert.equal(openaiPlan.thinkingLevel, "high");
+  const openaiImplement = await route({ messages: [user("fix the bug")] }, ctx(), cfg, "openai");
+  assert.equal(openaiImplement.model.id, "gpt-6.1-terra");
+  assert.equal(openaiImplement.thinkingLevel, "high");
+  const openaiHeavy = await route({ messages: [user("update the agent skills policy")] }, ctx(), cfg, "openai");
+  assert.equal(openaiHeavy.model.id, "gpt-6.2-sol");
+  assert.equal(openaiHeavy.thinkingLevel, "high");
+});
+
+test("classifier picks the phase when a classifier model is available and records usage", async () => {
+  const usage = [];
+  const classifierRegistry = {
+    findOfType: (type, provider, id) =>
+      type === "classifier" && provider === "opencode-go" && id === "jev-1.14"
+        ? { provider, id, api: "pi-decisions" }
+        : undefined,
+    getAvailableOfType: async () => [],
+    classify: async () => ({
+      stopReason: "stop",
+      provider: "opencode-go",
+      model: "jev-1.14",
+      usage: { input: 10, output: 1, totalTokens: 11, cost: { total: 0 } },
+      answers: { phase: { type: "choice", choice: "planning", probabilities: { planning: 0.9 }, confidence: 0.9 } },
+    }),
+  };
+  const context = ctx({ classifier: classifierRegistry });
+  const result = await route(
+    { messages: [user("fix the login bug")] },
+    context,
+    cfg,
+    "auto",
+    { appendUsage: (record) => usage.push(record) },
+  );
+  assert.equal(result.state.phase, "planning");
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.thinkingLevel, "xhigh");
+  assert.equal(usage.length, 1);
+  assert.equal(usage[0].kind, "router-classifier");
+  assert.equal(usage[0].model, "jev-1.14");
+});
+
+test("classifier heavy choice routes to the heavy tier", async () => {
+  const classifierRegistry = {
+    findOfType: (type, provider, id) =>
+      type === "classifier" && provider === "opencode-go" && id === "jev-1.14"
+        ? { provider, id, api: "pi-decisions" }
+        : undefined,
+    getAvailableOfType: async () => [],
+    classify: async () => ({
+      stopReason: "stop",
+      provider: "opencode-go",
+      model: "jev-1.14",
+      answers: { phase: { type: "choice", choice: "heavy", probabilities: { heavy: 0.8 }, confidence: 0.8 } },
+    }),
+  };
+  const result = await route({ messages: [user("touch the release process")] }, ctx({ classifier: classifierRegistry }));
+  assert.equal(result.state.phase, "heavy");
+  assert.equal(result.model.id, "gpt-6.2-sol");
+});
+
+test("classifier failure falls back to heuristics", async () => {
+  const classifierRegistry = {
+    findOfType: (type, provider, id) =>
+      type === "classifier" && provider === "opencode-go" && id === "jev-1.14"
+        ? { provider, id, api: "pi-decisions" }
+        : undefined,
+    getAvailableOfType: async () => [],
+    classify: async () => {
+      throw new Error("network down");
+    },
+  };
+  const result = await route({ messages: [user("fix the login bug")] }, ctx({ classifier: classifierRegistry }));
+  assert.equal(result.state.phase, "implementation");
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+});
+
+test("classifier disabled uses heuristics", async () => {
+  const disabled = mergeConfig(DEFAULT_CONFIG, { classifier: { enabled: false } });
+  const result = await route({ messages: [user("what is this?")] }, ctx(), disabled);
+  assert.equal(result.state.phase, "quick");
+});
+
+test("malformed config overrides fall back to defaults instead of throwing", async () => {
+  const merged = mergeConfig(DEFAULT_CONFIG, {
+    keywords: { plan: null, review: [3, "audit"], heavy: "nope", approve: "yes" },
+    thresholds: { quickMaxChars: "big", planMinChars: -5 },
+    routes: { planning: 7 },
+    classifier: { enabled: "yes", prefer: "nope", timeoutMs: -1, labels: { planning: "" } },
+    profiles: { auto: { tiers: { quick: { chain: [[{ model: "x/y", thinking: "nope" }]] } } } },
+  });
+  assert.deepEqual(merged.keywords.plan, DEFAULT_CONFIG.keywords.plan);
+  assert.deepEqual(merged.keywords.review, ["audit"]);
+  assert.deepEqual(merged.keywords.heavy, DEFAULT_CONFIG.keywords.heavy);
+  assert.deepEqual(merged.keywords.approve, DEFAULT_CONFIG.keywords.approve);
+  assert.equal(merged.thresholds.quickMaxChars, DEFAULT_CONFIG.thresholds.quickMaxChars);
+  assert.equal(merged.thresholds.planMinChars, DEFAULT_CONFIG.thresholds.planMinChars);
+  assert.equal(merged.routes.planning, DEFAULT_CONFIG.routes.planning);
+  assert.equal(merged.classifier.enabled, DEFAULT_CONFIG.classifier.enabled);
+  assert.deepEqual(merged.classifier.prefer, DEFAULT_CONFIG.classifier.prefer);
+  assert.equal(merged.classifier.timeoutMs, DEFAULT_CONFIG.classifier.timeoutMs);
+  // invalid quick tier kept the default chain
+  assert.equal(merged.profiles.auto.tiers.quick.chain[0][0].model, "opencode-go/muse-ember-1.1-free");
+  const result = await route({ messages: [user("audit this")] }, ctx(), merged);
+  assert.equal(result.state.phase, "review");
+});
+
+test("legacy single-candidate tier shape still parses", async () => {
+  const merged = mergeConfig(DEFAULT_CONFIG, {
+    profiles: { auto: { tiers: { implement: { model: "opencode-go/deepseek-v4.1-flash", thinking: "low" } } } },
+  });
+  const result = await route({ messages: [user("fix the bug")] }, ctx(), merged);
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
+  assert.equal(result.thinkingLevel, "low");
+});
+
+test("config file loads and registers all three profiles", async () => {
+  const loaded = loadConfig(configPath);
+  assert.equal(loaded.profiles.auto.tiers.plan.chain[0][0].model, "opencode-go/muse-ember-1.1-free");
+  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].model, "openai/gpt-6.2-sol");
+  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].thinking, "high");
+  assert.equal(loaded.profiles.auto.tiers.heavy.chain[0][0].model, "openai/gpt-6.2-sol");
+  assert.equal(loaded.profiles["opencode-go"].tiers.plan.chain[0][0].model, "opencode-go/muse-ember-1.1-free");
+  assert.equal(loaded.profiles.openai.tiers.implement.chain[0][0].model, "openai/gpt-6.1-terra");
+  assert.equal(loaded.classifier.enabled, true);
+  assert.ok(loaded.classifier.labels.heavy.length > 0);
+  const registered = [];
+  router({ registerVirtualModel: (definition) => registered.push(definition) });
+  assert.deepEqual(
+    registered.map((definition) => `${definition.provider}/${definition.id}`),
+    ["router/auto", "router/opencode-go", "router/openai"],
+  );
+  assert.deepEqual(registered[0].thinkingLevels, ["low", "medium", "high", "xhigh", "max"]);
+  const routed = await registered[0].route(
+    request({ messages: [user("plan this")] }),
+    ctx(),
+  );
+  assert.equal(routed.model.id, "muse-ember-1.1-free");
+});
+
+test("default state stays unchanged when the same phase is chosen", async () => {
+  const result = await route({
+    state: { phase: "implementation" },
+    messages: [user("fix another bug")],
+  });
+  assert.equal(result.model.id, "muse-ember-1.1-free");
+  assert.equal(result.state, undefined);
+});
+
+test("classifier heavy reaches the ultimate model when sol has no credentials", async () => {
+  const classifierRegistry = {
+    findOfType: (type, provider, id) =>
+      type === "classifier" && provider === "opencode-go" && id === "jev-1.14"
+        ? { provider, id, api: "pi-decisions" }
+        : undefined,
+    getAvailableOfType: async () => [],
+    classify: async () => ({
+      stopReason: "stop",
+      provider: "opencode-go",
+      model: "jev-1.14",
+      answers: { phase: { type: "choice", choice: "heavy", probabilities: { heavy: 0.9 }, confidence: 0.9 } },
+    }),
+  };
+  const unauthenticated = new Set(["openai/gpt-6.2-sol"]);
+  const result = await route(
+    { messages: [user("touch the release process")] },
+    ctx({ classifier: classifierRegistry, unauthenticated }),
+  );
+  assert.equal(result.state.phase, "heavy");
+  assert.equal(result.model.id, "gpt-6.2-astra");
+  assert.equal(result.thinkingLevel, "high");
+});

@@ -30,10 +30,14 @@
     "npm:pi-agent-browser-native@0.9.65",
     "npm:pi-lens@4.6.0",
     "npm:pi-mcp-adapter@7.0.1",
-    "npm:@narumitw/pi-analytics@0.50.8",
     "npm:pi-subagents@0.90.0",
     "npm:pi-web-access@0.48.0",
-    "npm:@opencode/console@0.1.18"
+    "npm:pi-btw@0.10.1",
+    "npm:pi-goal-loop@0.2.6",
+    "npm:pi-hermes-memory@0.13.0",
+    "npm:pi-intercom@0.19.0",
+    "npm:pi-tasklist@0.2.8",
+    "npm:pi-warden@2.21.4"
   ],
   "quietStartup": "header",
   "terminal": {
@@ -51,11 +55,9 @@
     "{\"source\":\"npm:pi-agent-browser-native@0.9.65\",\"scope\":\"user\"}": "0.9.65",
     "{\"source\":\"npm:pi-lens@4.6.0\",\"scope\":\"user\"}": "4.6.0",
     "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:pi-tidy@0.12.0\",\"scope\":\"user\"}": "0.12.0",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"npm:@narumitw/pi-analytics@0.50.8\",\"scope\":\"user\"}": "0.50.8",
-    "{\"source\":\"npm:pi-tidy@0.14.0\",\"scope\":\"user\"}": "0.14.0"
+    "{\"source\":\"npm:pi-warden@2.21.4\",\"scope\":\"user\"}": "2.21.4"
   },
   "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
   "showHardwareCursor": true,
@@ -80,6 +82,7 @@
     "reasoningDrops": true
   },
   "modelThinkingLevels": {
+    "router/auto": "max",
     "opencode-go/deepseek-v4.1-flash": "high",
     "openai/gpt-6.2-sol": "medium",
     "openai/gpt-6.2-astra": "high",
@@ -101,12 +104,12 @@
         "thinking": "low"
       },
       "implementer": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "high"
       },
       "reviewer": {
-        "model": "openai/gpt-6.3-astra",
-        "thinking": "medium"
+        "model": "openai/gpt-6.2-sol",
+        "thinking": "high"
       },
       "tester": {
         "model": "opencode-go/deepseek-v4.1-flash",
