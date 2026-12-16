@@ -94,7 +94,7 @@
     "opencode-go/deepseek-v4.1-flash": "high",
     "openai/gpt-6.2-sol": "medium",
     "openai/gpt-6.2-astra": "high",
-    "opencode-go/muse-ember-1.1-free": "high"
+    "opencode-go/muse-ember-1.1": "high"
   },
   "fullscreenExitOutput": "resume-hint",
   "fullscreenScrollbar": "hidden",

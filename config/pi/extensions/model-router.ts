@@ -101,13 +101,13 @@ const PHASES: readonly Phase[] = ["planning", "implementation", "quick", "review
 const ROUTE_KEYS = ["planning", "implementation", "quick", "review", "heavy", "direct"] as const;
 
 // The `auto` preset keeps planning and implementation on 1M-context models
-// (opencode-go deepseek-v4.1-flash and muse-ember-1.1-free); OpenAI models are
+// (opencode-go deepseek-v4.1-flash and muse-ember-1.1); OpenAI models are
 // reserved for review and heavy/high-trust work in this preset.
 const AUTO_TIERS: Record<string, TierConfig> = {
   quick: {
     chain: [
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "medium" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "medium" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "low" },
       ],
     ],
@@ -115,7 +115,7 @@ const AUTO_TIERS: Record<string, TierConfig> = {
   plan: {
     chain: [
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "xhigh" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "xhigh" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
       ],
     ],
@@ -123,7 +123,7 @@ const AUTO_TIERS: Record<string, TierConfig> = {
   implement: {
     chain: [
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "high" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "high" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "high" },
       ],
     ],
@@ -132,7 +132,7 @@ const AUTO_TIERS: Record<string, TierConfig> = {
     chain: [
       [{ model: "openai/gpt-6.2-sol", thinking: "high" }],
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "max" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "max" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
       ],
       [{ model: "openai/gpt-6.2-astra", thinking: "high" }],
@@ -151,7 +151,7 @@ const OPENCODE_GO_TIERS: Record<string, TierConfig> = {
   plan: {
     chain: [
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "xhigh" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "xhigh" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
       ],
     ],
@@ -160,7 +160,7 @@ const OPENCODE_GO_TIERS: Record<string, TierConfig> = {
   review: {
     chain: [
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "max" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "max" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
       ],
     ],
@@ -168,7 +168,7 @@ const OPENCODE_GO_TIERS: Record<string, TierConfig> = {
   heavy: {
     chain: [
       [
-        { model: "opencode-go/muse-ember-1.1-free", thinking: "max" },
+        { model: "opencode-go/muse-ember-1.1", thinking: "max" },
         { model: "opencode-go/deepseek-v4.1-flash", thinking: "max" },
       ],
     ],

@@ -76,7 +76,7 @@ model, thinking level, and phase of the most recent routed request.
 
 Role overrides (`subagents.agentOverrides`): `scout`, `researcher`, and `tester`
 run `opencode-go/deepseek-v4.1-flash` at low; `implementer` runs the same model
-at high (alternative `opencode-go/muse-ember-1.1-free` high); `reviewer` runs
+at high (alternative `opencode-go/muse-ember-1.1` high); `reviewer` runs
 `openai/gpt-6.2-sol` at high. OpenAI models are reserved for review and
 heavy/high-trust work. The standalone profile strips overrides; a missing model
 fails the role without fallback.

@@ -42,7 +42,7 @@ disabled. The Pi main session owns planning and design with the owner.
 ThinkPad settings select explicit models and thinking levels per role in
 `subagents.agentOverrides`: `scout`, `researcher`, and `tester` run
 `opencode-go/deepseek-v4.1-flash` at low, `implementer` the same model at high
-(alternative: `opencode-go/muse-ember-1.1-free` at high–max), and `reviewer`
+(alternative: `opencode-go/muse-ember-1.1` at high–max), and `reviewer`
 `openai/gpt-6.2-sol` at high. Tester stays on the cheap 1M model because it
 executes checks and reports evidence; OpenAI models are reserved for reviewer
 and heavy/high-trust work such as creating or editing agent skills. Planning
