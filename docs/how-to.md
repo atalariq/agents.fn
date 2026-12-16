@@ -34,6 +34,7 @@ collection owner.
 | `architect` | Boundaries or interfaces need an ADR. |
 | `pre-mortem` | An agreed plan needs failure modes before execution. |
 | `orchestrate` | Agreed work needs lanes and writers without file collisions. |
+| `herdr-core` | Work should use `hc` sub-agents, background tasks, other machines or the Herdr window. |
 
 ### Deliver — change, prove, review
 

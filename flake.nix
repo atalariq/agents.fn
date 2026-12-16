@@ -54,8 +54,12 @@
           codegraph = pkgs.callPackage ./packages/codegraph.nix { };
           rtk = pkgs.callPackage ./packages/rtk.nix { };
           aven = pkgs.callPackage ./packages/aven.nix { };
-          herdr-core = pkgs.herdr-core;
-          herdr-app = pkgs.herdr-desktop;
+          herdr-core = pkgs.callPackage ./packages/herdr-core.nix { };
+          herdr-app = pkgs.callPackage ./packages/herdr-app.nix { };
+          herdr-nvim = pkgs.callPackage ./packages/herdr-nvim.nix { };
+          herdr-gitview = pkgs.callPackage ./packages/herdr-gitview.nix { };
+          herdr-app-ssh-links = pkgs.callPackage ./packages/herdr-app-ssh-links.nix { };
+          herdr-usage-limits = pkgs.callPackage ./packages/herdr-usage-limits.nix { };
           agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
             builtins.readFile ./scripts/agents-doctor.sh
           );

@@ -70,6 +70,11 @@ weaken it.
 
 ## Communication
 
+- When the harness exposes a session-naming capability, name the session at
+  the first substantive turn with a short title that names the outcome, so
+  the session selector and terminal title stay meaningful and avoid raw
+  prompt or tool markup.
+
 - Lead with what happened, in one short sentence. Then how you know. Then what
   is left.
 - Write for a busy person who did not watch your tool calls. Use everyday

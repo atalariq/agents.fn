@@ -61,8 +61,9 @@ nix run github:atalariq/agents.fn#herdr-app -- --version
 | `opencode`, `codex`, `claude` | harness binaries from pinned official Linux releases |
 | `rtk`, `codegraph`, `agent-browser` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
-| `herdr-core` | persistent terminal and agent backend (`hc`), from the pinned nixpkgs |
-| `herdr-app` | desktop client for `herdr-core`, from the pinned nixpkgs |
+| `herdr-core` | persistent terminal and agent backend (`hc`), from the pinned official Linux release |
+| `herdr-app` | desktop client for `herdr-core`, from the pinned official Linux release |
+| `herdr-nvim`, `herdr-gitview`, `herdr-app-ssh-links`, `herdr-usage-limits` | Herdr app mods from pinned upstream releases |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
@@ -165,6 +166,11 @@ order, and its rule that a stop is never decided for the person.
 [supermatt](https://github.com/svyatov/supermatt) by svyatov, MIT: a lane that did
 not touch a check keeps its earlier result, and an unavailable check is a coverage
 gap rather than not-applicable.
+
+`skills/plan/herdr-core` is the upstream herdr-core skill from
+[herdrdev/herdr-core](https://github.com/herdrdev/herdr-core), Apache-2.0; the
+license ships beside it. It was copied without rule changes so Pi sessions can
+operate `hc` terminals, templates and other machines.
 
 `skills/deliver/implement` and `skills/deliver/review-diff` fold in rules from
 [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert, MIT,

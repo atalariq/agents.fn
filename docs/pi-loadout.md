@@ -25,6 +25,7 @@ auth, project trust, and npm caches stay in the profile that owns them.
 | `pi-tasklist@0.2.8` | Task list that survives compaction, shown above the input; reads `pi-goal-loop`'s goal. |
 | `pi-warden@2.21.4` | Runtime guardrails: destructive-command floor, secret masking, loop detection. Offline by default; the judge is opt-in. |
 | `@gotgenes/pi-session-tools@3.0.1` | Session naming and transcript reading across sessions; 7 tools, useful for multi-session work. |
+| `pi-declutter@0.3.0` | One card per response with grouped tool calls, expandable details and copy; compatible with `pi-zentui`. |
 | `pi-next-prompt@0.1.6` | Grey next-prompt suggestion in the empty input (`Tab`/`→` accepts, `esc` dismisses); one short model guess after replies. |
 | `pi-zentui@0.35.0` | Chosen UI: modular TUI surfaces (editor, tool display, footer, thinking) with per-surface toggles. |
 
@@ -180,9 +181,11 @@ until a profile deliberately signs in to a workspace.
   stage), `get_session_name`, `read_session` (page backward with `offset` and
   `limit`, use `elide_user_text: true` to shrink old turns),
   `read_parent_session` in subagents, `read_session_file`,
-  `list_session_files`, `list_subagent_sessions`. Only worth its prompt cost in
-  multi-session or retro work; most useful after a long session with rewinds or
-  subagents.
+  `list_session_files`, `list_subagent_sessions`. Name a session with
+  `set_session_name` at its first substantive turn: `title.ts` and `notify.ts`
+  prefer that name for the tab title, Herdr Agents row and notifications, and
+  their fallback strips injected `<skill …>` blocks from the first prompt line
+  when no session name is set.
 - **`pi-hermes-memory`** — persistent memory (global and per-project), session
   search, and secret scanning. `config/pi/hermes-memory-config.json` sets
   `memoryPolicyStyle: "compact"` (less prompt), `lazyInitialization: true`
@@ -200,10 +203,12 @@ to take effect on the ThinkPad.
 ## Display
 
 Pi uses the installed `pi-zentui@0.35.0` as the chosen UI (the other candidates
-were tried and skipped; the maintainer will not build an own UI now). Custom theme
-files are dropped; `settings.json` uses Pi's system light/dark themes. Starline
-and Tidy are removed from the active package list, and `config/pi/starline.json`
-is no longer linked by Hjem.
+were tried and skipped; the maintainer will not build an own UI now).
+`pi-declutter@0.3.0` attends to the transcript: one card per response with
+grouped tool calls and expandable detail, compatible with `pi-zentui` including
+its Thinking renderer. Custom theme files are dropped; `settings.json` uses Pi's
+system light/dark themes. Starline and Tidy are removed from the active package
+list, and `config/pi/starline.json` is no longer linked by Hjem.
 
 ## Evaluated, not adopted
 

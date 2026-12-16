@@ -48,8 +48,15 @@ export function truncateBytes(text: string, max: number): string {
 
 export function taskFromPrompt(prompt: string | undefined): string | undefined {
   if (!prompt) return undefined;
-  const firstLine = prompt.split("\n").map((line) => line.trim()).find(Boolean);
-  if (!firstLine) return undefined;
+  const skillName = /<skill\b[^>]*\bname\s*=\s*["']([^"']+)["']/i.exec(prompt)?.[1];
+  const withoutSkills = prompt
+    .replace(/<skill\b[^>]*\/>/gi, " ")
+    .replace(/<skill\b[^>]*>[\s\S]*?<\/skill>/gi, " ");
+  const firstLine = withoutSkills
+    .split("\n")
+    .map((line) => line.trim())
+    .find(Boolean);
+  if (!firstLine) return skillName ? tidy(`skill ${skillName}`, TASK_MAX) : undefined;
   const cleaned = firstLine
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/`+/g, "")

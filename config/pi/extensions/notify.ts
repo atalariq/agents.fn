@@ -92,7 +92,8 @@ export default function (pi: ExtensionAPI) {
       debug("notify", { skipped: "short-run", elapsed });
       return;
     }
-    const body = task ? `${task} · ${formatDuration(elapsed)}` : `selesai · ${formatDuration(elapsed)}`;
+    const label = pi.getSessionName() || task;
+    const body = label ? `${label} · ${formatDuration(elapsed)}` : `selesai · ${formatDuration(elapsed)}`;
     sendNotification(`${repoName(ctx)} selesai`, body);
   });
 

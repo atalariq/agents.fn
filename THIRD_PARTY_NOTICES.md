@@ -12,6 +12,7 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/write/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/write/technical-writing/LICENSE` |
 | `skills/deliver/design-ui/` | [diego3g/craft](https://github.com/diego3g/craft) | MIT, © 2026 Diego Fernandes | `skills/deliver/design-ui/LICENSE` |
 | `skills/deliver/implement/`, `skills/deliver/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/plan/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | `skills/plan/herdr-core/LICENSE` |
 
 ## What the custom terms require
 
