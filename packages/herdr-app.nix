@@ -5,6 +5,7 @@
   autoPatchelfHook,
   makeDesktopItem,
   copyDesktopItems,
+  patchelf,
   stdenv,
   fontconfig,
   freetype,
@@ -30,6 +31,11 @@ let
   asset =
     assets.${stdenvNoCC.hostPlatform.system}
       or (throw "herdr-app has no official Linux release for ${stdenvNoCC.hostPlatform.system}");
+  dlopenLibs = [
+    libGL
+    vulkan-loader
+    wayland
+  ];
 in
 stdenvNoCC.mkDerivation {
   pname = "herdr-desktop";
@@ -40,6 +46,7 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [
     autoPatchelfHook
     copyDesktopItems
+    patchelf
   ];
   buildInputs = [
     stdenv.cc.cc.lib
@@ -82,6 +89,10 @@ stdenvNoCC.mkDerivation {
     install -Dm644 "$root/THIRD-PARTY-NOTICES" "$out/share/licenses/herdr-desktop/THIRD-PARTY-NOTICES"
     rm -rf "$out/libexec-tmp"
     runHook postInstall
+  '';
+
+  postFixup = ''
+    patchelf --add-rpath ${lib.makeLibraryPath dlopenLibs} $out/bin/herdr-app
   '';
 
   meta = {
