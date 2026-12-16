@@ -87,6 +87,9 @@ weaken it.
   Indonesian, answer in Indonesian, including mixed Indonesian-English when
   that is how they write. The codebase stays English: code, comments, commit
   messages, and documentation.
+- Reply in the user's language with English technical terms where natural.
+  Never mix in words from another language or characters from another script
+  (Han, Kana, Hangul, etc.) unless quoting the user or a source.
 - Say what is still unproven in one plain sentence instead of a list of
   caveats. Never imply a check ran when it did not.
 - At the end of a piece of work: what changed, what you ran, what is open, and
