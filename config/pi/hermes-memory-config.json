@@ -2,7 +2,7 @@
   "memoryMode": "policy-only",
   "memoryPolicyStyle": "compact",
   "lazyInitialization": true,
-  "llmModelOverride": "opencode-go/deepseek-v4.1-flash",
+  "llmModelOverride": ["openai/gpt-6-luna", "openai/gpt-6.1-terra"],
   "llmThinkingOverride": "low",
   "nudgeInterval": 20,
   "nudgeToolCalls": 30,

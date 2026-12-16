@@ -1,3 +1,6 @@
 {
-  "provider": "duckduckgo"
+  "provider": "duckduckgo",
+  "shortcuts": {
+    "activity": "ctrl+alt+a"
+  }
 }

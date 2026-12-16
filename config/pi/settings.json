@@ -64,7 +64,8 @@
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:@narumitw/pi-analytics@0.50.8\",\"scope\":\"user\"}": "0.50.8",
-    "{\"source\":\"npm:pi-warden@2.21.4\",\"scope\":\"user\"}": "2.21.4"
+    "{\"source\":\"npm:pi-warden@2.21.4\",\"scope\":\"user\"}": "2.21.4",
+    "{\"source\":\"npm:@gotgenes/pi-session-tools@3.0.1\",\"scope\":\"user\"}": "3.0.1"
   },
   "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
   "showHardwareCursor": true,
