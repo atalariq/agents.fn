@@ -3,6 +3,7 @@
   runCommand,
   writeShellApplication,
   coreutils,
+  nodejs,
   jq,
   pi-runtime,
   configTree,
@@ -16,11 +17,14 @@ let
       cp -R "$dir" "$out/$(basename "$dir")"
     done
   '';
-  standaloneSettings = runCommand "pi-standalone-settings.json" {
-    nativeBuildInputs = [ jq ];
-  } ''
-    jq 'del(.subagents.agentOverrides)' ${configTree}/pi/settings.json > "$out"
-  '';
+  standaloneSettings =
+    runCommand "pi-standalone-settings.json"
+      {
+        nativeBuildInputs = [ jq ];
+      }
+      ''
+        jq 'del(.subagents.agentOverrides)' ${configTree}/pi/settings.json > "$out"
+      '';
   defaults = runCommand "pi-defaults" { } ''
     mkdir -p "$out"
     cp -R ${configTree}/pi/. "$out/"
@@ -37,7 +41,10 @@ writeShellApplication {
     description = "Pi with a standalone profile seeded from the packaged defaults";
     mainProgram = "pi";
   };
-  runtimeInputs = [ coreutils ];
+  runtimeInputs = [
+    coreutils
+    nodejs
+  ];
   text = ''
     profile="''${XDG_STATE_HOME:-$HOME/.local/state}/pi/standalone"
     agent="$profile/agent"

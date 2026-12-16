@@ -15,8 +15,9 @@ are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - `bash` and `git` for the installer and its tests, `python3` for the
   maintenance scripts (`nix develop` or direnv provides it).
 - Nix is optional: only the flake outputs need it.
-- Nothing here needs Node; the Pi extension packages are installed by the
-  harness itself.
+- The Nix `pi` launcher bundles Node/npm so the harness can install its
+  `npm:` extension packages without Node on the host PATH. A raw `pi-runtime`
+  profile still relies on the host's Node/npm when reconciling packages.
 - A project-local MCP server that needs `uvx` or `npx` uses the host runners.
   A project pin only applies when the harness inherits the project environment.
 
