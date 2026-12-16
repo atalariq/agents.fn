@@ -11,16 +11,22 @@ auth, project trust, and npm caches stay in the profile that owns them.
 | Package | Why it is here |
 | --- | --- |
 | `pi-lens@4.6.0` | LSP, diagnostics, structural rules, formatters, and type checks. |
+| `@narumitw/pi-analytics@0.50.8` | Local content-free metrics: response cycles, tool failures, skills, provider reliability. |
 | `pi-mcp-adapter@7.0.1` | The only MCP client. Shared `.mcp.json` files work with Claude Code; built-in MCP stays disabled. |
 | `pi-web-access@0.48.0` | Web search, source fetching, and evidence collection. |
 | `pi-subagents@0.90.0` | Background delegation and worktree isolation for the native Pi roles. |
 | `pi-agent-browser-native@0.9.65` | Native browser tool with a shared isolated profile instead of the MCP server. |
+| `@opencode/console@0.1.18` | Console integration, inactive until a profile signs in to a workspace. |
+| `pi-away@0.1.5` | One-line recap when returning to a session; one background model call per session of 3+ messages. |
 | `pi-btw@0.10.1` | `/btw` side conversation in an overlay with its own tool-capable sub-session. |
 | `pi-goal-loop@0.2.6` | `/goal` keeps running until a second look confirms the goal; pairs with `pi-tasklist`. |
 | `pi-hermes-memory@0.13.0` | Persistent memory, session search, and secret scanning over built-in `node:sqlite`. |
 | `pi-intercom@0.19.0` | Session-to-session messaging and `/handover` over a local broker; supplies the `contact_supervisor` bridge. |
 | `pi-tasklist@0.2.8` | Task list that survives compaction, shown above the input; reads `pi-goal-loop`'s goal. |
 | `pi-warden@2.21.4` | Runtime guardrails: destructive-command floor, secret masking, loop detection. Offline by default; the judge is opt-in. |
+| `@gotgenes/pi-session-tools@3.0.1` | Session naming and transcript reading across sessions; 7 tools, useful for multi-session work. |
+| `pi-next-prompt@0.1.6` | Grey next-prompt suggestion in the empty input (`Tab`/`→` accepts, `esc` dismisses); one short model guess after replies. |
+| `pi-zentui@0.35.0` | Chosen UI: modular TUI surfaces (editor, tool display, footer, thinking) with per-surface toggles. |
 
 `pi-background@0.4.18` is held out until `pi-warden` can inspect `bg_run`:
 Warden's `commandOf` only understands its fixed command tools, so `bg_run` would
@@ -142,7 +148,9 @@ Code:
 }
 ```
 
-Project servers are not trusted or connected automatically.
+Project servers are not trusted or connected automatically. OpenCode Console is
+the `@opencode/console` extension: it is installed by default and stays inactive
+until a profile deliberately signs in to a workspace.
 
 ## Extension playbooks
 
@@ -165,6 +173,14 @@ Project servers are not trusted or connected automatically.
   for planner-worker delegation, `"replies"` only if peers should wake you
   solely for asks. The tool is prompt-visible (`toolExposure: "direct"`);
   `"deferred"` moves it behind codemode to save prompt space.
+- **`@gotgenes/pi-session-tools`** — seven tools for multi-session work:
+  `set_session_name` (use `#N Stage — title` so the session selector shows the
+  stage), `get_session_name`, `read_session` (page backward with `offset` and
+  `limit`, use `elide_user_text: true` to shrink old turns),
+  `read_parent_session` in subagents, `read_session_file`,
+  `list_session_files`, `list_subagent_sessions`. Only worth its prompt cost in
+  multi-session or retro work; most useful after a long session with rewinds or
+  subagents.
 - **`pi-hermes-memory`** — persistent memory (global and per-project), session
   search, and secret scanning. `config/pi/hermes-memory-config.json` sets
   `memoryPolicyStyle: "compact"` (less prompt), `lazyInitialization: true`
@@ -181,21 +197,18 @@ to take effect on the ThinkPad.
 
 ## Display
 
-Pi uses its built-in UI. The UI target is decided: `pi-zentui@0.35.0` (the
-other candidates are skipped), and the owner will implement an own
-Zentui-style UI without external dependencies next. Nothing UI-related is
-installed yet; test a replacement UI in a disposable profile with the current
-UI packages removed, then promote it to `packages`. Custom theme files are
-dropped; `settings.json` uses Pi's system light/dark themes. Starline and Tidy
-are removed from the active package list, and `config/pi/starline.json` is no
-longer linked by Hjem.
+Pi uses the installed `pi-zentui@0.35.0` as the chosen UI (the other candidates
+were tried and skipped; the owner will not build an own UI now). Custom theme
+files are dropped; `settings.json` uses Pi's system light/dark themes. Starline
+and Tidy are removed from the active package list, and `config/pi/starline.json`
+is no longer linked by Hjem.
 
 ## Evaluated, not adopted
 
 Sweep decisions (rejected runners-up skipped on the owner's call):
 
-- UI: `pi-zentui` chosen as the final target; others skipped; owner will build
-  an own dependency-free UI next (not installed yet).
+- UI: `pi-zentui@0.35.0` chosen after trying the other candidates and installed
+  as the active UI; own dependency-free UI cancelled.
 - Web and subagents keep `pi-web-access` and `pi-subagents`.
 - The model router is the local `model-router.ts` extension, not a package.
 - Awesome-list picks (`@plannotator/pi-extension`,

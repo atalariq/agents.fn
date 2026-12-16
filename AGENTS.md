@@ -66,6 +66,7 @@ not hand-copy a runtime profile into this repository.
 - **One package per function.** Bifrost routes models; the native browser
   extension replaces the browser MCP server in Pi. Do not leave two tools
   active for the same job.
+- **Aven tasks.** Use workspace `default`, project `dotfiles` for this repository's Aven tasks; never create a new workspace for them.
 - **Pinned packages.** A package without a version is not reproducible. Check
   the published Pi peer range before adding one.
 - **Portable stays portable.** Fix host behavior in host config, not with a new
