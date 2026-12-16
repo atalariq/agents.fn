@@ -1,7 +1,8 @@
 # Team workflow — proposal (DOT-GTJF)
 
-Status: proposal, not adopted. Owner decides before anything here is built
-or made mandatory. Solo work keeps using `how-to.md` unchanged.
+Status: direction decided 2026-12-16. No new tooling and nothing
+mandatory: the skills adapt to the project they join. Solo work keeps
+using `how-to.md` unchanged.
 
 ## What other tools do
 
@@ -52,27 +53,25 @@ No second constitution file.
   (Jira, GitHub Issues) is linked by ID in `proposal.md`, never copied
   wholesale; status changes on the external tracker are mirrored by note,
   not by automation, until a team actually needs sync.
-- **PRs.** Every PR description links the change folder and the task ID,
-  states acceptance evidence, and lists what was not checked. Review
-  threads are resolved against `spec.md`, not against chat memory.
-- **Handoffs.** Cross-tool handoff is the change folder plus the task
-  note (`handoff-write` format): state, evidence, next action, blockers.
-  Chat context is never the only copy.
+- **PRs.** Every PR description links the task ID and wherever the
+  project keeps its plan/spec (a `changes/<id>/` folder only when the
+  project uses one), states acceptance evidence, and lists what was not
+  checked. Review threads are resolved against that artifact, not
+  against chat memory.
+- **Handoffs.** Cross-tool handoff is the plan/spec artifact plus the
+  task note (`handoff-write` format): state, evidence, next action,
+  blockers. Chat context is never the only copy.
 - **Multi-harness.** Artifacts are plain Markdown in the repo. Any agent
   harness (Pi, OpenCode, Claude Code) reads and writes the same folders;
   harness-specific instructions stay in `config/<harness>/`.
 
-## Adoption steps if approved
+## Decision (2026-12-16)
 
-1. Pilot on one real team change: create `changes/<id>/` by hand, no tooling.
-2. After the pilot, decide whether a checklist or template is worth adding
-   to `docs/`; resist a CLI until the manual shape hurts.
-3. Add PR/issue templates only when a host repo repeats the same miss twice.
-
-## Open decisions for the owner
-
-1. Adopt the `changes/<id>/` convention at all, or keep plans in task notes?
-2. If adopted: does the spec tree live in each project repo, or only in
-   repos with more than one contributor?
-3. Ticketing: stay aven-first with external links, or is there a team
-   tracker that must become primary?
+No new tools. The skills adapt to the workflow already in the project:
+its rules, tracker, and PR process win, and artifacts live where the
+project already keeps them. In a new project with no established
+workflow, these skills are the default workflow — plan/spec artifacts
+in the repo (the shape above), evidence in the task and PR. A
+`changes/<id>/` folder is one option for that default, not a mandate
+to impose on a running project. Add templates or tooling only when a
+real project repeats the same miss twice.

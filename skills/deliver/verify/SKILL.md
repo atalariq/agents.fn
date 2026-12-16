@@ -23,9 +23,14 @@ description: Verifies acceptance with the repository checks and targeted runtime
    setup, implementation, infrastructure, or owner-only. Fix understood
    invocation errors and rerun. Do not hide a blocked check.
 4. **Report.** For each criterion, give the exact command and exit code or
-   manual procedure, plus relevant output or observation. List skipped or
-   blocked checks with the reason and the criterion left unverified. Claim a
-   pass only for the behavior observed.
+   manual procedure, plus relevant output or observation, tied to the
+   revision or working diff checked. List skipped or blocked checks with
+   the reason and the criterion left unverified. Claim a pass only for the
+   behavior observed, and only while that evidence still matches the
+   candidate: a code change affecting a criterion makes its earlier pass
+   stale for the current candidate, so rerun the affected check before
+   calling the work done or ready. A draft PR is a review surface, not a
+   completion claim, and needs no prior pass to open.
 
 Keep source and configuration read-only unless fixes were authorized. Leave
 activation and deployment to the owner.

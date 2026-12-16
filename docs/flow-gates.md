@@ -1,7 +1,13 @@
 # Flow gates — design (DOT-H938)
 
-Status: design only. Building the enforcement extension needs owner
-confirmation (see open decisions). Nothing here changes current behavior.
+Status: decided 2026-12-16 — convention first, no extension built.
+Completion evidence lives in the existing skills (`verify` ties a pass
+to the revision checked and treats a later affecting change as making
+it stale; `ship` already refuses to carry proof across a changed
+candidate). Revisit an enforcement extension only if work is repeatedly
+marked ready or done without current test or review evidence. The
+label contract and gates below are kept as the reference design for
+that future option.
 
 ## Source idea
 
@@ -60,10 +66,10 @@ Gate rules, if built:
 3. Retry cap: reuse the existing subagent spawn caps; no per-attempt
    counter in v1.
 
-## Open decisions for the owner
+## Decision (2026-12-16)
 
-1. Build the `flow_transition` extension, or start convention-only
-   (labels by hand, gate = review checklist item)?
-2. Label names as above (`flow/*`), or plain `planned/active/...`?
-3. Gate only the `done` transition, or also block push/PR preparation
-   like rifle's `flow_land`?
+Start convention-only: evidence checklist in `verify`/`ship`, no
+`flow_transition` extension, no mandatory aven labels, and no block on
+opening a draft PR (a draft is where review happens). The `flow/*`
+label names and gate rules above stay on record if repeated
+premature-done cases ever justify building the extension.
