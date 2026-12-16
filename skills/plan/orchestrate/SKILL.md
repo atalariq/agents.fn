@@ -27,7 +27,7 @@ before anyone starts.
 
 | Lane kind | Give it to | Needs |
 | --- | --- | --- |
-| Mechanical, well-bounded, checkable | An agent | The proof command, and a worktree of its own |
+| Mechanical, well-bounded, checkable | An agent | The proof command and, for code, a worktree of its own |
 | Ambiguous, needs a judgement call | A person | The decision it must make, and the deadline |
 | Review, audit, adversarial read | A different model family than the author | The artifact only, never the transcript |
 
@@ -57,6 +57,14 @@ reviewer pays for both.
   disjoint; that failure is silent until the index lock appears.
 - Keep the ledger outside the lanes: one row per lane, updated as each lands. A
   ledger inside a worktree dies with the worktree.
+
+### When the work is not in a repo
+
+A lane is not only a code branch. A report section, a demo, or one bounded
+experiment follows the same rules: one owner per artifact, a named reviewer, and
+a proof someone else can inspect. Use the project's own files, tracker, and
+review process instead of a git worktree; a human review the project requires
+stays required, and an agent review only adds to it.
 
 ## 4. Handoff format
 

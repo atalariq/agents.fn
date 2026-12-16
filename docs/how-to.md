@@ -117,6 +117,20 @@ Under time pressure, compress the plan and never the proof.
 | Product or business | `propose`/`decide` → `triage`/`writing-plans` → `implement`/`tdd` → `verify` → `review-diff` → `ship` |
 | Content | `research`/`source-audit` → `propose` → `prose-id`/`technical-writing`/`prose-edit` → `to-wa` → `retro` |
 
+## Lightweight team pilot
+
+When you join a project, its existing rules, tracker, and review process win,
+and artifacts live where the project already keeps them. In a new project, one
+shared page is enough. For every case, name the outcome, one owner, the
+reviewer, the proof, and the next decision; skip any ceremony that does not
+change one of those.
+
+| Context | Pilot | Proof of done |
+| --- | --- | --- |
+| Competition / hackathon | Start from the judging rubric; write one main demo flow; assign owners for demo, product, and pitch; one integrator freezes scope at an agreed time and after that fixes only demo-blocking issues. | Someone who did not build the demo runs the flow end to end and marks which rubric items it satisfies. Have a fallback if the live demo fails. |
+| Academic group assignment | Turn the rubric into a checklist; every section has a named author and cross-reviewer; merge a draft before the internal deadline so argument, method, and citations read as one work. Check the lecturer's rules before using agents; authors verify original sources and can explain their contribution. | The merged text answers the rubric, key claims trace to sources, and every member can explain their section. |
+| Family business | Write who may decide what (prices, spending, promises to customers); run one small experiment with a cost cap, a success measure, and a decision date; use a weekly one-pager: actual numbers, problem, decisions needed, who acts. Agents help tidy data or compare options, not approve transactions. | Transaction or customer-response data supports the next decision: continue, change, or stop. For a preorder test, use paid orders and actual margin, not interest. |
+
 ## Running a grilling interview
 
 `grilling` states the inferred goal, its current focus, and any material

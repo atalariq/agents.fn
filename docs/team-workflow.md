@@ -24,10 +24,13 @@ Sources: <https://github.com/Fission-AI/OpenSpec>,
 <https://hiddedesmet.com/speckit-vs-openspec>,
 <https://hashrocket.com/blog/posts/openspec-vs-spec-kit-choosing-the-right-ai-driven-development-workflow-for-your-team>
 
-## Proposal: borrow the artifact shape, keep our skills
+## Artifact shape (an option for a new project)
 
-Do not adopt either CLI. Take OpenSpec's folder shape as a plain-markdown
-convention and map the phases onto skills this repo already has:
+Do not adopt either CLI. When a new project has no workflow of its own, one
+shared page is enough: outcome, one owner, acceptance, non-goals. Take
+OpenSpec's folder shape as a plain-markdown convention only when a change grows
+past a page; it is never imposed on a project you join. The phase-to-skill
+mapping below is available either way:
 
 | Phase | Artifact | Existing skill |
 | --- | --- | --- |
@@ -46,13 +49,13 @@ No second constitution file.
 
 ## Contracts
 
-- **Ownership.** One writer per file per change (`orchestrate` lanes). A
-  change folder names its owner; reviewers do not edit the same slice they
-  review.
-- **Ticketing.** Aven is the local source of truth. An external ticket
-  (Jira, GitHub Issues) is linked by ID in `proposal.md`, never copied
-  wholesale; status changes on the external tracker are mirrored by note,
-  not by automation, until a team actually needs sync.
+- **Ownership.** One writer per file per change (`orchestrate` lanes). The
+  plan or change artifact names its owner; reviewers do not edit the same
+  slice they review.
+- **Ticketing.** The project's tracker is the source of truth — its Jira,
+  GitHub Issues, rubric, or task tool wins. Aven is used when the project uses
+  it. Link external tickets by ID instead of copying them wholesale; mirror
+  status by note, not automation, until a team actually needs sync.
 - **PRs.** Every PR description links the task ID and wherever the
   project keeps its plan/spec (a `changes/<id>/` folder only when the
   project uses one), states acceptance evidence, and lists what was not
@@ -142,8 +145,8 @@ practice.
 No new tools. The skills adapt to the workflow already in the project:
 its rules, tracker, and PR process win, and artifacts live where the
 project already keeps them. In a new project with no established
-workflow, these skills are the default workflow — plan/spec artifacts
-in the repo (the shape above), evidence in the task and PR. A
-`changes/<id>/` folder is one option for that default, not a mandate
-to impose on a running project. Add templates or tooling only when a
+workflow, these skills are the default workflow — one shared page first,
+growing to a plan/spec artifact only when the work needs it, with evidence in
+the task or PR. A `changes/<id>/` folder is one option for that default, not a
+mandate to impose on a running project. Add templates or tooling only when a
 real project repeats the same miss twice.
