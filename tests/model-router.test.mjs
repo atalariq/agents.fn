@@ -275,27 +275,28 @@ test("fallback follows the hy4 > muse > deepseek chain groups", async () => {
   assert.equal(review.model.id, "hy4-flash");
   assert.equal(review.thinkingLevel, "max");
 
-  const ultra = new Set([
+  const reviewDown = new Set([
     "openai/gpt-6.2-sol",
     "opencode-go/hy4-flash",
     "opencode-go/muse-ember-1.1",
     "opencode-go/deepseek-v4.1-flash",
   ]);
-  const reviewUltimate = await route({ messages: [user("review the diff")] }, ctx({ unauthenticated: ultra }));
-  assert.equal(reviewUltimate.model.id, "gpt-6.2-astra");
-  assert.equal(reviewUltimate.thinkingLevel, "high");
+  await assert.rejects(
+    route({ messages: [user("review the diff")] }, ctx({ unauthenticated: reviewDown })),
+    /no available model/,
+  );
 });
 
-test("heavy/high-trust prompts use OpenAI and fall back to astra", async () => {
+test("heavy/high-trust prompts use OpenAI sol without a fallback", async () => {
   const heavy = await route({ messages: [user("edit the agent skill SKILL.md and agent rules")] });
   assert.equal(heavy.state.phase, "heavy");
   assert.equal(heavy.model.id, "gpt-6.2-sol");
   assert.equal(heavy.thinkingLevel, "high");
   const openaiDown = new Set(["openai/gpt-6.2-sol"]);
-  const fallback = await route({ messages: [user("rotate the security credentials")] }, ctx({ unauthenticated: openaiDown }));
-  assert.equal(fallback.state.phase, "heavy");
-  assert.equal(fallback.model.id, "gpt-6.2-astra");
-  assert.equal(fallback.thinkingLevel, "high");
+  await assert.rejects(
+    route({ messages: [user("rotate the security credentials")] }, ctx({ unauthenticated: openaiDown })),
+    /no available model/,
+  );
   const capped = await route({ thinkingLevel: "medium", messages: [user("update the agent skills policy")] });
   assert.equal(capped.model.id, "gpt-6.2-sol");
   assert.equal(capped.thinkingLevel, "medium");
@@ -436,8 +437,11 @@ test("config file loads and registers all three profiles", async () => {
     ["opencode-go/hy4-flash", "opencode-go/muse-ember-1.1", "opencode-go/deepseek-v4.1-flash"],
   );
   assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].model, "openai/gpt-6.2-sol");
-  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].thinking, "high");
+  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].thinking, "medium");
+  assert.equal(loaded.profiles.auto.tiers.review.chain.length, 4);
   assert.equal(loaded.profiles.auto.tiers.heavy.chain[0][0].model, "openai/gpt-6.2-sol");
+  assert.equal(loaded.profiles.auto.tiers.heavy.chain.length, 1);
+  assert.deepEqual(loaded.classifier.prefer, ["opencode-go/jev-1.14", "typesafe/jev-latest"]);
   assert.equal(loaded.profiles["opencode-go"].tiers.plan.chain[0][0].model, "opencode-go/hy4-flash");
   assert.deepEqual(
     loaded.profiles["opencode-go"].tiers.heavy.chain.map((group) => group[0].model),
@@ -539,7 +543,7 @@ test("extension paints the widget on route and clears it for a physical model", 
   assert.equal(stillRouted.model.id, "hy4-flash");
 });
 
-test("classifier heavy reaches the ultimate model when sol has no credentials", async () => {
+test("classifier heavy fails without a fallback when sol has no credentials", async () => {
   const classifierRegistry = {
     findOfType: (type, provider, id) =>
       type === "classifier" && provider === "opencode-go" && id === "jev-1.14"
@@ -554,11 +558,11 @@ test("classifier heavy reaches the ultimate model when sol has no credentials", 
     }),
   };
   const unauthenticated = new Set(["openai/gpt-6.2-sol"]);
-  const result = await route(
-    { messages: [user("touch the release process")] },
-    ctx({ classifier: classifierRegistry, unauthenticated }),
+  await assert.rejects(
+    route(
+      { messages: [user("touch the release process")] },
+      ctx({ classifier: classifierRegistry, unauthenticated }),
+    ),
+    /no available model/,
   );
-  assert.equal(result.state.phase, "heavy");
-  assert.equal(result.model.id, "gpt-6.2-astra");
-  assert.equal(result.thinkingLevel, "high");
 });

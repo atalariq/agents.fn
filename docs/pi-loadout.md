@@ -73,28 +73,26 @@ OpenAI is reserved for review and heavy/high-trust work):
 - `quick`: hy4-flash medium > muse-ember medium > deepseek-flash low
 - `plan`: hy4-flash xhigh > muse-ember xhigh > deepseek-flash max
 - `implement`: hy4-flash high > muse-ember high > deepseek-flash high
-- `review`: gpt-6.2-sol high > hy4-flash max > muse-ember max > deepseek-flash max > gpt-6.2-astra high
-- `heavy`: gpt-6.2-sol high > gpt-6.2-astra high
+- `review`: gpt-6.2-sol medium > hy4-flash max > muse-ember max > deepseek-flash max
+- `heavy`: gpt-6.2-sol high
 
 hy4-flash leads each opencode-go chain; muse-ember is the first fallback and
-deepseek-flash the second. `opencode-go` and `openai` presets keep the same
-phase shape on their provider's models (the `opencode-go` heavy tier uses the
-same hy4-flash > muse-ember > deepseek-flash chain; `openai` heavy uses
-sol/astra).
+deepseek-flash the second. The `opencode-go` preset uses the same chain on
+every tier (including review and heavy). The `auto` heavy tier is gpt-6.2-sol
+alone; the `openai` preset heavy uses sol/astra.
 
 Routing per request:
 
 - A user turn asks a classifier model when one is authenticated
-  (`classifier.enabled`, `model: "auto"` tries `opencode-go/jev-1.14`,
-  `gpt-6-luna-decision`, `gemini-decision-1`, `openai/gpt-6-luna`, or
+  (`classifier.enabled`, `model: "auto"` tries `opencode-go/jev-1.14` or
   `typesafe/jev-latest`; `provider/model` pins one). Classifier usage is
   recorded as `router-classifier`. When no classifier is available or the call
   fails, keyword/threshold heuristics decide: a heavy/high-trust keyword
   (skills, agent rules, security, credentials, secrets, trust) → heavy; review
   or plan keyword; short question → quick; single-block prompt ≥ 220 chars and
   ≤ 8 lines → planning; otherwise implement. The classifier criteria include a
-  `heavy` choice (gpt-6.2-sol with gpt-6.2-astra fallback) for the same kind of
-  work, so Jev can route heavy tasks to the heavier models.
+  `heavy` choice (gpt-6.2-sol) for the same kind of work, so Jev can route heavy
+  tasks to the heavier model.
 - After the first successful `edit`/`write` in planning (the next request), the
   continuation switches to `implement` once (one prompt-cache miss). Retries stay pinned to
   the failed dispatch. Other continuations keep the previous physical model and

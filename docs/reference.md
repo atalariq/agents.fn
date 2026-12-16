@@ -63,8 +63,8 @@ router/openai` (config: `config/pi/extensions/model-router/config.json`). In
 | `quick` | `hy4-flash:medium > muse-ember:medium > deepseek-v4.1-flash:low` |
 | `plan` | `hy4-flash:xhigh > muse-ember:xhigh > deepseek-v4.1-flash:max` (1M context) |
 | `implement` | `hy4-flash:high > muse-ember:high > deepseek-v4.1-flash:high` (1M context) |
-| `review` | `gpt-6.2-sol:high > hy4-flash:max > muse-ember:max > deepseek-v4.1-flash:max > gpt-6.2-astra:high` |
-| `heavy` | `gpt-6.2-sol:high > gpt-6.2-astra:high` |
+| `review` | `gpt-6.2-sol:medium > hy4-flash:max > muse-ember:max > deepseek-v4.1-flash:max` |
+| `heavy` | `gpt-6.2-sol:high` |
 
 A user turn goes to a classifier model when one is authenticated (Jev via
 `opencode-go/jev-1.14` first, then other classifiers), falling back to keyword

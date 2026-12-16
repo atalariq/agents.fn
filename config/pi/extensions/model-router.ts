@@ -127,18 +127,14 @@ const AUTO_TIERS: Record<string, TierConfig> = {
   },
   review: {
     chain: [
-      [{ model: "openai/gpt-6.2-sol", thinking: "high" }],
+      [{ model: "openai/gpt-6.2-sol", thinking: "medium" }],
       [{ model: "opencode-go/hy4-flash", thinking: "max" }],
       [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
       [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
-      [{ model: "openai/gpt-6.2-astra", thinking: "high" }],
     ],
   },
   heavy: {
-    chain: [
-      [{ model: "openai/gpt-6.2-sol", thinking: "high" }],
-      [{ model: "openai/gpt-6.2-astra", thinking: "high" }],
-    ],
+    chain: [[{ model: "openai/gpt-6.2-sol", thinking: "high" }]],
   },
 };
 
@@ -220,13 +216,7 @@ const OPENAI_TIERS: Record<string, TierConfig> = {
 const DEFAULT_CLASSIFIER: ClassifierConfig = {
   enabled: true,
   model: "auto",
-  prefer: [
-    "opencode-go/jev-1.14",
-    "opencode-go/gpt-6-luna-decision",
-    "opencode-go/gemini-decision-1",
-    "openai/gpt-6-luna",
-    "typesafe/jev-latest",
-  ],
+  prefer: ["opencode-go/jev-1.14", "typesafe/jev-latest"],
   timeoutMs: 5000,
   labels: {
     planning:
