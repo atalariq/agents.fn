@@ -53,6 +53,9 @@ weaken it.
   attaches, and what it replaces or duplicates, then wait for the maintainer's
   decision. Building first and asking after is not a shortcut; it is a rewrite
   with the maintainer's time spent on reviewing work they did not choose.
+- A review finding that removes an existing capability, changes a licence or
+  credit policy, or adds a dependency is a maintainer decision: propose it
+  first, do not apply it directly.
 - One decision per round. Do not bundle a rename, a new artifact, and a rule
   change into one question, because a single answer cannot accept one and
   refuse another.
