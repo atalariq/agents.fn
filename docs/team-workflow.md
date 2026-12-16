@@ -65,6 +65,78 @@ No second constitution file.
   harness (Pi, OpenCode, Claude Code) reads and writes the same folders;
   harness-specific instructions stay in `config/<harness>/`.
 
+## How large organizations run this (research note, 2026-12-16)
+
+The same skeleton shows up at every scale; only the ceremony changes.
+
+- **Small autonomous unit owns one outcome.** Amazon caps teams at
+  two-pizza size (<10) to cut communication lines. Spotify squads are
+  mini-startups that own a feature end to end, grouped into tribes of
+  at most ~100; chapters keep craft standards per discipline and
+  guilds spread practices across squads. GoTo groups squads into
+  Product Development Groups with a program-management function above
+  them. Bank Jago (via DKatalis) moved from component-based teams with
+  a Product Owner each to self-managed squads — no designated EM/PM —
+  after tech-team backlogs created coordination overhead.
+- **Writing before building.** Google teams require an approved design
+  doc before major work; Amazon starts from a PR/FAQ (press release
+  written backwards from the customer) read silently in narrative
+  memos instead of slide decks. The doc is the alignment mechanism,
+  not a formality: most rework is prevented there, cheaply.
+- **Review is knowledge sharing, not a gate.** Google's code-review
+  chapters frame review as mentoring and bus-factor building, with
+  small changes and fast turnaround. Traveloka squads run standups
+  and fortnightly planning cross-functionally (designers who also code
+  are normal there), and treat a fast feedback loop as a first-class
+  engineering value.
+- **Agents get the same org chart.** Anthropic's multi-agent research
+  system is an orchestrator-worker pattern: a lead agent decomposes
+  the question, spawns parallel subagents — each with an explicit
+  objective, output format, and boundaries, because vague delegation
+  duplicates work — then synthesizes. Their agent guidance adds the
+  human version: start from the simplest workflow that works, use
+  routing/parallelization/evaluator loops as patterns, and give the
+  agent a way to verify its own work. A subagent with a vague brief
+  behaves exactly like a squad member with one.
+
+Translated to small teams, the transferable rules are:
+
+1. One owner per slice and per decision (who decides, who must be
+   asked, who is merely informed). One writer per file.
+2. A one-page artifact before building: problem, user/customer,
+   acceptance, non-goals. Scale the page to the stakes.
+3. Small batches, fast peer review by someone who did not write it.
+4. Standards live in a shared place everyone can read (this repo's
+   docs), not in one person's head.
+5. Evidence beats status: tests, demo, or metrics attached to the
+   claim of done.
+
+Per context:
+
+- **Competition / hackathon team:** captain is the lead decider and
+  integrator; a one-pager first (problem, demo criteria, freeze time);
+  one person merges to main during the lock window; demo-able
+  increment every few hours; 15-minute postmortem at the end.
+- **Student group assignment:** every section has a named owner and a
+  visible artifact, so free-riding is structurally impossible; work
+  backwards from the rubric (the grader is the customer); swap-review
+  each other's sections; integrate weekly, never the night before.
+- **Family business with siblings/friends:** separate the roles from
+  the relationships — decision rights and spend-approval thresholds
+  written down; a weekly one-page narrative (numbers, problem,
+  decision needed) read silently before discussion, Amazon-style;
+  money decisions recorded in the same artifact, not in chat.
+
+Further reading: *Software Engineering at Google*
+(<https://abseil.io/resources/swe-book/html/ch10.html> design docs,
+ch19 code review), Anthropic, "How we built our multi-agent research
+system" and "Building effective agents" (anthropic.com/research,
+anthropic.com/engineering), Bryar & Carr, *Working Backwards*,
+Skelton & Pais, *Team Topologies*, Kniberg & Ivarsson, "Scaling Agile
+@ Spotify" (spoti.fi/spotifyscalingmodel), and the Gojek, Tokopedia,
+Traveloka, and DKatalis engineering blogs for Indonesian-scale
+practice.
+
 ## Decision (2026-12-16)
 
 No new tools. The skills adapt to the workflow already in the project:
