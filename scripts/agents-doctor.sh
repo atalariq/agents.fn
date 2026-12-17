@@ -6,9 +6,16 @@ set -u
 status=0
 row() { printf '%-26s %s\n' "$1" "$2"; }
 
-for bin in pi opencode codex claude aven rtk codegraph agent-browser; do
+tool_version() {
+  local line
+  line="$("$1" --version 2>&1 | head -n 1 || true)"
+  line="${line%$'\r'}"
+  printf '%s' "${line:-version unknown}"
+}
+
+for bin in pi opencode codex claude aven rtk codegraph agent-browser herdr-app hc; do
   if command -v "$bin" >/dev/null 2>&1; then
-    row "$bin" "ok ($(command -v "$bin"))"
+    row "$bin" "ok ($(tool_version "$bin")) $(command -v "$bin")"
   else
     row "$bin" "missing"
     status=1
