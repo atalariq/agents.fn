@@ -42,15 +42,14 @@ disabled. The Pi main session owns planning and design with the maintainer.
 
 ThinkPad settings select explicit models and thinking levels per role in
 `subagents.agentOverrides`: `scout`, `researcher`, and `tester` run
-`opencode-go/deepseek-v4.1-flash` at low, `implementer` the same model at high
-(alternative: `opencode-go/muse-ember-1.1` at high–max), and `reviewer`
-`openai/gpt-6.2-sol` at high. Tester stays on the cheap 1M model because it
-executes checks and reports evidence; OpenAI models are reserved for reviewer
-and heavy/high-trust work such as creating or editing agent skills. Planning
-and implementation default to 1M-context models. The standalone profile removes
-those overrides when it seeds settings, so roles inherit the user's selected
-session model unless a launch overrides it. A missing model fails the role;
-nothing switches providers silently.
+`opencode-go/deepseek-v4.1-flash` at low, `implementer` the same model at high,
+and `reviewer` `opencode-go/muse-ember-1.1` at high. Tester stays on the cheap
+1M model because it executes checks and reports evidence. Planning and
+implementation default to 1M-context models; OpenAI models stay behind the
+explicit `router/openai` preset. The standalone profile removes those
+overrides when it seeds settings, so roles inherit the user's selected session
+model unless a launch overrides it. A missing model fails the role; nothing
+switches providers silently.
 
 `config/pi/extensions/subagent/config.json` starts with at most 3 active
 children, 8 spawns per run, and 24 per parent session. Reviewer is the only role
@@ -61,26 +60,26 @@ reviewer are read-only.
 ## Model router
 
 `config/pi/extensions/model-router.ts` registers one virtual model per profile:
-`router/auto` (default), `router/opencode-go`, and `router/openai`, built on
-Pi's `registerVirtualModel` and the tier idea of `@yeliu84/pi-model-router`.
-Its config lives in `config/pi/extensions/model-router/config.json`.
+`router/auto` (default) and `router/openai`, built on Pi's
+`registerVirtualModel` and the tier idea of `@yeliu84/pi-model-router`. Its
+config lives in `config/pi/extensions/model-router/config.json`.
 
 Each profile owns `tiers` keyed by name. A tier is an ordered `chain` of
 groups: candidates in one group are interchangeable (`/`), later groups are
 fallbacks (`>`). Every candidate carries its own model and thinking level.
-The `auto` preset (planning and implementation stay on 1M-context models;
-OpenAI is reserved for review and heavy/high-trust work):
+The `auto` preset is the opencode-go 1M-context lane (`muse-ember:high` only
+for planning and review; everything else deepseek-v4.1-flash):
 
-- `quick`: hy4-flash medium > muse-ember medium > deepseek-flash low
-- `plan`: hy4-flash xhigh > muse-ember xhigh > deepseek-flash max
-- `implement`: hy4-flash high > muse-ember high > deepseek-flash high
-- `review`: gpt-6.2-sol medium > hy4-flash max > muse-ember max > deepseek-flash max
-- `heavy`: gpt-6.2-sol high
+- `quick`: deepseek-v4.1-flash low
+- `plan`: muse-ember-1.1 high > deepseek-v4.1-flash high
+- `implement`: deepseek-v4.1-flash high
+- `review`: muse-ember-1.1 high > deepseek-v4.1-flash max
+- `heavy`: deepseek-v4.1-flash max
 
-hy4-flash leads each opencode-go chain; muse-ember is the first fallback and
-deepseek-flash the second. The `opencode-go` preset uses the same chain on
-every tier (including review and heavy). The `auto` heavy tier is gpt-6.2-sol
-alone; the `openai` preset heavy uses sol/astra.
+The explicit `openai` preset holds the 272K-context OpenAI family; terra
+medium/high is its default, with sol medium/high and astra high as fallbacks
+(never sol low). Keeping `openai` out of `auto` keeps context windows
+homogeneous per profile.
 
 Routing per request:
 
@@ -92,8 +91,8 @@ Routing per request:
   (skills, agent rules, security, credentials, secrets, trust) → heavy; review
   or plan keyword; short question → quick; single-block prompt ≥ 220 chars and
   ≤ 8 lines → planning; otherwise implement. The classifier criteria include a
-  `heavy` choice (gpt-6.2-sol) for the same kind of work, so Jev can route heavy
-  tasks to the heavier model.
+  `heavy` choice (gpt-6.1-terra or gpt-6.2-sol) for the same kind of work, so
+  Jev can route heavy tasks to the heavier model.
 - After the first successful `edit`/`write` in planning (the next request), the
   continuation switches to `implement` once (one prompt-cache miss). Retries stay pinned to
   the failed dispatch. Other continuations keep the previous physical model and
@@ -105,7 +104,7 @@ Routing per request:
   a ceiling (`modelThinkingLevels["router/auto"] = "max"` lets each candidate
   decide). While a virtual profile is active, a one-line widget above the
   editor shows the most recent routed request
-  (`router/auto → openai/gpt-6.2-sol · high · heavy`) and a pending line
+  (`router/auto → opencode-go/deepseek-v4.1-flash · max · heavy`) and a pending line
   before the first request; it clears when a physical model is selected.
 - A tier walks its groups and picks the first candidate whose model is in the
   catalog, is not virtual, and has configured credentials. The request errors
@@ -117,7 +116,7 @@ The tracked default is `router/auto` (`defaultProvider: "router"`,
 parent's selected model and loads no extensions, so the virtual router is not
 registered there; use `/btw:model` (or select a physical model) if `/btw` fails
 with the virtual default. Profiles remain selectable per session with
-`/model router/auto` (or `router/opencode-go` / `router/openai`).
+`/model router/auto` (or `/model router/openai`).
 
 ## Tools, context, and caching
 

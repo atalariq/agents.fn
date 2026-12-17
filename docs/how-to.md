@@ -73,7 +73,7 @@ collection owner.
 
 | Need | Use | Notes |
 | --- | --- | --- |
-| Automatic model routing | `/model router/auto` (presets: `router/opencode-go`, `router/openai`) | Phases `quick`/`plan`/`implement`/`review`/`heavy`; `hy4-flash` primary with `muse-ember` then `deepseek-v4.1-flash` fallbacks; OpenAI for review/heavy; config in `config/pi/extensions/model-router/config.json`. |
+| Automatic model routing | `/model router/auto` (default) or explicit `/model router/openai` | `auto` is the 1M opencode-go lane: `muse-ember:high` only for plan/review, `deepseek-v4.1-flash` elsewhere; `openai` defaults to `gpt-6.1-terra` at medium/high (all 272K); config in `config/pi/extensions/model-router/config.json`. |
 | Default session model | `router/auto` | Virtual default; `/btw` loads no extensions, so use `/btw:model` or select a physical model if it fails. |
 | Side question without polluting the session | `/btw` | Tool-capable sub-session overlay. While streaming, first Esc aborts, second dismisses. |
 | Keep working until a condition is verified | `/goal <condition>` (`--cost`, `--time`) | Pairs with tasklist; Escape pauses; goal active forces router `implement`. |

@@ -53,18 +53,22 @@ spend, or publish.
 ## Model routing
 
 The main session default is the virtual `router/auto` model
-(`defaultProvider: router`, `defaultModel: auto`). Profiles are also selected
-with `/model router/auto`, `/model router/opencode-go`, or `/model
-router/openai` (config: `config/pi/extensions/model-router/config.json`). In
-`router/auto`:
+(`defaultProvider: router`, `defaultModel: auto`). Profiles are selected with
+`/model router/auto` (default, opencode-go 1M-context lane) or `/model
+router/openai` (explicit OpenAI 272K-context lane; config:
+`config/pi/extensions/model-router/config.json`). In `router/auto`:
 
 | Phase | Chain (candidate groups; `/` interchangeable, `>` fallback) |
 | --- | --- |
-| `quick` | `hy4-flash:medium > muse-ember:medium > deepseek-v4.1-flash:low` |
-| `plan` | `hy4-flash:xhigh > muse-ember:xhigh > deepseek-v4.1-flash:max` (1M context) |
-| `implement` | `hy4-flash:high > muse-ember:high > deepseek-v4.1-flash:high` (1M context) |
-| `review` | `gpt-6.2-sol:medium > hy4-flash:max > muse-ember:max > deepseek-v4.1-flash:max` |
-| `heavy` | `gpt-6.2-sol:high` |
+| `quick` | `deepseek-v4.1-flash:low` |
+| `plan` | `muse-ember-1.1:high > deepseek-v4.1-flash:high` |
+| `implement` | `deepseek-v4.1-flash:high` |
+| `review` | `muse-ember-1.1:high > deepseek-v4.1-flash:max` |
+| `heavy` | `deepseek-v4.1-flash:max` |
+
+The explicit `openai` preset keeps the whole 272K-context family:
+`gpt-6.1-terra:medium` for quick/implement and terra:high for plan/review/heavy,
+with sol medium/high and astra high as fallbacks (never sol low).
 
 A user turn goes to a classifier model when one is authenticated (Jev via
 `opencode-go/jev-1.14` first, then other classifiers), falling back to keyword
@@ -77,10 +81,9 @@ model, thinking level, and phase of the most recent routed request.
 
 Role overrides (`subagents.agentOverrides`): `scout`, `researcher`, and `tester`
 run `opencode-go/deepseek-v4.1-flash` at low; `implementer` runs the same model
-at high (alternative `opencode-go/muse-ember-1.1` high); `reviewer` runs
-`openai/gpt-6.2-sol` at high. OpenAI models are reserved for review and
-heavy/high-trust work. The standalone profile strips overrides; a missing model
-fails the role without fallback.
+at high; `reviewer` runs `opencode-go/muse-ember-1.1` at high. OpenAI models
+stay behind explicit selection or the `router/openai` preset. The standalone
+profile strips overrides; a missing model fails the role without fallback.
 
 ### Subagent roles
 

@@ -1,7 +1,7 @@
 // Model router — virtual models that route each request by phase.
 //
 // Registers one virtual model per profile (`router/<profile>`): `auto` by
-// default, plus `opencode-go` and `openai` presets. Each profile owns a tier
+// default, plus the explicit `openai` preset. Each profile owns a tier
 // table whose tiers are ordered candidate chains:
 //   "chain": [[samePriorityA, samePriorityB], [fallbackC]]
 // `A / B` inside one group are interchangeable; later groups are fallbacks
@@ -29,7 +29,7 @@
 //
 // While a virtual profile is the active model, a one-line widget above the
 // editor names the physical model, thinking level, and phase of the most
-// recent routed request (`router/auto → openai/gpt-6.2-sol · high · heavy`).
+// recent routed request (`router/auto → opencode-go/deepseek-v4.1-flash · high · implementation`).
 // It shows a pending line before the first request and clears when a
 // physical model is selected instead. Painting is best effort: a widget
 // failure never breaks routing.
@@ -100,113 +100,61 @@ export const ROUTER_WIDGET_KEY = "model-router";
 const PHASES: readonly Phase[] = ["planning", "implementation", "quick", "review", "heavy"];
 const ROUTE_KEYS = ["planning", "implementation", "quick", "review", "heavy", "direct"] as const;
 
-// The `auto` preset keeps planning and implementation on 1M-context models
-// (opencode-go hy4-flash, muse-ember-1.1, and deepseek-v4.1-flash); OpenAI
-// models are reserved for review and heavy/high-trust work in this preset.
+// The `auto` preset is the OpenCode Go lane: 1M-context deepseek-v4.1-flash
+// everywhere, except planning and review may start on muse-ember-1.1:high and
+// fall back to deepseek. OpenAI models remain behind the explicit `openai`
+// preset so a route never jumps from a 1M window to 272K mid-session.
 const AUTO_TIERS: Record<string, TierConfig> = {
   quick: {
-    chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "medium" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "medium" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "low" }],
-    ],
+    chain: [[{ model: "opencode-go/deepseek-v4.1-flash", thinking: "low" }]],
   },
   plan: {
     chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "xhigh" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "xhigh" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
-    ],
-  },
-  implement: {
-    chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "high" }],
       [{ model: "opencode-go/muse-ember-1.1", thinking: "high" }],
       [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "high" }],
     ],
   },
-  review: {
-    chain: [
-      [{ model: "openai/gpt-6.2-sol", thinking: "medium" }],
-      [{ model: "opencode-go/hy4-flash", thinking: "max" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
-    ],
-  },
-  heavy: {
-    chain: [[{ model: "openai/gpt-6.2-sol", thinking: "high" }]],
-  },
-};
-
-const OPENCODE_GO_TIERS: Record<string, TierConfig> = {
-  quick: {
-    chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "medium" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "medium" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "low" }],
-    ],
-  },
-  plan: {
-    chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "xhigh" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "xhigh" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
-    ],
-  },
   implement: {
-    chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "high" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "high" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "high" }],
-    ],
+    chain: [[{ model: "opencode-go/deepseek-v4.1-flash", thinking: "high" }]],
   },
   review: {
     chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "max" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
+      [{ model: "opencode-go/muse-ember-1.1", thinking: "high" }],
       [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
     ],
   },
   heavy: {
-    chain: [
-      [{ model: "opencode-go/hy4-flash", thinking: "max" }],
-      [{ model: "opencode-go/muse-ember-1.1", thinking: "max" }],
-      [{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }],
-    ],
+    chain: [[{ model: "opencode-go/deepseek-v4.1-flash", thinking: "max" }]],
   },
 };
 
 const OPENAI_TIERS: Record<string, TierConfig> = {
   quick: {
-    chain: [
-      [
-        { model: "openai/gpt-6.1-terra", thinking: "low" },
-        { model: "openai/gpt-6.2-sol", thinking: "low" },
-      ],
-    ],
+    chain: [[{ model: "openai/gpt-6.1-terra", thinking: "medium" }]],
   },
   plan: {
     chain: [
-      [{ model: "openai/gpt-6.2-sol", thinking: "high" }],
+      [{ model: "openai/gpt-6.1-terra", thinking: "high" }],
+      [{ model: "openai/gpt-6.2-sol", thinking: "medium" }],
       [{ model: "openai/gpt-6.3-astra", thinking: "high" }],
     ],
   },
   implement: {
     chain: [
-      [
-        { model: "openai/gpt-6.1-terra", thinking: "high" },
-        { model: "openai/gpt-6.2-sol", thinking: "medium" },
-      ],
+      [{ model: "openai/gpt-6.1-terra", thinking: "medium" }],
+      [{ model: "openai/gpt-6.2-sol", thinking: "medium" }],
     ],
   },
   review: {
     chain: [
+      [{ model: "openai/gpt-6.1-terra", thinking: "high" }],
       [{ model: "openai/gpt-6.2-sol", thinking: "medium" }],
       [{ model: "openai/gpt-6.3-astra", thinking: "high" }],
     ],
   },
   heavy: {
     chain: [
+      [{ model: "openai/gpt-6.1-terra", thinking: "high" }],
       [{ model: "openai/gpt-6.2-sol", thinking: "high" }],
       [{ model: "openai/gpt-6.3-astra", thinking: "high" }],
     ],
@@ -226,7 +174,7 @@ const DEFAULT_CLASSIFIER: ClassifierConfig = {
     quick: "A short factual question, lookup, or explanation that needs neither planning nor edits",
     review: "Reviewing, auditing, or checking existing work, a diff, or a plan for problems",
     heavy:
-      "Heavy or high-trust work: creating or editing agent skills (SKILL.md) and agent rules, security review, credentials, secrets, policies, or other tasks that need the strongest models (gpt-6.2-sol or gpt-6.2-astra)",
+      "Heavy or high-trust work: creating or editing agent skills (SKILL.md) and agent rules, security review, credentials, secrets, policies, or other tasks that need the strongest models (gpt-6.1-terra or gpt-6.2-sol)",
   },
 };
 
@@ -234,8 +182,7 @@ export const DEFAULT_CONFIG: RouterConfig = {
   provider: "router",
   thinkingLevels: ["low", "medium", "high", "xhigh", "max"],
   profiles: {
-    auto: { name: "Auto (router)", tiers: AUTO_TIERS },
-    "opencode-go": { name: "OpenCode Go preset", tiers: OPENCODE_GO_TIERS },
+    auto: { name: "Auto (OpenCode Go)", tiers: AUTO_TIERS },
     openai: { name: "OpenAI preset", tiers: OPENAI_TIERS },
   },
   routes: {

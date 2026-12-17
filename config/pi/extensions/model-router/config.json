@@ -1,82 +1,42 @@
 {
   "provider": "router",
-  "thinkingLevels": ["low", "medium", "high", "xhigh", "max"],
+  "thinkingLevels": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
   "profiles": {
     "auto": {
-      "name": "Auto (router)",
+      "name": "Auto (OpenCode Go)",
       "tiers": {
         "quick": {
           "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "medium" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "medium" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "low" }]
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "low" } ]
           ]
         },
         "plan": {
           "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "xhigh" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "xhigh" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }]
+            [ { "model": "opencode-go/muse-ember-1.1", "thinking": "xhigh" } ],
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }
+            ]
           ]
         },
         "implement": {
           "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "high" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "high" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "high" }]
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "low" } ]
           ]
         },
         "review": {
           "chain": [
-            [{ "model": "openai/gpt-6.2-sol", "thinking": "medium" }],
-            [{ "model": "opencode-go/hy4-flash", "thinking": "max" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "max" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }]
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" } ]
+            [ { "model": "opencode-go/muse-ember-1.1", "thinking": "max" } ],
           ]
         },
         "heavy": {
           "chain": [
-            [{ "model": "openai/gpt-6.2-sol", "thinking": "high" }]
-          ]
-        }
-      }
-    },
-    "opencode-go": {
-      "name": "OpenCode Go preset",
-      "tiers": {
-        "quick": {
-          "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "medium" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "medium" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "low" }]
-          ]
-        },
-        "plan": {
-          "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "xhigh" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "xhigh" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }]
-          ]
-        },
-        "implement": {
-          "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "high" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "high" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "high" }]
-          ]
-        },
-        "review": {
-          "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "max" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "max" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }]
-          ]
-        },
-        "heavy": {
-          "chain": [
-            [{ "model": "opencode-go/hy4-flash", "thinking": "max" }],
-            [{ "model": "opencode-go/muse-ember-1.1", "thinking": "max" }],
-            [{ "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }]
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" } ]
           ]
         }
       }
@@ -86,36 +46,29 @@
       "tiers": {
         "quick": {
           "chain": [
-            [
-              { "model": "openai/gpt-6.1-terra", "thinking": "low" },
-              { "model": "openai/gpt-6.2-sol", "thinking": "low" }
-            ]
+            [ { "model": "openai/gpt-6.1-terra", "thinking": "medium" } ]
           ]
         },
         "plan": {
           "chain": [
-            [{ "model": "openai/gpt-6.2-sol", "thinking": "high" }],
-            [{ "model": "openai/gpt-6.3-astra", "thinking": "high" }]
+            [ { "model": "openai/gpt-6.1-terra", "thinking": "high" } ],
+            [ { "model": "openai/gpt-6.2-sol", "thinking": "medium" } ],
           ]
         },
         "implement": {
           "chain": [
-            [
-              { "model": "openai/gpt-6.1-terra", "thinking": "high" },
-              { "model": "openai/gpt-6.2-sol", "thinking": "medium" }
-            ]
+            [ { "model": "openai/gpt-6.1-terra", "thinking": "medium" } ]
           ]
         },
         "review": {
           "chain": [
-            [{ "model": "openai/gpt-6.2-sol", "thinking": "medium" }],
-            [{ "model": "openai/gpt-6.3-astra", "thinking": "high" }]
+            [ { "model": "openai/gpt-6.2-sol", "thinking": "medium" } ],
           ]
         },
         "heavy": {
           "chain": [
-            [{ "model": "openai/gpt-6.2-sol", "thinking": "high" }],
-            [{ "model": "openai/gpt-6.3-astra", "thinking": "high" }]
+            [ { "model": "openai/gpt-6.2-sol", "thinking": "high" } ],
+            [ { "model": "openai/gpt-6.3-astra", "thinking": "high" } ]
           ]
         }
       }
@@ -129,22 +82,64 @@
     "heavy": "heavy",
     "direct": "quick"
   },
-  "thresholds": { "quickMaxChars": 80, "planMinChars": 220 },
+  "thresholds": {
+    "quickMaxChars": 80,
+    "planMinChars": 220
+  },
   "keywords": {
     "plan": [
-      "plan", "design", "architect", "architecture", "investigate", "explore",
-      "analyse", "analyze", "compare", "strategy", "rencana", "rancang",
-      "arsitektur", "teliti", "analisis", "evaluasi"
+      "plan",
+      "design",
+      "architect",
+      "architecture",
+      "investigate",
+      "explore",
+      "analyse",
+      "analyze",
+      "compare",
+      "strategy",
+      "rencana",
+      "rancang",
+      "arsitektur",
+      "teliti",
+      "analisis",
+      "evaluasi"
     ],
-    "review": ["review", "audit", "periksa", "tinjau"],
+    "review": [
+      "review",
+      "audit",
+      "periksa",
+      "tinjau"
+    ],
     "heavy": [
-      "skill", "skills", "skill.md", "agent skill", "agent skills",
-      "agent rule", "agent rules", "security", "credential", "credentials",
-      "secret", "secrets", "trust"
+      "skill",
+      "skills",
+      "skill.md",
+      "agent skill",
+      "agent skills",
+      "agent rule",
+      "agent rules",
+      "security",
+      "credential",
+      "credentials",
+      "secret",
+      "secrets",
+      "trust"
     ],
     "approve": [
-      "ok", "okay", "yes", "yep", "go", "go ahead", "do it", "proceed",
-      "lanjut", "kerjakan", "gas", "laksanakan", "setuju"
+      "ok",
+      "okay",
+      "yes",
+      "yep",
+      "go",
+      "go ahead",
+      "do it",
+      "proceed",
+      "lanjut",
+      "kerjakan",
+      "gas",
+      "laksanakan",
+      "setuju"
     ]
   },
   "classifier": {
@@ -160,7 +155,7 @@
       "implementation": "Changing code or files: implementing, fixing, refactoring, debugging, migrating, or continuing hands-on work",
       "quick": "A short factual question, lookup, or explanation that needs neither planning nor edits",
       "review": "Reviewing, auditing, or checking existing work, a diff, or a plan for problems",
-      "heavy": "Heavy or high-trust work: creating or editing agent skills (SKILL.md) and agent rules, security review, credentials, secrets, policies, or other tasks that need the strongest models (gpt-6.2-sol or gpt-6.3-astra)"
+      "heavy": "Heavy or high-trust work: creating or editing agent skills (SKILL.md) and agent rules, security review, credentials, secrets, policies, or other tasks that need the strongest models (gpt-6.1-terra or gpt-6.2-sol)"
     }
   }
 }

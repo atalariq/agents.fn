@@ -5,6 +5,9 @@
       "opencode-go/deepseek-v4.1-flash": {
         "keepRecentTokens": 100000
       },
+      "opencode-go/muse-ember-1.1": {
+        "keepRecentTokens": 100000
+      },
       "openai/gpt-6.2-sol": {
         "keepRecentTokens": 48000
       },
@@ -66,7 +69,8 @@
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:@narumitw/pi-analytics@0.50.8\",\"scope\":\"user\"}": "0.50.8",
     "{\"source\":\"npm:pi-warden@2.21.4\",\"scope\":\"user\"}": "2.21.4",
-    "{\"source\":\"npm:@gotgenes/pi-session-tools@3.0.1\",\"scope\":\"user\"}": "3.0.1"
+    "{\"source\":\"npm:@gotgenes/pi-session-tools@3.0.1\",\"scope\":\"user\"}": "3.0.1",
+    "{\"source\":\"npm:pi-declutter@0.3.0\",\"scope\":\"user\"}": "0.3.0"
   },
   "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
   "showHardwareCursor": true,
@@ -93,9 +97,9 @@
   "modelThinkingLevels": {
     "router/auto": "max",
     "opencode-go/deepseek-v4.1-flash": "high",
-    "opencode-go/hy4-flash": "high",
+    "openai/gpt-6.1-terra": "medium",
     "openai/gpt-6.2-sol": "medium",
-    "openai/gpt-6.2-astra": "high",
+    "openai/gpt-6.3-astra": "high",
     "opencode-go/muse-ember-1.1": "high"
   },
   "fullscreenExitOutput": "resume-hint",
@@ -118,7 +122,7 @@
         "thinking": "high"
       },
       "reviewer": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "opencode-go/muse-ember-1.1",
         "thinking": "high"
       },
       "tester": {

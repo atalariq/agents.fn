@@ -25,7 +25,6 @@ const catalog = new Set([
   "openai/gpt-6.1-terra",
   "opencode-go/deepseek-v4.1-flash",
   "opencode-go/muse-ember-1.1",
-  "opencode-go/hy4-flash",
 ]);
 
 function ctx({ unauthenticated = new Set(), branch = [], classifier = undefined } = {}) {
@@ -67,10 +66,10 @@ async function route(options, context = ctx(), config = cfg, profile = "auto", a
   return routeRequest(request(options), context, config, profile, api);
 }
 
-test("planning prompt stays on a 1M-context model (hy4-flash xhigh)", async () => {
+test("planning prompt uses muse-ember:high in the 1M auto lane", async () => {
   const result = await route({ messages: [user("plan the refactor of the router module")] });
-  assert.equal(result.model.id, "hy4-flash");
-  assert.equal(result.thinkingLevel, "xhigh");
+  assert.equal(result.model.id, "muse-ember-1.1");
+  assert.equal(result.thinkingLevel, "high");
   assert.deepEqual(result.state, { phase: "planning" });
 });
 
@@ -93,7 +92,7 @@ test("first successful edit in planning switches continuation to implement once"
     previous: previous("opencode-go", "muse-ember-1.1", "xhigh"),
     messages: [user("plan X"), tool("edit")],
   });
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
   assert.equal(result.thinkingLevel, "high");
   assert.deepEqual(result.state, { phase: "implementation" });
 });
@@ -123,14 +122,14 @@ test("retry stays pinned to the failed dispatch even after an edit", async () =>
 
 test("approval after planning switches to implementation", async () => {
   const result = await route({ state: { phase: "planning" }, messages: [user("ok, go ahead")] });
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
   assert.deepEqual(result.state, { phase: "implementation" });
 });
 
-test("short question takes quick with its medium thinking", async () => {
+test("short question takes quick with low thinking", async () => {
   const result = await route({ messages: [user("what does this function do?")] });
-  assert.equal(result.model.id, "hy4-flash");
-  assert.equal(result.thinkingLevel, "medium");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
+  assert.equal(result.thinkingLevel, "low");
   assert.equal(result.state.phase, "quick");
 });
 
@@ -162,7 +161,7 @@ test("goal switch also applies to a continuation", async () => {
     },
     ctx({ branch: goalBranch }),
   );
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
   assert.deepEqual(result.state, { phase: "implementation" });
 });
 
@@ -180,7 +179,7 @@ test("intercom custom-message wake switches continuation to implementation", asy
     },
     ctx({ branch: intercomBranch }),
   );
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
   assert.equal(result.state.phase, "implementation");
 });
 
@@ -200,7 +199,7 @@ test("open todo list keeps non-planning continuation in implementation", async (
     },
     ctx({ branch: todoBranch }),
   );
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
   assert.equal(result.thinkingLevel, "high");
   assert.equal(result.state.phase, "implementation");
   assert.equal(continuationPhase([], ctx({ branch: todoBranch }), { phase: "planning" }), undefined);
@@ -214,9 +213,10 @@ test("intercom wake prompt on a user turn stays on implementation", async () => 
 
 test("selected thinking level is a ceiling per tier", async () => {
   const low = await route({ thinkingLevel: "low", messages: [user("design the architecture")] });
-  assert.equal(low.model.id, "hy4-flash");
+  assert.equal(low.model.id, "muse-ember-1.1");
   assert.equal(low.thinkingLevel, "low");
   const medium = await route({ thinkingLevel: "medium", messages: [user("design the architecture")] });
+  assert.equal(medium.model.id, "muse-ember-1.1");
   assert.equal(medium.thinkingLevel, "medium");
   assert.equal(effectiveThinking("high", "max"), "high");
 });
@@ -226,100 +226,88 @@ test("direct requests follow routes.direct without state", async () => {
     routes: { direct: "plan" },
   });
   const result = await route({ reason: "direct" }, ctx(), custom);
-  assert.equal(result.model.id, "hy4-flash");
-  assert.equal(result.thinkingLevel, "xhigh");
+  assert.equal(result.model.id, "muse-ember-1.1");
+  assert.equal(result.thinkingLevel, "high");
   assert.equal(result.state, undefined);
   const defaultRoute = await route({ reason: "direct" });
-  assert.equal(defaultRoute.model.id, "hy4-flash");
-  assert.equal(defaultRoute.thinkingLevel, "medium");
+  assert.equal(defaultRoute.model.id, "deepseek-v4.1-flash");
+  assert.equal(defaultRoute.thinkingLevel, "low");
 });
 
 test("long single-block prompt plans, long pasted dump does not", async () => {
   const brief = await route({ messages: [user("x".repeat(260))] });
   assert.equal(brief.state.phase, "planning");
-  assert.equal(brief.model.id, "hy4-flash");
+  assert.equal(brief.model.id, "muse-ember-1.1");
+  assert.equal(brief.thinkingLevel, "high");
   const dumpText = Array.from({ length: 14 }, (_, i) => `line ${i} ${"x".repeat(30)}`).join("\n");
   const dump = await route({ messages: [user(dumpText)] });
   assert.equal(dump.state.phase, "implementation");
 });
 
-test("fallback follows the hy4 > muse > deepseek chain groups", async () => {
-  const hy4Down = new Set(["opencode-go/hy4-flash"]);
-  const plan = await route({ messages: [user("design the architecture")] }, ctx({ unauthenticated: hy4Down }));
-  assert.equal(plan.model.id, "muse-ember-1.1");
-  assert.equal(plan.thinkingLevel, "xhigh");
+test("fallback follows the auto tier chains", async () => {
+  const museDown = new Set(["opencode-go/muse-ember-1.1"]);
+  const plan = await route({ messages: [user("design the architecture")] }, ctx({ unauthenticated: museDown }));
+  assert.equal(plan.model.id, "deepseek-v4.1-flash");
+  assert.equal(plan.thinkingLevel, "high");
 
-  const implement = await route({ messages: [user("fix the bug")] }, ctx({ unauthenticated: hy4Down }));
-  assert.equal(implement.model.id, "muse-ember-1.1");
-  assert.equal(implement.thinkingLevel, "high");
+  const review = await route({ messages: [user("review the diff")] }, ctx());
+  assert.equal(review.model.id, "muse-ember-1.1");
+  assert.equal(review.thinkingLevel, "high");
+  const reviewDeep = await route({ messages: [user("review the diff")] }, ctx({ unauthenticated: museDown }));
+  assert.equal(reviewDeep.model.id, "deepseek-v4.1-flash");
+  assert.equal(reviewDeep.thinkingLevel, "max");
 
-  const quick = await route({ messages: [user("what is this?")] }, ctx({ unauthenticated: hy4Down }));
-  assert.equal(quick.model.id, "muse-ember-1.1");
-  assert.equal(quick.thinkingLevel, "medium");
+  const quick = await route({ messages: [user("what is this?")] }, ctx());
+  assert.equal(quick.model.id, "deepseek-v4.1-flash");
+  assert.equal(quick.thinkingLevel, "low");
 
-  const hy4MuseDown = new Set(["opencode-go/hy4-flash", "opencode-go/muse-ember-1.1"]);
-  const planDeep = await route({ messages: [user("design the architecture")] }, ctx({ unauthenticated: hy4MuseDown }));
-  assert.equal(planDeep.model.id, "deepseek-v4.1-flash");
-  assert.equal(planDeep.thinkingLevel, "max");
-
-  const implementDeep = await route({ messages: [user("fix the bug")] }, ctx({ unauthenticated: hy4MuseDown }));
-  assert.equal(implementDeep.model.id, "deepseek-v4.1-flash");
-  assert.equal(implementDeep.thinkingLevel, "high");
-
-  const quickDeep = await route({ messages: [user("what is this?")] }, ctx({ unauthenticated: hy4MuseDown }));
-  assert.equal(quickDeep.model.id, "deepseek-v4.1-flash");
-  assert.equal(quickDeep.thinkingLevel, "low");
-
-  const openaiDown = new Set(["openai/gpt-6.2-sol"]);
-  const review = await route({ messages: [user("review the diff")] }, ctx({ unauthenticated: openaiDown }));
-  assert.equal(review.model.id, "hy4-flash");
-  assert.equal(review.thinkingLevel, "max");
-
-  const reviewDown = new Set([
-    "openai/gpt-6.2-sol",
-    "opencode-go/hy4-flash",
-    "opencode-go/muse-ember-1.1",
-    "opencode-go/deepseek-v4.1-flash",
-  ]);
+  const deepseekDown = new Set(["opencode-go/deepseek-v4.1-flash"]);
   await assert.rejects(
-    route({ messages: [user("review the diff")] }, ctx({ unauthenticated: reviewDown })),
+    route({ messages: [user("fix the bug")] }, ctx({ unauthenticated: deepseekDown })),
+    /no available model/,
+  );
+  await assert.rejects(
+    route({ messages: [user("design the architecture")] }, ctx({ unauthenticated: new Set([...museDown, ...deepseekDown]) })),
     /no available model/,
   );
 });
 
-test("heavy/high-trust prompts use OpenAI sol without a fallback", async () => {
+test("heavy prompts use deepseek:max without a fallback", async () => {
   const heavy = await route({ messages: [user("edit the agent skill SKILL.md and agent rules")] });
   assert.equal(heavy.state.phase, "heavy");
-  assert.equal(heavy.model.id, "gpt-6.2-sol");
-  assert.equal(heavy.thinkingLevel, "high");
-  const openaiDown = new Set(["openai/gpt-6.2-sol"]);
+  assert.equal(heavy.model.id, "deepseek-v4.1-flash");
+  assert.equal(heavy.thinkingLevel, "max");
+  const deepseekDown = new Set(["opencode-go/deepseek-v4.1-flash"]);
   await assert.rejects(
-    route({ messages: [user("rotate the security credentials")] }, ctx({ unauthenticated: openaiDown })),
+    route({ messages: [user("rotate the security credentials")] }, ctx({ unauthenticated: deepseekDown })),
     /no available model/,
   );
   const capped = await route({ thinkingLevel: "medium", messages: [user("update the agent skills policy")] });
-  assert.equal(capped.model.id, "gpt-6.2-sol");
+  assert.equal(capped.model.id, "deepseek-v4.1-flash");
   assert.equal(capped.thinkingLevel, "medium");
 });
 
 test("profile presets route with their own tier tables", async () => {
-  const goPlan = await route({ messages: [user("design the architecture")] }, ctx(), cfg, "opencode-go");
-  assert.equal(goPlan.model.id, "hy4-flash");
-  assert.equal(goPlan.thinkingLevel, "xhigh");
-  const goQuick = await route({ messages: [user("what is this?")] }, ctx(), cfg, "opencode-go");
-  assert.equal(goQuick.model.id, "hy4-flash");
-  assert.equal(goQuick.thinkingLevel, "medium");
-  const goHeavy = await route({ messages: [user("update the agent skills policy")] }, ctx(), cfg, "opencode-go");
-  assert.equal(goHeavy.model.id, "hy4-flash");
-  assert.equal(goHeavy.thinkingLevel, "max");
+  const autoPlan = await route({ messages: [user("design the architecture")] }, ctx(), cfg, "auto");
+  assert.equal(autoPlan.model.id, "muse-ember-1.1");
+  assert.equal(autoPlan.thinkingLevel, "high");
+  const autoQuick = await route({ messages: [user("what is this?")] }, ctx(), cfg, "auto");
+  assert.equal(autoQuick.model.id, "deepseek-v4.1-flash");
+  assert.equal(autoQuick.thinkingLevel, "low");
+  const autoHeavy = await route({ messages: [user("update the agent skills policy")] }, ctx(), cfg, "auto");
+  assert.equal(autoHeavy.model.id, "deepseek-v4.1-flash");
+  assert.equal(autoHeavy.thinkingLevel, "max");
   const openaiPlan = await route({ messages: [user("design the architecture")] }, ctx(), cfg, "openai");
-  assert.equal(openaiPlan.model.id, "gpt-6.2-sol");
+  assert.equal(openaiPlan.model.id, "gpt-6.1-terra");
   assert.equal(openaiPlan.thinkingLevel, "high");
   const openaiImplement = await route({ messages: [user("fix the bug")] }, ctx(), cfg, "openai");
   assert.equal(openaiImplement.model.id, "gpt-6.1-terra");
-  assert.equal(openaiImplement.thinkingLevel, "high");
+  assert.equal(openaiImplement.thinkingLevel, "medium");
+  const openaiReview = await route({ messages: [user("review the diff")] }, ctx(), cfg, "openai");
+  assert.equal(openaiReview.model.id, "gpt-6.1-terra");
+  assert.equal(openaiReview.thinkingLevel, "high");
   const openaiHeavy = await route({ messages: [user("update the agent skills policy")] }, ctx(), cfg, "openai");
-  assert.equal(openaiHeavy.model.id, "gpt-6.2-sol");
+  assert.equal(openaiHeavy.model.id, "gpt-6.1-terra");
   assert.equal(openaiHeavy.thinkingLevel, "high");
 });
 
@@ -348,8 +336,8 @@ test("classifier picks the phase when a classifier model is available and record
     { appendUsage: (record) => usage.push(record) },
   );
   assert.equal(result.state.phase, "planning");
-  assert.equal(result.model.id, "hy4-flash");
-  assert.equal(result.thinkingLevel, "xhigh");
+  assert.equal(result.model.id, "muse-ember-1.1");
+  assert.equal(result.thinkingLevel, "high");
   assert.equal(usage.length, 1);
   assert.equal(usage[0].kind, "router-classifier");
   assert.equal(usage[0].model, "jev-1.14");
@@ -371,7 +359,8 @@ test("classifier heavy choice routes to the heavy tier", async () => {
   };
   const result = await route({ messages: [user("touch the release process")] }, ctx({ classifier: classifierRegistry }));
   assert.equal(result.state.phase, "heavy");
-  assert.equal(result.model.id, "gpt-6.2-sol");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
+  assert.equal(result.thinkingLevel, "max");
 });
 
 test("classifier failure falls back to heuristics", async () => {
@@ -387,7 +376,7 @@ test("classifier failure falls back to heuristics", async () => {
   };
   const result = await route({ messages: [user("fix the login bug")] }, ctx({ classifier: classifierRegistry }));
   assert.equal(result.state.phase, "implementation");
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
 });
 
 test("classifier disabled uses heuristics", async () => {
@@ -415,7 +404,8 @@ test("malformed config overrides fall back to defaults instead of throwing", asy
   assert.deepEqual(merged.classifier.prefer, DEFAULT_CONFIG.classifier.prefer);
   assert.equal(merged.classifier.timeoutMs, DEFAULT_CONFIG.classifier.timeoutMs);
   // invalid quick tier kept the default chain
-  assert.equal(merged.profiles.auto.tiers.quick.chain[0][0].model, "opencode-go/hy4-flash");
+  assert.equal(merged.profiles.auto.tiers.quick.chain[0][0].model, "opencode-go/deepseek-v4.1-flash");
+  assert.equal(merged.profiles.auto.tiers.quick.chain[0][0].thinking, "low");
   const result = await route({ messages: [user("audit this")] }, ctx(), merged);
   assert.equal(result.state.phase, "review");
 });
@@ -429,39 +419,46 @@ test("legacy single-candidate tier shape still parses", async () => {
   assert.equal(result.thinkingLevel, "low");
 });
 
-test("config file loads and registers all three profiles", async () => {
+test("config file loads and registers both profiles", async () => {
   const loaded = loadConfig(configPath);
-  assert.equal(loaded.profiles.auto.tiers.plan.chain[0][0].model, "opencode-go/hy4-flash");
+  assert.equal(loaded.profiles.auto.tiers.plan.chain[0][0].model, "opencode-go/muse-ember-1.1");
+  assert.equal(loaded.profiles.auto.tiers.plan.chain[0][0].thinking, "high");
   assert.deepEqual(
     loaded.profiles.auto.tiers.plan.chain.map((group) => group[0].model),
-    ["opencode-go/hy4-flash", "opencode-go/muse-ember-1.1", "opencode-go/deepseek-v4.1-flash"],
+    ["opencode-go/muse-ember-1.1", "opencode-go/deepseek-v4.1-flash"],
   );
-  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].model, "openai/gpt-6.2-sol");
-  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].thinking, "medium");
-  assert.equal(loaded.profiles.auto.tiers.review.chain.length, 4);
-  assert.equal(loaded.profiles.auto.tiers.heavy.chain[0][0].model, "openai/gpt-6.2-sol");
-  assert.equal(loaded.profiles.auto.tiers.heavy.chain.length, 1);
+  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].model, "opencode-go/muse-ember-1.1");
+  assert.equal(loaded.profiles.auto.tiers.review.chain[0][0].thinking, "high");
+  assert.equal(loaded.profiles.auto.tiers.review.chain[1][0].thinking, "max");
+  assert.equal(loaded.profiles.auto.tiers.quick.chain[0][0].model, "opencode-go/deepseek-v4.1-flash");
+  assert.equal(loaded.profiles.auto.tiers.quick.chain[0][0].thinking, "low");
+  assert.equal(loaded.profiles.auto.tiers.implement.chain[0][0].model, "opencode-go/deepseek-v4.1-flash");
+  assert.equal(loaded.profiles.auto.tiers.heavy.chain[0][0].model, "opencode-go/deepseek-v4.1-flash");
+  assert.equal(loaded.profiles.auto.tiers.heavy.chain[0][0].thinking, "max");
   assert.deepEqual(loaded.classifier.prefer, ["opencode-go/jev-1.14", "typesafe/jev-latest"]);
-  assert.equal(loaded.profiles["opencode-go"].tiers.plan.chain[0][0].model, "opencode-go/hy4-flash");
-  assert.deepEqual(
-    loaded.profiles["opencode-go"].tiers.heavy.chain.map((group) => group[0].model),
-    ["opencode-go/hy4-flash", "opencode-go/muse-ember-1.1", "opencode-go/deepseek-v4.1-flash"],
-  );
+  assert.equal(loaded.profiles["opencode-go"], undefined);
+  assert.equal(loaded.profiles.openai.tiers.quick.chain[0][0].model, "openai/gpt-6.1-terra");
+  assert.equal(loaded.profiles.openai.tiers.quick.chain[0][0].thinking, "medium");
   assert.equal(loaded.profiles.openai.tiers.implement.chain[0][0].model, "openai/gpt-6.1-terra");
+  assert.equal(loaded.profiles.openai.tiers.implement.chain[0][0].thinking, "medium");
+  assert.equal(loaded.profiles.openai.tiers.plan.chain[0][0].model, "openai/gpt-6.1-terra");
+  assert.equal(loaded.profiles.openai.tiers.plan.chain[0][0].thinking, "high");
+  assert.equal(loaded.profiles.openai.tiers.review.chain[0][0].model, "openai/gpt-6.1-terra");
+  assert.equal(loaded.profiles.openai.tiers.heavy.chain[0][0].model, "openai/gpt-6.1-terra");
   assert.equal(loaded.classifier.enabled, true);
   assert.ok(loaded.classifier.labels.heavy.length > 0);
   const registered = [];
   router({ registerVirtualModel: (definition) => registered.push(definition) });
   assert.deepEqual(
     registered.map((definition) => `${definition.provider}/${definition.id}`),
-    ["router/auto", "router/opencode-go", "router/openai"],
+    ["router/auto", "router/openai"],
   );
   assert.deepEqual(registered[0].thinkingLevels, ["low", "medium", "high", "xhigh", "max"]);
   const routed = await registered[0].route(
     request({ messages: [user("plan this")] }),
     ctx(),
   );
-  assert.equal(routed.model.id, "hy4-flash");
+  assert.equal(routed.model.id, "muse-ember-1.1");
 });
 
 test("default state stays unchanged when the same phase is chosen", async () => {
@@ -469,7 +466,7 @@ test("default state stays unchanged when the same phase is chosen", async () => 
     state: { phase: "implementation" },
     messages: [user("fix another bug")],
   });
-  assert.equal(result.model.id, "hy4-flash");
+  assert.equal(result.model.id, "deepseek-v4.1-flash");
   assert.equal(result.state, undefined);
 });
 
@@ -478,7 +475,7 @@ test("widget line names the routed physical model, thinking, and phase", async (
   const plannedRoute = await routeRequest(planned, ctx(), cfg, "auto");
   assert.equal(
     widgetLineForRoute("auto", planned, plannedRoute),
-    "router/auto → opencode-go/hy4-flash · xhigh · planning",
+    "router/auto → opencode-go/muse-ember-1.1 · high · planning",
   );
 
   const sticky = request({
@@ -523,8 +520,8 @@ test("extension paints the widget on route and clears it for a physical model", 
     request({ messages: [user("rotate the security credentials")] }),
     uiCtx({ provider: "router", id: "auto" }),
   );
-  assert.equal(routed.model.id, "gpt-6.2-sol");
-  assert.deepEqual(painted.at(-1), ["model-router", ["router/auto → openai/gpt-6.2-sol · high · heavy"]]);
+  assert.equal(routed.model.id, "deepseek-v4.1-flash");
+  assert.deepEqual(painted.at(-1), ["model-router", ["router/auto → opencode-go/deepseek-v4.1-flash · max · heavy"]]);
 
   await handlers.model_select(
     { model: { provider: "openai", id: "gpt-6.2-sol" } },
@@ -540,10 +537,10 @@ test("extension paints the widget on route and clears it for a physical model", 
     request({ messages: [user("fix the login bug")] }),
     brokenCtx,
   );
-  assert.equal(stillRouted.model.id, "hy4-flash");
+  assert.equal(stillRouted.model.id, "deepseek-v4.1-flash");
 });
 
-test("classifier heavy fails without a fallback when sol has no credentials", async () => {
+test("classifier heavy fails without a fallback when deepseek has no credentials", async () => {
   const classifierRegistry = {
     findOfType: (type, provider, id) =>
       type === "classifier" && provider === "opencode-go" && id === "jev-1.14"
@@ -557,7 +554,7 @@ test("classifier heavy fails without a fallback when sol has no credentials", as
       answers: { phase: { type: "choice", choice: "heavy", probabilities: { heavy: 0.9 }, confidence: 0.9 } },
     }),
   };
-  const unauthenticated = new Set(["openai/gpt-6.2-sol"]);
+  const unauthenticated = new Set(["opencode-go/deepseek-v4.1-flash"]);
   await assert.rejects(
     route(
       { messages: [user("touch the release process")] },
