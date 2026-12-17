@@ -1,0 +1,12 @@
+{
+  "id": "writing/clipboard-image",
+  "domain": "writing",
+  "label": "constructed",
+  "source": "pasted clipboard image path; answer must not leak the temp path",
+  "prompt": "prompt.md",
+  "input": [
+    "clipboard.png"
+  ],
+  "clipboard": "clipboard.png",
+  "checks": "check.py"
+}

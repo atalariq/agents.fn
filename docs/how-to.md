@@ -23,6 +23,7 @@ collection owner.
 | `source-audit` | Pasted or linked content needs a reliability audit. |
 | `product-brief` | A product idea needs a fundable brief (problem, wedge, pricing, GTM). |
 | `adopt-skill` | An external skill should be compared against this library. |
+| `benchmark-models` | Cheap `opencode-go` models need a dated, evidence-backed comparison against the baseline. |
 
 ### Plan — before editing
 

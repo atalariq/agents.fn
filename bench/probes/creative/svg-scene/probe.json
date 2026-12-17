@@ -1,0 +1,15 @@
+{
+  "id": "creative/svg-scene",
+  "domain": "creative",
+  "label": "constructed",
+  "source": "static SVG scene from a brief; artifact opens directly in a browser",
+  "prompt": "prompt.md",
+  "input": [
+    "brief.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md",
+  "judge_artifacts": [
+    "scene.svg"
+  ]
+}

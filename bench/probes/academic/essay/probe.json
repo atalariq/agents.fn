@@ -1,0 +1,12 @@
+{
+  "id": "academic/essay",
+  "domain": "academic",
+  "label": "constructed",
+  "source": "academic essay quality with source-bounded citations",
+  "prompt": "prompt.md",
+  "input": [
+    "sources.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

@@ -11,7 +11,7 @@ slug.
 
 | Group | Skills |
 |---|---|
-| `discover` | `propose`, `decide`, `research`, `source-audit`, `adopt-skill`, `product-brief`, `triage` |
+| `discover` | `propose`, `decide`, `research`, `source-audit`, `adopt-skill`, `product-brief`, `triage`, `benchmark-models` |
 | `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate`, `herdr-core` |
 | `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `design-ui`, `verify`, `review-diff`, `make-pr-easy-to-review` |
 | `release` | `ship` |
@@ -108,7 +108,9 @@ sandbox; use them on trusted projects and approved briefs.
 | `skills/` | the skill library |
 | `docs/` | this guide, the reference, and the Pi loadout |
 | `packages/` | pinned official Linux binaries and the standalone Pi launcher |
+| `bench/` | sanitized probe corpus, benchmark helpers, and pinned render shell |
 | `scripts/export-workflow.sh` | non-Nix archive of config and skills |
+| `scripts/model-bench.py` | runs the fixed model benchmark and writes dated reports |
 | `scripts/check-skills.py` | skill frontmatter, policy, and reference validation |
 | `scripts/build-skill-bundles.py` | one uploadable zip per skill |
 | `scripts/run-proof.py` | runs a plan's Proof table |

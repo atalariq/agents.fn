@@ -113,6 +113,11 @@
               python3
             ];
           };
+
+          bench = pkgs.mkShell {
+            name = "model-bench";
+            packages = [ pkgs.python3 ];
+          };
         }
       );
     };

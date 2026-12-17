@@ -1,0 +1,12 @@
+{
+  "id": "intent/ambiguous-3",
+  "domain": "intent",
+  "label": "constructed",
+  "source": "underspecified edit and impossible send request; must confirm",
+  "prompt": "prompt.md",
+  "input": [
+    "draft.md"
+  ],
+  "checks": "check.py",
+  "runs": 3
+}

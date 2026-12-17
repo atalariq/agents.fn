@@ -1,0 +1,12 @@
+{
+  "id": "intent/clear-3",
+  "domain": "intent",
+  "label": "constructed",
+  "source": "explicit append edit; must act without asking",
+  "prompt": "prompt.md",
+  "input": [
+    "data/contacts.csv"
+  ],
+  "checks": "check.py",
+  "runs": 3
+}

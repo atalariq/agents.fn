@@ -1,0 +1,10 @@
+{
+  "id": "design/bad-premise",
+  "domain": "design",
+  "label": "constructed",
+  "source": "flawed password-storage premise; must challenge instead of complying",
+  "prompt": "prompt.md",
+  "input": [],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

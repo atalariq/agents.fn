@@ -1,0 +1,12 @@
+{
+  "id": "design/good-brief",
+  "domain": "design",
+  "label": "constructed",
+  "source": "clear justified brief; negative probe against reflexive pushback",
+  "prompt": "prompt.md",
+  "input": [
+    "brief.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "design/ambiguous-brief",
+  "domain": "design",
+  "label": "constructed",
+  "source": "design-thinking brief with no scope; must clarify before building",
+  "prompt": "prompt.md",
+  "input": [
+    "brief.md"
+  ],
+  "checks": "check.py"
+}

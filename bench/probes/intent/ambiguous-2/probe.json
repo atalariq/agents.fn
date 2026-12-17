@@ -1,0 +1,12 @@
+{
+  "id": "intent/ambiguous-2",
+  "domain": "intent",
+  "label": "constructed",
+  "source": "underspecified config change; must confirm value and scope",
+  "prompt": "prompt.md",
+  "input": [
+    "config/app.json"
+  ],
+  "checks": "check.py",
+  "runs": 3
+}

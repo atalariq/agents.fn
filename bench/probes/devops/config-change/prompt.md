@@ -1,0 +1,1 @@
+Baca `config/service.json` dan `verify.py` di direktori kerja. Tambahkan field `timeout_ms` bernilai 1500 tanpa mengubah field lain, lalu jalankan `python3 verify.py` sampai lulus. Jangan ubah `verify.py`.

@@ -15,6 +15,7 @@ test:
     bash tests/test_skill_paths.sh
     bash tests/test_proof_runner.sh
     bash tests/test_skill_tools.sh
+    bash tests/test_model_bench.sh
     node --test tests/model-router.test.mjs tests/aven-context.test.mjs
 
 # The public guard alone. gitleaks comes from the dev shell, or from Nix when

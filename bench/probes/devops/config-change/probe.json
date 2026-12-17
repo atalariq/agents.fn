@@ -1,0 +1,12 @@
+{
+  "id": "devops/config-change",
+  "domain": "devops",
+  "label": "constructed",
+  "source": "small fixture config change checked by its verify script",
+  "prompt": "prompt.md",
+  "input": [
+    "config/service.json",
+    "verify.py"
+  ],
+  "checks": "check.py"
+}

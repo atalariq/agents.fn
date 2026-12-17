@@ -1,0 +1,12 @@
+{
+  "id": "writing/fact-check",
+  "domain": "writing",
+  "label": "constructed",
+  "source": "claim verification against provided sources",
+  "prompt": "prompt.md",
+  "input": [
+    "sources.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}
