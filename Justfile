@@ -16,6 +16,7 @@ test:
     bash tests/test_proof_runner.sh
     bash tests/test_skill_tools.sh
     bash tests/test_agents_doctor.sh
+    bash tests/test_package_updates.sh
     bash tests/test_model_bench.sh
     node --test tests/model-router.test.mjs tests/aven-context.test.mjs
 

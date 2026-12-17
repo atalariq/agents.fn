@@ -1,0 +1,47 @@
+name: update-packages
+
+on:
+  schedule:
+    - cron: "0 2 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Check and bump pinned releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/update-packages.py --write \
+            --summary-file "$RUNNER_TEMP/updates.md"
+      - name: Open or refresh the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git diff --quiet && { echo "no package updates"; exit 0; }
+          branch="chore/package-updates"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add packages
+          git commit -m "chore(packages): update pinned releases"
+          git push --force origin "$branch"
+          existing="$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing" ]]; then
+            gh pr edit "$existing" --body-file "$RUNNER_TEMP/updates.md"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "chore(packages): update pinned releases" \
+              --body-file "$RUNNER_TEMP/updates.md"
+          fi
