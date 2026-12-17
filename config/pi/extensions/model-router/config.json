@@ -18,20 +18,19 @@
         },
         "plan": {
           "chain": [
-            [ { "model": "opencode-go/muse-ember-1.1", "thinking": "xhigh" } ],
-            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" }
-            ]
+            [ { "model": "opencode-go/muse-ember-1.1", "thinking": "high" } ],
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "high" } ]
           ]
         },
         "implement": {
           "chain": [
-            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "low" } ]
+            [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "high" } ]
           ]
         },
         "review": {
           "chain": [
+            [ { "model": "opencode-go/muse-ember-1.1", "thinking": "high" } ],
             [ { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "max" } ]
-            [ { "model": "opencode-go/muse-ember-1.1", "thinking": "max" } ],
           ]
         },
         "heavy": {
@@ -53,20 +52,25 @@
           "chain": [
             [ { "model": "openai/gpt-6.1-terra", "thinking": "high" } ],
             [ { "model": "openai/gpt-6.2-sol", "thinking": "medium" } ],
+            [ { "model": "openai/gpt-6.3-astra", "thinking": "high" } ]
           ]
         },
         "implement": {
           "chain": [
-            [ { "model": "openai/gpt-6.1-terra", "thinking": "medium" } ]
+            [ { "model": "openai/gpt-6.1-terra", "thinking": "medium" } ],
+            [ { "model": "openai/gpt-6.2-sol", "thinking": "medium" } ]
           ]
         },
         "review": {
           "chain": [
+            [ { "model": "openai/gpt-6.1-terra", "thinking": "high" } ],
             [ { "model": "openai/gpt-6.2-sol", "thinking": "medium" } ],
+            [ { "model": "openai/gpt-6.3-astra", "thinking": "high" } ]
           ]
         },
         "heavy": {
           "chain": [
+            [ { "model": "openai/gpt-6.1-terra", "thinking": "high" } ],
             [ { "model": "openai/gpt-6.2-sol", "thinking": "high" } ],
             [ { "model": "openai/gpt-6.3-astra", "thinking": "high" } ]
           ]
