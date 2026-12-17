@@ -112,7 +112,7 @@ else
   elif [[ "${STUB_CJK:-0}" == "1" ]]; then
     text="alpha, ya? SSH biasa而不是 Tailscale"
   elif [[ "${STUB_CLIPBOARD:-0}" == "1" ]]; then
-    if [[ "$*" =~ (/tmp/pi-clipboard-[0-9a-fA-F-]+\.png) ]] && [[ -f "${BASH_REMATCH[1]}" ]]; then
+    if [[ "$*" =~ ([^[:space:]]*pi-clipboard-[0-9a-fA-F-]+\.png) ]] && [[ -f "${BASH_REMATCH[1]}" ]]; then
       printf '%s\n' "${BASH_REMATCH[1]}" >"$STUB_CLIPBOARD_FILE"
       text="merah"
     else
@@ -415,7 +415,7 @@ assert all(c["pass"] for c in r["checks"])
 else
   fail "clipboard probe passed with the temp image present"
 fi
-if [[ -s "$clip_path_file" ]] && grep -q '/tmp/pi-clipboard-.*\.png' "$clip_path_file"; then
+if [[ -s "$clip_path_file" ]] && grep -q 'pi-clipboard-[0-9a-fA-F-]*\.png' "$clip_path_file"; then
   pass
 else
   fail "clipboard probe substituted a pi-clipboard temp path"
