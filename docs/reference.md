@@ -9,15 +9,21 @@ Skills live at `skills/<group>/<slug>/SKILL.md`; the slug is what
 `/skill:<name>` selects. The group is a reading aid; every harness sees the flat
 slug.
 
+Skills here are a set, not a shelf of independent plugins. Some skills hand off
+to or name sibling skills, share this repository's workflow rules, or ship as a
+package. A single-skill ZIP from `scripts/build-skill-bundles.py` only works
+where it does not rely on a sibling; check its references before copying one
+out.
+
 | Group | Skills |
 |---|---|
-| `discover` | `propose`, `decide`, `research`, `source-audit`, `adopt-skill`, `product-brief`, `triage`, `benchmark-models` |
-| `plan` | `grilling`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate`, `herdr-core` |
-| `deliver` | `implement`, `tdd`, `diagnose`, `deslop`, `design-ui`, `verify`, `review-diff`, `make-pr-easy-to-review` |
-| `release` | `ship` |
-| `handoff` | `handoff-read`, `handoff-write`, `retro`, `standup` |
+| `design` | `design-ui`, `ux-design` |
+| `engineering` | `implement`, `tdd`, `diagnose`, `deslop`, `verify`, `review-diff`, `make-pr-easy-to-review` |
+| `product` | `product-brief`, `product-discovery` |
+| `research` | `research`, `source-audit`, `adopt-skill`, `benchmark-models` |
 | `study` | `distill`, `card`, `card-approve` |
-| `write` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
+| `workflow` | `propose`, `decide`, `grilling`, `triage`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate`, `herdr-core`, `ship`, `handoff-read`, `handoff-write`, `retro`, `standup` |
+| `writing` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
 
 ### Manual-only skills
 
@@ -29,7 +35,7 @@ has no way to hide them from the model.
 
 `ship` runs only when invoked. It resumes at the first unfinished step for the
 approved artifact, carries forward evidence that still applies, and performs
-the remaining model-invokable steps without asking the maintainer to route them.
+the remaining model-invocable steps without asking the maintainer to route them.
 
 | Artifact | Step | Stop when |
 | --- | --- | --- |

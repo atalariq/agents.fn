@@ -6,7 +6,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$here/.."
 script="$root/scripts/build-skill-bundles.py"
-probe="skills/write/eli5/references/probe-crossref.md"
+probe="skills/writing/eli5/references/probe-crossref.md"
 failures=0
 checks=0
 

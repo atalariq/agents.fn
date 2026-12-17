@@ -24,7 +24,7 @@ SOFTWARE.
 
 ## What this skill is made of
 
-`skills/deliver/design-ui` is reorganised from the
+`skills/design/design-ui` is reorganised from the
 [craft](https://github.com/diego3g/craft) skill by Diego Fernandes, MIT. It keeps
 four ideas from that project and drops its structure:
 

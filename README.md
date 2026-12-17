@@ -87,6 +87,12 @@ from the phone, not to the TUI.
 
 ## Skills
 
+Skills here are a set, not a shelf of independent plugins. Some skills hand off
+to or name sibling skills, share this repository's workflow rules, or ship as a
+package. A single-skill ZIP from `scripts/build-skill-bundles.py` only works
+where it does not rely on a sibling; check its references before copying one
+out.
+
 Every skill follows the open Agent Skills format. Pick the door your host
 offers:
 
@@ -125,54 +131,84 @@ just doctor        # installed workflow state
 
 ## Acknowledgements
 
-`skills/write/prose-id` is derived from [bahasa-skills](https://github.com/alvinindra/bahasa-skills)
+`skills/writing/prose-id` is derived from [bahasa-skills](https://github.com/alvinindra/bahasa-skills)
 by Alvin Indra, MIT licensed. The license text ships with the skill at
-`skills/write/prose-id/LICENSE`. Its rule set and its `periksa.py` checker are
+`skills/writing/prose-id/LICENSE`. Its rule set and its `periksa.py` checker are
 his work; this repository only reorganised the files, kept the research
 protocol and report as references, and made four behaviour-preserving edits to
 the checker: two set literals, one list comprehension, and one error path.
 
-`skills/write/eli5` is derived from [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5),
-MIT licensed; the license ships at `skills/write/eli5/LICENSE`. The body is
+`skills/writing/eli5` is derived from [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5),
+MIT licensed; the license ships at `skills/writing/eli5/LICENSE`. The body is
 upstream text and only the description was rewritten.
 
-`skills/write/summarize` is derived from
+`skills/writing/summarize` is derived from
 [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes),
 which is **not** MIT. It carries its own terms: use, modification and
 commercial application are allowed, while resale, removing attribution, and
 shipping it as a competing product for sale are not. Those terms ship at
-`skills/write/summarize/LICENSE.md` and are reproduced from the upstream
+`skills/writing/summarize/LICENSE.md` and are reproduced from the upstream
 license, which asks for credit under the collection's title,
 "Top 100 Claude Code Recipes for Knowledge Workers". The MIT license at the root
 of this repository does not cover that directory. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-`skills/write/to-wa` was written here from a prompt drafted with Gemini, and
+`skills/writing/to-wa` was written here from a prompt drafted with Gemini, and
 is covered by this repository's MIT license.
 
-`skills/write/technical-writing` is reorganised from the `technical-writing`
+`skills/writing/technical-writing` is reorganised from the `technical-writing`
 skill in [pstack-claude](https://github.com/michael-denyer/pstack-claude) by
 Lauren Tan and Michael Denyer, MIT, whose license ships beside it. It rests on
 four layers that are other people's work: Diátaxis by Daniele Procida, the
 Google developer documentation style guide, ASD-STE100 Simplified Technical
 English, and Global English. No rule text is copied from those sources.
 
-`skills/deliver/design-ui` is reorganised from
+`skills/design/design-ui` is reorganised from
 [craft](https://github.com/diego3g/craft) by Diego Fernandes, MIT, whose license
 ships beside it. It keeps that project's `DESIGN.md` contract, its states-first
-order, and its rule that a stop is never decided for the person.
+order, and its rule that a stop is never decided for the person. Its references
+fold rules from [ui-craft](https://github.com/educlopez/ui-craft),
+[impeccable](https://github.com/pbakaus/impeccable),
+[hallmark](https://github.com/Nutlope/hallmark),
+[frontend-design](https://github.com/Ilm-Alan/frontend-design),
+[components.build](https://github.com/vercel/components.build),
+[ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
+[ibelick/skills](https://github.com/ibelick/skills),
+[web-quality-skills](https://github.com/addyosmani/web-quality-skills),
+[emilkowalski/skills](https://github.com/emilkowalski/skills) and
+[design-motion-principles](https://github.com/kylezantos/design-motion-principles);
+only the rules were rewritten here, and the licenses are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-`skills/plan/orchestrate` takes two rules from
+`skills/design/ux-design` is original here. Its UCD and Design Thinking frame
+follows Korniawan Prabowo's PDPL guide (UGM Sekolah Vokasi); its research, IA
+and wireframe rules synthesise ideas credited in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No upstream skill text was copied.
+
+`skills/writing/prose-id/references/ux-writing.md` folds additional accessibility,
+error, success and empty-state rules from
+[content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill)
+by Christopher Greer, MIT.
+
+`skills/product/product-discovery` is original here. Its interview, validation,
+synthesis and prioritization rules synthesise ideas from
+[assimovt/productskills](https://github.com/assimovt/productskills),
+[product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills)
+and [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill);
+only the rules were rewritten, and the licenses are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+`skills/workflow/orchestrate` takes two rules from
 [supermatt](https://github.com/svyatov/supermatt) by svyatov, MIT: a lane that did
 not touch a check keeps its earlier result, and an unavailable check is a coverage
 gap rather than not-applicable.
 
-`skills/plan/herdr-core` is the upstream herdr-core skill from
+`skills/workflow/herdr-core` is the upstream herdr-core skill from
 [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core), Apache-2.0; the
 license ships beside it. It was copied without rule changes so Pi sessions can
 operate `hc` terminals, templates and other machines.
 
-`skills/deliver/implement` and `skills/deliver/review-diff` fold in rules from
+`skills/engineering/implement` and `skills/engineering/review-diff` fold in rules from
 [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert, MIT,
 © 2026 DietrichGebert: the ordered reuse ladder, the `shortcut:` marker
 convention, lean review findings, and the whole-repo audit path. Only those

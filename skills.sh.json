@@ -3,62 +3,42 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Discover",
-      "description": "Frame the problem, gather evidence and audit a source before any code is written.",
+      "title": "Design",
+      "description": "Design UI, UX and product craft: visual direction, flows, states, and critique.",
       "skills": [
-        "propose",
-        "decide",
-        "research",
-        "source-audit",
-        "adopt-skill",
-        "product-brief",
-        "triage",
-        "benchmark-models"
+        "design-ui",
+        "ux-design"
       ]
     },
     {
-      "title": "Plan",
-      "description": "Settle the open decision, then turn it into a plan or a spec sliced into tickets.",
-      "skills": [
-        "grilling",
-        "pre-mortem",
-        "architect",
-        "writing-plans",
-        "review-plan",
-        "to-spec",
-        "orchestrate",
-        "herdr-core"
-      ]
-    },
-    {
-      "title": "Deliver",
+      "title": "Engineering",
       "description": "Implement, test, diagnose, review and verify the change.",
       "skills": [
         "implement",
         "tdd",
         "diagnose",
         "deslop",
-        "design-ui",
         "verify",
         "review-diff",
         "make-pr-easy-to-review"
       ]
     },
     {
-      "title": "Release",
-      "description": "Ship a reviewed change with the release checks.",
+      "title": "Product",
+      "description": "Shape product ideas and management artifacts that a team can fund or build.",
       "skills": [
-        "ship"
+        "product-brief",
+        "product-discovery"
       ]
     },
     {
-      "title": "Handoff",
-      "description": "Close or resume a session, look back on it, and prepare the daily standup.",
+      "title": "Research",
+      "description": "Gather evidence, audit sources, compare skills and benchmark models before committing.",
       "skills": [
-        "handoff-read",
-        "handoff-write",
-        "retro",
-        "standup"
+        "research",
+        "source-audit",
+        "adopt-skill",
+        "benchmark-models"
       ]
     },
     {
@@ -71,7 +51,29 @@
       ]
     },
     {
-      "title": "Write",
+      "title": "Workflow",
+      "description": "Frame decisions, grill, plan, orchestrate, release and hand off work.",
+      "skills": [
+        "propose",
+        "decide",
+        "grilling",
+        "triage",
+        "pre-mortem",
+        "architect",
+        "writing-plans",
+        "review-plan",
+        "to-spec",
+        "orchestrate",
+        "herdr-core",
+        "ship",
+        "handoff-read",
+        "handoff-write",
+        "retro",
+        "standup"
+      ]
+    },
+    {
+      "title": "Writing",
       "description": "Draft and edit prose that reads like a person wrote it, in Indonesian or English.",
       "skills": [
         "prose-edit",

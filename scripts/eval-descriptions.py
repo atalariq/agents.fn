@@ -11,7 +11,7 @@ file inside the skill's own directory. Inferring it from the wording of an
 answer is how a test starts lying.
 
 Usage:
-  scripts/eval-descriptions.py skills/write/prose-edit [--runs 3] [--limit N]
+  scripts/eval-descriptions.py skills/writing/prose-edit [--runs 3] [--limit N]
                                  [--model openai/gpt-6.2-sol:medium] [--dry-run]
 
 This spends money on every run. `--dry-run` lists the queries and exits.

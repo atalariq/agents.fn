@@ -11,7 +11,7 @@ and `card-approve` are manual-only: the model never starts them. `ship` and
 `retro` wait for explicit user invocation; `card-approve` waits for the Anki
 collection owner.
 
-### Discover — before committing to work
+### Before committing to work
 
 | Skill | When to use |
 | --- | --- |
@@ -22,10 +22,11 @@ collection owner.
 | `research` | A question needs a cited note from primary sources. |
 | `source-audit` | Pasted or linked content needs a reliability audit. |
 | `product-brief` | A product idea needs a fundable brief (problem, wedge, pricing, GTM). |
+| `product-discovery` | A problem needs user interviews, validation, synthesis or prioritization before a brief. |
 | `adopt-skill` | An external skill should be compared against this library. |
 | `benchmark-models` | Cheap `opencode-go` models need a dated, evidence-backed comparison against the baseline. |
 
-### Plan — before editing
+### Before editing
 
 | Skill | When to use |
 | --- | --- |
@@ -37,7 +38,7 @@ collection owner.
 | `orchestrate` | Agreed work needs lanes and writers without file collisions. |
 | `herdr-core` | Work should use `hc` sub-agents, background tasks, other machines or the Herdr window. |
 
-### Deliver — change, prove, review
+### Change, prove, review
 
 | Skill | When to use |
 | --- | --- |
@@ -45,6 +46,7 @@ collection owner.
 | `tdd` | Behavior should be driven by a failing test first. |
 | `diagnose` | An observed failure needs reproduction and a root cause. |
 | `deslop` | A diff carries AI-generated noise; clean it without changing behavior. |
+| `ux-design` | A flow, IA, wireframe, research plan or validation needs to be designed before visual UI. |
 | `design-ui` | A page, screen, or flow needs a design before code. |
 | `verify` | A diff needs acceptance evidence from real entry points. |
 | `review-diff` | A patch needs severity-ranked findings against its base and plan; a whole repo can get a ranked read-only audit. |
@@ -138,12 +140,16 @@ change one of those.
 
 ## Running a grilling interview
 
-`grilling` states the inferred goal, its current focus, and any material
-assumption; answers what it safely can; parks side topics; and asks at most one
-decision-changing question. Go deeper only when choices are costly to undo or
-interdependent. A clear, reversible change needs no interview. A helper's
-answer returns to the open decision and is not approval. A confirmed decision
-goes to `writing-plans` only when a plan is requested.
+`grilling` has two modes. The short pass is the default: it states the
+inferred goal, its current focus, and any material assumption; answers what it
+safely can; parks side topics; and asks at most one decision-changing question.
+Round mode runs when the user asks to be grilled or stress-tested, or when
+choices are costly to undo or interdependent: it maps the design tree, asks the
+whole frontier as numbered questions with options, trade-offs and a
+recommendation in one round, waits for answers, recomputes, and repeats. A
+clear, reversible change needs no interview. A helper's answer returns to the
+open decision and is not approval. A confirmed decision goes to
+`writing-plans` only when a plan is requested.
 
 ## Shipping a change
 

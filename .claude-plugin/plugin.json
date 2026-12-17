@@ -1,6 +1,6 @@
 {
   "name": "atalariq-agent-skills",
-  "description": "Owner-reviewed agent skills for framing work, planning, building, releasing, handoff, study and writing.",
+  "description": "Owner-reviewed agent skills for design, engineering, product, research, workflow and writing.",
   "author": {
     "name": "Atalariq Barra Hadinugraha",
     "url": "https://github.com/atalariq"
@@ -19,12 +19,12 @@
     "learning"
   ],
   "skills": [
-    "./skills/deliver",
-    "./skills/discover",
-    "./skills/handoff",
-    "./skills/plan",
-    "./skills/release",
+    "./skills/design",
+    "./skills/engineering",
+    "./skills/product",
+    "./skills/research",
     "./skills/study",
-    "./skills/write"
+    "./skills/workflow",
+    "./skills/writing"
   ]
 }

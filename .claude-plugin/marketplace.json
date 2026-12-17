@@ -9,10 +9,12 @@
     {
       "name": "atalariq-agent-skills",
       "source": "./",
-      "description": "Shared skills from atalariq/agents.fn, grouped by use case",
+      "description": "Shared skills from atalariq/agents.fn, grouped by field",
       "category": "workflow",
       "tags": [
         "agent-skills",
+        "design",
+        "product",
         "workflow",
         "planning",
         "tdd",

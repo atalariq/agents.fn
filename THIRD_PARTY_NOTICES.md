@@ -6,13 +6,32 @@ file lists them so a reader does not have to infer it from the tree.
 
 | Path | Upstream | License | Ship with |
 |---|---|---|---|
-| `skills/write/prose-id/` | [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) | MIT, © 2026 Alvin Indra | `skills/write/prose-id/LICENSE` |
-| `skills/write/eli5/` | [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5) | MIT, © 2026 | `skills/write/eli5/LICENSE` |
-| `skills/write/summarize/` | [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes) | Custom terms, **not** MIT | `skills/write/summarize/LICENSE.md` |
-| `skills/write/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/write/technical-writing/LICENSE` |
-| `skills/deliver/design-ui/` | [diego3g/craft](https://github.com/diego3g/craft) | MIT, © 2026 Diego Fernandes | `skills/deliver/design-ui/LICENSE` |
-| `skills/deliver/implement/`, `skills/deliver/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
-| `skills/plan/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | `skills/plan/herdr-core/LICENSE` |
+| `skills/writing/prose-id/` | [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) | MIT, © 2026 Alvin Indra | `skills/writing/prose-id/LICENSE` |
+| `skills/writing/eli5/` | [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5) | MIT, © 2026 | `skills/writing/eli5/LICENSE` |
+| `skills/writing/summarize/` | [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes) | Custom terms, **not** MIT | `skills/writing/summarize/LICENSE.md` |
+| `skills/writing/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/writing/technical-writing/LICENSE` |
+| `skills/design/design-ui/` | [diego3g/craft](https://github.com/diego3g/craft) | MIT, © 2026 Diego Fernandes | `skills/design/design-ui/LICENSE` |
+| `skills/design/design-ui/` | [educlopez/ui-craft](https://github.com/educlopez/ui-craft) | MIT, © 2026 Eduardo Calvo | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0, © 2025 Paul Bakaus | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT, © 2026 Hallmark contributors | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [Ilm-Alan/frontend-design](https://github.com/Ilm-Alan/frontend-design) | MIT, © 2025 Alan | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [vercel/components.build](https://github.com/vercel/components.build) | Apache-2.0, © 2023 Vercel, Inc. (README says MIT; LICENSE is Apache-2.0) | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT, © 2024 Next Level Builder | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [ibelick/skills](https://github.com/ibelick/skills) | MIT, © 2026 Julien Thibeaut | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | MIT, © 2026 Addy Osmani | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT, © 2026 Emil Kowalski | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/design-ui/` | [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | MIT, © 2026 Kyle Zantos | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/ux-design/` | [szilu/ux-designer-skill](https://github.com/szilu/ux-designer-skill) | MIT, © 2026 Szilárd Hajba | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/ux-design/` | [yhassy/wireframe-skill](https://github.com/yhassy/wireframe-skill) | MIT, © 2026 yhassy | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/ux-design/` | [bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace) | MIT, © 2026 bencium.io | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/ux-design/` | [assimovt/productskills](https://github.com/assimovt/productskills) | MIT, © 2026 Tair Asim | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/design/ux-design/` | [jpoindexter/design-and-ai-skills](https://github.com/jpoindexter/design-and-ai-skills) | MIT stated in README; no LICENSE file present | rules rewritten; no text copied; credited in `README.md` |
+| `skills/writing/prose-id/references/ux-writing.md` | [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill) | MIT, © 2026 Christopher Greer | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/product/product-discovery/` | [assimovt/productskills](https://github.com/assimovt/productskills) | MIT, © 2026 Tair Asim | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/product/product-discovery/` | [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills) | Apache-2.0 | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/product/product-discovery/` | [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill) | MIT, © 2026 Cookiy AI | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/engineering/implement/`, `skills/engineering/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/workflow/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | `skills/workflow/herdr-core/LICENSE` |
 
 ## What the custom terms require
 

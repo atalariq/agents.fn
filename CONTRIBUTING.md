@@ -41,7 +41,7 @@ Read `AGENTS.md` first; it holds the repository commands and layout.
 
 ## Skills
 
-- Follow `skills/write/writing-skills/SKILL.md`: one job, a frontmatter
+- Follow `skills/writing/writing-skills/SKILL.md`: one job, a frontmatter
   `description` that names when to use it, and a boundary against the nearest
   existing skill in `docs/reference.md`.
 - Register a new slug in `skills.sh.json` and the group table in
