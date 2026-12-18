@@ -31,7 +31,7 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/product/product-discovery/` | [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills) | Apache-2.0 | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/product/product-discovery/` | [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill) | MIT, © 2026 Cookiy AI | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/engineering/implement/`, `skills/engineering/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
-| `skills/workflow/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | `skills/workflow/herdr-core/LICENSE` |
+| `skills/workflow/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | rewritten here in repo voice; no license file shipped, credited in `README.md` |
 
 ## What was changed here
 
@@ -43,6 +43,8 @@ Each vendored skill keeps the upstream body. What changed:
 - `explain`: written here to replace `summarize` and `eli5`; no upstream text
   or terms ship with it. Its two shapes, document digest and level-matched
   explanation, follow the working rules and the `prose-edit` handoff.
+- `herdr-core`: rewritten in repo voice; the ask-once rule, the
+  `$HC_TERMINAL_ID` check and the two `--skill` commands are the whole contract.
 - `design-ui`: reorganised from the craft skill. Keeps its `DESIGN.md` contract,
   its states-first order, its token discipline and its rule that a stop is never
   decided for the person. Drops its per-tool adapters, because this repository

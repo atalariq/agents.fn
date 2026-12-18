@@ -193,10 +193,10 @@ only the rules were rewritten, and the licenses are listed in
 not touch a check keeps its earlier result, and an unavailable check is a coverage
 gap rather than not-applicable.
 
-`skills/workflow/herdr-core` is the upstream herdr-core skill from
-[herdrdev/herdr-core](https://github.com/herdrdev/herdr-core), Apache-2.0; the
-license ships beside it. It was copied without rule changes so Pi sessions can
-operate `hc` terminals, templates and other machines.
+`skills/workflow/herdr-core` was written here in repo voice for the same job
+[herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) (Apache-2.0) does:
+point a session at `hc --skill` and `herdr-app --skill`, with the ask-once rule.
+No upstream text or license file ships with it.
 
 `skills/engineering/implement` and `skills/engineering/review-diff` fold in rules from
 [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert, MIT,
