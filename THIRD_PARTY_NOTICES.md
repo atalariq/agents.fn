@@ -27,6 +27,9 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/design/ux-design/` | [assimovt/productskills](https://github.com/assimovt/productskills) | MIT, © 2026 Tair Asim | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/design/ux-design/` | [jpoindexter/design-and-ai-skills](https://github.com/jpoindexter/design-and-ai-skills) | MIT stated in README; no LICENSE file present | rules rewritten; no text copied; credited in `README.md` |
 | `skills/writing/prose-id/references/ux-writing.md` | [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill) | MIT, © 2026 Christopher Greer | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/writing/prose-id/` | [adhiprib/humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) | MIT, © 2026 Pribadi Mumpuni Adhi | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/writing/prose-id/` | [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id) | MIT, © 2026 Hafizh Muzani and Siqi Chen | rules folded in; no license file shipped, credited in `README.md` |
+| `skills/writing/prose-id/` | [nothinx/naskah-id](https://github.com/nothinx/naskah-id) | MIT, © 2026 nothinx | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/product/product-discovery/` | [assimovt/productskills](https://github.com/assimovt/productskills) | MIT, © 2026 Tair Asim | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/product/product-discovery/` | [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills) | Apache-2.0 | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/product/product-discovery/` | [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill) | MIT, © 2026 Cookiy AI | rules folded in; no license file shipped, credited in `README.md` |

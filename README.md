@@ -190,6 +190,14 @@ error, success and empty-state rules from
 [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill)
 by Christopher Greer, MIT.
 
+`skills/writing/prose-id` juga memakai aturan umum dari
+[humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) oleh
+Pribadi Mumpuni Adhi, [humanizer-id](https://github.com/apissaj/humanizer-id) oleh
+Hafizh Muzani, dan [naskah-id](https://github.com/nothinx/naskah-id) oleh nothinx,
+semuanya MIT: batas mode dan kontrak integritas, panduan prosa sehari-hari, serta
+kerangka `voice-template-id.md` dan `voice-discovery.md` ditulis ulang di sini;
+lihat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 `skills/product/product-discovery` is original here. Its interview, validation,
 synthesis and prioritization rules synthesise ideas from
 [assimovt/productskills](https://github.com/assimovt/productskills),

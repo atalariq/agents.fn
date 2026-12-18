@@ -65,7 +65,7 @@ collection owner.
 | `card`, `card-approve` | Manual flashcards from a note (`card-approve` imports to Anki). |
 | `eli5` | An idea, code, or error needs an explanation at one reader's level. |
 | `summarize` | A long document needs an executive summary and implications. |
-| `prose-id` | New Indonesian text from nothing. |
+| `prose-id` | New Indonesian prose across registers, with an optional evidence-based voice profile. |
 | `prose-edit` | Existing prose needs to sound human. |
 | `technical-writing` | READMEs, how-tos, references, PR text, commit messages. |
 | `to-wa` | A passage becomes a WhatsApp message. |
