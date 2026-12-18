@@ -1,6 +1,6 @@
 # Sumber: Ciri Tulisan AI (AI Slop)
 
-Dipakai untuk: Sepuluh Larangan Keras (bahasa-inti), seluruh isi frasa-terlarang.md, penyuntingan.md, dan daftar pola di `../scripts/periksa.py`.
+Dipakai untuk: Sepuluh Larangan Keras (core-rules), seluruh isi banned-phrases.md, editing.md, dan daftar pola di `../scripts/check.py`.
 
 Riset pertama: Agustus 2026. Riset kedua: 21 November 2026 (ditandai **[Nov 2026]**).
 
@@ -8,7 +8,7 @@ Temuan metodologis: sampai November 2026 **belum ada studi korpus kosakata berle
 
 ## Deteksi tulisan AI versi media dan penyunting Indonesia
 
-- https://warungfiksi.net/misi-menangkap-basah-tulisan-hasil-ai/ [P] **[Nov 2026]** · Brahmanto Anindito (penulis dan penyunting), April 2026. Sepuluh ciri dari meja sunting: "bukan hanya… tapi juga", tanda pisah untuk sisipan, transisi klise, metafora tekstil ("permadani kehidupan", "merajut masa depan"), "mengungkap misteri", tiga serangkai, "menyelami", kata sifat dramatis ("sangat krusial"), simile berlebihan, penutup ajakan mengawang. Dasar butir kiasan tekstil, simile, dan "mengungkap" di frasa-terlarang.md.
+- https://warungfiksi.net/misi-menangkap-basah-tulisan-hasil-ai/ [P] **[Nov 2026]** · Brahmanto Anindito (penulis dan penyunting), April 2026. Sepuluh ciri dari meja sunting: "bukan hanya… tapi juga", tanda pisah untuk sisipan, transisi klise, metafora tekstil ("permadani kehidupan", "merajut masa depan"), "mengungkap misteri", tiga serangkai, "menyelami", kata sifat dramatis ("sangat krusial"), simile berlebihan, penutup ajakan mengawang. Dasar butir kiasan tekstil, simile, dan "mengungkap" di banned-phrases.md.
 - https://aidetectors.cc/id/blog/gemini-vs-chatgpt-style [S] **[Nov 2026]** · beda kebiasaan antarmodel dalam teks Indonesia: Gemini mengulang "dapat …" dan "perlu diperhatikan bahwa …", ChatGPT "merupakan hal yang penting" dan "dapat dikatakan bahwa …"; penutup penyeimbang vs penutup ringkasan; sikap kabur. Situs penjual alat deteksi, jadi dipakai hanya untuk pengamatan polanya.
 - https://rum.web.id/2026/02/ciri-tulisan-yang-dihasilkan-ai-jujur-ini-bikin-agak-jengkel [S] **[Nov 2026]** · anak kalimat mendahului induk kalimat sebagai pembuka, "bukan sekadar … ia menjelma …", pengerucutan dengan titik dua. Hanya cuplikan hasil pencarian yang terbaca; halamannya gagal dibuka saat riset.
 - https://kiosmaya.com/ciri-ciri-artikel-yang-terlihat-dibuat-dengan-chatgpt/ [S] **[Nov 2026]** · pembuka "Banyak orang yang belum menyadari bahwa…", penutup "Pada akhirnya, semua tergantung pada preferensi masing-masing".
@@ -71,6 +71,6 @@ Temuan metodologis: sampai November 2026 **belum ada studi korpus kosakata berle
 2. **Tanda pisah**: Wikipedia memindahkannya ke indikator historis per September 2026. Paket ini tetap melarangnya sebagai tanda baca gaya karena penulis Indonesia jarang memakainya, padahal EYD V mengizinkannya untuk mengapit keterangan. Ini keputusan gaya paket, lebih ketat daripada kaidah.
 3. **Kapital judul**: versi sebelum November 2026 menyebut gaya kalimat sebagai satu-satunya yang benar dan menghitung Title Case sebagai pelanggaran. Itu meniru Manual of Style Wikipedia bahasa Inggris dan bertentangan dengan EYD V butir F.21. Sudah dikoreksi: yang salah adalah kata tugas berkapital dan gaya yang bercampur.
 4. **Belum ada studi korpus kosakata berlebih untuk bahasa Indonesia** (Garuda, SINTA, korpus berita). Daftar frasa Indonesia bersifat kualitatif; revisi saat studi semacam itu terbit.
-5. Kosakata khas bergeser tiap generasi model. Daftar kata diperlakukan sebagai potret, dan pola struktur (bagian 5 dan 9 frasa-terlarang.md) lebih awet daripada daftar kata.
+5. Kosakata khas bergeser tiap generasi model. Daftar kata diperlakukan sebagai potret, dan pola struktur (bagian 5 dan 9 banned-phrases.md) lebih awet daripada daftar kata.
 6. Jangan menjadikan "tulisan terlalu rapi/tanpa typo" sebagai penanda AI: menghukum penulis manusia yang teliti.
 7. Pola per model dari aidetectors.cc berasal dari satu sumber komersial tanpa data terbuka; dipakai sebagai contoh frasa, tidak sebagai klaim tentang model tertentu.

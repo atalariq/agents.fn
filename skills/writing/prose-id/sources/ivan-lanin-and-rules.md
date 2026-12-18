@@ -1,6 +1,6 @@
 # Sumber: Ivan Lanin & Kaidah Bahasa Indonesia
 
-Dipakai untuk: kerangka "benar vs baik" dan lima ragam (bahasa-inti), lima syarat padanan istilah, tingkatan lazim/tumbuh/kaku (padanan-istilah.md), daftar kata baku (kata-baku.md), ringkasan EYD V (ejaan-eyd.md), dan daftar kesalahan struktur (D-M, "di mana", pleonasme, kalimat rancu, verba semu).
+Dipakai untuk: kerangka "benar vs baik" dan lima ragam (core-rules), lima syarat padanan istilah, tingkatan lazim/tumbuh/kaku (term-equivalents.md), daftar kata baku (standard-words.md), ringkasan EYD V (spelling-eyd.md), dan daftar kesalahan struktur (D-M, "di mana", pleonasme, kalimat rancu, verba semu).
 
 ## Ivan Lanin: prinsip berbahasa
 
@@ -12,7 +12,7 @@ Dipakai untuk: kerangka "benar vs baik" dan lima ragam (bahasa-inti), lima syara
 - https://www.goodreads.com/en/book/show/40729619-xenoglosofilia [S] · konteks buku *Xenoglosofilia: Kenapa Harus Nginggris?* (2018)
 - https://yoursay.suara.com/ulasan/2023/11/30/111757/ulasan-buku-recehan-bahasa-baku-tak-mesti-kaku-karya-ivan-lanin [S] · tagline "baku tak mesti kaku" (*Recehan Bahasa*, 2020)
 - https://www.froyonion.com/news/stories/bahasa-indonesia-pudar-di-kalangan-gen-z-belajar-bahasa-baku-yang-tidak-kaku-bareng-ivan-lanin [S] · sikap Lanin terhadap campur kode Gen Z
-- https://www.idntimes.com/life/education/muhammad-tarmizi-murdianto/tips-berbahasa-indonesia-di-media-sosial [S]
+- https://www.idntimes.com/life/education/muhammad-tarmizi-murdianto/tips-berbahasa-indonesia-di-social-media [S]
 - https://www.idntimes.com/life/inspiration/ana-hanifatul/tata-bahasa-jadi-lebih-asyik-c1c2 [S]
 
 ## Padanan istilah (rujukan resmi)
@@ -22,21 +22,21 @@ Dipakai untuk: kerangka "benar vs baik" dan lima ragam (bahasa-inti), lima syara
 - https://kbbi.kemendikdasmen.go.id [P] · KBBI VI Daring; rujukan akhir semua lema (alamat lama kbbi.kemdikbud.go.id tidak aktif)
 - https://badanbahasa.kemdikbud.go.id/lamanbahasa/content/padanan-kata-dan-ungkapan-asing-indonesia [P]
 - https://www.detik.com/edu/detikpedia/d-6502049/45-istilah-populer-dan-padanannya-di-bahasa-indonesia-salindia-hingga-tengkes [S] · status pemakaian padanan populer
-- https://kantorbahasamaluku.kemdikbud.go.id/2018/11/mengenal-padanan-istilah-bahasa-asing-dalam-bahasa-indonesia-2/ [P]
-- https://balaibahasakalteng.kemdikbud.go.id/mencari-padanan-istilah-asing-spai-saja/ [P]
+- https://kantorbahasamaluku.kemdikbud.go.id/2018/11/mengenal-term-equivalents-bahasa-asing-dalam-bahasa-indonesia-2/ [P]
+- https://balaibahasakalteng.kemdikbud.go.id/mencari-term-equivalents-asing-spai-saja/ [P]
 
 ## Kata baku
 
-- https://romeltea.com/daftar-kata-baku-tidak-baku/ [S]
+- https://romeltea.com/daftar-standard-words-tidak-baku/ [S]
 - https://romeltea.com/daftar-100-kata-yang-sering-salah-eja/ [S]
-- https://komunikasipraktis.com/daftar-kata-baku-tidak-baku-bahasa-indonesia-yang-sering-salah-tulis/ [S]
-- https://www.romelteamedia.com/2014/08/10-kata-baku-yang-sering-salah-tulis.html [S]
+- https://komunikasipraktis.com/daftar-standard-words-tidak-baku-bahasa-indonesia-yang-sering-salah-tulis/ [S]
+- https://www.romelteamedia.com/2014/08/10-standard-words-yang-sering-salah-tulis.html [S]
 
-Catatan: daftar di kata-baku.md dikompilasi dari sumber [S] di atas; tiap lema yang diragukan harus dicek ulang ke KBBI.
+Catatan: daftar di standard-words.md dikompilasi dari sumber [S] di atas; tiap lema yang diragukan harus dicek ulang ke KBBI.
 
 Dicek langsung ke KBBI VI Daring pada 21 November 2026:
 
-- https://kbbi.kemendikdasmen.go.id/entri/memperhatikan [P] · *memperhatikan* (dasar *hati*); "bentuk tidak baku: memerhatikan". Mengoreksi kata-baku.md versi lama yang menyebut dua-duanya tercatat.
+- https://kbbi.kemendikdasmen.go.id/entri/memperhatikan [P] · *memperhatikan* (dasar *hati*); "bentuk tidak baku: memerhatikan". Mengoreksi standard-words.md versi lama yang menyebut dua-duanya tercatat.
 - https://kbbi.kemendikdasmen.go.id/entri/memesona [P] · *memesona*; "bentuk tidak baku: mempesona".
 - https://kbbi.kemendikdasmen.go.id/entri/terpercaya [P] · *terpercaya* dirujukkan ke *tepercaya*.
 - https://lpds.or.id/kajian/bahasa-media/kbbi-iv-yang-membuat-penasaran/ [S] · riwayat *memerhatikan* (KBBI III) menjadi *memperhatikan* (KBBI IV dan sesudahnya).
@@ -65,7 +65,7 @@ Dicek langsung ke KBBI VI Daring pada 21 November 2026:
 - https://ivanlanin.wordpress.com/2011/06/01/hukum-d-m/ [P] · hukum D-M (Sutan Takdir Alisjahbana) + empat pengecualian
 - https://mojok.co/komen/versus/hukum-d-m-bahasa-indonesia/ [S]
 - https://beritagar.id/artikel/tabik/hukum-d-m [S]
-- https://www.anakteknik.co.id/bayurahmadi/articles/jangan-salah-media-sosial-atau-sosial-media [S]
+- https://www.anakteknik.co.id/bayurahmadi/articles/jangan-salah-social-media-atau-sosial-media [S]
 - https://pelitaku.sabda.org/kesalahan_berbahasa [S] · "di mana/yang mana" sebagai penghubung; kalimat rancu
 - http://belajarbahasa-bahasaindonesia.blogspot.com/2012/05/kesalahan-berbahasa.html [S]
 - https://penerbitdeepublish.com/kalimat-rancu/ [S]
@@ -79,9 +79,9 @@ Dicek langsung ke KBBI VI Daring pada 21 November 2026:
 
 | Butir | Status | Tindakan di skill |
 |---|---|---|
-| Aturan *maha-* di EYD V | Terverifikasi ke laman resmi (November 2026): terpisah dan berkapital untuk nama atau sifat Tuhan | ejaan-eyd.md memuat kaidahnya |
-| Kapital judul | Terverifikasi ke laman resmi: EYD V butir F.21. Versi lama paket keliru menyebut gaya kalimat sebagai satu-satunya yang benar | Dikoreksi di bahasa-inti, bahasa-seo, bahasa-website |
-| *memerhatikan* | KBBI VI: tidak baku | Dikoreksi di kata-baku.md |
+| Aturan *maha-* di EYD V | Terverifikasi ke laman resmi (November 2026): terpisah dan berkapital untuk nama atau sifat Tuhan | spelling-eyd.md memuat kaidahnya |
+| Kapital judul | Terverifikasi ke laman resmi: EYD V butir F.21. Versi lama paket keliru menyebut gaya kalimat sebagai satu-satunya yang benar | Dikoreksi di core-rules, seo, website-copy |
+| *memerhatikan* | KBBI VI: tidak baku | Dikoreksi di standard-words.md |
 | *takarir* | Padanan resmi, tetapi kalah mapan dari "subtitel" | Ditandai TUMBUH, bukan wajib |
 | PUPI revisi 2023 | Ivan Lanin ikut memutakhirkan; belum terbit | Tidak disitasi; pakai PUPI yang berlaku |
 | Daftar kata baku | Kompilasi sumber sekunder | Rujukan akhir tetap KBBI |

@@ -28,7 +28,7 @@ Uji abstrak: pembaca yang hanya membaca abstrak tahu persis apa yang diteliti, b
 
 Referensi fiktif buatan AI punya semua ciri visual referensi asli (nama penulis nyata, jurnal nyata, DOI terformat rapi), tetapi dokumennya tidak ada. Kasus di kampus Indonesia: nama penulis dan jurnal valid, isi kutipan tidak pernah ditulis penulis itu. Karena itu:
 
-1. **Sumber sitasi hanya dua:** diberikan pengguna, atau dibuka-dan-diverifikasi langsung (judul-penulis-tahun-DOI dicek di halaman sumber/basis data). Ingatan model bukan sumber.
+1. **Sumber sitasi hanya dua:** diberikan pengguna, atau dibuka-dan-diverifikasi langsung (judul-penulis-tahun-DOI dicek di halaman sources/basis data). Ingatan model bukan sumber.
 2. Klaim yang butuh rujukan tapi belum ada sumber → tulis `[RUJUKAN DIPERLUKAN: <klaim>; cari di <arah pencarian>]`. Naskah dengan penanda jujur lebih berharga daripada naskah dengan rujukan palsu.
 3. Verifikasi per item sebelum masuk daftar pustaka: penulis, tahun, judul, jurnal/penerbit, volume-halaman, DOI aktif. DOI dicek dengan membukanya, bukan dengan menilai formatnya.
 4. Kutip hanya yang teksnya benar-benar dibaca (minimal bagian yang dikutip); jangan mengutip abstrak seolah membaca naskah penuh, apalagi mengutip dari sitasi orang lain tanpa membuka sumber aslinya (kalau terpaksa: "A (2019) dalam B (2023)").

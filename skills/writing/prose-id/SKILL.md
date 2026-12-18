@@ -1,7 +1,7 @@
 ---
 name: prose-id
 license: MIT
-compatibility: Requires python3 for scripts/periksa.py; every other rule in this skill is prose and works without a shell.
+compatibility: Requires python3 for scripts/check.py; every other rule in this skill is prose and works without a shell.
 description: >-
   Menulis teks bahasa Indonesia baru dari nol untuk semua ragam, dari obrolan,
   media sosial, dan blog sampai artikel, copy, laporan, dan naskah akademik.
@@ -25,7 +25,7 @@ hanya bisa ditulis untuk topik ini, pembaca ini, dan momen ini.
 
 1. **Menulis** (default): menyusun teks baru dari brief atau bahan pengguna.
 2. **Menyunting atau memeriksa**: teks yang sudah ada; ikuti batas mode di
-   [kontrak](references/kontrak.md) dan [penyuntingan](references/penyuntingan.md).
+   [contract](references/contract.md) dan [editing](references/editing.md).
    Untuk merapikan teks jadi secara menyeluruh sebagai pekerjaan utama, arahkan
    ke `prose-edit`.
 3. **Suara**: menulis dengan profil suara milik pengguna. Profil wajib berasal
@@ -37,12 +37,12 @@ hanya bisa ditulis untuk topik ini, pembaca ini, dan momen ini.
 1. Tentukan mode dan kategori dari **bentuk keluaran** yang diminta (tabel di
    bawah). Untuk tugas campuran, pilih satu kategori utama lalu pinjam referensi
    lain seperlunya.
-2. Baca [bahasa-inti](references/bahasa-inti.md) dan
-   [kontrak](references/kontrak.md). Keduanya wajib sebelum menulis.
+2. Baca [core-rules](references/core-rules.md) dan
+   [contract](references/contract.md). Keduanya wajib sebelum menulis.
 3. Baca hanya `references/` yang relevan menurut tabel. Jangan memuat katalog
    slop yang sama dari dua berkas sekaligus.
 4. Tulis dengan empat keputusan sudah tetap: pembaca, ragam, medium/panjang,
-   pesan utama. Periksa dengan pemeriksa otomatis `scripts/periksa.py`.
+   pesan utama. Periksa dengan pemeriksa otomatis `scripts/check.py`.
 5. Serahkan naskahnya saja, tanpa pengantar dan tanpa tawaran lanjutan. Asumsi
    dicatat singkat sesudah naskah. Dalam mode memeriksa, keluarannya laporan
    temuan.
@@ -54,13 +54,13 @@ produk tetap artikel; caption tentang riset tetap caption.
 
 | Sinyal pada prompt | Kategori | Baca |
 |---|---|---|
-| obrolan, blog pribadi, utas, komentar, media sosial, penjelasan santai, script video pendek | Umum | [ragam-umum](references/ragam-umum.md) + [media-sosial](references/media-sosial.md) bila perlu |
-| caption, iklan, promo, tagline, email marketing, brand voice, kalender konten, jualan, soft selling | Marketing | [bahasa-marketing](references/bahasa-marketing.md) + [copywriting](references/copywriting.md) bila perlu |
-| copy website, landing page, microcopy, UX writing, tombol, pesan error/galat, empty state, form, onboarding, notifikasi, halaman produk/tentang kami/FAQ/404 | Website | [bahasa-website](references/bahasa-website.md) + [ux-writing](references/ux-writing.md) |
-| artikel SEO, konten blog, riset keyword, search intent, title tag, meta description, heading, content plan | SEO | [bahasa-seo](references/bahasa-seo.md) + [riset-kata-kunci](references/riset-kata-kunci.md) |
-| skripsi, tesis, jurnal, karya ilmiah, laporan penelitian, proposal riset, abstrak, tinjauan pustaka, metodologi, sitasi | Peneliti | [bahasa-peneliti](references/bahasa-peneliti.md) |
-| email biasa, surat, siaran pers, dokumentasi, pengumuman, terjemahan umum | Inti | [bahasa-inti](references/bahasa-inti.md) + [kontrak](references/kontrak.md) |
-| teks jadi yang diserahkan untuk diperbaiki atau dinilai | Inti (mode menyunting/memeriksa) | [penyuntingan](references/penyuntingan.md) + kategori sesuai bentuknya |
+| obrolan, blog pribadi, utas, komentar, media sosial, penjelasan santai, script video pendek | Umum | [everyday-prose](references/everyday-prose.md) + [social-media](references/social-media.md) bila perlu |
+| caption, iklan, promo, tagline, email marketing, brand voice, kalender konten, jualan, soft selling | Marketing | [marketing](references/marketing.md) + [copywriting](references/copywriting.md) bila perlu |
+| copy website, landing page, microcopy, UX writing, tombol, pesan error/galat, empty state, form, onboarding, notifikasi, halaman produk/tentang kami/FAQ/404 | Website | [website-copy](references/website-copy.md) + [ux-writing](references/ux-writing.md) |
+| artikel SEO, konten blog, riset keyword, search intent, title tag, meta description, heading, content plan | SEO | [seo](references/seo.md) + [keyword-research](references/keyword-research.md) |
+| skripsi, tesis, jurnal, karya ilmiah, laporan penelitian, proposal riset, abstrak, tinjauan pustaka, metodologi, sitasi | Peneliti | [research-writing](references/research-writing.md) |
+| email biasa, surat, siaran pers, dokumentasi, pengumuman, terjemahan umum | Inti | [core-rules](references/core-rules.md) + [contract](references/contract.md) |
+| teks jadi yang diserahkan untuk diperbaiki atau dinilai | Inti (mode menyunting/memeriksa) | [editing](references/editing.md) + kategori sesuai bentuknya |
 | "tulis dengan suara saya", "pakai gaya saya", berkas `voice-*.md` | Suara | [voice-template-id](references/voice-template-id.md) + [voice-discovery](references/voice-discovery.md) |
 
 ## Kontrak kerja
@@ -77,7 +77,7 @@ produk tetap artikel; caption tentang riset tetap caption.
 - Profil suara pribadi disimpan di luar repo publik; jangan menyalin chat,
   catatan, atau data pribadi orang lain ke keluaran publik.
 
-Rincian lengkap ada di [kontrak](references/kontrak.md).
+Rincian lengkap ada di [contract](references/contract.md).
 
 ## Suara pengguna
 
@@ -104,7 +104,7 @@ sesuai kaidah; baik berarti sesuai situasi. Baku tidak harus kaku, dan santai
 bukan alasan untuk salah tulis.
 
 Untuk prosa umum di luar medium formal, baca
-[ragam-umum](references/ragam-umum.md): pembuka konkret, ritme bervariasi,
+[everyday-prose](references/everyday-prose.md): pembuka konkret, ritme bervariasi,
 pencampuran kode yang wajar, penjelasan istilah teknis, dan contoh sebelum-sesudah.
 
 ## Pemeriksaan wajib
@@ -112,7 +112,7 @@ pencampuran kode yang wajar, penjelasan istilah teknis, dan contoh sebelum-sesud
 Simpan draf ke berkas sementara memakai alat tulis berkas, lalu jalankan:
 
 ```bash
-python3 scripts/periksa.py --ragam <beku|resmi|konsultatif|santai|akrab> <berkas>
+python3 scripts/check.py --ragam <beku|resmi|konsultatif|santai|akrab> <berkas>
 ```
 
 Skrip hanya membaca berkas yang disebut (atau stdin), memakai pustaka standar,
@@ -140,23 +140,23 @@ Pemeriksaan manual:
 
 | Berkas | Isi | Baca ketika |
 |---|---|---|
-| [bahasa-inti](references/bahasa-inti.md) | Fondasi: empat keputusan, lima ragam, L1–L10, kewajiban, kaidah tata bahasa | Wajib untuk semua tugas menulis |
-| [id-ai-tells](references/id-ai-tells.md) | Katalog pola AI khas Indonesia dan daftar yang jangan ditandai | Menyunting teks yang terasa mesin atau memeriksa false positive |
-| [pola-ai](references/pola-ai.md) | Katalog pola AI dan kalke Inggris berkode | Menyunting atau memeriksa pola mesin yang berulang |
-| [kalke-diksi](references/kalke-diksi.md) | Kalke terjemahan, verba ringan, padanan istilah, diksi preskriptif | Teks terasa terjemahan atau pilihan katanya kaku |
-| [kalimat-efektif](references/kalimat-efektif.md) | Subjek hilang, perangkai, nominalisasi, pleonasme, panjang kalimat | Kalimat kaku, berbelit, atau sulit dibaca |
-| [pertahankan](references/pertahankan.md) | Konvensi dan variasi sah yang jangan dikoreksi berlebihan | Sebelum menandai kesalahan atau menyunting teks orang lain |
-| [kontrak](references/kontrak.md) | Batas mode, integritas fakta, penanda kekurangan, etika AI dan privasi | Wajib sebelum menulis atau menyunting |
-| [frasa-terlarang](references/frasa-terlarang.md) | Katalog frasa/pola terlarang dan penggantinya | Teks di atas ±150 kata, menyunting, atau memeriksa |
-| [ragam-umum](references/ragam-umum.md) | Prosa sehari-hari: blog, media sosial, percakapan, penjelasan teknis | Kategori Umum atau penjelasan untuk pembaca awam |
-| [penyuntingan](references/penyuntingan.md) | Mode menyunting/memeriksa dan format laporan temuan | Teks jadi yang diserahkan untuk dinilai atau diperbaiki |
-| [kata-baku](references/kata-baku.md) | Pasangan kata baku dan salah tulis | Ragu satu kata atau pemeriksa tidak bisa dijalankan |
-| [padanan-istilah](references/padanan-istilah.md) | Padanan istilah asing bertingkat lazim/tumbuh/kaku | Teks memuat istilah teknologi atau bisnis asing |
-| [ejaan-eyd](references/ejaan-eyd.md) | EYD V: di-/di, kapital, tanda baca, angka, serapan, D-M | Dokumen resmi panjang atau ragu kaidah ejaan |
+| [core-rules](references/core-rules.md) | Fondasi: empat keputusan, lima ragam, L1–L10, kewajiban, kaidah tata bahasa | Wajib untuk semua tugas menulis |
+| [ai-tells](references/ai-tells.md) | Katalog pola AI khas Indonesia dan daftar yang jangan ditandai | Menyunting teks yang terasa mesin atau memeriksa false positive |
+| [ai-patterns](references/ai-patterns.md) | Katalog pola AI dan kalke Inggris berkode | Menyunting atau memeriksa pola mesin yang berulang |
+| [calques-diction](references/calques-diction.md) | Kalke terjemahan, verba ringan, padanan istilah, diksi preskriptif | Teks terasa terjemahan atau pilihan katanya kaku |
+| [effective-sentences](references/effective-sentences.md) | Subjek hilang, perangkai, nominalisasi, pleonasme, panjang kalimat | Kalimat kaku, berbelit, atau sulit dibaca |
+| [preserve](references/preserve.md) | Konvensi dan variasi sah yang jangan dikoreksi berlebihan | Sebelum menandai kesalahan atau menyunting teks orang lain |
+| [contract](references/contract.md) | Batas mode, integritas fakta, penanda kekurangan, etika AI dan privasi | Wajib sebelum menulis atau menyunting |
+| [banned-phrases](references/banned-phrases.md) | Katalog frasa/pola terlarang dan penggantinya | Teks di atas ±150 kata, menyunting, atau memeriksa |
+| [everyday-prose](references/everyday-prose.md) | Prosa sehari-hari: blog, media sosial, percakapan, penjelasan teknis | Kategori Umum atau penjelasan untuk pembaca awam |
+| [editing](references/editing.md) | Mode menyunting/memeriksa dan format laporan temuan | Teks jadi yang diserahkan untuk dinilai atau diperbaiki |
+| [standard-words](references/standard-words.md) | Pasangan kata baku dan salah tulis | Ragu satu kata atau pemeriksa tidak bisa dijalankan |
+| [term-equivalents](references/term-equivalents.md) | Padanan istilah asing bertingkat lazim/tumbuh/kaku | Teks memuat istilah teknologi atau bisnis asing |
+| [spelling-eyd](references/spelling-eyd.md) | EYD V: di-/di, kapital, tanda baca, angka, serapan, D-M | Dokumen resmi panjang atau ragu kaidah ejaan |
 | [voice-template-id](references/voice-template-id.md) | Kerangka profil suara generik | Pengguna minta tulisan bergaya dirinya atau memberi berkas suara |
 | [voice-discovery](references/voice-discovery.md) | Cara mengumpulkan bukti dan menguji profil suara | Pengguna belum punya profil suara yang matang |
 | kategori domain | Marketing, website, SEO, peneliti, dan referensinya | Sesuai tabel arah di atas |
-| `scripts/periksa.py` | Pemeriksa otomatis tanpa dependensi | Sebelum menyerahkan draf apa pun |
+| `scripts/check.py` | Pemeriksa otomatis tanpa dependensi | Sebelum menyerahkan draf apa pun |
 
 ## Gotchas
 
@@ -173,5 +173,5 @@ Pemeriksaan manual:
   korpus bukan profil siap pakai.
 - Contoh-contoh dalam skill ini adalah ilustrasi sintetis; jangan menyalin
   kalimatnya sebagai fakta atau menganggapnya kutipan sumber.
-- `scripts/periksa.py` hanya memeriksa kata dan tanda baca. Spesifisitas,
+- `scripts/check.py` hanya memeriksa kata dan tanda baca. Spesifisitas,
   sumber klaim, dan ragam tetap dinilai manusia.

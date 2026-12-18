@@ -2,10 +2,10 @@
 """Pemeriksa slop dan salah tulis untuk teks bahasa Indonesia (bahasa-skills).
 
 Pemakaian:
-  python3 periksa.py draf.md
-  python3 periksa.py --ragam resmi laporan.md
-  cat caption.txt | python3 periksa.py -
-  python3 periksa.py --json --ketat draf.md
+  python3 check.py draf.md
+  python3 check.py --ragam resmi laporan.md
+  cat caption.txt | python3 check.py -
+  python3 check.py --json --ketat draf.md
 
 Tingkat temuan:
   KERAS   melanggar larangan atau kaidah. Tulis ulang kalimatnya.
@@ -207,7 +207,7 @@ ATURAN = [
 ATURAN_TERKOMPILASI = [(k, t, n, re.compile(p, re.IGNORECASE), s) for k, t, n, p, s in ATURAN]
 
 # Kata nonbaku -> baku. Rujukan akhir: KBBI Daring (kbbi.kemendikdasmen.go.id).
-# Harus sama dengan references/kata-baku.md (diperiksa tests/test_periksa.py).
+# Harus sama dengan references/standard-words.md (diperiksa tests/test_check.py).
 NONBAKU = {
     "silahkan": "silakan", "sekedar": "sekadar", "resiko": "risiko", "praktek": "praktik",
     "analisa": "analisis", "ijin": "izin", "aktifitas": "aktivitas", "ambulan": "ambulans",

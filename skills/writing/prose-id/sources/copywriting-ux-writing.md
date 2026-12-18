@@ -1,6 +1,6 @@
 # Sumber: Copywriting, Media Sosial & UX Writing Indonesia
 
-Dipakai untuk: bahasa-marketing (sapaan/register, konvensi platform, CTA, aturan EPI, campur kode) dan bahasa-website (empat prinsip, istilah tombol, pesan galat, empty state, personifikasi produk).
+Dipakai untuk: marketing (sapaan/register, konvensi platform, CTA, aturan EPI, campur kode) dan website-copy (empat prinsip, istilah tombol, pesan galat, empty state, personifikasi produk).
 
 ## UX writing praktisi Indonesia
 
@@ -29,7 +29,7 @@ Dipakai untuk: bahasa-marketing (sapaan/register, konvensi platform, CTA, aturan
 
 ## Konvensi platform media sosial
 
-- https://latihid.medium.com/tone-of-voice-di-setiap-media-sosial-itu-gimana-sih-5bd033b6519c [S] · gradien nada per platform; Twitter Triangle (fun/help/inform)
+- https://latihid.medium.com/tone-of-voice-di-setiap-social-media-itu-gimana-sih-5bd033b6519c [S] · gradien nada per platform; Twitter Triangle (fun/help/inform)
 - https://tekno.kompas.com/read/2025/12/19/16050007/instagram-batasi-jumlah-hashtag-dalam-satu-posting [S] · Instagram membatasi 5 hashtag per unggahan dan Reels sejak Desember 2025 (pengumuman Adam Mosseri); menyebut TikTok menerapkan batas serupa sejak Agustus 2025 (riset November 2026)
 - https://www.digitaltrends.com/social-media/instagram-now-limits-you-to-five-hashtags-per-post/ [S] · laporan yang sama, mengutip Mosseri: "a few specific tags actually perform better than a long list of generic ones"
 - https://mtarget.co/blog/tips-membuat-caption-instagram/ [S]
@@ -77,7 +77,7 @@ Dipakai untuk: bahasa-marketing (sapaan/register, konvensi platform, CTA, aturan
 
 ## Catatan keandalan
 
-1. **Tidak ada style guide publik Indonesia yang menormakan "Masuk vs Login"**; default padanan Indonesia + kewajiban konsistensi di bahasa-website adalah keputusan editorial paket ini, bukan kutipan.
+1. **Tidak ada style guide publik Indonesia yang menormakan "Masuk vs Login"**; default padanan Indonesia + kewajiban konsistensi di website-copy adalah keputusan editorial paket ini, bukan kutipan.
 2. Panduan voice resmi Gojek tidak publik; atribusi pilar suara mengarah ke artikel Medium Life at Gojek.
 3. Batas 5 hashtag Instagram kini perilaku produk (Desember 2025), dilaporkan Kompas Tekno dan Digital Trends dari pengumuman Adam Mosseri. Batas TikTok hanya bersumber dari laporan Kompas yang sama. Angka panjang caption lain masih dari blog [S]; "±125 karakter sebelum tombol more" adalah perilaku produk yang dapat diverifikasi.
 4. Bunyi butir 1.2.2 EPI Amandemen 2020 dikutip seragam oleh beberapa jurnal, jadi kini dirujuk dengan nomornya. Dokumen EPI resmi belum dibaca langsung. Butir 1.2.3 hanya bersumber satu ringkasan sekunder, sehingga di skill ditandai "menurut sumber sekunder".

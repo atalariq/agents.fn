@@ -1,11 +1,11 @@
 ---
-name: bahasa-marketing
+name: marketing
 description: "Menulis materi pemasaran berbahasa Indonesia yang menjual tanpa terdengar seperti mesin: caption media sosial (Instagram, TikTok, X/Twitter, LinkedIn, Facebook), naskah iklan, email marketing, tagline, naskah promo, brand voice. WAJIB dipakai saat pengguna meminta 'buat caption', 'konten sosmed', 'copywriting', 'iklan', 'promosi', 'email blast', 'script konten', 'kalender konten', atau materi jualan/kampanye apa pun dalam bahasa Indonesia, meski kata 'marketing' tidak disebut. (Indonesian marketing & social media copywriting.)"
 ---
 
 # Bahasa Marketing
 
-Skill ini menumpuk di atas `bahasa-inti`: seluruh larangan dan pemeriksaan di sana tetap berlaku penuh, termasuk pemeriksa otomatis `../scripts/periksa.py`. Untuk materi di atas ±150 kata (email, landing copy, naskah iklan panjang), baca [frasa-terlarang.md](frasa-terlarang.md) bagian 4 sebelum menulis; frasa pemasaran kosong ("solusi terbaik untuk kebutuhan Anda", "bawa bisnis ke level berikutnya") ada di sana dan terlarang di sini. Untuk caption pendek, larangan di halaman ini dan pemeriksa otomatis cukup.
+Skill ini menumpuk di atas `core-rules`: seluruh larangan dan pemeriksaan di sana tetap berlaku penuh, termasuk pemeriksa otomatis `../scripts/check.py`. Untuk materi di atas ±150 kata (email, landing copy, naskah iklan panjang), baca [banned-phrases.md](banned-phrases.md) bagian 4 sebelum menulis; frasa pemasaran kosong ("solusi terbaik untuk kebutuhan Anda", "bawa bisnis ke level berikutnya") ada di sana dan terlarang di sini. Untuk caption pendek, larangan di halaman ini dan pemeriksa otomatis cukup.
 
 Prinsip dasarnya: **copy yang menjual itu spesifik dan jujur.** Detail harus berasal dari brief, materi produk, atau sumber yang bisa diperiksa. Jangan mengarang angka, tenggat, testimoni, atau adegan seolah-olah itu kejadian nyata. Kalau belum ada bukti, minta datanya atau tulis tanpa klaim tersebut. Spesifik bisa berarti menyebut situasi pembaca, langkah yang bisa dilakukan, atau detail produk yang memang diketahui; angka bukan syarat.
 
@@ -28,7 +28,7 @@ Prinsip dasarnya: **copy yang menjual itu spesifik dan jujur.** Detail harus ber
 
 Aturan keras: **satu materi satu sapaan.** "Tingkatkan bisnis Anda… yuk daftar, kamu bisa mulai gratis" adalah cacat yang langsung terlihat. Sapaan komunitas ("Sobat X", "Teman Y") hanya bila memang milik merek itu; jangan menciptakan "Sobat" generik untuk merek yang tidak memakainya.
 
-Gradien formalitas antarplatform (paling santai ke paling formal): **TikTok < Instagram ≈ X ≈ Facebook < email < LinkedIn.** Rincian per platform: [references/media-sosial.md](media-sosial.md).
+Gradien formalitas antarplatform (paling santai ke paling formal): **TikTok < Instagram ≈ X ≈ Facebook < email < LinkedIn.** Rincian per platform: [references/social-media.md](social-media.md).
 
 ## Aturan emas
 
@@ -55,7 +55,7 @@ Gradien formalitas antarplatform (paling santai ke paling formal): **TikTok < In
 | "Pilihan cerdas / investasi terbaik untuk masa depan Anda" | Label diri kosong; biarkan pembeli menyimpulkan dari bukti/angka |
 | "Halo Sobat …!" (generik) | Sapaan komunitas hanya milik merek yang memakainya |
 | Emoji bertubi (🚀✨🔥💯) atau emoji sebagai bullet | Maksimal 2–3 per caption, hanya bila menambah nada; tanpa emoji pun sah, termasuk untuk nada santai |
-| Hashtag dump (>5, atau hashtag generik #fyp #viral) | Instagram dan TikTok kini membatasi 5 hashtag per unggahan; pakai 3–5 yang spesifik (media-sosial.md) |
+| Hashtag dump (>5, atau hashtag generik #fyp #viral) | Instagram dan TikTok kini membatasi 5 hashtag per unggahan; pakai 3–5 yang spesifik (social-media.md) |
 | "Kepoin", "gercep", "auto-glowing" dipaksakan | Slang hanya bila memang bahasa audiens & persona merek |
 | Kata "GRATIS!!!" bertanda seru ganda | Satu tanda seru pun sudah keras; biarkan penawarannya yang berteriak |
 | "Gratis" padahal pembeli masih membayar biaya lain | EPI melarangnya; sebut syaratnya ("gratis ongkir untuk belanja di atas Rp100 ribu"). Kalau brief tidak menyebut syarat, tulis sesuai brief dan tanyakan syaratnya di catatan; jangan mengarang syarat |
@@ -93,7 +93,7 @@ Cacatnya: pembuka klise zaman, campur Anda dan kamu, "level berikutnya", urgensi
 
 ## Pemeriksaan tambahan marketing
 
-Setelah pemeriksaan wajib `bahasa-inti`:
+Setelah pemeriksaan wajib `core-rules`:
 
 1. Ada berapa CTA? Harus satu.
 2. Sapaan tercampur? Perbaiki.
@@ -110,5 +110,5 @@ Setelah pemeriksaan wajib `bahasa-inti`:
 
 | Berkas | Isi | Baca ketika |
 |---|---|---|
-| [references/media-sosial.md](media-sosial.md) | Konvensi per platform: hook, panjang, hashtag, nada; perbandingan hook AI vs manusia | Menulis caption/konten IG, TikTok, X, LinkedIn, Facebook |
+| [references/social-media.md](social-media.md) | Konvensi per platform: hook, panjang, hashtag, nada; perbandingan hook AI vs manusia | Menulis caption/konten IG, TikTok, X, LinkedIn, Facebook |
 | [references/copywriting.md](copywriting.md) | Kerangka AIDA/PAS/BAB/HSO/FAB, jembatan anti-bot, bank CTA, aturan EPI, email, 15 kesalahan | Menulis iklan, email, landing copy promosi, naskah penjualan |

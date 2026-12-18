@@ -1,6 +1,6 @@
 # Halaman Situs: Landing, Produk, Tentang Kami, FAQ, 404
 
-Aturan `bahasa-inti` + `bahasa-website` berlaku penuh. Berkas ini merinci anatomi per halaman. Semua contoh bisa diganti sapaannya (*kamu* atau *Anda*) mengikuti glosarium produk.
+Aturan `core-rules` + `website-copy` berlaku penuh. Berkas ini merinci anatomi per halaman. Semua contoh bisa diganti sapaannya (*kamu* atau *Anda*) mengikuti glosarium produk.
 
 ## Halaman landing / beranda
 
@@ -56,7 +56,7 @@ Cerita spesifik yang bisa diverifikasi:
 - Maintenance: sebut perkiraan selesai dan ke mana bertanya.
 - Humor boleh sebatas persona; jalan keluar tetap wajib.
 
-## Meta halaman (ringkas; detail SEO di skill bahasa-seo)
+## Meta halaman (ringkas; detail SEO di skill seo)
 
 - Title tag: nama halaman + merek, maksimal ±60 karakter, mengikuti gaya kapital situs: "Harga & Paket | NamaProduk".
 - Meta description: manfaat + ajakan, ±120–158 karakter, bahasa aktif.

@@ -1,11 +1,11 @@
 ---
-name: bahasa-peneliti
+name: research-writing
 description: "Menulis karya ilmiah dan dokumen penelitian berbahasa Indonesia: artikel jurnal, skripsi/tesis/disertasi, laporan penelitian, proposal, abstrak, tinjauan pustaka, ringkasan eksekutif riset, parafrase akademik, dan penyuntingan bahasa naskah ilmiah. WAJIB dipakai saat pengguna meminta 'tulis latar belakang', 'buat abstrak', 'susun tinjauan pustaka', 'parafrase biar ilmiah', 'rapikan bahasa skripsi/jurnal', 'laporan riset', atau tulisan akademik berbahasa Indonesia apa pun. (Indonesian academic & research writing.)"
 ---
 
 # Bahasa Peneliti
 
-Skill ini menumpuk di atas `bahasa-inti` dengan ragam tetap **resmi**: baku penuh, EYD V ketat ([../bahasa-inti/references/ejaan-eyd.md](ejaan-eyd.md) dan [kata-baku.md](kata-baku.md) berlaku tanpa kecuali). Larangan anti-slop inti juga berlaku: tulisan ilmiah yang baik itu lugas, dan slop akademik ("Di era globalisasi…") sama buruknya dengan slop pemasaran.
+Skill ini menumpuk di atas `core-rules` dengan ragam tetap **resmi**: baku penuh, EYD V ketat ([../core-rules/references/spelling-eyd.md](spelling-eyd.md) dan [standard-words.md](standard-words.md) berlaku tanpa kecuali). Larangan anti-slop inti juga berlaku: tulisan ilmiah yang baik itu lugas, dan slop akademik ("Di era globalisasi…") sama buruknya dengan slop pemasaran.
 
 ## Aturan paling keras: kejujuran sitasi
 
@@ -64,7 +64,7 @@ Struktur latar belakang yang bekerja: fenomena berdata → apa yang sudah diketa
 | "penelitian ini sangat menarik/penting" | tunjukkan lewat kesenjangan & implikasi |
 | Parafrase kosmetik (menukar sinonim dari sumber) | pahami, tutup sumber, tulis ulang dari pemahaman + sitasi |
 
-Permintaan "turunkan skor AI/Turnitin" tidak dilayani dengan memutar sinonim atau merusak kalimat. Perbaiki mutu tulisannya, lalu arahkan pengguna ke aturan keterbukaan pemakaian AI di kampus atau jurnalnya (lihat [../bahasa-inti/references/penyuntingan.md](penyuntingan.md)). Skor detektor bukan ukuran mutu dan bisa salah menuduh tulisan manusia.
+Permintaan "turunkan skor AI/Turnitin" tidak dilayani dengan memutar sinonim atau merusak kalimat. Perbaiki mutu tulisannya, lalu arahkan pengguna ke aturan keterbukaan pemakaian AI di kampus atau jurnalnya (lihat [../core-rules/references/editing.md](editing.md)). Skor detektor bukan ukuran mutu dan bisa salah menuduh tulisan manusia.
 
 ## Struktur naskah
 
@@ -75,11 +75,11 @@ Struktur artikel jurnal umum (IMRaD versi Indonesia): Judul → Abstrak → Kata
 - **Metode** cukup rinci untuk direplikasi: desain, partisipan/sampel + cara pengambilan, instrumen, prosedur, teknik analisis.
 - **Hasil** melaporkan tanpa menafsir; **Pembahasan** menafsirkan dan mendialogkan dengan riset terdahulu (menyebut sepakat/bertentangan dan dugaan sebabnya), lalu keterbatasan.
 
-Rincian per bab + templat abstrak: [references/struktur-sitasi.md](struktur-sitasi.md). Rincian kalimat & diksi: [references/kalimat-akademik.md](kalimat-akademik.md).
+Rincian per bab + templat abstrak: [references/citation-structure.md](citation-structure.md). Rincian kalimat & diksi: [references/academic-sentences.md](academic-sentences.md).
 
 ## Pemeriksaan tambahan peneliti
 
-Setelah pemeriksaan `bahasa-inti`:
+Setelah pemeriksaan `core-rules`:
 
 1. **Semua sitasi bersumber nyata (diberikan/diverifikasi)?** Ada yang dari ingatan: ganti dengan penanda `[RUJUKAN DIPERLUKAN]`.
 2. Latar belakang bebas pembuka globalisasi/zaman; kalimat pertama memuat data atau masalah spesifik?
@@ -88,11 +88,11 @@ Setelah pemeriksaan `bahasa-inti`:
 5. Satu istilah per konsep sepanjang naskah; istilah asing miring + padanan di kemunculan pertama?
 6. Abstrak 150–250 kata memuat lima unsur, angka hasil disebut?
 7. Setiap klaim di pendahuluan/pembahasan tertaut rujukan atau penanda verifikasi?
-8. Pemeriksa otomatis dijalankan dengan `--ragam resmi` (`../scripts/periksa.py`)?
+8. Pemeriksa otomatis dijalankan dengan `--ragam resmi` (`../scripts/check.py`)?
 
 ## Referensi
 
 | Berkas | Isi | Baca ketika |
 |---|---|---|
-| [references/kalimat-akademik.md](kalimat-akademik.md) | Kalimat efektif: pola kesalahan + perbaikan, diksi akademik, parafrase yang benar | Menulis/menyunting isi naskah |
-| [references/struktur-sitasi.md](struktur-sitasi.md) | Anatomi per bab, templat abstrak, format APA dasar, protokol verifikasi rujukan | Menyusun kerangka, abstrak, daftar pustaka |
+| [references/academic-sentences.md](academic-sentences.md) | Kalimat efektif: pola kesalahan + perbaikan, diksi akademik, parafrase yang benar | Menulis/menyunting isi naskah |
+| [references/citation-structure.md](citation-structure.md) | Anatomi per bab, templat abstrak, format APA dasar, protokol verifikasi rujukan | Menyusun kerangka, abstrak, daftar pustaka |

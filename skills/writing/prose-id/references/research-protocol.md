@@ -26,7 +26,7 @@ Tiap naskah ditulis oleh satu subagen terpisah tanpa konteks bersama. Agen menyi
 
 ## Ukuran
 
-1. **Utama: temuan KERAS per 100 kata**, dihitung `../scripts/periksa.py` versi tag `v1.4.0` atas jawaban lengkap, dengan `--ragam` (dan `--seo` untuk prompt SEO) yang sudah ditetapkan per prompt di berkas prompt eksperimen.
+1. **Utama: temuan KERAS per 100 kata**, dihitung `../scripts/check.py` versi tag `v1.4.0` atas jawaban lengkap, dengan `--ragam` (dan `--seo` untuk prompt SEO) yang sudah ditetapkan per prompt di berkas prompt eksperimen.
 2. Temuan TINJAU per 100 kata, dari pemeriksa yang sama.
 3. **Peringkat juri buta.** Dua subagen juri yang tidak membaca skill menerima brief dan tiga naskah per prompt dengan label A, B, C yang diacak (benih acak 20261121). Juri memeringkat naskah dari yang paling layak langsung dipakai pemberi tugas tanpa disunting (1) sampai yang paling tidak layak (3).
 4. **Klaim di luar brief.** Juri yang sama mendaftar klaim faktual pada tiap naskah yang tidak ada di brief (angka, nama, waktu, fitur, syarat). Daftar itu diperiksa ulang oleh penyusun.

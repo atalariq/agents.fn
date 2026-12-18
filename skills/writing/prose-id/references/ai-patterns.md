@@ -4,7 +4,7 @@
 
 Katalog pola yang membuat teks Indonesia terasa ditulis mesin atau diterjemahkan kata per
 kata. Urutannya dari tanda terkuat. Kode di depan judul (mis. AI-01) adalah label katalog
-untuk rujukan manusia; `../scripts/periksa.py` memeriksa sebagian pola kata dan tanda baca,
+untuk rujukan manusia; `../scripts/check.py` memeriksa sebagian pola kata dan tanda baca,
 bukan seluruh katalog.
 
 Label: **K** kaidah, wajib diperbaiki. **G** gaya, anjuran penyunting. **AI** klise mesin,
@@ -84,7 +84,7 @@ butuh fakta yang belum ada, contoh memakai penanda `[PERLU DATA: …]` atau `[PE
 
 - **Waspadai:** memberikan kontribusi terhadap; melakukan perbandingan; membuat analisis
 - **Masalahnya:** *make a contribution* diterjemahkan utuh. Lihat juga
-  `kalimat-efektif.md` bagian nominalisasi.
+  `effective-sentences.md` bagian nominalisasi.
 - **Sebelum:** Faktor ekonomi memberikan kontribusi terhadap angka putus sekolah.
 - **Sesudah:** Faktor ekonomi menyumbang pada angka putus sekolah.
 

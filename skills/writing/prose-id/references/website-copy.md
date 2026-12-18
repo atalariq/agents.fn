@@ -1,11 +1,11 @@
 ---
-name: bahasa-website
+name: website-copy
 description: "Menulis teks situs web dan antarmuka berbahasa Indonesia: UX writing, microcopy, label tombol, pesan galat/error, empty state, form, notifikasi, onboarding, halaman landing, halaman produk, tentang kami, FAQ, halaman 404. WAJIB dipakai saat pengguna meminta 'copy website', 'teks landing page', 'microcopy', 'UX writing', 'pesan error', 'wording tombol', 'copy halaman', 'konten web company profile', atau teks apa pun yang akan tampil di situs/aplikasi berbahasa Indonesia. (Indonesian website copy & UX writing.)"
 ---
 
 # Bahasa Website
 
-Skill ini menumpuk di atas `bahasa-inti`: semua larangan dan pemeriksaan di sana berlaku penuh, termasuk pemeriksa otomatis `../scripts/periksa.py`. Untuk copy halaman penuh, baca juga [../bahasa-inti/references/frasa-terlarang.md](frasa-terlarang.md); untuk microcopy, L1 sampai L10 cukup.
+Skill ini menumpuk di atas `core-rules`: semua larangan dan pemeriksaan di sana berlaku penuh, termasuk pemeriksa otomatis `../scripts/check.py`. Untuk copy halaman penuh, baca juga [../core-rules/references/banned-phrases.md](banned-phrases.md); untuk microcopy, L1 sampai L10 cukup.
 
 Teks antarmuka berbeda dari artikel: dibaca sepintas, di tengah tugas, sering dalam keadaan kesal. Standarnya empat, rumusan praktisi UX writing Indonesia (dwinawan.com; UX writer Gojek dan tiket.com memakai varian serupa): **jelas** (tak multitafsir), **ringkas** (tak berbelit), **konsisten** (istilah dan nada sama di seluruh produk), **berguna** (memandu tindakan berikutnya). Kalau harus memilih, jelas mengalahkan ringkas, dan keduanya mengalahkan lucu.
 
@@ -65,7 +65,7 @@ Kalau produk sudah telanjur memakai "Login", pakai "Login" di semua tempat: camp
 - **FAQ**: pertanyaan yang benar-benar ditanyakan pengguna, dijawab langsung di kalimat pertama. FAQ bukan tempat menjejalkan kata kunci.
 - **404**: akui halamannya tak ada, beri jalan pulang (Cari / Beranda / tautan populer). Boleh sedikit bermain kalau persona mendukung; jalan keluar tetap wajib.
 
-Rincian komponen dan halaman: [references/ux-writing.md](ux-writing.md) dan [references/halaman-situs.md](halaman-situs.md).
+Rincian komponen dan halaman: [references/ux-writing.md](ux-writing.md) dan [references/site-pages.md](site-pages.md).
 
 ## Contoh transformasi
 
@@ -80,7 +80,7 @@ Rincian komponen dan halaman: [references/ux-writing.md](ux-writing.md) dan [ref
 
 ## Pemeriksaan tambahan website
 
-Setelah pemeriksaan `bahasa-inti`:
+Setelah pemeriksaan `core-rules`:
 
 1. Semua label untuk konsep yang sama identik di seluruh layar/halaman?
 2. Sapaan seragam sampai pesan galat dan email transaksional?
@@ -95,4 +95,4 @@ Setelah pemeriksaan `bahasa-inti`:
 | Berkas | Isi | Baca ketika |
 |---|---|---|
 | [references/ux-writing.md](ux-writing.md) | Komponen antarmuka: tombol, galat, form, empty state, onboarding, notifikasi + studi kasus Gojek/Tokopedia | Menulis microcopy aplikasi/antarmuka |
-| [references/halaman-situs.md](halaman-situs.md) | Halaman: landing, produk, harga, tentang kami, FAQ, 404 | Menulis copy halaman penuh |
+| [references/site-pages.md](site-pages.md) | Halaman: landing, produk, harga, tentang kami, FAQ, 404 | Menulis copy halaman penuh |

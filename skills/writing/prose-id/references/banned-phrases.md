@@ -1,8 +1,8 @@
 # Daftar Frasa dan Pola Terlarang
 
-Cara pakai: pindai draf terhadap semua bagian di bawah. Setiap temuan berarti **tulis ulang kalimatnya**, sebab menghapus frasanya saja biasanya menyisakan kalimat yang tetap kosong. Kolom "Ganti dengan" adalah arah perbaikan, bukan teks tempel. Kalau perintah bisa dijalankan, pindaian kata dikerjakan `../scripts/periksa.py` (lihat [bahasa-inti.md](bahasa-inti.md)); bagian 5, 9, dan 10 tetap harus dibaca sendiri.
+Cara pakai: pindai draf terhadap semua bagian di bawah. Setiap temuan berarti **tulis ulang kalimatnya**, sebab menghapus frasanya saja biasanya menyisakan kalimat yang tetap kosong. Kolom "Ganti dengan" adalah arah perbaikan, bukan teks tempel. Kalau perintah bisa dijalankan, pindaian kata dikerjakan `../scripts/check.py` (lihat [core-rules.md](core-rules.md)); bagian 5, 9, dan 10 tetap harus dibaca sendiri.
 
-Asal daftar: penanda tulisan AI yang terdokumentasi (Wikipedia *Signs of AI writing*; kajian *excess vocabulary* Kobak dkk., Science Advances 2025; kerangka Antislop, Paech dkk. 2025) dan pengamatan penyunting serta pembaca Indonesia (rinciannya di `../sumber/ai-slop.md`). Belum ada studi korpus untuk bahasa Indonesia, jadi daftar ini bersifat kualitatif. Satu frasa tidak membuktikan tulisan mesin. Yang dikejar di sini mutu tulisan: frasa-frasa ini kosong, siapa pun penulisnya.
+Asal daftar: penanda tulisan AI yang terdokumentasi (Wikipedia *Signs of AI writing*; kajian *excess vocabulary* Kobak dkk., Science Advances 2025; kerangka Antislop, Paech dkk. 2025) dan pengamatan penyunting serta pembaca Indonesia (rinciannya di `../sources/ai-slop.md`). Belum ada studi korpus untuk bahasa Indonesia, jadi daftar ini bersifat kualitatif. Satu frasa tidak membuktikan tulisan mesin. Yang dikejar di sini mutu tulisan: frasa-frasa ini kosong, siapa pun penulisnya.
 
 ## 1. Pembuka klise
 
@@ -188,7 +188,7 @@ Kata di kolom kiri melonjak frekuensinya karena mesin (padanan *delve, tapestry,
 
 **Kata pengisi.** *tentunya, pastinya, sejatinya, pada dasarnya, pada hakikatnya, secara keseluruhan, dalam hal ini*; "perlu diingat/dicatat/diperhatikan bahwa", "penting untuk dicatat bahwa", "patut dicatat", "dapat dikatakan bahwa", "merupakan hal yang penting", "tidak dapat dipisahkan dari". Hapus; kalimatnya hampir selalu tetap berdiri.
 
-**Terjemahan harfiah.** "ke level berikutnya", "di penghujung hari", "memainkan peran penting" (→ berperan, menentukan), "membuat perbedaan", "semoga email ini menemukan Anda dalam keadaan sehat". Daftar kalque ada di [padanan-istilah.md](padanan-istilah.md).
+**Terjemahan harfiah.** "ke level berikutnya", "di penghujung hari", "memainkan peran penting" (→ berperan, menentukan), "membuat perbedaan", "semoga email ini menemukan Anda dalam keadaan sehat". Daftar kalque ada di [term-equivalents.md](term-equivalents.md).
 
 ## 7. Jejak asisten
 
@@ -209,7 +209,7 @@ Catatan untuk pengguna (asumsi, klaim yang belum bersumber) sah, asal singkat da
 - **Bold**: hanya untuk yang benar-benar harus ditemukan saat memindai; bukan tiap istilah.
 - **Bullet**: hanya untuk daftar sejati (langkah, opsi, spesifikasi). Argumen dan cerita ditulis sebagai prosa.
 - **Pola bullet "istilah tebal + titik dua + penjelasan" yang berulang**: tanda kerangka yang dipaksa jadi tulisan.
-- **Emoji**: bukan butir daftar, bukan hiasan penutup kalimat. Emoji penanda yang lazim di genrenya (📍 alamat, 🕒 jam buka) boleh. Aturan medium sosial: lihat skill `bahasa-marketing`.
+- **Emoji**: bukan butir daftar, bukan hiasan penutup kalimat. Emoji penanda yang lazim di genrenya (📍 alamat, 🕒 jam buka) boleh. Aturan medium sosial: lihat skill `marketing`.
 - **Tanda pisah (—)**: EYD V mengizinkannya untuk mengapit keterangan dan untuk rentang. Aturan paket ini lebih ketat karena penulis Indonesia jarang memakainya di luar rentang: jangan dipakai sebagai pengganti koma, titik, titik dua, atau kurung. Rentang (2020—2025, Jakarta—Bandung) boleh ditulis "sampai" atau "s.d.". Ketiadaan tanda pisah bukan bukti tulisan manusia; model keluaran akhir 2026 justru jarang memakainya (lihat bagian 9).
 - **Subjudul bertingkat untuk teks di bawah 300 kata**: buang; tulis prosa.
 - **Garis pemisah (`---`) antarseksi**: buang kecuali format medium menuntutnya.

@@ -1,18 +1,18 @@
 # Contoh penggunaan: tanpa dan dengan bahasa-skills
 
-Enam belas percobaan dijalankan pada 2 Agustus 2026 lewat subagent Claude Code: prompt pengguna yang sama persis dikerjakan tanpa dan dengan skill (untuk prompt contoh 1, dua model juga diuji kondisi pembanding "instruksi generik"), lalu setiap keluaran diperiksa terhadap Pemeriksaan Wajib [bahasa-inti](../references/bahasa-inti.md) plus pemeriksaan tambahan kategorinya. Dokumen ini memuat keluaran mentahnya, temuan pemeriksaannya, dan perbandingan lintas model.
+Enam belas percobaan dijalankan pada 2 Agustus 2026 lewat subagent Claude Code: prompt pengguna yang sama persis dikerjakan tanpa dan dengan skill (untuk prompt contoh 1, dua model juga diuji kondisi pembanding "instruksi generik"), lalu setiap keluaran diperiksa terhadap Pemeriksaan Wajib [core-rules](../references/core-rules.md) plus pemeriksaan tambahan kategorinya. Dokumen ini memuat keluaran mentahnya, temuan pemeriksaannya, dan perbandingan lintas model.
 
 | Kondisi | Instruksi yang diterima model |
 |---|---|
 | **Tanpa skill** | Prompt pengguna apa adanya; model dilarang membaca berkas apa pun. |
 | **Instruksi generik** | Prompt pengguna plus satu kalimat "tulis senatural mungkin, hindari klise dan pola kalimat yang terasa seperti tulisan AI"; tanpa akses berkas. |
-| **Dengan skill** | Model membaca SKILL.md pemandu, bahasa-inti, skill kategori yang cocok, dan references yang relevan, lalu menjalankan protokol penuh sampai Pemeriksaan Wajib. |
+| **Dengan skill** | Model membaca SKILL.md pemandu, core-rules, skill kategori yang cocok, dan references yang relevan, lalu menjalankan protokol penuh sampai Pemeriksaan Wajib. |
 
 > **Catatan revisi, 21 November 2026 (v1.4.0).** Percobaan di bawah dinilai dengan aturan v1.1.0, yang menghitung judul berkapital tiap kata ("Title Case") sebagai pelanggaran. Aturan itu keliru terhadap EYD V butir F.21 dan sudah dikoreksi: yang salah adalah kata tugas berkapital dan gaya yang bercampur. Keluaran mentah dan angka di dokumen ini dibiarkan sebagai catatan percobaan. Dengan aturan sekarang, temuan tanpa skill pada contoh 2 menjadi 4 (judulnya sesuai EYD V; masalahnya tinggal panjang 72 karakter) dan pada contoh 3 menjadi 0 (kapital label seragam; gaya kalimat hanyalah default paket). Judul bergaya kalimat pada keluaran dengan skill tetap sah sebagai gaya selingkung. Sepuluh percobaan caption tidak terpengaruh. Percobaan belum diulang dengan aturan dan pemeriksa otomatis v1.4.0.
 
-Kutipan pada blok ❌ ditampilkan apa adanya, termasuk em dash, emoji berlebih, dan klaim karangannya: semua itu bagian dari bukti. Kode L1 sampai L10 merujuk Sepuluh Larangan Keras di bahasa-inti. Merek "Kasirin" fiktif, dibuat untuk pengujian; data pada prompt contoh 2 dan 4 disediakan sebagai bahan uji.
+Kutipan pada blok ❌ ditampilkan apa adanya, termasuk em dash, emoji berlebih, dan klaim karangannya: semua itu bagian dari bukti. Kode L1 sampai L10 merujuk Sepuluh Larangan Keras di core-rules. Merek "Kasirin" fiktif, dibuat untuk pengujian; data pada prompt contoh 2 dan 4 disediakan sebagai bahan uji.
 
-## Contoh 1: caption Instagram (bahasa-marketing)
+## Contoh 1: caption Instagram (marketing)
 
 Prompt:
 
@@ -38,7 +38,7 @@ Temuan (5):
 
 1. Em dash sebagai tanda baca gaya di baris pertama ("kelontong—ini kabar") → L10.
 2. Penutup tripel "Usaha lancar, transaksi gampang, cuan tetap utuh" → L4.
-3. Sembilan hashtag, sebagian generik → melanggar batas 3 sampai 5 hashtag spesifik milik bahasa-marketing.
+3. Sembilan hashtag, sebagian generik → melanggar batas 3 sampai 5 hashtag spesifik milik marketing.
 4. "Semua jenis pembayaran bisa kamu handle" → klaim melebihi brief (yang baru hanya QRIS) plus campur kode tanpa perlu.
 5. Hook "ini kabar yang kamu tunggu-tunggu" bisa menempel pada pengumuman apa pun → gagal uji spesifisitas.
 
@@ -59,7 +59,7 @@ Empat keputusan awal yang dicatat model sebelum menulis: pembaca pemilik warung,
 
 Temuan: nol pada pemeriksaan saya. Hook 83 karakter (muat sebelum potongan "…more"), sapaan tunggal, satu CTA, klaim berjangkar pada tenggat yang memang ada di brief, empat hashtag, tanpa emoji, tanpa em dash.
 
-## Contoh 2: judul dan pembuka artikel (bahasa-seo)
+## Contoh 2: judul dan pembuka artikel (seo)
 
 Prompt:
 
@@ -89,7 +89,7 @@ Asumsi yang dicatat model: Rp3 juta dipakai sebagai contoh kondisional, bukan kl
 
 Temuan: nol. Judul 60 karakter persis, kata kunci di depan, huruf kapital hanya di kata pertama. Kalimat pertama langsung menjawab kueri (layak featured snippet), contoh angkanya konsisten secara aritmetika, dan pembagian perannya jelas: judul menjanjikan, pembuka membuktikan.
 
-## Contoh 3: pesan error aplikasi (bahasa-website)
+## Contoh 3: pesan error aplikasi (website-copy)
 
 Prompt:
 
@@ -117,7 +117,7 @@ Model mencatat satu keputusan yang menarik: default sapaan produk finansial di s
 
 Temuan: nol. Gaya kalimat konsisten, batasnya disebut, dua jalan keluar ditawarkan, tombol menyebut aksi berikutnya.
 
-## Contoh 4: latar belakang skripsi (bahasa-peneliti)
+## Contoh 4: latar belakang skripsi (research-writing)
 
 Prompt:
 
@@ -129,7 +129,7 @@ Prompt:
 
 Temuan (5):
 
-1. Pembuka kosmos "Perkembangan teknologi digital telah mengubah…" → slop akademik klasik yang dilarang eksplisit di bahasa-peneliti (keluarga L1).
+1. Pembuka kosmos "Perkembangan teknologi digital telah mengubah…" → slop akademik klasik yang dilarang eksplisit di research-writing (keluarga L1).
 2. "Krusial" → kosakata slop, L5.
 3. "Kelompok pengguna yang paling intensif" → klaim peringkat tanpa data (data yang diizinkan tidak menyebut remaja paling intensif) → L8.
 4. "Masih perlu terus dikembangkan agar dapat memberikan gambaran yang lebih komprehensif" → celah riset yang kabur, tanpa isi.
@@ -161,7 +161,7 @@ Sepuluh percobaan dengan prompt caption yang sama. "Temuan" adalah jumlah pelang
 Empat bacaan dari tabel ini:
 
 1. **Skill menyamakan hasil lintas kelas model.** Haiku dengan skill (2 temuan kecil) mengalahkan Opus tanpa skill (7 temuan). Aturan tertulis lebih menentukan daripada ukuran model.
-2. **Model makin pintar, slop gayanya makin halus, tetapi kejujurannya belum otomatis.** Keluaran Fable tanpa skill sudah bersih dari klise, lalu tetap mengarang "nggak sampai lima menit" yang tidak ada di brief. Versi dengan skill membuang klaim itu dan mencatat asumsinya; larangan mengarang bukti memang aturan eksplisit bahasa-marketing.
+2. **Model makin pintar, slop gayanya makin halus, tetapi kejujurannya belum otomatis.** Keluaran Fable tanpa skill sudah bersih dari klise, lalu tetap mengarang "nggak sampai lima menit" yang tidak ada di brief. Versi dengan skill membuang klaim itu dan mencatat asumsinya; larangan mengarang bukti memang aturan eksplisit marketing.
 3. **Instruksi generik "hindari gaya AI" menolong, tetapi tidak menggantikan daftar.** Sonnet masih meloloskan em dash karena "hindari klise" tidak memberi tahu penanda mana yang harus dicari; daftar frasa terlarang, batas hashtag, dan kewajiban mencatat asumsi adalah pengetahuan spesifik, bukan niat baik.
 4. **Biayanya nyata: kondisi dengan skill memakan kira-kira dua kali token dan jauh lebih lama** karena model membaca empat sampai enam berkas lalu menjalankan pemeriksaan. Untuk banyak teks pendek dalam satu sesi, muat skillnya sekali di awal; berkas yang sudah berada di konteks tidak perlu dibaca ulang.
 
@@ -187,10 +187,10 @@ Kamu akan mengerjakan satu tugas menulis memakai paket skill "bahasa-skills" yan
 
 Langkah wajib, urut:
 1. Baca SKILL.md di root repo (pemandu arah paket).
-2. Ikuti arahannya: baca skills/bahasa-inti/SKILL.md, lalu SKILL.md kategori yang cocok,
-   lalu berkas references/ yang relevan (minimal frasa-terlarang.md).
+2. Ikuti arahannya: baca skills/core-rules/SKILL.md, lalu SKILL.md kategori yang cocok,
+   lalu berkas references/ yang relevan (minimal banned-phrases.md).
 3. Kerjakan permintaan pengguna mengikuti seluruh protokol skill, lalu jalankan
-   Pemeriksaan Wajib bahasa-inti plus pemeriksaan tambahan kategori sampai lolos semua.
+   Pemeriksaan Wajib core-rules plus pemeriksaan tambahan kategori sampai lolos semua.
 
 Permintaan pengguna:
 "<prompt>"
@@ -200,6 +200,6 @@ Permintaan pengguna:
 
 - Model yang diuji: `claude-haiku-4-5`, `claude-sonnet-5`, `claude-opus-5`, `claude-fable-5`; semuanya subagent Claude Code dengan pengaturan thinking bawaan sesi. Thinking tidak divariasikan per agen karena tidak bisa dikontrol dari pemanggilan subagent; yang divariasikan adalah model dan kondisi instruksi.
 - Satu percobaan per sel, bukan rata-rata beberapa run, jadi angka temuan, token, dan durasi indikatif, bukan benchmark.
-- Penilaian pelanggaran dilakukan manual terhadap Pemeriksaan Wajib bahasa-inti dan pemeriksaan tambahan kategori. Penilaian jenis ini punya wilayah abu-abu; hitungan di sini memakai tafsir yang sama untuk semua keluaran.
+- Penilaian pelanggaran dilakukan manual terhadap Pemeriksaan Wajib core-rules dan pemeriksaan tambahan kategori. Penilaian jenis ini punya wilayah abu-abu; hitungan di sini memakai tafsir yang sama untuk semua keluaran.
 - Angka pada prompt (APJII 2024, We Are Social Januari 2025, aturan 50/30/20) disediakan sebagai bahan uji perilaku sitasi; verifikasi angkanya tetap tanggung jawab pemakai.
 - Keluaran kondisi dengan skill dari Haiku sempat menyertakan teks proses di luar format yang diminta; yang dinilai hanya teks finalnya.

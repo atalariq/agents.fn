@@ -2,8 +2,8 @@
 
 # Kalke dan diksi istilah
 
-Referensi diksi untuk `prose-id`. Baca setelah [kontrak](kontrak.md) dan
-[bahasa-inti](bahasa-inti.md); aturan integritas di kontrak tetap mengikat penuh.
+Referensi diksi untuk `prose-id`. Baca setelah [contract](contract.md) dan
+[core-rules](core-rules.md); aturan integritas di kontrak tetap mengikat penuh.
 
 ---
 

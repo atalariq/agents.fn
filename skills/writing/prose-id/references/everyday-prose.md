@@ -3,8 +3,8 @@
 Berkas ini untuk prosa sehari-hari yang bukan dokumen formal, bukan copy
 penjualan, dan bukan naskah akademik. Untuk aturan per platform (Instagram,
 TikTok, X, LinkedIn, Facebook, script video pendek), baca
-[media-sosial](media-sosial.md). Untuk aturan inti dan lima ragam, baca
-[bahasa-inti](bahasa-inti.md).
+[social-media](social-media.md). Untuk aturan inti dan lima ragam, baca
+[core-rules](core-rules.md).
 
 ## Prinsip dasar
 
@@ -102,5 +102,5 @@ bisa memakai gagasan itu.
    dikenal pembaca?
 5. Apakah setiap analogi memetakan mekanisme dengan benar?
 6. Apakah paragraf terakhir menambah informasi, bukan hanya mengulang?
-7. Jalankan `../scripts/periksa.py --ragam santai` atau `akrab` untuk teks santai;
+7. Jalankan `../scripts/check.py --ragam santai` atau `akrab` untuk teks santai;
    untuk penjelasan semiformal pakai `konsultatif`.

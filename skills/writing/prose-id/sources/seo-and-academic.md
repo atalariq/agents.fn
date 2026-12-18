@@ -1,11 +1,11 @@
 # Sumber: SEO Indonesia & Penulisan Akademik
 
-Dipakai untuk: bahasa-seo (perilaku pencarian, intent, on-page, helpful content) dan bahasa-peneliti (kalimat efektif, kata ganti, klise latar belakang, struktur IMRaD, kejujuran sitasi).
+Dipakai untuk: seo (perilaku pencarian, intent, on-page, helpful content) dan research-writing (kalimat efektif, kata ganti, klise latar belakang, struktur IMRaD, kejujuran sitasi).
 
 ## SEO: perilaku pencarian & riset kata kunci Indonesia
 
 - https://id.wikipedia.org/wiki/Riset_kata_kunci [S]
-- https://edwardrhidwan.id/riset-kata-kunci-untuk-artikel-seo/ [S] · sumber seed keyword: percakapan CS, ulasan kompetitor, komentar medsos
+- https://edwardrhidwan.id/keyword-research-untuk-artikel-seo/ [S] · sumber seed keyword: percakapan CS, ulasan kompetitor, komentar medsos
 - https://www.humasindonesia.id/berita/5-tips-menentukan-kata-kunci-untuk-artikel-seo-2211 [S]
 - https://scientia.id/2023/07/23/perbedaan-bahasa-indonesia-formal-dan-informal/ [S] · "hp" vs "ponsel"
 - https://lingua-learn.id/perbedaan-bahasa-formal-dan-informal-dalam-bahasa-indonesia/ [S]
@@ -84,7 +84,7 @@ Dipakai untuk: bahasa-seo (perilaku pencarian, intent, on-page, helpful content)
 
 ## Akademik: referensi fiktif buatan AI
 
-- https://s2dikdas.fip.unesa.ac.id/post/halusinasi-ai-ancaman-tersembunyi-bagi-validitas-riset-mahasiswa [P] · kasus dosen Indonesia menemukan kutipan yang "tidak pernah ditulis" penulisnya; dasar aturan sitasi bahasa-peneliti
+- https://s2dikdas.fip.unesa.ac.id/post/halusinasi-ai-ancaman-tersembunyi-bagi-validitas-riset-mahasiswa [P] · kasus dosen Indonesia menemukan kutipan yang "tidak pernah ditulis" penulisnya; dasar aturan sitasi research-writing
 - https://arxiv.org/pdf/2503.19848 [A]
 - https://www.editage.com/blog/how-to-verify-ai-generated-citations-references-steps-checklist-examples/ [S]
 - https://guides.library.charlotte.edu/hallucinatedcitations [P]

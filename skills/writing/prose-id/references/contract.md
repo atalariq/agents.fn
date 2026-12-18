@@ -90,7 +90,7 @@ Sebelum menyerahkan:
    klaim tetap.
 2. Pastikan hanya `[PERLU DATA: …]` dan `[PERLU RUJUKAN: …]` yang dipakai
    sebagai penanda kekurangan.
-3. Simpan draf ke berkas sementara memakai alat tulis berkas, lalu jalankan pemeriksa `../scripts/periksa.py` sesuai ragam.
+3. Simpan draf ke berkas sementara memakai alat tulis berkas, lalu jalankan pemeriksa `../scripts/check.py` sesuai ragam.
 Jalankan pemeriksa otomatis sesuai ragam. Skrip hanya membantu menemukan
    kata dan tanda baca; ia tidak membuktikan mutu, sumber, atau orisinalitas.
 4. Catat asumsi dan bagian yang belum terverifikasi di catatan singkat sesudah

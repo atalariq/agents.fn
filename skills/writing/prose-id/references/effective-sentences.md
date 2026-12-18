@@ -5,7 +5,7 @@
 Kalimat efektif memuat satu gagasan dengan subjek dan predikat yang jelas, tanpa kata yang
 mubazir. Rujukan utama: *Tata Bahasa Baku Bahasa Indonesia* (Alwi dkk., ed. IV, 2017) dan
 *Kalimat Efektif Bahasa Indonesia* (Pusat Bahasa, 1995). Kode KE-xx adalah label katalog;
-`../scripts/periksa.py` memeriksa sebagian pola kata dan tanda baca, bukan seluruh katalog.
+`../scripts/check.py` memeriksa sebagian pola kata dan tanda baca, bukan seluruh katalog.
 
 ## Subjek hilang
 

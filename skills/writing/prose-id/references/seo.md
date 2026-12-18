@@ -1,11 +1,11 @@
 ---
-name: bahasa-seo
+name: seo
 description: "Menulis konten SEO berbahasa Indonesia yang naik peringkat tanpa jadi sampah mesin pencari: artikel blog, riset kata kunci, search intent, title tag, meta description, struktur heading H1-H2-H3, featured snippet, optimasi konten lama. WAJIB dipakai saat pengguna meminta 'artikel SEO', 'konten blog', 'riset keyword', 'meta description', 'optimasi artikel', 'content plan/pilar konten', atau konten organik apa pun yang menargetkan pencarian Google berbahasa Indonesia. (Indonesian SEO content writing.)"
 ---
 
 # Bahasa SEO
 
-Skill ini menumpuk di atas `bahasa-inti`: semua larangan dan pemeriksaan di sana berlaku penuh, termasuk pemeriksa otomatis `../scripts/periksa.py`. Artikel SEO adalah tempat AI slop paling sering lahir, jadi di sini aturannya justru paling ketat. Baca [../bahasa-inti/references/frasa-terlarang.md](frasa-terlarang.md) sebelum menulis artikel penuh; untuk judul, meta, atau satu paragraf, L1 sampai L10 dan pemeriksa otomatis (dengan `--seo`) cukup.
+Skill ini menumpuk di atas `core-rules`: semua larangan dan pemeriksaan di sana berlaku penuh, termasuk pemeriksa otomatis `../scripts/check.py`. Artikel SEO adalah tempat AI slop paling sering lahir, jadi di sini aturannya justru paling ketat. Baca [../core-rules/references/banned-phrases.md](banned-phrases.md) sebelum menulis artikel penuh; untuk judul, meta, atau satu paragraf, L1 sampai L10 dan pemeriksa otomatis (dengan `--seo`) cukup.
 
 Prinsip yang menggantikan semua trik: **tulis untuk manusia dulu; Google menghukum konten yang dibuat untuk mesin.** Dokumen resmi Google (helpful content) menyebut tanda konten bermasalah, antara lain: hanya merangkum yang sudah ditulis orang lain tanpa nilai tambah, produksi massal, dan **menulis demi mencapai jumlah kata tertentu**. Maka di skill ini:
 
@@ -81,7 +81,7 @@ Menulis artikel blog untuk kueri transaksional adalah salah format; sarankan hal
 
 ## Pemeriksaan tambahan SEO
 
-Setelah pemeriksaan `bahasa-inti`:
+Setelah pemeriksaan `core-rules`:
 
 1. Kalimat pertama menjawab kueri? (Uji: layakkah jadi featured snippet?)
 2. Ada minimal satu hal yang tak dimiliki artikel pesaing (data, contoh lokal, pengalaman, angka)?
@@ -95,5 +95,5 @@ Setelah pemeriksaan `bahasa-inti`:
 
 | Berkas | Isi | Baca ketika |
 |---|---|---|
-| [references/riset-kata-kunci.md](riset-kata-kunci.md) | Perilaku pencarian Indonesia, sumber diksi audiens, long-tail, pemetaan intent ke format | Tahap riset/perencanaan konten |
+| [references/keyword-research.md](keyword-research.md) | Perilaku pencarian Indonesia, sumber diksi audiens, long-tail, pemetaan intent ke format | Tahap riset/perencanaan konten |
 | [references/on-page.md](on-page.md) | Detail title/meta/heading/snippet + checklist helpful content Google | Tahap penulisan & optimasi |

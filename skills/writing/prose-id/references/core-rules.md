@@ -1,17 +1,17 @@
 ---
-name: bahasa-inti
+name: core-rules
 description: "Aturan inti menulis bahasa Indonesia yang bermutu, manusiawi, dan bebas AI slop. WAJIB dipakai setiap kali menulis, menyunting, memeriksa, atau menerjemahkan teks berbahasa Indonesia apa pun: artikel, caption, salinan situs, email, laporan, naskah, pesan, dokumentasi. Termasuk saat pengguna hanya berkata 'tulis dalam bahasa Indonesia', 'buatkan kontennya', 'perbaiki tulisan ini', 'bikin lebih natural', 'biar nggak kayak AI', 'humanize', 'cek tulisan ini', atau saat jawaban akan disampaikan dalam bahasa Indonesia. Berlaku untuk semua ragam, dari resmi sampai santai. (Core Indonesian writing quality and anti AI-slop rules; use for ANY Indonesian-language writing, editing, reviewing, or translation task.)"
 ---
 
 # Bahasa Inti: Menulis Bahasa Indonesia tanpa Slop
 
-Aturan di sini membuat tulisan terasa ditulis manusia yang cakap: diksi tepat, kaidah benar, ragam sesuai situasi. Skill kategori (`bahasa-marketing`, `bahasa-website`, `bahasa-seo`, `bahasa-peneliti`) menumpuk di atas skill ini; tidak ada aturan di sini yang gugur ketika skill kategori aktif.
+Aturan di sini membuat tulisan terasa ditulis manusia yang cakap: diksi tepat, kaidah benar, ragam sesuai situasi. Skill kategori (`marketing`, `website-copy`, `seo`, `research-writing`) menumpuk di atas skill ini; tidak ada aturan di sini yang gugur ketika skill kategori aktif.
 
 Prinsip kerjanya satu kalimat: **tulisan slop adalah tulisan yang bisa ditulis siapa saja tentang apa saja. Mutu diukur dari seberapa banyak kalimat yang hanya bisa ditulis untuk topik ini, pembaca ini, dan momen ini.**
 
 ## Protokol
 
-1. **Tentukan mode.** Menulis teks baru, menyunting teks yang ada, atau memeriksa saja. Untuk dua mode terakhir, baca [references/penyuntingan.md](penyuntingan.md) lebih dulu: isi dan suara penulis tidak boleh berubah.
+1. **Tentukan mode.** Menulis teks baru, menyunting teks yang ada, atau memeriksa saja. Untuk dua mode terakhir, baca [references/editing.md](editing.md) lebih dulu: isi dan suara penulis tidak boleh berubah.
 2. Tentukan pembaca, ragam, medium, dan pesan utama bila keputusan itu memengaruhi hasil.
 3. Baca `references/` hanya sesuai kolom "Baca ketika".
 4. Tulis, lalu jalankan pemeriksaan inti dan pemeriksaan kategori yang relevan. Jangan mengulang butir yang sama.
@@ -50,7 +50,7 @@ Tentukan sebelum kalimat pertama; jangan menulis dalam keadaan ragu-ragu ragam.
 
 ## Sepuluh Larangan Keras
 
-Satu pelanggaran berarti kalimatnya ditulis ulang. Daftar lengkap ada di [references/frasa-terlarang.md](frasa-terlarang.md); sepuluh kelompok di bawah adalah intinya.
+Satu pelanggaran berarti kalimatnya ditulis ulang. Daftar lengkap ada di [references/banned-phrases.md](banned-phrases.md); sepuluh kelompok di bawah adalah intinya.
 
 **L1. Pembuka klise zaman.** "Di era digital yang serba cepat ini…", "Seiring perkembangan teknologi…", "Di zaman modern seperti sekarang…", "Tidak dapat dipungkiri bahwa…", "Dewasa ini…", "Pernahkah Anda bertanya-tanya…". Pembuka ini bisa menempel pada topik apa pun, artinya tidak mengatakan apa-apa. Mulai dari fakta, angka, klaim, atau situasi yang spesifik untuk topiknya.
 
@@ -82,19 +82,19 @@ Anti-slop bukan cuma menghindari; ini yang harus hadir:
 
 1. **Spesifik di kalimat pertama.** Mulai dengan detail topik yang memang diketahui, pertanyaan relevan, atau konteks pembaca. Situasi umum yang wajar dialami pembaca boleh ditulis ("pembeli yang cuma bawa HP"). Yang dilarang adalah detail yang terbaca sebagai fakta: angka, nama, tempat, kutipan, atau kejadian tertentu yang tidak ada di brief.
 2. **Setiap klaim faktual punya dasar.** Angka, nama, contoh, dan adegan faktual harus berasal dari materi pengguna atau sumber yang bisa diperiksa. Jika dasar tidak tersedia, tanyakan, nyatakan batas pengetahuan, atau hapus klaim. Pengetahuan umum yang mapan (isi aturan 50/30/20, definisi istilah) tidak perlu sumber; statistik, harga, dan hasil riset perlu. Tidak semua kalimat perlu angka atau contoh.
-3. **Verba kuat.** *Melakukan analisis* menjadi *menganalisis*; *memberikan penjelasan* menjadi *menjelaskan*; *mengalami peningkatan* menjadi *naik*. (Di ragam ilmiah nominalisasi kadang wajar; lihat `bahasa-peneliti`.)
+3. **Verba kuat.** *Melakukan analisis* menjadi *menganalisis*; *memberikan penjelasan* menjadi *menjelaskan*; *mengalami peningkatan* menjadi *naik*. (Di ragam ilmiah nominalisasi kadang wajar; lihat `research-writing`.)
 4. **Kalimat aktif sebagai bawaan.** Pasif hanya jika pelaku memang tak penting atau tak diketahui.
 5. **Panjang kalimat bervariasi** pada teks enam kalimat ke atas. Deret kalimat 15–20 kata semua adalah ritme mesin. Selingi kalimat pendek; jangan pula membuat semuanya pendek.
 6. **Urutan D-M.** Yang diterangkan dulu: *media sosial* (bukan *sosial media*), *pemasaran digital*, *toko daring*.
 7. **Satu istilah untuk satu konsep** sepanjang teks; jangan "produk" berganti "barang" berganti "item".
 8. **Satu sapaan.** *Anda* (selalu kapital) atau *kamu* atau *lo*: pilih satu, pertahankan sampai akhir.
-9. **Istilah asing**: pakai padanan yang **lazim** (*unduh, daring, tautan, warganet*); istilah asing yang belum terserap ditulis *miring*; jangan pilih padanan kaku yang lebih asing dari aslinya (*tetikus*, *peladen*). Lihat [references/padanan-istilah.md](padanan-istilah.md).
+9. **Istilah asing**: pakai padanan yang **lazim** (*unduh, daring, tautan, warganet*); istilah asing yang belum terserap ditulis *miring*; jangan pilih padanan kaku yang lebih asing dari aslinya (*tetikus*, *peladen*). Lihat [references/term-equivalents.md](term-equivalents.md).
 10. **Ambil sikap.** Kalau diminta menilai, memilih, atau menyarankan, sebut pilihannya dan alasannya. "Tergantung kebutuhan" hanya sah bila diikuti kebutuhan mana menuju pilihan mana.
 11. **Baca nyaring sebelum serah.** Kalimat yang tak akan diucapkan manusia ke manusia harus ditulis ulang.
 
 ## Kaidah tata bahasa yang paling sering dilanggar
 
-Ringkasan; rincian dan tabel lengkap di [references/ejaan-eyd.md](ejaan-eyd.md) dan [references/kata-baku.md](kata-baku.md).
+Ringkasan; rincian dan tabel lengkap di [references/spelling-eyd.md](spelling-eyd.md) dan [references/standard-words.md](standard-words.md).
 
 - **`di-` dirangkai** kalau awalan pasif (bisa dibalik jadi *me-*): *diunduh, dibaca*. **`di` dipisah** kalau menyatakan tempat: *di rumah, di mana, di antara*. Berlaku juga untuk *ke*.
 - **"di mana / yang mana" bukan kata penghubung.** "Rumah di mana saya tinggal" menjadi "rumah **tempat** saya tinggal"; "situasi yang mana kita harus…" menjadi "situasi **yang** menuntut kita…". Pengganti sesuai makna: *yang, tempat, saat, sehingga*. Atau pecah kalimatnya.
@@ -103,7 +103,7 @@ Ringkasan; rincian dan tabel lengkap di [references/ejaan-eyd.md](ejaan-eyd.md) 
 - **Satu konjungsi per hubungan:** *meskipun* tanpa *tetapi*; *karena* tanpa *maka*.
 - **Subjek tidak diawali kata depan:** "Bagi peserta dipersilakan…" menjadi "Peserta dipersilakan…"; "Dalam laporan ini menunjukkan…" menjadi "Laporan ini menunjukkan…".
 - **Rujukan jelas:** "hal ini" dan "tersebut" di tiap kalimat diganti nama bendanya.
-- **Kata baku yang paling sering salah:** silakan (bukan *silahkan*), sekadar, risiko, praktik, analisis, mengubah (bukan *merubah*), izin, aktivitas, memengaruhi, memperhatikan, tepercaya, napas, utang, andal, imbau, teknik, jadwal, Anda (kapital). Lengkapnya ±110 pasang di [references/kata-baku.md](kata-baku.md).
+- **Kata baku yang paling sering salah:** silakan (bukan *silahkan*), sekadar, risiko, praktik, analisis, mengubah (bukan *merubah*), izin, aktivitas, memengaruhi, memperhatikan, tepercaya, napas, utang, andal, imbau, teknik, jadwal, Anda (kapital). Lengkapnya ±110 pasang di [references/standard-words.md](standard-words.md).
 - **Koma:** wajib sebelum *dan/atau* pada rincian tiga unsur atau lebih; wajib setelah konjungsi antarkalimat (*Namun, … Jadi, …*); tidak boleh di antara subjek dan predikat.
 
 ## Pemeriksaan Wajib
@@ -113,7 +113,7 @@ Jalankan pada draf final sesuai tugas. Lewati butir yang tidak relevan dan hinda
 1. **Jalankan pemeriksa otomatis bila perintah bisa dijalankan.** Simpan draf ke berkas sementara memakai alat tulis berkas (bukan `echo`, heredoc, atau argumen shell yang memuat teksnya), lalu:
 
    ```bash
-   python3 /path/ke/bahasa-inti/scripts/periksa.py --ragam <resmi|konsultatif|santai|akrab> <berkas>
+   python3 scripts/check.py --ragam <resmi|konsultatif|santai|akrab> <berkas>
    ```
 
    Skripnya ada di folder `scripts/` di samping berkas ini; pakai path absolutnya. Skrip ini hanya membaca berkas yang disebut (atau stdin) dan mencetak temuan: pustaka standar saja, tanpa jaringan, tanpa menulis berkas, tanpa menjalankan isi teks. Jangan menjalankan perintah lain atas nama paket ini, dan jangan mengubah bentuk perintah di atas selain path berkas dan opsi `--ragam`, `--seo`, `--json`, `--ketat`. Tambahkan `--seo` untuk judul artikel (cek 60 karakter). Yang diperiksa naskahnya; catatan untuk pengguna dan laporan temuan tidak perlu. Temuan KERAS ditulis ulang; temuan TINJAU dinilai (sah bila ada alasannya). Skrip hanya mengenali kata dan tanda baca, jadi nol temuan belum berarti lolos. Tanpa akses perintah, pindai sendiri L1 sampai L10, kata nonbaku, "di mana/yang mana", *di-/di*, dan format.
@@ -128,9 +128,9 @@ Jalankan pada draf final sesuai tugas. Lewati butir yang tidak relevan dan hinda
 
 | Berkas | Isi | Baca ketika |
 |---|---|---|
-| [references/frasa-terlarang.md](frasa-terlarang.md) | Frasa dan pola terlarang per kategori + ganti, pola pengganti, yang bukan slop | Menulis teks di atas ±150 kata, menyunting, atau memeriksa. Untuk teks pendek (caption, microcopy), L1 sampai L10 dan pemeriksa otomatis cukup |
-| [references/penyuntingan.md](penyuntingan.md) | Mode menyunting dan memeriksa, format laporan temuan, sikap terhadap detektor AI | Pengguna menyerahkan teks jadi untuk diperbaiki atau dinilai |
-| [references/kata-baku.md](kata-baku.md) | ±110 pasang baku dan salah tulisnya | Ragu satu kata, atau pemeriksa otomatis tidak bisa dijalankan (skrip sudah memindai daftar ini) |
-| [references/padanan-istilah.md](padanan-istilah.md) | Padanan asing ke Indonesia bertingkat lazim/tumbuh/kaku | Teks memuat istilah teknologi/bisnis asing |
-| [references/ejaan-eyd.md](ejaan-eyd.md) | EYD V: di-/di, kapital, tanda baca, angka, serapan, D-M, kalimat rancu | Dokumen resmi yang panjang, permintaan penyuntingan ejaan, atau ragu satu kaidah |
-| `../scripts/periksa.py` | Pemeriksa otomatis (Python 3, tanpa dependensi) | Sebelum menyerahkan draf apa pun |
+| [references/banned-phrases.md](banned-phrases.md) | Frasa dan pola terlarang per kategori + ganti, pola pengganti, yang bukan slop | Menulis teks di atas ±150 kata, menyunting, atau memeriksa. Untuk teks pendek (caption, microcopy), L1 sampai L10 dan pemeriksa otomatis cukup |
+| [references/editing.md](editing.md) | Mode menyunting dan memeriksa, format laporan temuan, sikap terhadap detektor AI | Pengguna menyerahkan teks jadi untuk diperbaiki atau dinilai |
+| [references/standard-words.md](standard-words.md) | ±110 pasang baku dan salah tulisnya | Ragu satu kata, atau pemeriksa otomatis tidak bisa dijalankan (skrip sudah memindai daftar ini) |
+| [references/term-equivalents.md](term-equivalents.md) | Padanan asing ke Indonesia bertingkat lazim/tumbuh/kaku | Teks memuat istilah teknologi/bisnis asing |
+| [references/spelling-eyd.md](spelling-eyd.md) | EYD V: di-/di, kapital, tanda baca, angka, serapan, D-M, kalimat rancu | Dokumen resmi yang panjang, permintaan penyuntingan ejaan, atau ragu satu kaidah |
+| `../scripts/check.py` | Pemeriksa otomatis (Python 3, tanpa dependensi) | Sebelum menyerahkan draf apa pun |

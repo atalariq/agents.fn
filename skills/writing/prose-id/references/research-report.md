@@ -1,6 +1,6 @@
 # Laporan: Efektivitas bahasa-skills v1.4.0
 
-Eksperimen terdaftar (protokol di-commit sebelum pengambilan data). Desain dan pertanyaan penelitian ada di [protokol-penelitian.md](protokol-penelitian.md); berkas ini hanya berisi hasil dan pembahasannya. Naskah mentah, keluaran pemeriksa, kunci acak, dan jawaban juri tidak ikut di paket ini; semuanya tetap ada di repositori asal.
+Eksperimen terdaftar (protokol di-commit sebelum pengambilan data). Desain dan pertanyaan penelitian ada di [research-protocol.md](research-protocol.md); berkas ini hanya berisi hasil dan pembahasannya. Naskah mentah, keluaran pemeriksa, kunci acak, dan jawaban juri tidak ikut di paket ini; semuanya tetap ada di repositori asal.
 
 ## Cara menjalankan ulang
 

@@ -61,7 +61,7 @@ Dalam naskah linguistik atau pendidikan bahasa, kalimat salah sering dikutip seb
 ## Suara penulis
 
 Bila pengguna memberi contoh tulisannya sendiri, ikuti panjang kalimat, pilihan kata, dan
-kebiasaan paragrafnya. Pola di `pola-ai.md` hanya ditindak bila memang mengganggu.
+kebiasaan paragrafnya. Pola di `ai-patterns.md` hanya ditindak bila memang mengganggu.
 Gaya penulis yang konsisten lebih berharga daripada prosa yang steril.
 
 ## Bentuk yang benar tetapi sering dicurigai

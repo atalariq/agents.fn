@@ -133,7 +133,7 @@ just doctor        # installed workflow state
 
 `skills/writing/prose-id` is derived from [bahasa-skills](https://github.com/alvinindra/bahasa-skills)
 by Alvin Indra, MIT licensed. The license text ships with the skill at
-`skills/writing/prose-id/LICENSE`. Its rule set and its `periksa.py` checker are
+`skills/writing/prose-id/LICENSE`. Its rule set and its `check.py` checker are
 his work; this repository only reorganised the files, kept the research
 protocol and report as references, and made four behaviour-preserving edits to
 the checker: two set literals, one list comprehension, and one error path.
