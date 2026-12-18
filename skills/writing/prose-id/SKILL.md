@@ -8,7 +8,7 @@ description: >-
   Gunakan untuk draf tulisan, caption, script video, esai, microcopy, atau
   permintaan "tulis dengan suara saya" yang menyertakan profil suara. Untuk
   merapikan atau memeriksa teks jadi, pakai prose-edit. Untuk alur UX dan
-  dokumen teknis, pakai ux-design atau technical-writing.
+  dokumen teknis, pakai ux-design atau prose-edit.
 ---
 
 # prose-id: panduan teks bahasa Indonesia

@@ -6,7 +6,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$here/.."
 script="$root/scripts/build-skill-bundles.py"
-probe="skills/writing/eli5/references/probe-crossref.md"
+probe="skills/writing/prose-edit/references/probe-crossref.md"
 failures=0
 checks=0
 
@@ -39,7 +39,7 @@ if python3 "$script" >/dev/null 2>"$stderr_file"; then
 else
   pass
 fi
-if grep -q "distill" "$stderr_file" && grep -q "eli5" "$stderr_file"; then
+if grep -q "distill" "$stderr_file" && grep -q "prose-edit" "$stderr_file"; then
   pass
 else
   fail "the refusal did not name the skill and the target"

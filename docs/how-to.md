@@ -63,11 +63,9 @@ collection owner.
 | `standup` | An evidence-based standup report is requested. |
 | `distill` | A source should be learned by questions and written into a note. |
 | `card`, `card-approve` | Manual flashcards from a note (`card-approve` imports to Anki). |
-| `eli5` | An idea, code, or error needs an explanation at one reader's level. |
-| `summarize` | A long document needs an executive summary and implications. |
+| `explain` | A document needs a decision-ready digest, or an idea, code, or error needs explaining at one reader's level. |
 | `prose-id` | New Indonesian prose across registers, with an optional evidence-based voice profile. |
-| `prose-edit` | Existing prose needs to sound human. |
-| `technical-writing` | READMEs, how-tos, references, PR text, commit messages. |
+| `prose-edit` | Existing prose needs to sound human; also READMEs, PR text, and commit messages. |
 | `to-wa` | A passage becomes a WhatsApp message. |
 | `writing-skills` | Authoring or reviewing a `SKILL.md`. |
 
@@ -122,7 +120,7 @@ Under time pressure, compress the plan and never the proof.
 | --- | --- |
 | Thesis, paper, coursework | `propose`/`grilling` → `research`/`source-audit` → `architect` → `writing-plans` → `prose-id` → `review-plan` → `prose-edit` |
 | Product or business | `propose`/`decide` → `triage`/`writing-plans` → `implement`/`tdd` → `verify` → `review-diff` → `ship` |
-| Content | `research`/`source-audit` → `propose` → `prose-id`/`technical-writing`/`prose-edit` → `to-wa` → `retro` |
+| Content | `research`/`source-audit` → `propose` → `prose-id`/`prose-edit` → `to-wa` → `retro` |
 
 ## Lightweight team pilot
 

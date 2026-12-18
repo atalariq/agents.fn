@@ -23,7 +23,7 @@ out.
 | `research` | `research`, `source-audit`, `adopt-skill`, `benchmark-models` |
 | `study` | `distill`, `card`, `card-approve` |
 | `workflow` | `propose`, `decide`, `grilling`, `triage`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate`, `herdr-core`, `ship`, `handoff-read`, `handoff-write`, `retro`, `standup` |
-| `writing` | `prose-edit`, `prose-id`, `technical-writing`, `to-wa`, `summarize`, `eli5`, `writing-skills` |
+| `writing` | `prose-edit`, `prose-id`, `explain`, `to-wa`, `writing-skills` |
 
 ### Manual-only skills
 

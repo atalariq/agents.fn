@@ -6,8 +6,8 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$here/.."
-probe="skills/writing/eli5/references/probe-paths.md"
-target="$root/skills/writing/eli5/SKILL.md"
+probe="skills/writing/prose-edit/references/probe-paths.md"
+target="$root/skills/writing/prose-edit/SKILL.md"
 backup="$(mktemp)"
 failures=0
 checks=0

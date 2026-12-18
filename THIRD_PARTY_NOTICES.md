@@ -7,9 +7,6 @@ file lists them so a reader does not have to infer it from the tree.
 | Path | Upstream | License | Ship with |
 |---|---|---|---|
 | `skills/writing/prose-id/` | [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) | MIT, © 2026 Alvin Indra | `skills/writing/prose-id/LICENSE` |
-| `skills/writing/eli5/` | [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5) | MIT, © 2026 | `skills/writing/eli5/LICENSE` |
-| `skills/writing/summarize/` | [sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes) | Custom terms, **not** MIT | `skills/writing/summarize/LICENSE.md` |
-| `skills/writing/technical-writing/` | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | MIT, © 2026 Lauren Tan and Michael Denyer | `skills/writing/technical-writing/LICENSE` |
 | `skills/design/design-ui/` | [diego3g/craft](https://github.com/diego3g/craft) | MIT, © 2026 Diego Fernandes | `skills/design/design-ui/LICENSE` |
 | `skills/design/design-ui/` | [educlopez/ui-craft](https://github.com/educlopez/ui-craft) | MIT, © 2026 Eduardo Calvo | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/design/design-ui/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0, © 2025 Paul Bakaus | rules folded in; no license file shipped, credited in `README.md` |
@@ -36,18 +33,6 @@ file lists them so a reader does not have to infer it from the tree.
 | `skills/engineering/implement/`, `skills/engineering/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/workflow/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | `skills/workflow/herdr-core/LICENSE` |
 
-## What the custom terms require
-
-The `summarize` skill comes from a collection whose license permits personal
-use, commercial application, modification and internal sharing. It forbids
-resale, removing attribution, and using substantial portions to build a
-competing collection for sale. Credit is requested under the title
-"Top 100 Claude Code Recipes for Knowledge Workers".
-
-This repository is not sold and does not compete with that collection. The
-attribution is kept in the root `README.md` and in the license file shipped
-beside the skill, which is what the no-rebranding clause asks for.
-
 ## What was changed here
 
 Each vendored skill keeps the upstream body. What changed:
@@ -55,14 +40,9 @@ Each vendored skill keeps the upstream body. What changed:
 - `prose-id`: files reorganised from nested `skills/` directories into one
   `references/` tree; two set literals, one list comprehension and one error
   path edited in `check.py`; four internal paths corrected.
-- `eli5`: the frontmatter description was rewritten; the body is unchanged.
-- `summarize`: the frontmatter description was rewritten; the body and the
-  `evals/` file are unchanged.
-- `technical-writing`: reorganised from the pstack skill into one file, keeping
-  its four layers and dropping what duplicated `prose-edit`. Those layers are
-  Diátaxis by Daniele Procida, the Google developer documentation style guide,
-  ASD-STE100 Simplified Technical English, and Global English. No rule text is
-  copied from any of them.
+- `explain`: written here to replace `summarize` and `eli5`; no upstream text
+  or terms ship with it. Its two shapes, document digest and level-matched
+  explanation, follow the working rules and the `prose-edit` handoff.
 - `design-ui`: reorganised from the craft skill. Keeps its `DESIGN.md` contract,
   its states-first order, its token discipline and its rule that a stop is never
   decided for the person. Drops its per-tool adapters, because this repository

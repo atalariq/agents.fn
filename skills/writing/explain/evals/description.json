@@ -1,0 +1,90 @@
+[
+  {
+    "query": "ringkas dokumen ini jadi lima poin utama, saya mau ambil keputusan hari ini",
+    "should_trigger": true
+  },
+  {
+    "query": "summarize this 40-page vendor contract, I need the key points before a meeting at 3pm",
+    "should_trigger": true
+  },
+  {
+    "query": "do I need to read this report? tell me what matters in it",
+    "should_trigger": true
+  },
+  {
+    "query": "buat ringkasan eksekutif dari laporan tahunan ini, sertakan angka yang penting",
+    "should_trigger": true
+  },
+  {
+    "query": "give me the key points of this PDF and the numbers that matter for a renewal decision",
+    "should_trigger": true
+  },
+  {
+    "query": "ringkas notulen rapat ini, saya cuma mau tahu keputusan dan siapa yang mengerjakan apa",
+    "should_trigger": true
+  },
+  {
+    "query": "jelaskan CAP theorem ke anak SMA pakai analogi",
+    "should_trigger": true
+  },
+  {
+    "query": "ELI5 what a database index is",
+    "should_trigger": true
+  },
+  {
+    "query": "explain this error to my manager: why is checkout failing and what does it cost us",
+    "should_trigger": true
+  },
+  {
+    "query": "jelaskan sederhana kenapa test ini flaky, saya belum paham sama sekali",
+    "should_trigger": true
+  },
+  {
+    "query": "break down this React useEffect hook for a college student",
+    "should_trigger": true
+  },
+  {
+    "query": "explain this stack trace like I have never touched Go before",
+    "should_trigger": true
+  },
+  {
+    "query": "perbaiki bahasa ringkasan ini, masih kaku dan kayak tulisan mesin",
+    "should_trigger": false
+  },
+  {
+    "query": "ubah rangkuman ini jadi pesan WhatsApp yang rapi buat grup tim",
+    "should_trigger": false
+  },
+  {
+    "query": "tulis ringkasan produk 100 kata untuk halaman katalog, bahasa Indonesia",
+    "should_trigger": false
+  },
+  {
+    "query": "tulis caption Instagram untuk produk kopi lokal, 3 varian",
+    "should_trigger": false
+  },
+  {
+    "query": "rapikan README ini biar nggak kayak tulisan AI",
+    "should_trigger": false
+  },
+  {
+    "query": "write a 30 second video script explaining our product to investors",
+    "should_trigger": false
+  },
+  {
+    "query": "review this SKILL.md description, does it fire on the right prompts?",
+    "should_trigger": false
+  },
+  {
+    "query": "cek plan ini sebelum dieksekusi, apa yang masih kurang",
+    "should_trigger": false
+  },
+  {
+    "query": "make this commit message say why, not what the diff already shows",
+    "should_trigger": false
+  },
+  {
+    "query": "buat draf artikel blog 800 kata tentang harga emas hari ini",
+    "should_trigger": false
+  }
+]

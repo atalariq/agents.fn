@@ -138,30 +138,12 @@ his work; this repository only reorganised the files, kept the research
 protocol and report as references, and made four behaviour-preserving edits to
 the checker: two set literals, one list comprehension, and one error path.
 
-`skills/writing/eli5` is derived from [DreambigOu/ELI5](https://github.com/DreambigOu/ELI5),
-MIT licensed; the license ships at `skills/writing/eli5/LICENSE`. The body is
-upstream text and only the description was rewritten.
-
-`skills/writing/summarize` is derived from
-[sgharlow/claude-code-recipes](https://github.com/sgharlow/claude-code-recipes),
-which is **not** MIT. It carries its own terms: use, modification and
-commercial application are allowed, while resale, removing attribution, and
-shipping it as a competing product for sale are not. Those terms ship at
-`skills/writing/summarize/LICENSE.md` and are reproduced from the upstream
-license, which asks for credit under the collection's title,
-"Top 100 Claude Code Recipes for Knowledge Workers". The MIT license at the root
-of this repository does not cover that directory. See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`skills/writing/explain` was written here and is covered by this repository's
+MIT license. It replaces the earlier `summarize` and `eli5` skills, whose texts
+came from other collections.
 
 `skills/writing/to-wa` was written here from a prompt drafted with Gemini, and
 is covered by this repository's MIT license.
-
-`skills/writing/technical-writing` is reorganised from the `technical-writing`
-skill in [pstack-claude](https://github.com/michael-denyer/pstack-claude) by
-Lauren Tan and Michael Denyer, MIT, whose license ships beside it. It rests on
-four layers that are other people's work: Diátaxis by Daniele Procida, the
-Google developer documentation style guide, ASD-STE100 Simplified Technical
-English, and Global English. No rule text is copied from those sources.
 
 `skills/design/design-ui` is reorganised from
 [craft](https://github.com/diego3g/craft) by Diego Fernandes, MIT, whose license
