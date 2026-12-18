@@ -141,6 +141,11 @@ Pemeriksaan manual:
 | Berkas | Isi | Baca ketika |
 |---|---|---|
 | [bahasa-inti](references/bahasa-inti.md) | Fondasi: empat keputusan, lima ragam, L1–L10, kewajiban, kaidah tata bahasa | Wajib untuk semua tugas menulis |
+| [id-ai-tells](references/id-ai-tells.md) | Katalog pola AI khas Indonesia dan daftar yang jangan ditandai | Menyunting teks yang terasa mesin atau memeriksa false positive |
+| [pola-ai](references/pola-ai.md) | Katalog pola AI dan kalke Inggris berkode | Menyunting atau memeriksa pola mesin yang berulang |
+| [kalke-diksi](references/kalke-diksi.md) | Kalke terjemahan, verba ringan, padanan istilah, diksi preskriptif | Teks terasa terjemahan atau pilihan katanya kaku |
+| [kalimat-efektif](references/kalimat-efektif.md) | Subjek hilang, perangkai, nominalisasi, pleonasme, panjang kalimat | Kalimat kaku, berbelit, atau sulit dibaca |
+| [pertahankan](references/pertahankan.md) | Konvensi dan variasi sah yang jangan dikoreksi berlebihan | Sebelum menandai kesalahan atau menyunting teks orang lain |
 | [kontrak](references/kontrak.md) | Batas mode, integritas fakta, penanda kekurangan, etika AI dan privasi | Wajib sebelum menulis atau menyunting |
 | [frasa-terlarang](references/frasa-terlarang.md) | Katalog frasa/pola terlarang dan penggantinya | Teks di atas ±150 kata, menyunting, atau memeriksa |
 | [ragam-umum](references/ragam-umum.md) | Prosa sehari-hari: blog, media sosial, percakapan, penjelasan teknis | Kategori Umum atau penjelasan untuk pembaca awam |
