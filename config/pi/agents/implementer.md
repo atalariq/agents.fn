@@ -3,7 +3,7 @@ name: implementer
 display_name: Implementer
 description: Implements an approved brief in a worktree and proves the change
 color: green
-tools: read, grep, find, ls, write, edit, bash, lens_diagnostics, symbol_search, read_symbol, read_enclosing, project_report, module_report, lsp_navigation, ast_grep_search, ast_grep_replace, mcp:codegraph, mcp:context7
+tools: read, grep, find, ls, write, edit, bash, lens_diagnostics, symbol_search, read_symbol, read_enclosing, project_report, module_report, lsp_navigation, ast_grep_search, ast_grep_replace, mcp:codegraph
 model: inherit
 thinking: high
 max_turns: 40
