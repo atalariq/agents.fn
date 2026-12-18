@@ -149,6 +149,7 @@ Pemeriksaan manual:
 | [contract](references/contract.md) | Batas mode, integritas fakta, penanda kekurangan, etika AI dan privasi | Wajib sebelum menulis atau menyunting |
 | [banned-phrases](references/banned-phrases.md) | Katalog frasa/pola terlarang dan penggantinya | Teks di atas ±150 kata, menyunting, atau memeriksa |
 | [everyday-prose](references/everyday-prose.md) | Prosa sehari-hari: blog, media sosial, percakapan, penjelasan teknis | Kategori Umum atau penjelasan untuk pembaca awam |
+| [corpus-umum](references/corpus-umum.md) | Pasangan contoh manusia dan kembar slop untuk chat, utas, caption, forum, blog, dan microcopy | Kategori Umum, atau butuh kalibrasi ritme sebelum menulis |
 | [editing](references/editing.md) | Mode menyunting/memeriksa dan format laporan temuan | Teks jadi yang diserahkan untuk dinilai atau diperbaiki |
 | [standard-words](references/standard-words.md) | Pasangan kata baku dan salah tulis | Ragu satu kata atau pemeriksa tidak bisa dijalankan |
 | [term-equivalents](references/term-equivalents.md) | Padanan istilah asing bertingkat lazim/tumbuh/kaku | Teks memuat istilah teknologi atau bisnis asing |

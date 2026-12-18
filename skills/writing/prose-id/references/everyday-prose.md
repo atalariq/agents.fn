@@ -4,7 +4,8 @@ Berkas ini untuk prosa sehari-hari yang bukan dokumen formal, bukan copy
 penjualan, dan bukan naskah akademik. Untuk aturan per platform (Instagram,
 TikTok, X, LinkedIn, Facebook, script video pendek), baca
 [social-media](social-media.md). Untuk aturan inti dan lima ragam, baca
-[core-rules](core-rules.md).
+[core-rules](core-rules.md). Untuk contoh bunyi manusia lawan kembarannya yang
+slop di tiap medium, baca [corpus-umum](corpus-umum.md).
 
 ## Prinsip dasar
 

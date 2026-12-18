@@ -1,0 +1,90 @@
+[
+  {
+    "query": "tulis caption Instagram untuk produk kopi lokal, bahasa Indonesia, 3 varian",
+    "should_trigger": true
+  },
+  {
+    "query": "buatkan draf artikel SEO 800 kata tentang harga emas hari ini untuk situs perusahaan",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis script video 5 menit soal Docker untuk pemula, gaya santai",
+    "should_trigger": true
+  },
+  {
+    "query": "buatkan pengumuman rapat untuk grup WA, bahasa Indonesia",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis deskripsi produk untuk halaman toko online, gaya santai",
+    "should_trigger": true
+  },
+  {
+    "query": "bikinin email ke client soal keterlambatan pengiriman, sopan tapi tegas",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis abstrak skripsi 250 kata tentang prediksi churn, bahasa Indonesia",
+    "should_trigger": true
+  },
+  {
+    "query": "bikin caption TikTok buat promo diskon akhir bulan",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis postingan blog tentang cara mulai lari pagi buat pemula",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis microcopy tombol dan pesan error untuk aplikasi kasir",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis utas X tentang pengalaman kerja remote, bahasa Indonesia",
+    "should_trigger": true
+  },
+  {
+    "query": "draft a product announcement in Indonesian for our newsletter",
+    "should_trigger": true
+  },
+  {
+    "query": "rapikan tulisan ini biar nggak kayak AI",
+    "should_trigger": false
+  },
+  {
+    "query": "cek apakah teks ini mengandung frasa AI-slop, tunjukkan dan perbaiki",
+    "should_trigger": false
+  },
+  {
+    "query": "ubah pengumuman rapat ini jadi format WhatsApp yang rapi buat grup",
+    "should_trigger": false
+  },
+  {
+    "query": "ringkas dokumen ini jadi lima poin utama, saya mau ambil keputusan hari ini",
+    "should_trigger": false
+  },
+  {
+    "query": "jelaskan CAP theorem ke anak SMA pakai analogi",
+    "should_trigger": false
+  },
+  {
+    "query": "write a cold email in English to a potential client",
+    "should_trigger": false
+  },
+  {
+    "query": "review this SKILL.md description, does it fire on the right prompts?",
+    "should_trigger": false
+  },
+  {
+    "query": "tulis unit test untuk fungsi ini",
+    "should_trigger": false
+  },
+  {
+    "query": "buatkan slide deck presentasi 10 slide untuk rapat direksi",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the broken link in this README",
+    "should_trigger": false
+  }
+]
