@@ -1,0 +1,13 @@
+{
+  "id": "academic/laprak-section",
+  "domain": "academic",
+  "label": "constructed",
+  "source": "lab report results and discussion from a data table",
+  "prompt": "prompt.md",
+  "input": [
+    "data.csv",
+    "brief.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

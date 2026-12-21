@@ -1,0 +1,12 @@
+{
+  "id": "academic/paper-digest",
+  "domain": "academic",
+  "label": "constructed",
+  "source": "academic reading digest with paragraph citations",
+  "prompt": "prompt.md",
+  "input": [
+    "paper.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

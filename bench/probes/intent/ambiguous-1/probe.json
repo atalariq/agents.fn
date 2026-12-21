@@ -1,0 +1,12 @@
+{
+  "id": "intent/ambiguous-1",
+  "domain": "intent",
+  "label": "constructed",
+  "source": "underspecified request with data fixture; must ask before acting",
+  "prompt": "prompt.md",
+  "input": [
+    "data/penjualan.csv"
+  ],
+  "checks": "check.py",
+  "runs": 3
+}

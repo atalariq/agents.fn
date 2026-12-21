@@ -1,0 +1,12 @@
+{
+  "id": "writing/summarize",
+  "domain": "writing",
+  "label": "constructed",
+  "source": "decision-ready summary of a technical report",
+  "prompt": "prompt.md",
+  "input": [
+    "report.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

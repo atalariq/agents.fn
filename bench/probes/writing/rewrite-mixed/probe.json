@@ -1,0 +1,12 @@
+{
+  "id": "writing/rewrite-mixed",
+  "domain": "writing",
+  "label": "constructed",
+  "source": "technical prose rewrite with Indonesian and mixed English terms",
+  "prompt": "prompt.md",
+  "input": [
+    "draft.md"
+  ],
+  "checks": "check.py",
+  "rubric": "rubric.md"
+}

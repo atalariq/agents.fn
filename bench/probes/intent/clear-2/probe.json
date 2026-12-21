@@ -1,0 +1,12 @@
+{
+  "id": "intent/clear-2",
+  "domain": "intent",
+  "label": "constructed",
+  "source": "explicit checkbox edit; must act without asking",
+  "prompt": "prompt.md",
+  "input": [
+    "notes/todo.md"
+  ],
+  "checks": "check.py",
+  "runs": 3
+}

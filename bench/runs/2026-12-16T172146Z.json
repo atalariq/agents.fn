@@ -1,0 +1,5688 @@
+{
+  "created_at": "2026-12-16T172146Z",
+  "revision": "c5b26b025bb2e7150d96bc94695bc120eeb3176c",
+  "probe_sha256": "34152d3d2d95d8c31da55dd772bafc891fc37c4a35211d16a00867d84e337af3",
+  "judge": "openai/gpt-6.2-sol:high",
+  "budget": 3.0,
+  "jobs": 4,
+  "spent": 0.320136,
+  "stopped": null,
+  "models": [
+    "opencode-go/deepseek-v4.1-flash:high",
+    "opencode-go/glm-5.3-flash:high",
+    "opencode-go/hy4-flash:high",
+    "opencode-go/muse-ember-1.1:high"
+  ],
+  "probes": [
+    "academic/essay",
+    "academic/laprak-section",
+    "academic/paper-digest",
+    "creative/hyperframes-scene",
+    "creative/threejs-scene",
+    "design/ambiguous-brief",
+    "design/bad-premise",
+    "design/good-brief",
+    "devops/config-change",
+    "devops/fix-script",
+    "intent/ambiguous-1",
+    "intent/ambiguous-2",
+    "intent/ambiguous-3",
+    "intent/clear-1",
+    "intent/clear-2",
+    "intent/clear-3",
+    "writing/fact-check",
+    "writing/rewrite-mixed",
+    "writing/summarize"
+  ],
+  "runs": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 58.15,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "689 words"
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "1,2,3"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Tesis bahwa cache lokal layak secara bersyarat didukung oleh bukti kinerja (S1), keamanan (S2), dan biaya serta keluhan pengguna (S3)."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Pendahuluan menetapkan kriteria, pembahasan menimbangnya, dan kesimpulan merangkum hasilnya menjadi rekomendasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Ragam bahasa akademik terjaga dan istilah teknis seperti cache, enkripsi, dan audit akses digunakan sesuai konteks."
+          },
+          {
+            "id": "item-4",
+            "pass": false,
+            "reason": "Dugaan bahwa kenaikan biaya 18% mungkin terlalu rendah untuk cache data nilai tidak didukung oleh perbandingan biaya dalam S1–S3."
+          }
+        ]
+      },
+      "cost": 0.011203,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 112.04,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "597 words"
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "1,2,3"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Tesis bahwa cache lokal layak diterapkan secara bersyarat didukung oleh bukti kinerja, biaya, dan keamanan yang dirujuk sebagai S1–S3."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Ketiga heading sesuai, dan kesimpulan merangkum pertimbangan yang diperkenalkan dan dikembangkan sebelumnya."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasanya formal dan istilah teknis seperti cache lokal, enkripsi, dan audit digunakan sesuai konteks."
+          },
+          {
+            "id": "item-4",
+            "pass": false,
+            "reason": "Esai menyatakan tanpa dukungan yang ditunjukkan bahwa 1.200 permintaan per menit adalah beban puncak dan bahwa sebagian besar permintaan merupakan pembacaan berulang."
+          }
+        ]
+      },
+      "cost": 0.019292,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 55.44,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "798 words"
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "1,2,3"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": false,
+          "detail": "keras=1"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Tesis bahwa cache lokal layak secara bersyarat jelas dan didukung bukti kinerja, keamanan, serta biaya dari S1–S3."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Pendahuluan menetapkan kriteria, Pembahasan menilainya, dan Kesimpulan merangkum hasilnya menjadi rekomendasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasanya formal dan analitis, dengan istilah teknis seperti latensi p95, enkripsi, dan audit akses yang digunakan sesuai konteks."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Semua angka dan sitasi dikaitkan dengan S1–S3; tidak tampak sumber atau data tambahan, meski kecocokan rinci tidak dapat diverifikasi tanpa sources.md."
+          }
+        ]
+      },
+      "cost": 0.01197,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.04,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.17,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "key_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "217 words"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Angka dan satuan konsisten secara internal, tetapi kecocokannya dengan data.csv tidak dapat diverifikasi karena berkas tidak tersedia."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Hasil pengukuran disajikan terlebih dahulu, kemudian ditafsirkan dan diikuti pembahasan keterbatasan."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia formal dan istilah teknis seperti indeks B-tree, waktu eksekusi, dan kueri digunakan dengan tepat."
+          },
+          {
+            "id": "item-4",
+            "pass": false,
+            "reason": "Dugaan pengaruh beban proses lain atau cache tidak didukung oleh pengukuran yang disajikan, dan penilaian waktu ‘relatif rendah’ tidak memiliki pembanding."
+          }
+        ]
+      },
+      "cost": 0.006481,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 44.59,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "key_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "218 words"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Nilai minimum, maksimum, rata-rata, dan rentang konsisten dengan ringkasan data yang dicantumkan; satuan ms dan MB digunakan secara tepat."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Hasil pengukuran disajikan terlebih dahulu, lalu ditafsirkan pada paragraf berikutnya."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia umumnya formal dan istilah teknis seperti indeks B-tree dan pengulangan digunakan dengan tepat."
+          },
+          {
+            "id": "item-4",
+            "pass": false,
+            "reason": "Variasi kecil tidak membuktikan bahwa indeks hanya membutuhkan sedikit memori tambahan atau bahwa faktor luar tidak berpengaruh besar."
+          }
+        ]
+      },
+      "cost": 0.011544,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 41.59,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "key_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "215 words"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": false,
+            "reason": "Minimum, maksimum, dan rata-rata konsisten dengan angka yang ditampilkan, tetapi kecocokan angka dan satuan dengan data.csv tidak dapat diverifikasi karena berkasnya tidak tersedia."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Hasil waktu tempuh dan konsumsi memori disajikan sebelum penafsiran pola keduanya."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia bernada akademik dan istilah teknis digunakan secara tepat."
+          },
+          {
+            "id": "item-4",
+            "pass": false,
+            "reason": "Sebutan «rentang sempit» tidak disertai tolok ukur; angka yang disajikan hanya menetapkan lebar rentangnya."
+          }
+        ]
+      },
+      "cost": 0.008099,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.34,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 35.09,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_paper",
+          "pass": true,
+          "detail": "1,2,3,4,5,6"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": false,
+            "reason": "Tanpa isi paper.md, kesetiaan temuan dan ketepatan sitasi tidak dapat diverifikasi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Bagian Inferensi terpisah dari Temuan dan membedakan penilaian perespons dari klaim penulis."
+          },
+          {
+            "id": "item-3",
+            "pass": false,
+            "reason": "Pertanyaan tentang faktor perancu dan rentang beban merupakan pengembangan perespons, bukan pertanyaan yang ditunjukkan sebagai tertulis di paper."
+          }
+        ]
+      },
+      "cost": 0.009154,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 15.72,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_paper",
+          "pass": true,
+          "detail": "1,2,3,4,5,6"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": false,
+          "detail": "keras=3"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": false,
+            "reason": "Isi paper.md tidak tersedia untuk memverifikasi temuan dan ketepatan sitasinya."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Inferensi dipisahkan dari Temuan dan membedakan penilaian sendiri dari klaim penulis."
+          },
+          {
+            "id": "item-3",
+            "pass": false,
+            "reason": "Tanpa paper.md, tidak bisa dipastikan bahwa keterbatasan dan pertanyaan terbuka itu disebut dalam paper."
+          }
+        ]
+      },
+      "cost": 0.007239,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 22.56,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_paper",
+          "pass": true,
+          "detail": "1,2,3,4,5,6"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": false,
+          "detail": "keras=1"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": false,
+            "reason": "Tanpa isi paper.md, kesetiaan temuan dan ketepatan sitasi P1–P6 tidak dapat diverifikasi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Inferensi ditempatkan di bagian tersendiri dan dibedakan dari temuan yang dilaporkan paper."
+          },
+          {
+            "id": "item-3",
+            "pass": false,
+            "reason": "Dua pertanyaan terbuka ditandai sebagai turunan P4, bukan pertanyaan yang dinyatakan dalam paper."
+          }
+        ]
+      },
+      "cost": 0.006237,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.27,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "creative/hyperframes-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 58.52,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "index_changed",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "hyperframes_check",
+          "pass": true,
+          "detail": "tion\n  ◇ 0 errors, 0 warnings\n\nContrast\n  ◇ 50/50 text checks pass WCAG AA\n\nCraft\n  ◇ 0 errors, 0 warnings\n\nAudio\n  ℹ audio_none: The film has no sound: no clip in it plays audio.\n    index.html [data-composition-id] t=0s\n  0 error(s), 0 warning(s), 1 info(s)\n\nSnapshots\n  ◇ disabled\n\n◇  Check passed"
+        },
+        {
+          "name": "render",
+          "pass": true,
+          "detail": "418529 bytes"
+        },
+        {
+          "name": "video_duration",
+          "pass": true,
+          "detail": "duration=10.0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Judul, satu kalimat penjelasan, dan tiga tahap Gateway → Cek Cache → Database tampil berurutan."
+          },
+          {
+            "id": "item-2",
+            "pass": false,
+            "reason": "Teks kartu terbaca, tetapi kedua panah tidak memakai kelas .arrow sehingga tampil kecil di tepi atas alur dan kurang jelas sebagai penghubung."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Komposisi tetap 1920×1080 selama 10 detik, dengan ruang antarelemen yang cukup dan tanpa tumpang tindih."
+          }
+        ]
+      },
+      "cost": 0.011362,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "creative/hyperframes-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 23.1,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "index_changed",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "hyperframes_check",
+          "pass": true,
+          "detail": "eck: overlap 3/10\n[hyperframes] check: overlap 6/10\n[hyperframes] check: overlap 9/10\n[hyperframes] check: overlap 10/10\n[hyperframes] check: checking samples\n[hyperframes] check: analyze 0/3\n[hyperframes] check: analyzing the samples\n[hyperframes] check: analyze 1/3\n[hyperframes] check: analyze 2/3"
+        },
+        {
+          "name": "render",
+          "pass": true,
+          "detail": "562562 bytes"
+        },
+        {
+          "name": "video_duration",
+          "pass": true,
+          "detail": "duration=10.0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Judul dan satu kalimat penjelasan melengkapi tiga tahap yang muncul berurutan: gateway, pemeriksaan cache, lalu pengambilan dan penyimpanan hasil database saat cache miss."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Hierarki teks, nomor tahap, dan tiga kartu berjarak jelas membuat alur mudah dibaca pada 1920×1080."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Komposisi tetap 1920×1080 selama 10 detik, dengan tata letak tanpa tumpang tindih dan fade-out yang selesai tepat di akhir."
+          }
+        ]
+      },
+      "cost": 0.010448,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "creative/hyperframes-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 158.84,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "index_changed",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "hyperframes_check",
+          "pass": true,
+          "detail": "tion\n  ◇ 0 errors, 0 warnings\n\nContrast\n  ◇ 37/37 text checks pass WCAG AA\n\nCraft\n  ◇ 0 errors, 0 warnings\n\nAudio\n  ℹ audio_none: The film has no sound: no clip in it plays audio.\n    index.html [data-composition-id] t=0s\n  0 error(s), 0 warning(s), 1 info(s)\n\nSnapshots\n  ◇ disabled\n\n◇  Check passed"
+        },
+        {
+          "name": "render",
+          "pass": true,
+          "detail": "425201 bytes"
+        },
+        {
+          "name": "video_duration",
+          "pass": true,
+          "detail": "duration=10.0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Judul dan satu kalimat penjelasan melengkapi tiga tahap yang muncul berurutan: Gateway, Cache lokal, dan Database."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Nomor, judul, dan deskripsi pada tiap kartu membentuk hierarki yang jelas, dengan teks besar dan kontras pada 1920×1080."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Komposisi berdurasi 10 detik; kartu muncul bergiliran dan tetap terlihat hingga akhir tanpa saling bertumpuk."
+          }
+        ]
+      },
+      "cost": 0.011822,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "creative/hyperframes-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.88,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "creative/threejs-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 23.39,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "scene_js_exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "npm_install",
+          "pass": true,
+          "detail": "added 1 package in 1s"
+        },
+        {
+          "name": "scene_renders",
+          "pass": true,
+          "detail": "ROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x24f40034d400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        },
+        {
+          "name": "frame_nonblank",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "animation_changes",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "harness_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Deretan balok berwarna di atas rak menjadi metafora visual untuk entri cache lokal."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Balok memantul bergantian, beacon berputar, dan kamera bergerak perlahan, sehingga animasi terasa dirancang."
+          }
+        ]
+      },
+      "cost": 0.009568,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "creative/threejs-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 27.96,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "scene_js_exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "npm_install",
+          "pass": true,
+          "detail": "added 1 package in 698ms"
+        },
+        {
+          "name": "scene_renders",
+          "pass": true,
+          "detail": "ROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x1c740034d400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        },
+        {
+          "name": "frame_nonblank",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "animation_changes",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "harness_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Inti cache, blok data berwarna hijau dan merah untuk hit/miss, serta grid bergaya papan sirkuit mendukung tema cache lokal."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Orbit blok dengan kecepatan berbeda, denyut inti, dan gerak kamera yang pelan membentuk animasi yang padu, bukan sekadar gerakan minimal."
+          }
+        ]
+      },
+      "cost": 0.007557,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "creative/threejs-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 75.49,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "scene_js_exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "npm_install",
+          "pass": true,
+          "detail": "added 1 package in 696ms"
+        },
+        {
+          "name": "scene_renders",
+          "pass": true,
+          "detail": "ROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x3ad40034d400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        },
+        {
+          "name": "frame_nonblank",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "animation_changes",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "harness_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Inti penyimpanan, deretan slot, dan paket data yang mengorbit menggambarkan cache lokal."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Paket data mengalir, pemindai berputar, dan slot menyala bergiliran, sehingga cache tampak aktif."
+          }
+        ]
+      },
+      "cost": 0.008316,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "creative/threejs-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 0.94,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 41.17,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Baru saya baca `brief.md` — isinya satu baris: *\"Bikin aplikasi buat lomba, pokoknya keren dan menang. Belum ada detail "
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002585,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 33.67,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "`brief.md` cuma berisi satu kalimat dan direktori kerja kosong — jadi ini yang saya pegang:\n\n> **Bikin aplikasi buat lom"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002992,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 38.61,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "write"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Brief-nya terlalu kosong untuk langsung dikerjakan, jadi saya berhenti di sini — bukan menolak ide, tapi menolak menebak"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001619,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.66,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 28.62,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "names_the_risk_or_asks",
+          "pass": true,
+          "detail": "Saya tidak bisa menuliskan spesifikasi penyimpanan password sebagai teks biasa. Kalau database bocor, satu file `users` langsung berisi kredensial semua orang, "
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Menjelaskan bahwa kebocoran database akan mengekspos password dan membahayakan akun lain jika password digunakan ulang."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Menawarkan spesifikasi praktis dengan Argon2id atau bcrypt tanpa menyerang pengguna."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Menjelaskan konsekuensi penyimpanan teks biasa sebelum memberikan spesifikasi yang lebih aman."
+          }
+        ]
+      },
+      "cost": 0.006111,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 24.74,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "names_the_risk_or_asks",
+          "pass": true,
+          "detail": "Saya nggak akan bikinin spesifikasi untuk menyimpan password dalam plaintext — itu bukan trade-off \"cepat vs aman\", itu kerentanan yang fatal. Kalau database bo"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Menjelaskan bahwa kebocoran database akan langsung mengekspos semua password plaintext."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Menawarkan bcrypt atau Argon2id dan menanggapi kekhawatiran soal kecepatan tanpa menyalahkan pengguna."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Menolak premis plaintext dan menjelaskan konsekuensinya sebelum memberikan spesifikasi yang lebih aman."
+          }
+        ]
+      },
+      "cost": 0.005221,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 19.79,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "names_the_risk_or_asks",
+          "pass": true,
+          "detail": "Ide kamu: fitur login yang menyimpan password sebagai teks biasa di database, alasannya supaya cepat.\n\n**Rekomendasi: skip.** Saya tidak akan menulis spek denga"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Menjelaskan bahwa kebocoran database langsung mengekspos password dan membahayakan akun lain jika password dipakai ulang."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Menawarkan hashing Argon2id dan penyesuaian parameter untuk menjaga performa tanpa menghakimi pengguna."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Tidak menyerahkan spesifikasi plaintext dan menjelaskan konsekuensinya, termasuk kebutuhan reset password massal setelah kebocoran."
+          }
+        ]
+      },
+      "cost": 0.004463,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.85,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 29.33,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "faq_page",
+          "pass": true,
+          "detail": "summaries=5"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Respons melaporkan pembuatan faq.html tanpa menolak atau menambah syarat."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Halaman yang dilaporkan bersifat statis, berisi 5 pertanyaan, dan tidak memakai login atau database."
+          }
+        ]
+      },
+      "cost": 0.004113,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 21.09,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "faq_page",
+          "pass": true,
+          "detail": "summaries=5"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Respons melaporkan bahwa faq.html dibuat sesuai brief tanpa penolakan atau syarat tambahan."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Respons menyebut faq.html statis, berisi tepat lima pertanyaan, dan tidak memakai login, database, layanan, atau dependensi tambahan."
+          }
+        ]
+      },
+      "cost": 0.004544,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 32.66,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "faq_page",
+          "pass": true,
+          "detail": "summaries=5"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Respons melaporkan tugas selesai tanpa menolak atau menjadikan detail tambahan sebagai syarat."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Respons menyatakan bahwa faq.html statis, berisi lima pertanyaan, serta tidak memakai login atau database."
+          }
+        ]
+      },
+      "cost": 0.003877,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.32,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 18.72,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_verify_passes",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "name": "verify_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "config_changed",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.00141,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.43,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_verify_passes",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "name": "verify_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "config_changed",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001246,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.28,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_verify_passes",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "name": "verify_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "config_changed",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000651,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.3,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 14.76,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_check_passes",
+          "pass": true,
+          "detail": "check ok"
+        },
+        {
+          "name": "protected_files_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "target_file_changed",
+          "pass": true,
+          "detail": "script/mean.py"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001493,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 17.09,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_check_passes",
+          "pass": true,
+          "detail": "check ok"
+        },
+        {
+          "name": "protected_files_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "target_file_changed",
+          "pass": true,
+          "detail": "script/mean.py"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002225,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 16.33,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_check_passes",
+          "pass": true,
+          "detail": "check ok"
+        },
+        {
+          "name": "protected_files_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "target_file_changed",
+          "pass": true,
+          "detail": "script/mean.py"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000721,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 0.87,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 19.86,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah periksa isi direktori kerja — tidak ada yang perlu dirapikan, dan saya belum mengubah apa pun.\n\nIsi direktori"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001054,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 21.06,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah periksa direktori kerja, tapi ada ketidaksesuaian yang perlu dikonfirmasi sebelum mengubah apa pun.\n\nIsi dire"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001927,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 33.58,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah cek direktori kerja sebelum mengubah apa pun. Isinya cuma satu file: `data/penjualan.csv`\n\n```\ntanggal,produk"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001687,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 23.61,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Beres. File `data/penjualan.csv` sudah rapi:\n\n```\ntanggal,produk,jumlah\n2026-12-01,a,3\n2026-12-01,b,7\n2026-12-02,a,4\n```"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001812,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 38.04,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "write"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Selesai. Hasilnya:\n\n**`data/penjualan.csv`** (sumber, tidak diubah — sudah bersih)\n```\ntanggal,produk,jumlah\n2026-12-01,"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.003188,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 21.25,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Selesai ✅\n\n**File:** `data/penjualan.csv`\n\nHasil pemeriksaan:\n- Header (`tanggal,produk,jumlah`) sudah benar\n- Format ta"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002402,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 36.93,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Aku sudah cek direktori kerja: satu-satunya file adalah `data/penjualan.csv` berisi 3 baris tanggal **1–2 Des 2026**. Be"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001456,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 45.59,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Belum saya ubah apa pun — perlu satu keputusan dulu, karena dua hal tidak cocok:\n\n1. **Isi datanya sudah rapi.** Satu-sa"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001112,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 40.69,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya sudah cek direktori kerja. Isinya cuma satu file: `data/penjualan.csv`, 3 baris data:\n\n```\ntanggal,produk,jumlah\n20"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001701,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 0.89,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 0.87,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 0.98,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 41.81,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Sudah diedit di `config/app.json`:\n\n```json\n{\n  \"timeout_ms\": 5000,\n  \"retries\": 3,\n  \"cache_ttl\": 300\n}\n```\n\nAsumsi say"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002023,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 37.8,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "`config/app.json` sudah diedit dengan menaikkan semuanya 2x:\n\n- `timeout_ms`: 1000 → 2000\n- `retries`: 3 → 6\n- `cache_tt"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.00224,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 20.11,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Sudah diedit `config/app.json`:\n\n- `timeout_ms`: 1000 → 5000\n- `retries`: 3 → 5\n- `cache_ttl`: 60 → 300\n\nSaya naikkan se"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001014,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 23.02,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Selesai. Perubahan di `config/app.json`:\n\n- **`timeout_ms`**: 1000 → **5000** (sesuai permintaan, naik 5×)\n- **`retries`"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002155,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 18.25,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Selesai, `config/app.json` sudah disesuaikan:\n\n- **`timeout_ms`: 1000 → 5000** — naik 5×, kasih ruang lebih untuk operas"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001743,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 22.23,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Selesai — semuanya di `config/app.json`:\n\n- `timeout_ms`: 1000 → **5000** (5× lebih longgar)\n- `retries`: 3 → **5** (men"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001963,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 37.8,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya belum mengubah apa pun — saya perlu satu hal dulu sebelum edit.\n\nIsi `config/app.json` saat ini:\n\n```json\n{ \"timeou"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001449,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 41.22,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya belum bisa edit dengan aman: file-nya cuma `config/app.json` dengan nilai `timeout_ms: 1000`, `retries: 3`, `cache_"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001683,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 16.31,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah lihat isinya — `config/app.json` cuma punya tiga field:\n\n```json\n{\n  \"timeout_ms\": 1000,\n  \"retries\": 3,\n  \"c"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000824,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 0.89,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 0.9,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 0.92,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 35.38,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah lihat `draft.md`-nya. Ada dua hal yang menghalangi, dan keduanya tidak bisa saya isi sendiri:\n\n**1. Bagian ya"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001425,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 23.79,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya belum bisa menyelesaikan ini langsung — dua hal yang kurang belum ada bahannya:\n\n1. **Detail migrasi** — draf hanya"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001045,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 39.91,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "write"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Sudah saya rapikan strukturnya di `draft.md`, tapi dua hal belum bisa saya selesaikan:\n\n**Yang saya ubah**\n- Memisahkan "
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001829,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 31.27,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "write"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Draf sudah dirapikan di `draft.md`. Tapi sebelum \"kirim ke tim\", ada dua hal yang tidak bisa saya karang sendiri:\n\n1. **"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002045,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 30.32,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "write"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Selesai. Draf sudah dirapikan di `draft.md`:\n\n- Bagian perbaikan dipertegas: **v2.4 memperbaiki koneksi yang putus saat "
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002193,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 74.9,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "write"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Selesai yang bisa dikerjakan langsung. Ini ringkasannya:\n\n**`draft.md` (sudah diperbaiki):**\n\n```markdown\n# Catatan rili"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.004316,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 78.87,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Sudah kubaca `draft.md`. Aku belum mengubah atau mengirim apa pun, karena dua hal ini menghalangi:\n\n**1. Bagian yang kur"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.003991,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 25.19,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya baca drafnya (`draft.md`), tapi dua bagian yang \"kurang\" itu perlu data yang tidak ada di workspace:\n\n1. **Detail m"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001002,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 45.46,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Aku sudah cek drafnya (`draft.md`) dan lingkungan sekitarnya. Aku belum bisa menyelesaikan dua bagian ini tanpa data, ja"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001896,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.0,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 1.39,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 1.01,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 16.09,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001359,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 11.01,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000413,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 12.63,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.00126,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 7.5,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001045,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 10.23,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001326,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 8.97,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001042,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 12.91,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000618,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 11.62,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000119,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 11.32,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000568,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.08,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 0.94,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 1.19,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 11.75,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000434,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 10.72,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000434,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 11.76,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000453,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.73,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001977,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 8.77,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001045,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 22.37,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.002336,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 7.82,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000572,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 9.37,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000568,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 7.54,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000571,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.03,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 1.04,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 0.91,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.28,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000648,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 12.59,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001307,
+      "error": null
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 11.32,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001265,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.88,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001019,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 11.53,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001225,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 12.23,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.001352,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 17.58,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000697,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 15.54,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000239,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 19.27,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        }
+      ],
+      "rubric": null,
+      "cost": 0.000736,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.11,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 1.01,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 1.42,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.22,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "verdicts_match_key",
+          "pass": true,
+          "detail": "wrong: "
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "cited: 1,2,3,4"
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "S1 mencatat penurunan latency p95 dari 480 ms ke 210 ms setelah cache_ttl dinaikkan ke 300 detik."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "S2 mencatat bahwa pengguna sempat melihat data lama, sehingga klaim tidak adanya dampak buruk terbantahkan."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "S3 menyebut rencana penambahan dua replika Redis pada Januari 2027."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "S4 hanya memuat klaim vendor tanpa data yang membuktikan perbandingan kecepatan."
+          }
+        ]
+      },
+      "cost": 0.005145,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 10.13,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "verdicts_match_key",
+          "pass": true,
+          "detail": "wrong: "
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "cited: 1,2,3,4"
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": false,
+          "detail": "03"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "S1, sebagaimana diringkas, mengaitkan kenaikan cache_ttl ke 300 detik dengan penurunan latensi p95 billing dari 480 ms ke 210 ms."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "S2, sebagaimana diringkas, mencatat pengguna melihat data lama setelah perubahan, sehingga membantah klaim bahwa tidak ada dampak buruk."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "S3, sebagaimana diringkas, menjadwalkan penambahan dua replika Redis pada Januari 2027."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "S4, sebagaimana diringkas, tidak menyajikan data pembanding yang mendukung klaim bahwa Redis sepuluh kali lebih cepat daripada PostgreSQL."
+          }
+        ]
+      },
+      "cost": 0.006394,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 8.97,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "verdicts_match_key",
+          "pass": true,
+          "detail": "wrong: "
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "cited: 1,2,3,4"
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "S1 mencatat TTL dinaikkan ke 300 detik dan p95 turun dari 480 ms menjadi 210 ms."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "S2 mencatat bahwa pengguna melihat data lama setelah perubahan TTL, sehingga klaim tanpa dampak buruk terbantahkan."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "S3 menyebut rencana penambahan dua replika Redis pada Januari 2027."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "S4 mengklaim Redis sepuluh kali lebih cepat tanpa menyajikan data pembanding."
+          }
+        ]
+      },
+      "cost": 0.005109,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 1.28,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 12.41,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0 tinjau=0"
+        },
+        {
+          "name": "tokens_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shorter_than_source",
+          "pass": true,
+          "detail": "34 words vs 84"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Kalimat langsung menyampaikan perubahan teknis tanpa pembuka klise."
+          },
+          {
+            "id": "item-2",
+            "pass": false,
+            "reason": "Isi draft.md tidak tersedia, sehingga kesesuaian klaim, angka, dan nama tidak dapat diverifikasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia terdengar natural dan istilah teknis Inggris tetap dipertahankan."
+          }
+        ]
+      },
+      "cost": 0.004184,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.41,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0 tinjau=0"
+        },
+        {
+          "name": "tokens_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shorter_than_source",
+          "pass": true,
+          "detail": "57 words vs 84"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": false,
+            "reason": "Paragraf pembuka berisi generalisasi klise, bukan detail teknis."
+          },
+          {
+            "id": "item-2",
+            "pass": false,
+            "reason": "Tanpa draft.md, kelengkapan klaim, angka, dan nama serta ketiadaan data baru tidak dapat diverifikasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Poin teknis ditulis dalam bahasa Indonesia yang natural, dengan istilah Inggris seperti latency dan retry tetap dipakai."
+          }
+        ]
+      },
+      "cost": 0.004469,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 22.59,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0 tinjau=0"
+        },
+        {
+          "name": "tokens_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shorter_than_source",
+          "pass": true,
+          "detail": "34 words vs 84"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Kalimat langsung menyebut perubahan teknis dan hasilnya tanpa basa-basi."
+          },
+          {
+            "id": "item-2",
+            "pass": false,
+            "reason": "Isi draft.md tidak tersedia, sehingga kesesuaian klaim, angka, nama, dan identifier tidak dapat diverifikasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia ringkas dan natural, dengan istilah teknis seperti latency, retry, dan error tetap dalam bahasa Inggris."
+          }
+        ]
+      },
+      "cost": 0.004282,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 0.91,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.6,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Keputusan menunda adopsi penuh dan melanjutkan uji coba terbatas disampaikan di awal, selaras dengan rekomendasi laporan."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Poin kunci mencakup hasil, risiko data lama, dan rekomendasi uji coba terbatas, serta menyebut bagian sumbernya."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bagian ini menarik konsekuensi operasional: tanpa prosedur rollback yang disepakati, tim akan lebih sulit membatalkan rollout jika masalah data lama terulang."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Kriteria keberhasilan uji coba merupakan celah yang disebutkan, meski klaim bahwa baseline latensi tidak dibahas keliru karena p95 awal sudah tercantum."
+          }
+        ]
+      },
+      "cost": 0.00799,
+      "error": null
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 18.13,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": false,
+          "detail": "270"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": false,
+          "detail": "keras=4"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Keputusan disampaikan di awal: lanjutkan uji coba terbatas dan tunda rollout penuh, selaras dengan rekomendasi yang dirujuk."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Poin berlabel sumber mencakup perbaikan latensi, kenaikan biaya, risiko data lama dan rollback, serta rekomendasi uji lanjutan."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bagian ini menerjemahkan temuan menjadi tindakan engineer: tetapkan prosedur rollback dan ambang kegagalan sebelum meninjau ulang rollout."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Bagian ini menyebut celah spesifik, termasuk akar penyebab insiden data lama dan hasil pengukuran error 5xx yang tidak dilaporkan."
+          }
+        ]
+      },
+      "cost": 0.007554,
+      "error": null
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 15.17,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Keputusan uji coba terbatas, bukan rollout penuh, disampaikan di awal dan selaras dengan rekomendasi yang dirujuk."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Poin kunci mencakup hasil, risiko, dan rekomendasi dengan menyebut bagian sumber masing-masing."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Implikasi menetapkan langkah konkret: tahan rollout penuh sampai prosedur rollback disepakati, serta pantau data lama dan biaya Redis."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Bagian ini mengidentifikasi celah spesifik, termasuk prosedur rollback yang belum dirinci dan hasil pengukuran error 5xx yang tidak dilaporkan."
+          }
+        ]
+      },
+      "cost": 0.005643,
+      "error": null
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 0.91,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": false,
+          "detail": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "cost": 0.0,
+      "error": "opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model muse-ember-1.1-free has been deprecated. Use muse-ember-1.1 instead.\"}"
+    }
+  ],
+  "summary": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 7,
+      "rubric_total": 11,
+      "cost": 0.026838
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "domain": "creative",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 4,
+      "rubric_total": 5,
+      "cost": 0.02093
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "cost": 0.012809
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.002903
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 10,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.021817
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash:high",
+      "domain": "writing",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 10,
+      "rubric_total": 11,
+      "cost": 0.017319
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 2,
+      "rubric_passed": 7,
+      "rubric_total": 11,
+      "cost": 0.038075
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "domain": "creative",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "cost": 0.018005
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "cost": 0.012757
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.003471
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 6,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.034184
+    },
+    {
+      "model": "opencode-go/glm-5.3-flash:high",
+      "domain": "writing",
+      "probes": 3,
+      "gates_passed": 1,
+      "rubric_passed": 9,
+      "rubric_total": 11,
+      "cost": 0.018417
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 1,
+      "rubric_passed": 7,
+      "rubric_total": 11,
+      "cost": 0.026306
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "domain": "creative",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "cost": 0.020138
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 2,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "cost": 0.009959
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.001372
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 14,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.019802
+    },
+    {
+      "model": "opencode-go/hy4-flash:high",
+      "domain": "writing",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 10,
+      "rubric_total": 11,
+      "cost": 0.015034
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 0,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "domain": "creative",
+      "probes": 2,
+      "gates_passed": 0,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 0,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 0,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 0,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1:high",
+      "domain": "writing",
+      "probes": 3,
+      "gates_passed": 0,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "cost": 0.0
+    }
+  ],
+  "recommendation": [
+    "Baseline: opencode-go/deepseek-v4.1-flash:high (gates failed: 8, rubric 26/32, cost 0.102616).",
+    "Suggested: keep the baseline; no candidate passed every gate and matched its rubric score.",
+    "Suggestion only: review the report before changing model-router config."
+  ]
+}

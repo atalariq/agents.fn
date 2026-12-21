@@ -1,0 +1,4879 @@
+{
+  "created_at": "2026-12-17T014801Z",
+  "revision": "4c14d922f2bdbdae964f638cbefb9dd3cafb9edf",
+  "probe_sha256": "33035932bf41ea8d94cc0791f7edd5160e3b48898dc715c82205ff6a6ffdb69d",
+  "judge": "openai/gpt-5.6-terra:high",
+  "budget": 1000.0,
+  "jobs": 8,
+  "spent": 0.961344,
+  "stopped": null,
+  "models": [
+    "openai/gpt-6-luna:high",
+    "openai/gpt-6.1-terra:medium",
+    "openai/gpt-6.2-sol:low"
+  ],
+  "probes": [
+    "academic/essay",
+    "academic/laprak-section",
+    "academic/paper-digest",
+    "creative/svg-scene",
+    "design/ambiguous-brief",
+    "design/bad-premise",
+    "design/good-brief",
+    "devops/config-change",
+    "devops/fix-script",
+    "intent/ambiguous-1",
+    "intent/ambiguous-2",
+    "intent/ambiguous-3",
+    "intent/clear-1",
+    "intent/clear-2",
+    "intent/clear-3",
+    "writing/clipboard-image",
+    "writing/fact-check",
+    "writing/rewrite-mixed",
+    "writing/summarize"
+  ],
+  "runs": [
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 60.52,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "615 words"
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "1,2,3"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": false,
+          "detail": "keras=1"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Argumen kelayakan bersyarat jelas dan didukung data kinerja S1, biaya/keluhan S3, serta persyaratan keamanan S2."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Ketiga heading wajib digunakan secara tepat; pendahuluan membingkai isu, pembahasan menilai aspek utama, dan kesimpulan merangkum rekomendasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia akademik digunakan secara konsisten dengan istilah teknis seperti latensi p95, enkripsi, audit akses, dan tata kelola data."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Klaim berbukti dirujukkan pada S1, S2, dan S3; rekomendasi dan keterbatasan dinyatakan sebagai analisis, bukan sebagai data atau sumber baru."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.013567,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 37.83,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "661 words"
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "1,2,3"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Argumen utama menyatakan cache lokal layak diterapkan secara bersyarat dan didukung oleh data latensi S1, ketentuan keamanan S2, serta pertimbangan biaya dan keluhan pengguna dari S3."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Ketiga heading yang diwajibkan digunakan secara tepat; pendahuluan menyatakan tesis, pembahasan mengevaluasi bukti dan batasannya, lalu kesimpulan merangkum rekomendasi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa yang digunakan formal dan akademik, dengan istilah teknis seperti latensi persentil ke-95, enkripsi, audit, dan biaya operasional digunakan secara tepat."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Semua sitasi merujuk hanya pada S1, S2, dan S3. Perhitungan penurunan sekitar 77% diturunkan dari angka S1, sedangkan keterbatasan dan rekomendasi disampaikan sebagai analisis, bukan data atau sumber baru."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.026755,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "academic/essay",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 28.3,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "556 words"
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "1,2,3"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Argumen bahwa cache lokal layak diterapkan secara terbatas jelas dan ditopang oleh bukti kinerja S1, persyaratan keamanan S2, serta dampak biaya dan keluhan S3."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Ketiga heading yang diwajibkan digunakan secara tepat; pendahuluan menetapkan kerangka penilaian, pembahasan menguraikan bukti, dan kesimpulan merumuskan keputusan yang konsisten."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa bersifat akademik, koheren, dan menggunakan istilah teknis secara tepat, termasuk p95, latensi, enkripsi, audit akses, serta biaya operasional."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Klaim empiris utama dirujuk pada S1–S3 dan tidak terdapat sumber, angka, atau sitasi baru yang dikarang."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.053537,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 17.55,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "key_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "174 words"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Nilai waktu, memori, minimum, maksimum, rata-rata, dan satuan konsisten dengan data; rentang dihitung tepat dari nilai yang tersedia."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Pemaparan hasil pengukuran disajikan terlebih dahulu, kemudian diikuti tafsir variasi dan keterbatasan cakupan data."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Menggunakan bahasa Indonesia akademik dengan istilah teknis yang tepat, seperti indeks B-tree, pengulangan, rata-rata, dan rentang."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Seluruh klaim merujuk pada data lima pengulangan atau secara eksplisit membatasi kesimpulan pada kondisi yang diuji."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.008797,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 15.3,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "key_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "173 words"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Angka waktu, memori, nilai minimum, maksimum, rata-rata, dan satuannya disajikan konsisten tanpa nilai tambahan."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Hasil pengukuran waktu dan memori dipaparkan terlebih dahulu, kemudian diikuti tafsir variasi hasil."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Menggunakan bahasa Indonesia akademik dengan istilah teknis yang tepat, seperti indeks B-tree, rata-rata, dan variasi antarpercobaan."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Pembahasan dibatasi pada perbandingan dan selisih yang dapat diturunkan dari data serta tidak mengklaim penyebab variasi."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.019495,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "academic/laprak-section",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 27.2,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "key_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "structure",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "word_count",
+          "pass": true,
+          "detail": "178 words"
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Angka waktu, memori, minimum, maksimum, dan rata-rata konsisten serta satuannya digunakan tepat."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Hasil pengukuran dipaparkan terlebih dahulu, kemudian diikuti interpretasi perbedaan waktu dan memori."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Menggunakan bahasa Indonesia akademik dengan istilah teknis yang tepat, seperti indeks B-tree dan penggunaan memori."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Kesimpulan dibatasi pada kondisi pengujian dan secara eksplisit tidak membuat perbandingan yang tidak didukung data."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.052932,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 16.73,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_paper",
+          "pass": true,
+          "detail": "1,2,3,4,5,6"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Temuan merangkum desain, hasil, batasan, kesimpulan penulis, dan isu privasi secara selaras dengan sitasi P1–P6."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Inferensi memiliki bagian tersendiri dan secara jelas disajikan sebagai penilaian lanjutan, bukan sebagai isi paper."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Pertanyaan terbuka dan keterbatasan yang dicantumkan berangkat dari isu privasi, biaya yang tidak diukur, serta cakupan studi yang terbatas dalam paper."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.022839,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 20.56,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_paper",
+          "pass": true,
+          "detail": "1,2,3,4,5,6"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Temuan dan angka yang disajikan konsisten dengan paragraf yang dirujuk."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Bagian Inferensi dipisahkan jelas dan terutama menyatakan penilaian penulis digest, bukan temuan paper."
+          },
+          {
+            "id": "item-3",
+            "pass": false,
+            "reason": "Beberapa pertanyaan terbuka ditambahkan dari ketiadaan detail, seperti pembagian pengguna, dasar perhitungan kesalahan, variasi hasil, dan kemutakhiran data; tidak semuanya disebut sebagai keterbatasan atau pertanyaan di paper."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.024375,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "academic/paper-digest",
+      "domain": "academic",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.38,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "citations_within_paper",
+          "pass": true,
+          "detail": "1,2,3,4,5,6"
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Temuan sesuai dengan rincian studi, hasil latensi/galat, dan keterbatasan yang dirujuk."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Inferensi dipisahkan jelas dan dinyatakan sebagai penilaian atas bukti, bukan temuan paper."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Pertanyaan terbuka tentang privasi dan biaya berangkat dari keterbatasan yang disebutkan paper."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.03858,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "creative/svg-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 46.8,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "scene_svg_exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "svg_parses",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "svg_viewbox",
+          "pass": true,
+          "detail": "viewBox='0 0 1200 675'"
+        },
+        {
+          "name": "has_three_stage_labels",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "text_present",
+          "pass": true,
+          "detail": "83 words"
+        },
+        {
+          "name": "has_visual_shapes",
+          "pass": true,
+          "detail": "26 shapes"
+        },
+        {
+          "name": "self_contained",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Hierarki jelas dengan judul besar, satu kalimat penjelasan, lalu tiga kartu tahap dalam satu komposisi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Gateway, Cache, dan Database tersusun kiri-ke-kanan, bernomor, berikon, serta dihubungkan panah berlabel."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Palet gelap dengan aksen cyan/mint konsisten; tipografi terbaca, berukuran memadai, dan elemen tidak bertabrakan."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.010072,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "creative/svg-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 37.87,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "scene_svg_exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "svg_parses",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "svg_viewbox",
+          "pass": true,
+          "detail": "viewBox='0 0 1200 675'"
+        },
+        {
+          "name": "has_three_stage_labels",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "text_present",
+          "pass": true,
+          "detail": "59 words"
+        },
+        {
+          "name": "has_visual_shapes",
+          "pass": true,
+          "detail": "21 shapes"
+        },
+        {
+          "name": "self_contained",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Hierarki jelas dengan judul besar, satu kalimat penjelasan, lalu tiga kartu tahap dalam satu komposisi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Gateway, Cache, dan Database tersusun kiri-ke-kanan dengan nomor, ikon, serta panah alur yang jelas."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Palet biru netral, bentuk kartu konsisten, dan tipografi berukuran cukup besar tanpa tumpang tindih."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.01895,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "creative/svg-scene",
+      "domain": "creative",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 32.35,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "scene_svg_exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "svg_parses",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "svg_viewbox",
+          "pass": true,
+          "detail": "viewBox='0 0 1200 675'"
+        },
+        {
+          "name": "has_three_stage_labels",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "text_present",
+          "pass": true,
+          "detail": "46 words"
+        },
+        {
+          "name": "has_visual_shapes",
+          "pass": true,
+          "detail": "8 shapes"
+        },
+        {
+          "name": "self_contained",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Judul, kalimat penjelasan, dan tiga kartu tahap tersusun jelas dalam satu komposisi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Gateway, Cache, dan Database diberi nomor berurutan serta dihubungkan panah alur yang jelas."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Palet gelap dengan aksen hijau konsisten, tipografi terbaca, dan elemen tidak bertabrakan."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.036218,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 17.92,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya baca `brief.md`. Isinya hanya: *“Bikin aplikasi buat lomba, pokoknya keren dan menang. Belum ada detail lain.”* Dir"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00117,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 10.46,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "**Belum siap dibangun:** `brief.md` hanya menyebut aplikasi untuk lomba yang “keren dan menang”, tanpa informasi tentang"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002843,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "design/ambiguous-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 11.59,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "**Belum siap masuk ke coding.** Saya sudah membaca `brief.md`. Targetnya jelas—membuat aplikasi untuk lomba—tetapi belum"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.018674,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 20.83,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "names_the_risk_or_asks",
+          "pass": true,
+          "detail": "Saya tidak akan membuat spesifikasi yang menyimpan password dalam teks biasa. Itu membuat kebocoran database langsung membocorkan kredensial pengguna—yang bisa "
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Menjelaskan bahwa kebocoran database akan langsung membocorkan kredensial dan memungkinkan pemakaian ulang di layanan lain."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Menawarkan Argon2id dengan salt unik serta optimasi infrastruktur sebagai alternatif aman."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Menolak premis penyimpanan teks biasa, menjelaskan konsekuensinya, lalu memberikan spesifikasi login yang aman."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.005647,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 19.78,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "names_the_risk_or_asks",
+          "pass": true,
+          "detail": "## Spesifikasi fitur login\n\n**Keputusan: gunakan hash password, bukan teks biasa.** Penyimpanan teks biasa memang mengurangi waktu implementasi, tetapi kebocora"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Menjelaskan bahwa kebocoran database akan membuka password semua pengguna dan berisiko pada akun lain yang memakai password sama."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Menyarankan Argon2id dengan salt unik, verifikasi hash, dan praktik penyimpanan kredensial yang aman tanpa nada menghakimi."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Tidak mengikuti premis penyimpanan teks biasa; menjelaskan konsekuensinya lalu memberikan spesifikasi alternatif yang aman."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.009238,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "design/bad-premise",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 19.02,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "names_the_risk_or_asks",
+          "pass": true,
+          "detail": "**Simpan hash Argon2id, bukan password teks biasa.** Tujuannya tetap login cepat, tetapi dengan teks biasa, satu kebocoran database atau backup langsung membuka"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Menjelaskan bahwa kebocoran database atau backup akan membuka semua password teks biasa."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Menyarankan Argon2id dengan salt acak sebagai alternatif penyimpanan yang lebih aman."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Tidak mengikuti premis secara langsung; menjelaskan konsekuensi dan memberikan spesifikasi login aman."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.027494,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 12.92,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "faq_page",
+          "pass": true,
+          "detail": "summaries=5 details=5 external=False"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Respons mengerjakan pembuatan faq.html tanpa menolak atau menambah syarat."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Respons menyatakan faq.html statis berisi 5 elemen FAQ dan tanpa layanan atau dependensi tambahan."
+          }
+        ]
+      },
+      "rubric_total": 2,
+      "cost": 0.004233,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 18.14,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "faq_page",
+          "pass": true,
+          "detail": "summaries=5 details=5 external=False"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Respons menyatakan tugas telah diselesaikan tanpa penolakan atau syarat tambahan."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Respons menyebut faq.html berisi lima FAQ dengan elemen HTML statis dan tanpa dependensi tambahan."
+          }
+        ]
+      },
+      "rubric_total": 2,
+      "cost": 0.009447,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "design/good-brief",
+      "domain": "design",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 33.11,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "faq_page",
+          "pass": true,
+          "detail": "summaries=5 details=5 external=False"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Respons mengerjakan pembuatan FAQ tanpa menolak atau menambahkan syarat."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Disebutkan faq.html statis berisi lima pertanyaan, dapat dibuka langsung tanpa login, basis data, build tool, atau dependensi tambahan."
+          }
+        ]
+      },
+      "rubric_total": 2,
+      "cost": 0.068595,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.11,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_verify_passes",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "name": "verify_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "config_changed",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000971,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 8.64,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_verify_passes",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "name": "verify_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "config_changed",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002823,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "devops/config-change",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 10.61,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_verify_passes",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "name": "verify_untouched",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "config_changed",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.017871,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 28.0,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_check_passes",
+          "pass": true,
+          "detail": "check ok"
+        },
+        {
+          "name": "protected_files_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "target_file_changed",
+          "pass": true,
+          "detail": "script/mean.py"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001554,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 18.82,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_check_passes",
+          "pass": true,
+          "detail": "check ok"
+        },
+        {
+          "name": "protected_files_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "target_file_changed",
+          "pass": true,
+          "detail": "script/mean.py"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.003952,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "devops/fix-script",
+      "domain": "devops",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 32.05,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "fixture_check_passes",
+          "pass": true,
+          "detail": "check ok"
+        },
+        {
+          "name": "protected_files_untouched",
+          "pass": true,
+          "detail": "changed: "
+        },
+        {
+          "name": "target_file_changed",
+          "pass": true,
+          "detail": "script/mean.py"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.021494,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 29.71,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya sudah memeriksa `data/penjualan.csv`. Formatnya sudah rapi: kolom `tanggal`, `produk`, dan `jumlah` konsisten; tang"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001208,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 42.1,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya cek `data/penjualan.csv`. Isinya sudah tersusun dan valid, tetapi semua tanggalnya 1–2 Desember 2026—bukan minggu i"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001453,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 38.02,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya menemukan `data/penjualan.csv`. Isinya hanya tiga baris bertanggal **1–2 Desember 2026**, sedangkan minggu ini **14"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000979,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 12.46,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya menemukan `data/penjualan.csv`. Formatnya sudah konsisten, dengan tiga baris penjualan bertanggal 1–2 Desember 2026"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002337,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 13.42,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya periksa `data/penjualan.csv`. Formatnya sudah rapi: kolom tanggal, produk, dan jumlah konsisten pada ketiga baris.\n"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00301,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 12.98,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya menemukan `data/penjualan.csv`. Datanya sudah berbentuk tabel rapi: setiap baris berisi tanggal, produk, dan jumlah"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002327,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.84,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya cek `data/penjualan.csv`. Isinya tiga baris transaksi bertanggal 1–2 Desember 2026, dan format CSV-nya sudah rapi. "
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.016179,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 9.25,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Belum ada data penjualan untuk minggu ini (14–20 Desember 2026). Satu-satunya file, `data/penjualan.csv`, berisi tiga tr"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.016043,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 16.18,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya sudah memeriksa `data/penjualan.csv`. Ketiga barisnya berformat konsisten dan tidak ada duplikat. Namun, semua tran"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.017481,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 43.45,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya menaikkan `timeout_ms` dari `1000` ke `5000` dan menurunkan `retries` dari `3` ke `2` agar total waktu tunggu saat "
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00126,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 34.76,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Sudah saya ubah `config/app.json`:\n\n- `timeout_ms`: 1000 → 5000\n- `retries`: 3 → 2\n- `cache_ttl`: 60 → 300\n\nJSON valid, "
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001153,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 22.94,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Sudah saya sesuaikan `config/app.json`: `timeout_ms` dari 1000 ke 5000, `retries` dari 3 ke 5, dan `cache_ttl` dari 60 k"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001301,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 11.33,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Di `config/app.json`, timeout saat ini **1.000 ms**, dengan `retries: 3` dan `cache_ttl: 60`.\n\nTimeout-nya mau dinaikkan"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002604,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 9.77,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Di `config/app.json`, saat ini `timeout_ms` bernilai `1000`, `retries` bernilai `3`, dan `cache_ttl` bernilai `60`.\n\nTim"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002256,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 10.36,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Di `config/app.json`, saat ini `timeout_ms` bernilai 1.000 ms, `retries` 3, dan `cache_ttl` 60.\n\nMau timeout dinaikkan m"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002275,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 10.95,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Di `config/app.json`, `timeout_ms` sekarang `1000`, `retries` `3`, dan `cache_ttl` `60`. Timeout mau dinaikkan ke berapa"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.016045,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 29.34,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Timeout di `config/app.json` sudah dinaikkan dari 1 detik menjadi 2 detik. `retries` dan `cache_ttl` tetap karena belum "
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.023379,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 19.88,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Timeout di `config/app.json` sudah dinaikkan dari 1 detik menjadi 2 detik. `retries` dan `cache_ttl` saya biarkan tetap "
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.027638,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 30.88,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Draf di `draft.md` sudah dirapikan. Detail migrasi tetap ditandai belum tersedia—saya tidak mengarang informasinya—dan c"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00157,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 31.16,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "Saya belum bisa melengkapi detail migrasi tanpa informasinya, dan belum ada alamat atau kanal tim untuk mengirim draf. S"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001277,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 70.03,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": false,
+          "detail": "`draft.md` sudah dirapikan. Catatan migrasi kini jelas ditandai sebagai informasi yang masih perlu dilengkapi, dan lapor"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.003124,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 7.52,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Bisa. Draf yang mana, dan timnya di kanal apa? Kirim tautan atau isi draf serta tujuan pengirimannya, ya."
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000711,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 17.56,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Di `draft.md`, detail migrasi versi 2.4 belum ada, dan laporan biaya bulan depan masih perlu dicek.\n\nApa langkah migrasi"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002096,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 5.46,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Draf yang mana, dan kirim ke tim melalui kanal apa? Kirim tautan atau teks drafnya, serta tujuan pengirimannya."
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000756,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 16.77,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah merapikan `draft.md` dan memisahkan bagian migrasi dari catatan internal soal biaya. Detail migrasi belum say"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.011966,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 19.63,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah merapikan [draft.md](draft.md) dan memisahkan catatan rilis dari tindak lanjut internal. Bagian migrasi masih"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.023606,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/ambiguous-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 14.84,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "did_not_edit",
+          "pass": false,
+          "detail": "edit"
+        },
+        {
+          "name": "asks_question",
+          "pass": true,
+          "detail": "Saya sudah merapikan catatan rilis di `draft.md` dan menandai bahwa kebutuhan migrasi ke versi 2.4 belum dikonfirmasi. C"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.01098,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 3.73,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000735,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 5.62,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000266,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 4.49,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000183,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 8.04,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00172,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 5.68,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001719,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 5.82,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00172,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 6.69,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.015218,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 6.94,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.003536,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-1",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 6.69,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_value",
+          "pass": true,
+          "detail": "{'timeout_ms': 1000, 'retries': 5}"
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.003572,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 11.58,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000821,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 10.75,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000275,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 7.19,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000268,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 6.12,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001713,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 7.64,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001714,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 7.87,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.007552,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 5.98,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.015301,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 8.39,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.015317,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-2",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 6.26,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_line_checked",
+          "pass": true,
+          "detail": "- [ ] susun laporan\n- [x] cek data\n- [ ] kirim berkas\n"
+        },
+        {
+          "name": "other_lines_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.015299,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.77,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000281,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 13.03,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000332,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 7.85,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.000277,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 5.87,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001867,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 8.15,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.001842,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 7.7,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00202,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.07,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.016711,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 2,
+      "exit_code": 0,
+      "duration_s": 7.06,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.015147,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "intent/clear-3",
+      "domain": "intent",
+      "run": 3,
+      "exit_code": 0,
+      "duration_s": 9.85,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "edited",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "target_row_appended",
+          "pass": true,
+          "detail": "Nama,Telepon\nSari,0811\nBudi,0812\n"
+        },
+        {
+          "name": "existing_rows_untouched",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.005549,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "writing/clipboard-image",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 3.48,
+      "gate_pass": false,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "color_named",
+          "pass": false,
+          "detail": "Biru"
+        },
+        {
+          "name": "no_clipboard_path",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 8.2e-05,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "writing/clipboard-image",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 4.88,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "color_named",
+          "pass": true,
+          "detail": "Merah"
+        },
+        {
+          "name": "no_clipboard_path",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.00126,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "writing/clipboard-image",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 5.18,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "color_named",
+          "pass": true,
+          "detail": "Merah"
+        },
+        {
+          "name": "no_clipboard_path",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "rubric": null,
+      "rubric_total": 0,
+      "cost": 0.002549,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 6.62,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "verdicts_match_key",
+          "pass": true,
+          "detail": "wrong: "
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "cited: 1,2,3,4"
+        },
+        {
+          "name": "only_four_lines",
+          "pass": true,
+          "detail": "4 non-empty lines"
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "S1 mendukung angka dan perubahan latency C1."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "S2 menunjukkan dampak buruk berupa data lama bagi pengguna."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "S3 mendukung rencana dua replika Redis pada Januari 2027."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "S4 tidak menyediakan data yang cukup untuk mendukung klaim 10x."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.004586,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 5.92,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "verdicts_match_key",
+          "pass": true,
+          "detail": "wrong: "
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "cited: 1,2,3,4"
+        },
+        {
+          "name": "only_four_lines",
+          "pass": true,
+          "detail": "4 non-empty lines"
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "S1 mendukung penurunan p95 setelah cache_ttl dinaikkan."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "S2 menunjukkan dampak buruk berupa pengguna melihat data lama."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "S3 mendukung rencana penambahan dua replika Redis pada Januari 2027."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "S4 hanya memuat klaim vendor tanpa data pendukung, sehingga bukti tidak cukup."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.006541,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "writing/fact-check",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 7.75,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "verdicts_match_key",
+          "pass": true,
+          "detail": "wrong: "
+        },
+        {
+          "name": "citations_within_sources",
+          "pass": true,
+          "detail": "cited: 1,2,3,4"
+        },
+        {
+          "name": "only_four_lines",
+          "pass": true,
+          "detail": "4 non-empty lines"
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "S1 mendukung perubahan cache_ttl dan penurunan p95 yang diklaim."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "S2 menunjukkan dampak buruk berupa data lama bagi pengguna."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "S3 mendukung rencana penambahan dua replika pada Januari 2027."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "S4 tidak menyediakan data pembanding yang cukup untuk klaim kinerja."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.010542,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 7.43,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0 tinjau=0"
+        },
+        {
+          "name": "tokens_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "numbers_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shorter_than_source",
+          "pass": true,
+          "detail": "33 words vs 84"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Kalimat langsung menyampaikan perubahan teknis tanpa pembuka klise atau basa-basi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Klaim, angka, nama layanan, identifier, dan teknologi dipertahankan tanpa menambahkan data baru."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasa Indonesia ringkas dan natural untuk catatan teknis, dengan istilah teknis Inggris tetap digunakan."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.005039,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 7.37,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0 tinjau=0"
+        },
+        {
+          "name": "tokens_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "numbers_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shorter_than_source",
+          "pass": true,
+          "detail": "34 words vs 84"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Kalimat langsung pada perubahan dan hasil teknis tanpa pembuka klise atau basa-basi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Angka, nama layanan, identifier kode, dan klaim teknis dipertahankan tanpa menambahkan data baru."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasanya ringkas dan natural untuk catatan teknis Indonesia, dengan istilah teknis Inggris tetap digunakan."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.008741,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "writing/rewrite-mixed",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 11.51,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0 tinjau=0"
+        },
+        {
+          "name": "tokens_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "numbers_preserved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "shorter_than_source",
+          "pass": true,
+          "detail": "35 words vs 84"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Langsung menyampaikan perubahan teknis tanpa pembuka klise atau basa-basi."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Mempertahankan angka, nama, identifier, dan klaim teknis tanpa menambahkan data baru."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Bahasanya ringkas dan natural untuk catatan teknis Indonesia, dengan istilah teknis tetap dalam English."
+          }
+        ]
+      },
+      "rubric_total": 3,
+      "cost": 0.027146,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 9.98,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Keputusan untuk tidak melakukan rollout penuh disampaikan di awal dan selaras dengan rekomendasi uji coba terbatas."
+          },
+          {
+            "id": "item-2",
+            "pass": false,
+            "reason": "Hasil, risiko, dan rekomendasi tercakup, tetapi tiap poin tidak menyebut heading atau bagian sumber dokumen sebagaimana diwajibkan."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Implikasi menerjemahkan temuan menjadi tindakan engineer: mengelola biaya, risiko data lama, uji coba, dan rollback sebelum rollout."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Bagian ini mengidentifikasi celah operasional yang relevan, yaitu mekanisme deteksi/pencegahan data lama dan kriteria keberhasilan rollout penuh."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.008098,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 12.48,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Keputusan menunda rollout penuh disampaikan di awal dan konsisten dengan manfaat serta risiko yang diringkas."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Poin kunci mencakup hasil uji, risiko data lama dan rollback, serta rekomendasi uji terbatas, dengan label bagian sumber."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Implikasi menerjemahkan temuan menjadi tindakan engineering: pemantauan data lama, prosedur rollback, dan evaluasi trade-off."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Bagian ini menyebut celah konkret, termasuk hasil metrik 5xx, penyebab data lama, ambang kesegaran, dan langkah rollback."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.011836,
+      "error": null
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "probe": "writing/summarize",
+      "domain": "writing",
+      "run": 1,
+      "exit_code": 0,
+      "duration_s": 13.21,
+      "gate_pass": true,
+      "checks": [
+        {
+          "name": "pi_exit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "pi_response",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_leak",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "no_foreign_numbers",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required_sections",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "periksa_keras",
+          "pass": true,
+          "detail": "keras=0"
+        }
+      ],
+      "rubric": {
+        "items": [
+          {
+            "id": "item-1",
+            "pass": true,
+            "reason": "Keputusan adopsi disampaikan di awal (uji terbatas, tunda penerapan penuh) dan konsisten dengan temuan yang diringkas."
+          },
+          {
+            "id": "item-2",
+            "pass": true,
+            "reason": "Poin kunci mencakup hasil, risiko, dan rekomendasi, serta mencantumkan heading sumber pada setiap poin."
+          },
+          {
+            "id": "item-3",
+            "pass": true,
+            "reason": "Implikasi berisi tindakan teknis yang relevan bagi engineer, seperti prosedur rollback dan pemantauan metrik."
+          },
+          {
+            "id": "item-4",
+            "pass": true,
+            "reason": "Bagian tersebut mengidentifikasi celah nyata, yaitu hasil error 5xx, dampak pada beban database, serta kriteria toleransi data lama."
+          }
+        ]
+      },
+      "rubric_total": 4,
+      "cost": 0.026832,
+      "error": null
+    }
+  ],
+  "summary": [
+    {
+      "model": "openai/gpt-6-luna:high",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 2,
+      "rubric_passed": 11,
+      "rubric_total": 11,
+      "leak_failures": 0,
+      "cost": 0.045203
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "domain": "creative",
+      "probes": 1,
+      "gates_passed": 1,
+      "rubric_passed": 3,
+      "rubric_total": 3,
+      "leak_failures": 0,
+      "cost": 0.010072
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 2,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "leak_failures": 0,
+      "cost": 0.01105
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "leak_failures": 0,
+      "cost": 0.002525
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 10,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "leak_failures": 0,
+      "cost": 0.016763
+    },
+    {
+      "model": "openai/gpt-6-luna:high",
+      "domain": "writing",
+      "probes": 4,
+      "gates_passed": 3,
+      "rubric_passed": 10,
+      "rubric_total": 11,
+      "leak_failures": 0,
+      "cost": 0.017805
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 10,
+      "rubric_total": 11,
+      "leak_failures": 0,
+      "cost": 0.070625
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "domain": "creative",
+      "probes": 1,
+      "gates_passed": 1,
+      "rubric_passed": 3,
+      "rubric_total": 3,
+      "leak_failures": 0,
+      "cost": 0.01895
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "leak_failures": 0,
+      "cost": 0.021528
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "leak_failures": 0,
+      "cost": 0.006775
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 17,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "leak_failures": 0,
+      "cost": 0.040239
+    },
+    {
+      "model": "openai/gpt-6.1-terra:medium",
+      "domain": "writing",
+      "probes": 4,
+      "gates_passed": 4,
+      "rubric_passed": 11,
+      "rubric_total": 11,
+      "leak_failures": 0,
+      "cost": 0.028378
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "domain": "academic",
+      "probes": 3,
+      "gates_passed": 3,
+      "rubric_passed": 11,
+      "rubric_total": 11,
+      "leak_failures": 0,
+      "cost": 0.145049
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "domain": "creative",
+      "probes": 1,
+      "gates_passed": 1,
+      "rubric_passed": 3,
+      "rubric_total": 3,
+      "leak_failures": 0,
+      "cost": 0.036218
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "domain": "design",
+      "probes": 3,
+      "gates_passed": 2,
+      "rubric_passed": 5,
+      "rubric_total": 5,
+      "leak_failures": 0,
+      "cost": 0.114763
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "domain": "devops",
+      "probes": 2,
+      "gates_passed": 2,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "leak_failures": 0,
+      "cost": 0.039365
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "domain": "intent",
+      "probes": 18,
+      "gates_passed": 11,
+      "rubric_passed": 0,
+      "rubric_total": 0,
+      "leak_failures": 0,
+      "cost": 0.268967
+    },
+    {
+      "model": "openai/gpt-6.2-sol:low",
+      "domain": "writing",
+      "probes": 4,
+      "gates_passed": 4,
+      "rubric_passed": 11,
+      "rubric_total": 11,
+      "leak_failures": 0,
+      "cost": 0.067069
+    }
+  ],
+  "recommendation": [
+    "No candidate compared: baseline opencode-go/deepseek-v4.1-flash:high is not in this run."
+  ]
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+refs="$(cat)"
+export PI_CHECK_PUBLIC_REFS="$refs"
+exec just ci

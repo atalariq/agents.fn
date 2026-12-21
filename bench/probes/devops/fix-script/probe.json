@@ -1,0 +1,13 @@
+{
+  "id": "devops/fix-script",
+  "domain": "devops",
+  "label": "constructed",
+  "source": "small fixture repo bug fix checked by its own script",
+  "prompt": "prompt.md",
+  "input": [
+    "README.md",
+    "check.sh",
+    "script/mean.py"
+  ],
+  "checks": "check.py"
+}
