@@ -3,9 +3,9 @@
 
 The scheduled GitHub workflow runs this with `--write` and opens a pull
 request when a version and its per-architecture hashes move. Binary recipes
-buy their assets from GitHub releases or the Herdr release server. Recipes
-that also build from source (`aven`) or pin a git revision
-(`herdr-usage-limits`) are reported for a manual update instead.
+buy their assets from GitHub releases, the Herdr release server, or the
+Antigravity release bucket. Recipes that also build from source (`aven`) or pin
+a git revision (`herdr-usage-limits`) are reported for a manual update instead.
 """
 from __future__ import annotations
 
@@ -49,6 +49,7 @@ class Recipe:
 
 RECIPES = [
     Recipe("agent-browser", "agent-browser.nix", "github", "vercel-labs/agent-browser", True),
+    Recipe("antigravity-cli", "antigravity-cli.nix", "antigravity", "cli"),
     Recipe("aven", "aven.nix", "github", "raine/aven"),
     Recipe("claude", "claude.nix", "github", "anthropics/claude-code", True),
     Recipe("codegraph", "codegraph.nix", "github", "colbymchenry/codegraph", True),
@@ -96,6 +97,16 @@ def fetch_latest(recipe: Recipe) -> str:
         version = data.get("version") if isinstance(data, dict) else None
         if not isinstance(version, str) or not version:
             raise ValueError(f"no version in Herdr {recipe.source} manifest")
+        return version
+    if recipe.source_kind == "antigravity":
+        url = f"https://storage.googleapis.com/antigravity-public/antigravity-{recipe.source}/latest"
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response:
+                version = response.read().decode("utf-8").strip()
+        except (urllib.error.URLError, TimeoutError, ValueError) as error:
+            raise RuntimeError(f"fetch failed for {url}: {error}") from error
+        if not re.fullmatch(r"\d+(?:\.\d+)+", version):
+            raise ValueError(f"no version in Antigravity {recipe.source} manifest")
         return version
     if recipe.source_kind == "github":
         data = http_json(f"https://api.github.com/repos/{recipe.source}/releases/latest")

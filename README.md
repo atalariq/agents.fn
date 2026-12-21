@@ -2,9 +2,10 @@
 
 Portable agent configuration: shared skills, harness settings, and the small
 package set the workflow actually uses. Pi is the primary harness; OpenCode,
-Codex, and Claude Code remain available. There is no Home Manager module and no
-generic link manifest: Hjem declares the private host files, while the Pi
-launcher seeds its standalone profile from packaged defaults.
+Codex, Claude Code, and Antigravity CLI remain available. There is no Home
+Manager module and no generic link manifest: Hjem declares the private host
+files, while the Pi launcher seeds its standalone profile from packaged
+defaults.
 
 For a short pitch to a team, [`docs/workflow-deck.typ`](docs/workflow-deck.typ)
 is a Typst deck; compile it with a local `typst` install. Contribution rules
@@ -58,7 +59,7 @@ nix run github:atalariq/agents.fn#herdr-app -- --version
 |---|---|
 | `pi` | Pi 1.10.0 launcher with a separate standalone profile seeded from packaged defaults |
 | `pi-runtime` | the raw Pi 1.10.0 binary with PATH tools, used for the daily profile |
-| `opencode`, `codex`, `claude` | harness binaries from pinned official Linux releases |
+| `opencode`, `codex`, `claude`, `antigravity-cli` | harness binaries from pinned official Linux releases |
 | `rtk`, `codegraph`, `agent-browser` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
 | `herdr-core` | persistent terminal and agent backend (`hc`), from the pinned official Linux release |

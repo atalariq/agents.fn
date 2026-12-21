@@ -50,6 +50,7 @@
           opencode = pkgs.callPackage ./packages/opencode.nix { };
           codex = pkgs.callPackage ./packages/codex.nix { };
           claude = pkgs.callPackage ./packages/claude.nix { };
+          antigravity-cli = pkgs.callPackage ./packages/antigravity-cli.nix { };
           agent-browser = pkgs.callPackage ./packages/agent-browser.nix { };
           codegraph = pkgs.callPackage ./packages/codegraph.nix { };
           rtk = pkgs.callPackage ./packages/rtk.nix { };

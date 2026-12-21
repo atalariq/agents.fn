@@ -42,6 +42,7 @@ stub pi "1.10.0"
 stub opencode "opencode v2.5.0"
 stub codex "codex-cli 0.174.0"
 stub claude "2.1.337 (Claude Code)"
+stub agy "1.6.2"
 stub aven "aven 0.1.56"
 stub rtk "rtk 1.3.0"
 stub codegraph "1.6.7"
@@ -59,6 +60,7 @@ status=0
 run_doctor >"$out" 2>&1 || status=$?
 if [[ "$status" -eq 0 ]]; then pass; else fail "a complete install exits zero"; fi
 if grep -q '^pi .*ok (1\.10\.0) ' "$out"; then pass; else fail "pi version is shown"; fi
+if grep -q '^agy .*ok (1\.6\.2) ' "$out"; then pass; else fail "agy version is shown"; fi
 if grep -q '^herdr-app .*ok (herdr-app 0\.1\.21) ' "$out"; then pass; else fail "herdr-app version is shown"; fi
 if grep -q '^hc .*ok (hc 0\.1\.23) ' "$out"; then pass; else fail "hc version is shown"; fi
 if grep -q '^settings\.json .*ok$' "$out"; then pass; else fail "agent settings are checked"; fi
