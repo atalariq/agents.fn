@@ -1,0 +1,8 @@
+{
+  "model": {
+    "provider": "opencode-go",
+    "id": "deepseek-v4.1-flash",
+    "thinking": "low"
+  },
+  "sessionFallback": false
+}

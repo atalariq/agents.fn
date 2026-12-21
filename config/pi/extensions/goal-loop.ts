@@ -1,0 +1,333 @@
+// @ts-nocheck -- Pi host packages are injected at runtime, not present in the repo tree.
+// Adapted in-house from pi-goal-loop (MIT); see licenses/pi-goal-loop.LICENSE.
+import type { AgentMessage } from "@earendil-works/pi-agent-core";
+import { normalizeContext } from "@earendil-works/pi-ai";
+import { convertToLlm, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+
+import { redactMessages } from "./lib/redact.ts";
+import { recordSideCallUsage } from "./lib/usage.ts";
+import { setWidgetInOrder } from "./lib/widgets.ts";
+
+// Cost is what Pi's model calls toward the goal cost in dollars, turns counts the checks that sent Pi back to work, and
+// since is when the goal was set, and warned whether Pi was told to wrap up
+type Goal = { condition: string; turns: number; maxTurns: number; cost: number; maxCost?: number; since: number; maxTime?: number; warned?: boolean };
+
+// Checks that may send Pi back before the goal stops, unless /goal --turns or settings.json's "goal": { "maxTurns": ... }
+// says otherwise. A backstop for a goal that has no cost or time limit and keeps being judged unmet
+const MAX_TURNS = 20;
+// Share of a cost or time limit at which Pi is told once to wrap up, so a goal that stops at its limit leaves the work saved
+const WRAP_UP = 0.9;
+
+// 8h, 90m or 1.5h, in ms
+const time = (text: string) => {
+	const match = /^(\d+(?:\.\d+)?)([hm])$/i.exec(text);
+	return match ? Math.round(Number(match[1]) * (match[2].toLowerCase() === "h" ? 3_600_000 : 60_000)) : undefined;
+};
+const clock = (ms: number) => {
+	const m = Math.floor(ms / 60_000);
+	return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? `${m % 60}m` : ""}` : `${m}m`;
+};
+
+const judgePrompt = (condition: string) =>
+	`[Goal check] The user set this goal for the work in this conversation: "${condition}". The user's later messages count too, where they add to it or change it. Judge only from what the conversation shows, such as commands that were run and their output, not from what the assistant says it did or says is left to try. Open items on the assistant's task list are unfinished work. Check the outcome the goal asks for, using the latest evidence: instructions about how to do the work aren't part of the check, since earlier steps may have been summarized away, but what the user said about when to stop is. A goal to keep going until nothing more can be tried isn't met because the assistant has run out of ideas: there are always more to find, such as related work to search for or approaches from neighbouring problems. Has the goal been met? Reply with one of these on the first line, then one or two plain sentences: MET, with the evidence; NOT MET, with what's still missing or failing, or for such an open-ended goal the directions not yet tried, so the assistant knows what to do next; or STUCK, if the work can't go on without the user, such as a decision only they can make or access the assistant doesn't have, with what's needed from them. A target the assistant argues is out of reach is NOT MET, with the directions not yet tried, since such an argument is often wrong.`;
+// Runs in a row without a single tool call before the goal pauses, since Pi is then talking rather than working
+const QUIET_RUNS = 3;
+// Waits before trying a failed check again
+const RETRY_DELAYS = [10_000, 30_000, 90_000];
+const GOAL_HELP = [
+	"Usage: /goal [--cost 10] [--time 8h] [--turns 20] <condition>",
+	"       /goal                 show the current goal",
+	"       /goal clear           stop and remove the goal",
+	"       /goal help            this help",
+	"Examples:",
+	'  /goal --cost 2 --time 45m all tests pass: `just test` exits 0 and only intended files changed',
+	'  /goal --turns 8 the build is clean and `git status` shows only planned files',
+	"A goal works best for an observable finish condition backed by commands or output in the conversation. Give the task/plan first, ask for a todo list, then set the goal. Limits stop new work; time/cost spent in the check itself may still land after a limit.",
+].join("\n");
+
+export default function (pi: ExtensionAPI) {
+	let goal: Goal | undefined;
+	let checking: AbortController | undefined;
+	// Runs in a row in which Pi used no tools
+	let quiet = 0;
+
+	// pi-heads-up leaves its second look to the goal check while a goal is active
+	(globalThis as any)[Symbol.for("pi-goal-loop.active")] = () => Boolean(goal);
+
+	const maxTurns = () => {
+		const n = (pi.getSettings() as { goal?: { maxTurns?: unknown } }).goal?.maxTurns;
+		return typeof n === "number" && n > 0 ? n : MAX_TURNS;
+	};
+	const elapsed = (g: Goal) => Date.now() - g.since;
+	const dollars = (n: number) => `$${n < 10 ? n.toFixed(2) : Math.round(n)}`;
+	// Cost and time, each out of its limit when one is set. The cost only shows when the model has a price
+	const usage = (g: Goal) =>
+		`${g.cost || g.maxCost ? `${dollars(g.cost)}${g.maxCost ? `/${dollars(g.maxCost)}` : ""} · ` : ""}${clock(elapsed(g))}${g.maxTime ? `/${clock(g.maxTime)}` : ""}`;
+	// The limit the goal has reached, if any
+	const limit = (g: Goal) =>
+		g.maxCost && g.cost >= g.maxCost ? "its cost limit" : g.maxTime && elapsed(g) >= g.maxTime ? "its time limit" : g.turns >= g.maxTurns ? `${g.turns} ${g.turns === 1 ? "check" : "checks"}` : undefined;
+	// The limit the goal is close to, if any
+	const near = (g: Goal) => (g.maxCost && g.cost >= WRAP_UP * g.maxCost ? "cost" : g.maxTime && elapsed(g) >= WRAP_UP * g.maxTime ? "time" : undefined);
+	// pi-tasklist shows the goal on its card
+	(globalThis as any)[Symbol.for("pi-goal-loop.goal")] = () => goal && { condition: goal.condition, usage: usage(goal) };
+	// One line above the input while a goal is set: the goal, then its usage, or what it's waiting on. A click unfolds the
+	// whole goal under it, and another folds it again
+	let unfolded = false;
+	const status = (ctx: ExtensionContext, phase?: "checking" | "paused") => {
+		if (ctx.mode !== "tui") return;
+		const shown = goal;
+		if (!shown) return setWidgetInOrder(ctx.ui, "goal", undefined);
+		setWidgetInOrder(ctx.ui, "goal", (tui, theme) => ({
+			invalidate() {},
+			handleMouse(event: { type: string; button?: string }) {
+				if (event.type !== "click" || event.button !== "left") return undefined;
+				unfolded = !unfolded;
+				tui.requestRender();
+				return { handled: true };
+			},
+			render(width: number) {
+				// ▸ when the goal is cut to one line, ▾ when it shows in full under it, like pi-background's jobs line
+				const mark = theme.fg(phase === "paused" ? "warning" : "accent", unfolded ? "▾ " : "▸ ") + theme.fg("toolTitle", "Goal");
+				const right = theme.fg("dim", ` · ${phase === "checking" ? "checking…" : phase === "paused" ? "paused, waiting for you" : usage(shown)}`);
+				if (unfolded) {
+					const full = shown.condition.split("\n").flatMap((text) => wrapTextWithAnsi(text, Math.max(10, width - 2)));
+					return [truncateToWidth(mark + right, width), ...full.map((text) => "  " + theme.fg("muted", text))];
+				}
+				const room = Math.max(10, width - visibleWidth(mark) - 1 - visibleWidth(right));
+				// A goal written over several lines still shows on one
+				return [truncateToWidth(`${mark} ${theme.fg("muted", truncateToWidth(shown.condition.replace(/\s+/g, " "), room))}${right}`, width)];
+			},
+		}));
+	};
+	// Saved in the session, so the goal comes back with /resume and follows /tree
+	const save = (ctx: ExtensionContext, next: Goal | undefined) => {
+		goal = next;
+		// A copy, since the cost on the live goal keeps counting
+		pi.appendEntry("goal", next ? { ...next } : null);
+		status(ctx);
+	};
+	const say = (content: string, details: { kind: "set" | "continue" | "met" | "stopped" }, triggerTurn = false) =>
+		pi.sendMessage({ customType: "goal", content, display: true, details }, { triggerTurn });
+
+	pi.registerMessageRenderer("goal", (message, _options, theme) => ({
+		invalidate() {},
+		render(width: number) {
+			const { kind } = (message.details ?? {}) as { kind?: string };
+			const mark = kind === "met" ? theme.fg("success", "✓ ") : kind === "stopped" ? theme.fg("warning", "◎ ") : theme.fg("accent", "◎ ");
+			// The label up to the first colon stands out, the rest is softer, like pi-heads-up's note
+			const content = String(message.content);
+			const cut = content.indexOf(":") + 1;
+			const text = theme.fg("toolTitle", content.slice(0, cut)) + theme.fg("muted", content.slice(cut));
+			return wrapTextWithAnsi(text, Math.max(10, width - 2)).map((line, i) => (i === 0 ? mark : "  ") + line);
+		},
+	}));
+
+	// A check still running when Pi reloads can't answer to the session it was started in, so the new copy runs it again
+	const RECHECK = Symbol.for("pi-goal-loop.recheck");
+	pi.on("session_shutdown", async (event) => {
+		if (checking && !checking.signal.aborted && event.reason === "reload") (globalThis as any)[RECHECK] = true;
+		checking?.abort();
+	});
+	const restore = async (event: { type: string; reason?: string }, ctx: ExtensionContext) => {
+		checking?.abort();
+		goal = undefined;
+		quiet = 0;
+		const recheck = event.reason === "reload" && (globalThis as any)[RECHECK] === true;
+		delete (globalThis as any)[RECHECK];
+		// A background agent started from a copy of this session inherits its goal, and must not be sent back to work on it
+		if (!ctx.hasUI) return;
+		for (const entry of ctx.sessionManager.getBranch()) if (entry.type === "custom" && entry.customType === "goal") goal = (entry.data as Goal | null) ?? undefined;
+		// A goal saved by an earlier version, which counted tokens instead, counts cost and time from now
+		if (goal) {
+			goal.cost ??= 0;
+			goal.since ??= Date.now();
+		}
+		status(ctx);
+		if (recheck && goal) start(ctx, goal);
+	};
+	pi.on("session_start", restore);
+	pi.on("session_tree", restore);
+
+	pi.registerCommand("goal", {
+		description: "Keep Pi working until a condition is met. Usage: /goal [--cost 10] [--time 8h] [--turns 20] <condition>; /goal shows it; /goal clear stops it; /goal help has examples",
+		handler: async (args, ctx) => {
+			let condition = args.trim();
+			if (condition === "help" || condition === "--help" || condition === "-h") return ctx.ui.notify(GOAL_HELP, "info");
+			const limits: { turns?: number; time?: number; cost?: number } = {};
+			for (let flag; (flag = /^--(turns|tokens|time|cost)\s+(\S+)\s*/.exec(condition)); condition = condition.slice(flag[0].length)) {
+				if (flag[1] === "tokens") return ctx.ui.notify("--tokens was replaced by --cost and --time, such as --cost 10 --time 8h.", "error");
+				const name = flag[1] as "turns" | "time" | "cost";
+				const n = name === "time" ? time(flag[2]) : Number(flag[2].replace(/^\$/, "")) || undefined;
+				if (!n || n < 0 || (name === "turns" && !Number.isInteger(n))) {
+					const example = { time: "hours or minutes, such as 8h or 90m", cost: "dollars, such as 10", turns: "a whole number, such as 50" }[name];
+					return ctx.ui.notify(`--${name} takes ${example}.`, "error");
+				}
+				limits[name] = n;
+			}
+			if (!condition) return ctx.ui.notify(goal ? `Goal: ${goal.condition} (${usage(goal)})` : GOAL_HELP, "info");
+			if (condition === "clear") {
+				checking?.abort();
+				if (goal) save(ctx, undefined);
+				return ctx.ui.notify("Goal cleared.", "info");
+			}
+			quiet = 0;
+			unfolded = false;
+			// Local models and some subscriptions have no price, so their cost stays at 0
+			const price = ctx.model?.cost;
+			if (limits.cost && price && !price.input && !price.output) ctx.ui.notify(`${ctx.model!.id} has no price, so --cost won't stop the goal; use --time.`, "warning");
+			save(ctx, { condition, turns: 0, maxTurns: limits.turns ?? maxTurns(), cost: 0, maxCost: limits.cost, since: Date.now(), maxTime: limits.time });
+			say(`Goal: ${condition}`, { kind: "set" }, true);
+		},
+	});
+
+	const addCost = (target: Goal | undefined, amount: number | undefined) => {
+		if (target && amount && Number.isFinite(amount)) target.cost += amount;
+	};
+	pi.on("message_end", async (event, ctx) => {
+		if (!goal || event.message.role !== "assistant") return;
+		addCost(goal, event.message.usage?.cost?.total);
+		status(ctx);
+	});
+
+	const judge = async (ctx: ExtensionContext, condition: string, signal: AbortSignal) => {
+		// Your current model unless settings.json sets "goal": { "checkModel": "provider/model" }, such as a cheaper or more careful one
+		const setting = (pi.getSettings() as { goal?: { checkModel?: unknown } }).goal?.checkModel;
+		const [provider, ...id] = typeof setting === "string" ? setting.split("/") : [];
+		const model = (provider && ctx.modelRegistry.find(provider, id.join("/"))) || ctx.model!;
+		const level = pi.getThinkingLevel();
+		const ask: AgentMessage = { role: "user", content: [{ type: "text", text: judgePrompt(condition) }], timestamp: Date.now() };
+		const safeMessages = redactMessages([...ctx.sessionManager.buildSessionProjection().messages, ask]).messages;
+		const answer = await ctx.modelRegistry
+			.streamSimple(model, normalizeContext({ messages: convertToLlm(safeMessages as AgentMessage[]) }), {
+				reasoning: model.reasoning && level !== "off" ? level : undefined,
+				maxTokens: 2000,
+				sessionId: ctx.sessionManager.getSessionId(),
+				signal,
+			})
+			.result();
+		recordSideCallUsage(pi, "goal-loop", answer, model, "goal check");
+		const cost = answer.usage?.cost?.total ?? 0;
+		if (answer.stopReason !== "stop") throw new Error(answer.errorMessage ?? "The goal check failed");
+		const text = answer.content.map((part) => (part.type === "text" ? part.text : "")).join("").trim();
+		const verdict = /^\W*(NOT MET|MET|STUCK)\b[\s:.,—–-]*/i.exec(text);
+		return { verdict: verdict?.[1].toUpperCase() ?? "NOT MET", reason: (verdict ? text.slice(verdict[0].length) : text).replace(/`/g, "").replace(/\s+/g, " ").trim(), cost };
+	};
+
+	// A new run, such as the user's next message, makes a check still in flight out of date: that run's own end is checked
+	// instead. A continuation the goal sent itself starts only after its check is done, so aborting it then changes nothing
+	pi.on("agent_start", async (_event, ctx) => {
+		checking?.abort();
+		status(ctx);
+	});
+	// A message from the user steers the work, so the count of runs without tools starts again. Only runs the goal started
+	// count: one woken by something else, such as a pi-background job ending, may rightly just report without tools
+	let started = false;
+	pi.on("before_agent_start", async (event) => {
+		if (event.messageType === "user") quiet = 0;
+		started = event.messageType === "custom" && event.message.customType === "goal";
+	});
+	pi.on("agent_end", async (event, ctx) => {
+		if (!goal) return;
+		// Saved after every run, so the cost so far survives a crash or a restart
+		save(ctx, goal);
+		if (!started) return;
+		const worked = event.messages.some((m) => m.role === "assistant" && m.content.some((part) => part.type === "toolCall"));
+		quiet = worked ? 0 : quiet + 1;
+	});
+	// Paused, the goal stays set and is checked again after the user's next message
+	const pause = (ctx: ExtensionContext, why: string) => {
+		quiet = 0;
+		// Saved with the cost so far, so a limit still holds after /resume
+		if (goal) save(ctx, goal);
+		status(ctx, "paused");
+		say(`Goal paused: ${why} Reply to carry on, or /goal clear to drop it.`, { kind: "stopped" });
+	};
+
+	// A rate limit or a dropped connection shouldn't end a run nobody is watching, so the check is tried again a few times
+	const retried = async <T>(run: () => Promise<T>, signal: AbortSignal) => {
+		for (let attempt = 0; ; attempt++) {
+			try {
+				return await run();
+			} catch (error) {
+				if (signal.aborted || attempt >= RETRY_DELAYS.length) throw error;
+				await new Promise<void>((resolve, reject) => {
+					let timer: ReturnType<typeof setTimeout> | undefined;
+					const onAbort = () => {
+						if (timer) clearTimeout(timer);
+						reject(signal.reason ?? new Error("aborted"));
+					};
+					timer = setTimeout(() => {
+						signal.removeEventListener("abort", onAbort);
+						resolve();
+					}, RETRY_DELAYS[attempt]);
+					if (signal.aborted) onAbort();
+					else signal.addEventListener("abort", onAbort, { once: true });
+				});
+				if (signal.aborted) throw error;
+			}
+		}
+	};
+
+	const check = async (ctx: ExtensionContext, current: Goal, signal: AbortSignal) => {
+		let reason: string;
+		try {
+			const verdict = await retried(() => judge(ctx, current.condition, signal), signal);
+			if (signal.aborted || goal !== current) return;
+			addCost(current, verdict.cost);
+			if (verdict.verdict === "MET") {
+				save(ctx, undefined);
+				return say(`Goal met: ${verdict.reason || current.condition}`, { kind: "met" });
+			}
+			if (verdict.verdict === "STUCK") return pause(ctx, verdict.reason);
+			reason = verdict.reason;
+		} catch (error) {
+			if (signal.aborted || goal !== current) return;
+			return pause(ctx, `the check failed (${(error as Error).message}).`);
+		}
+		const next = { ...current, turns: current.turns + 1 };
+		const hit = limit(next);
+		if (hit) {
+			save(ctx, undefined);
+			return say(`Goal stopped at ${hit} (${usage(next)}) without being met: ${next.condition}`, { kind: "stopped" });
+		}
+		save(ctx, next);
+		say(`Goal not met yet: ${reason}\nKeep working toward the goal: ${next.condition}`, { kind: "continue" }, true);
+	};
+	function start(ctx: ExtensionContext, current: Goal) {
+		checking?.abort();
+		const controller = new AbortController();
+		checking = controller;
+		status(ctx, "checking");
+		void check(ctx, current, controller.signal).finally(() => {
+			if (checking === controller) checking = undefined;
+		});
+	}
+
+	// Once Pi has fully stopped, check the goal and send it back to work if it isn't met
+	pi.on("agent_settled", async (event, ctx) => {
+		// Escape hands control back to the user; the goal is checked again after their next message
+		if (!goal || event.aborted || !ctx.model || ctx.hasPendingMessages()) return;
+		const current = goal;
+		// Before waiting for jobs, since Pi may keep one running all the time. Jobs still running carry on, but Pi isn't sent back
+		const hit = limit(current);
+		if (hit) {
+			save(ctx, undefined);
+			return say(`Goal stopped at ${hit} (${usage(current)}) without being met: ${current.condition}`, { kind: "stopped" });
+		}
+		// Once, so Pi can save and write up its work before the goal stops
+		const close = !current.warned && near(current);
+		if (close) {
+			save(ctx, { ...current, warned: true });
+			return say(`Goal near its ${close} limit (${usage(current)}): wrap up and write down the results and what's left, since the goal stops at the limit.`, { kind: "continue" }, true);
+		}
+		// pi-background wakes Pi when a job ends, so the check waits for that
+		const running = (globalThis as any)[Symbol.for("pi-background.running")] as (() => number) | undefined;
+		if (running?.()) return;
+
+		if (quiet >= QUIET_RUNS) return pause(ctx, `Pi used no tools in its last ${quiet} turns.`);
+
+		// Not awaited: Pi holds back the user's next message until every agent_settled handler returns
+		start(ctx, current);
+	});
+}

@@ -1,0 +1,32 @@
+# This directory is also the runtime home when a host links ~/.pi/agent to
+# it. Ignore everything by default and allow only the files authored here, so
+# a session log, an npm cache or auth.json can never be staged by accident.
+
+*
+!.gitignore
+
+!settings.json
+!AGENTS.md
+!web-search.json
+!keybindings.json
+!package.json
+!mcp-adapter.json
+!hermes-memory-config.json
+!pi-fff.json
+!pi-blackhole/
+pi-blackhole/*
+!pi-blackhole/pi-blackhole-config.json
+
+!agents/
+!agents/**
+!extensions/
+!extensions/**
+# Track only pi-subagents' authored limits; runtime state in that folder stays ignored.
+extensions/subagent/*
+!extensions/subagent/config.json
+!prompts/
+!prompts/**
+!intercom/
+# Track only the authored intercom config; broker pid/socket and state stay ignored.
+intercom/*
+!intercom/config.json

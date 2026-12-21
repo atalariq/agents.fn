@@ -1,0 +1,230 @@
+{
+  "provider": "router",
+  "thinkingLevels": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "profiles": {
+    "auto": {
+      "name": "Auto (OpenCode Go)",
+      "tiers": {
+        "quick": {
+          "chain": [
+            [
+              {
+                "model": "opencode-go/deepseek-v4.1-flash",
+                "thinking": "low"
+              }
+            ]
+          ]
+        },
+        "plan": {
+          "chain": [
+            [
+              {
+                "model": "opencode-go/deepseek-v4.1-flash",
+                "thinking": "high"
+              }
+            ]
+          ]
+        },
+        "implement": {
+          "chain": [
+            [
+              {
+                "model": "opencode-go/deepseek-v4.1-flash",
+                "thinking": "high"
+              }
+            ]
+          ]
+        },
+        "review": {
+          "chain": [
+            [
+              {
+                "model": "opencode-go/deepseek-v4.1-flash",
+                "thinking": "max"
+              }
+            ]
+          ]
+        },
+        "heavy": {
+          "chain": [
+            [
+              {
+                "model": "opencode-go/deepseek-v4.1-flash",
+                "thinking": "max"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "openai": {
+      "name": "OpenAI preset",
+      "tiers": {
+        "quick": {
+          "chain": [
+            [
+              {
+                "model": "openai/gpt-6.1-terra",
+                "thinking": "medium"
+              }
+            ]
+          ]
+        },
+        "plan": {
+          "chain": [
+            [
+              {
+                "model": "openai/gpt-6.1-terra",
+                "thinking": "high"
+              }
+            ],
+            [
+              {
+                "model": "openai/gpt-6.2-sol",
+                "thinking": "medium"
+              }
+            ]
+          ]
+        },
+        "implement": {
+          "chain": [
+            [
+              {
+                "model": "openai/gpt-6.1-terra",
+                "thinking": "medium"
+              }
+            ],
+            [
+              {
+                "model": "openai/gpt-6.2-sol",
+                "thinking": "low"
+              }
+            ]
+          ]
+        },
+        "review": {
+          "chain": [
+            [
+              {
+                "model": "openai/gpt-6.2-sol",
+                "thinking": "medium"
+              }
+            ],
+            [
+              {
+                "model": "openai/gpt-6.3-astra",
+                "thinking": "high"
+              }
+            ]
+          ]
+        },
+        "heavy": {
+          "chain": [
+            [
+              {
+                "model": "openai/gpt-6.2-sol",
+                "thinking": "high"
+              }
+            ],
+            [
+              {
+                "model": "openai/gpt-6.3-astra",
+                "thinking": "high"
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "routes": {
+    "planning": "plan",
+    "implementation": "implement",
+    "quick": "quick",
+    "review": "review",
+    "heavy": "heavy",
+    "direct": "quick"
+  },
+  "thresholds": {
+    "quickMaxChars": 80,
+    "planMinChars": 220
+  },
+  "keywords": {
+    "plan": [
+      "plan",
+      "design",
+      "architect",
+      "architecture",
+      "investigate",
+      "explore",
+      "analyse",
+      "analyze",
+      "compare",
+      "strategy",
+      "rencana",
+      "rancang",
+      "arsitektur",
+      "teliti",
+      "analisis",
+      "evaluasi"
+    ],
+    "review": [
+      "review",
+      "audit",
+      "periksa",
+      "tinjau"
+    ],
+    "heavy": [
+      "skill",
+      "skills",
+      "skill.md",
+      "agent skill",
+      "agent skills",
+      "agent rule",
+      "agent rules",
+      "security",
+      "credential",
+      "credentials",
+      "secret",
+      "secrets",
+      "trust"
+    ],
+    "approve": [
+      "ok",
+      "okay",
+      "yes",
+      "yep",
+      "go",
+      "go ahead",
+      "do it",
+      "proceed",
+      "lanjut",
+      "kerjakan",
+      "gas",
+      "laksanakan",
+      "setuju"
+    ]
+  },
+  "classifier": {
+    "enabled": true,
+    "model": "auto",
+    "prefer": [
+      "opencode-go/jev-1.14",
+      "typesafe/jev-latest"
+    ],
+    "timeoutMs": 5000,
+    "labels": {
+      "planning": "Design, architecture, planning, investigation, or a complex or ambiguous request that needs thought before edits",
+      "implementation": "Changing code or files: implementing, fixing, refactoring, debugging, migrating, or continuing hands-on work",
+      "quick": "A short factual question, lookup, or explanation that needs neither planning nor edits",
+      "review": "Reviewing, auditing, or checking existing work, a diff, or a plan for problems",
+      "heavy": "Heavy or high-trust work: creating or editing agent skills (SKILL.md) and agent rules, security review, credentials, secrets, policies, or other tasks that need the strongest models (gpt-6.1-terra or gpt-6.2-sol)"
+    }
+  }
+}

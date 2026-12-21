@@ -1,0 +1,16 @@
+{
+  "memoryMode": "policy-only",
+  "memoryPolicyStyle": "compact",
+  "lazyInitialization": true,
+  "llmModelOverride": [
+    "opencode-go/deepseek-v4.1-flash"
+  ],
+  "llmThinkingOverride": "low",
+  "nudgeInterval": 20,
+  "nudgeToolCalls": 30,
+  "reviewEnabled": true,
+  "flushOnCompact": true,
+  "flushOnShutdown": true,
+  "autoConsolidate": true,
+  "correctionDetection": true
+}

@@ -1,0 +1,6 @@
+{
+  "globalConcurrencyLimit": 3,
+  "maxSubagentSpawnsPerRun": 8,
+  "maxSubagentSpawnsPerSession": 24,
+  "inlineToolDisplay": "summary"
+}

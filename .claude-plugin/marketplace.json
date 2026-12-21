@@ -1,0 +1,31 @@
+{
+  "name": "atalariq-agent-skills",
+  "description": "Owner-reviewed agent skills, harness config and workflow docs",
+  "owner": {
+    "name": "Atalariq Barra Hadinugraha",
+    "url": "https://github.com/atalariq"
+  },
+  "plugins": [
+    {
+      "name": "atalariq-agent-skills",
+      "source": "./",
+      "description": "Shared skills from atalariq/agents.fn, grouped by field",
+      "category": "workflow",
+      "tags": [
+        "agent-skills",
+        "design",
+        "product",
+        "workflow",
+        "planning",
+        "tdd",
+        "code-review",
+        "research",
+        "writing",
+        "learning"
+      ],
+      "homepage": "https://github.com/atalariq/agents.fn",
+      "repository": "https://github.com/atalariq/agents.fn",
+      "license": "MIT"
+    }
+  ]
+}

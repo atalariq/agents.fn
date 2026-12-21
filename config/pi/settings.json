@@ -1,0 +1,129 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "compaction": {
+    "modelOverrides": {
+      "opencode-go/deepseek-v4.1-flash": {
+        "keepRecentTokens": 100000
+      },
+      "opencode-go/muse-ember-1.1": {
+        "keepRecentTokens": 100000
+      },
+      "openai/gpt-6.2-sol": {
+        "keepRecentTokens": 48000
+      },
+      "openai/gpt-6.3-astra": {
+        "keepRecentTokens": 48000
+      },
+      "openai/gpt-6.1-terra": {
+        "keepRecentTokens": 48000
+      }
+    },
+    "enabled": true
+  },
+  "defaultModel": "auto",
+  "defaultProjectTrust": "ask",
+  "defaultProvider": "router",
+  "defaultTools": [
+    "+codemode",
+    "+tool_search",
+    "+grep"
+  ],
+  "enableAnalytics": false,
+  "packages": [
+    "npm:pi-agent-browser-native@0.9.65",
+    "npm:pi-lens@4.6.0",
+    "npm:pi-mcp-adapter@7.0.1",
+    "npm:pi-subagents@0.90.0",
+    "npm:pi-web-access@0.48.0",
+    "npm:@opencode/console@0.1.18",
+    "npm:pi-blackhole@0.6.0",
+    "npm:pi-intercom@0.19.0",
+    "npm:@ff-labs/pi-fff@0.12.1"
+  ],
+  "quietStartup": "header",
+  "terminal": {
+    "showTerminalProgress": true,
+    "clearOnShrink": false,
+    "showImages": false,
+    "imageWidthCells": 120
+  },
+  "theme": "system/system",
+  "tuiMode": "fullscreen",
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-agent-browser-native@0.9.65\",\"scope\":\"user\"}": "0.9.65",
+    "{\"source\":\"npm:pi-lens@4.6.0\",\"scope\":\"user\"}": "4.6.0",
+    "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1"
+  },
+  "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
+  "showHardwareCursor": true,
+  "editorPaddingX": 0,
+  "outputPad": 0,
+  "autocompleteMaxVisible": 10,
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "transport": "auto",
+  "sessionShareDestination": "auto",
+  "cacheWarming": "idle",
+  "markdown": {
+    "mermaid": "final"
+  },
+  "collapseChangelog": true,
+  "doubleEscapeAction": "tree",
+  "treeFilterMode": "default",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "modelThinkingLevels": {
+    "router/auto": "max",
+    "opencode-go/deepseek-v4.1-flash": "high",
+    "openai/gpt-6.1-terra": "medium",
+    "openai/gpt-6.2-sol": "medium",
+    "openai/gpt-6.3-astra": "high",
+    "opencode-go/muse-ember-1.1": "high"
+  },
+  "fullscreenExitOutput": "resume-hint",
+  "fullscreenScrollbar": "hidden",
+  "fullscreenWheelScrollLines": "auto",
+  "subagents": {
+    "disableBuiltins": true,
+    "maxSubagentDepth": 2,
+    "agentOverrides": {
+      "scout": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "low"
+      },
+      "researcher": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "low"
+      },
+      "implementer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "high"
+      },
+      "tester": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "low"
+      }
+    }
+  },
+  "lastChangelogVersion": "1.10.0",
+  "hideThinkingBlock": false,
+  "nextPrompt": {
+    "enabled": true
+  },
+  "away": {
+    "auto": false
+  }
+}

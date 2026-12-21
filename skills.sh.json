@@ -1,0 +1,87 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Design",
+      "description": "Design UI, UX and product craft: visual direction, flows, states, and critique.",
+      "skills": [
+        "design-ui",
+        "ux-design"
+      ]
+    },
+    {
+      "title": "Engineering",
+      "description": "Implement, test, diagnose, review and verify the change.",
+      "skills": [
+        "implement",
+        "tdd",
+        "diagnose",
+        "deslop",
+        "verify",
+        "review-diff",
+        "make-pr-easy-to-review"
+      ]
+    },
+    {
+      "title": "Product",
+      "description": "Shape product ideas and management artifacts that a team can fund or build.",
+      "skills": [
+        "product-brief",
+        "product-discovery"
+      ]
+    },
+    {
+      "title": "Research",
+      "description": "Gather evidence, audit sources, compare skills and benchmark models before committing.",
+      "skills": [
+        "research",
+        "source-audit",
+        "adopt-skill",
+        "benchmark-models"
+      ]
+    },
+    {
+      "title": "Study",
+      "description": "Understand a source through questions, record what survives, and turn it into cards you review.",
+      "skills": [
+        "distill",
+        "card",
+        "card-approve"
+      ]
+    },
+    {
+      "title": "Workflow",
+      "description": "Frame decisions, grill, plan, orchestrate, release and hand off work.",
+      "skills": [
+        "propose",
+        "decide",
+        "grilling",
+        "triage",
+        "pre-mortem",
+        "architect",
+        "writing-plans",
+        "review-plan",
+        "to-spec",
+        "orchestrate",
+        "herdr-core",
+        "ship",
+        "handoff-read",
+        "handoff-write",
+        "retro",
+        "standup"
+      ]
+    },
+    {
+      "title": "Writing",
+      "description": "Draft and edit prose that reads like a person wrote it, in Indonesian or English.",
+      "skills": [
+        "prose-edit",
+        "prose-id",
+        "explain",
+        "to-wa",
+        "writing-skills"
+      ]
+    }
+  ]
+}

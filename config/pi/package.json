@@ -1,0 +1,17 @@
+{
+  "name": "@atalariq/agents-fn-pi",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Maintainer-reviewed Pi resources shared by agents.fn.",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/*.ts"
+    ],
+    "prompts": [
+      "./prompts/*.md"
+    ]
+  }
+}

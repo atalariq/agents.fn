@@ -1,0 +1,12 @@
+result
+result-*
+.direnv
+__pycache__/
+*.pyc
+dist/
+# Eval output is produced by scripts/eval-descriptions.py, not authored.
+description-results.json
+*backup*
+*.tmp
+/.local
+*.local.*

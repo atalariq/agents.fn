@@ -1,0 +1,30 @@
+{
+  "name": "atalariq-agent-skills",
+  "description": "Owner-reviewed agent skills for design, engineering, product, research, workflow and writing.",
+  "author": {
+    "name": "Atalariq Barra Hadinugraha",
+    "url": "https://github.com/atalariq"
+  },
+  "homepage": "https://github.com/atalariq/agents.fn",
+  "repository": "https://github.com/atalariq/agents.fn",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "workflow",
+    "planning",
+    "tdd",
+    "code-review",
+    "research",
+    "writing",
+    "learning"
+  ],
+  "skills": [
+    "./skills/design",
+    "./skills/engineering",
+    "./skills/product",
+    "./skills/research",
+    "./skills/study",
+    "./skills/workflow",
+    "./skills/writing"
+  ]
+}
