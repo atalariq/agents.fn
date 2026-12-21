@@ -57,7 +57,8 @@
     "{\"source\":\"npm:pi-lens@4.6.0\",\"scope\":\"user\"}": "4.6.0",
     "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1"
+    "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-blackhole@0.6.0\",\"scope\":\"user\"}": "0.6.0"
   },
   "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
   "showHardwareCursor": true,

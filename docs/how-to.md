@@ -1,0 +1,184 @@
+# How to choose a path
+
+Start here. Facts, skill groups, and commands live in
+[reference.md](reference.md); the Pi loadout and its extension playbooks live
+in [pi-loadout.md](pi-loadout.md). Concrete use cases with example prompts live
+in [scenarios.md](scenarios.md).
+
+## When to use a skill
+
+In Pi, run `/skill:<name>` (or mention `$<name>` in prose). `ship`, `retro`,
+and `card-approve` are manual-only: the model never starts them. `ship` and
+`retro` wait for explicit user invocation; `card-approve` waits for the Anki
+collection owner to approve the generated deck.
+
+### Before committing to work
+
+| Skill | When to use |
+| --- | --- |
+| `propose` | An idea you are about to commit to; challenge it before building. |
+| `decide` | Two or more named options need a trade-off and a pick. |
+| `grilling` | A branching request has open decisions; settle them without losing the main question. |
+| `triage` | A task, issue, or message needs scope, acceptance, readiness. |
+| `research` | A question needs a cited note from primary sources. |
+| `source-audit` | Pasted or linked content needs a reliability audit. |
+| `product-brief` | A product idea needs a fundable brief (problem, wedge, pricing, GTM). |
+| `product-discovery` | A problem needs user interviews, validation, synthesis or prioritization before a brief. |
+| `adopt-skill` | An external skill should be compared against this library. |
+| `benchmark-models` | Cheap `opencode-go` models need a dated, evidence-backed comparison against the baseline. |
+
+### Before editing
+
+| Skill | When to use |
+| --- | --- |
+| `writing-plans` | Settled decisions need the one plan a cheaper builder can follow. |
+| `to-spec` | A team or several writers/slices need the decision record and tickets. |
+| `review-plan` | A plan needs a stranger's build-readiness review. |
+| `architect` | Boundaries or interfaces need an ADR. |
+| `pre-mortem` | An agreed plan needs failure modes before execution. |
+| `orchestrate` | Agreed work needs lanes and writers without file collisions. |
+| `herdr-core` | Work should use `hc` sub-agents, background tasks, other machines or the Herdr window. |
+
+### Change, prove, review
+
+| Skill | When to use |
+| --- | --- |
+| `implement` | An agreed brief or small clear change: make the smallest safe edit. |
+| `tdd` | Behavior should be driven by a failing test first. |
+| `diagnose` | An observed failure needs reproduction and a root cause. |
+| `deslop` | A diff carries AI-generated noise; clean it without changing behavior. |
+| `ux-design` | A flow, IA, wireframe, research plan or validation needs to be designed before visual UI. |
+| `design-ui` | A page, screen, or flow needs a design before code. |
+| `verify` | A diff needs acceptance evidence from real entry points. |
+| `review-diff` | A patch needs severity-ranked findings against its base and plan; a whole repo can get a ranked read-only audit. |
+| `make-pr-easy-to-review` | A branch/PR needs a diff map and a clearer commit story. |
+
+### Release, handoff, study, write
+
+| Skill | When to use |
+| --- | --- |
+| `ship` | Manual. Resume an approved request at its first unfinished step through verify, review, release prep, and handoff. |
+| `handoff-write` | Worktree state, evidence, and next action must survive to another session. |
+| `handoff-read` | Resuming from a handoff file or task note; reconcile before acting. |
+| `retro` | Manual. Record a work item's outcome and one next-run improvement. |
+| `standup` | An evidence-based standup report is requested. |
+| `distill` | A source should be learned by questions and written into a note. |
+| `card`, `card-approve` | `card` updates the vault's AnkiOps deck from a note; `card-approve` (manual) syncs the approved deck to Anki. |
+| `explain` | A document needs a decision-ready digest, or an idea, code, or error needs explaining at one reader's level. |
+| `prose-id` | New Indonesian prose across registers, with an optional evidence-based voice profile. |
+| `prose-edit` | Existing prose needs to sound human; also READMEs, PR text, and commit messages. |
+| `to-wa` | A passage becomes a WhatsApp message. |
+| `writing-skills` | Authoring or reviewing a `SKILL.md`. |
+
+## When to use a Pi feature
+
+| Need | Use | Notes |
+| --- | --- | --- |
+| Automatic model routing | `/model router/auto` (default) or explicit `/model router/openai` | `auto` is the 1M opencode-go lane on `deepseek-v4.1-flash` for every phase (thinking low, high, high, max, max); `openai` defaults to `gpt-6.1-terra` at medium/high (all 272K); config in `config/pi/extensions/model-router/config.json`. |
+| Default session model | `router/auto` | Virtual default; selecting a physical model switches away from the router. |
+| Keep working until a condition is verified | `/goal [--cost N] [--time 8h] [--turns N] <condition>` (`/goal help`) | Local `goal-loop.ts`; pairs with tasklist; limits stop new work; Escape pauses; goal active forces router `implement`. |
+| Task list across compaction | `/tasks`, `alt+t`, `todo` tool | Local `tasklist.ts`; cleared after two untouched prompts; stays while a goal is set. |
+| Talk to another Pi session / hand over | `pi-intercom`: Alt+M, `/intercom`, `/alias`, `intercom` tool, `/handover` | Planner-worker flow: `send` tasks, `ask` clarifications, `reply`; config in `config/pi/intercom/config.json`. |
+| Long-session compaction | `pi-blackhole`: `/blackhole`, `/blackhole-memory`, `/blackhole-recall` | Deterministic compaction and observational memory; workers use a cheap model. This does not replace cross-session memory search. See the [offline evaluation](pi-loop-evaluation.md). |
+| Aven workspace state at session start | `aven-context` local extension | Injects the live `aven prime` tail (`## Local Conventions` onward) when open issues exist; skips child sessions, 5s timeout. |
+| Multi-session names and transcripts | local `session-tools.ts`: `set_session_name`, `read_session`, `read_parent_session` | 7 tools; worth it only for multi-session/retro work. |
+| Delegate work to native roles | `pi-subagents` (`subagent` tool, `/council`, …) | Roles: scout/researcher/implementer/reviewer/tester; limits in `config/pi/extensions/subagent/config.json`. |
+| Web research and evidence | `pi-web-access` (`web_search`, `fetch_content`, `source_check`) | Primary-source checks. |
+| Code navigation and diagnostics | `pi-lens` (LSP, lens tools, formatters) plus CodeGraph via `pi-mcp-adapter` | CodeGraph/Context7 come through MCP. |
+| Browser verification | `pi-agent-browser-native` | Shared isolated browser profile. |
+| UI | local `ui.ts` (`pi-open-tui` base) | Header/footer/editor/thinking peek/copy buttons and turn telemetry; compact call/result lines with `ctrl+o` full detail; config `open-tui.json`, command `/open-tui`. |
+| Recap when returning | local `away.ts` | `/recap` on demand; automatic recap is opt-in with `"away": {"auto": true}`. |
+| Next-prompt suggestion | local `next-prompt.ts` | Opt-in via `"nextPrompt": {"enabled": true}`; grey suggestion in the empty input; `Tab`/`→` accepts only a visible ghost; cancelled on shutdown. |
+| Local analytics | local `analytics.ts` | `/analytics`: content-free JSONL metrics for cycles, tools, skills, models, provider reliability; existing history preserved. |
+| Fast file/content search | `@ff-labs/pi-fff` | `override` mode replaces `grep`/`find` and adds `multi_grep`; config `config/pi/pi-fff.json` disables home scanning. |
+| Review loop | `/review-start [focus]`, `/review-plan [focus]` | Local `review-loop/`; repeat review prompts until `No issues found.` or `/review-max`; `/review-fresh` strips prior iterations. |
+| Guard | `/guard` | Local `guard.ts`; masks credentials before the model sees them and advises on destructive shell commands without blocking. |
+| Heads-up | automatic | Local `heads-up.ts`; after tool-heavy tasks shows one overlooked risk; skips while a goal is active. |
+| Slash command map | `docs/pi-loadout.md#slash-commands` | Built-in, local, and external slash commands with use cases. |
+| Handoff brief template | `/implement-fresh [slug]` | Writes the brief to the project's documented private handoff location (here `.local/handoff/<slug>.md`, gitignored) and stops with the next command. |
+
+## The loop
+
+Decide, plan, build, prove, deliver. Repeat.
+
+For a branching request: infer the goal, ask only decision-changing
+questions, then plan (`writing-plans`) once decisions are settled. A small,
+clear, authorized change goes straight to `implement`, then `verify`, then
+`review-diff`. A handoff or release is a separate outcome from finishing the
+change.
+
+## Match the weight to the size
+
+| Size | Plan | You are protecting |
+| --- | --- | --- |
+| One file, one writer, obvious outcome | none; go to `implement` or `tdd` | nothing a plan would add |
+| Several files, one writer | `writing-plans` | the builder's understanding of intent |
+| Several writers, or work in slices | `to-spec` (slices into tickets) | writers colliding on one file |
+| Outcome still unclear | `grilling` then the plan | building the wrong thing well |
+| Competition, deadline, someone else's brief | shortest plan that names the proof | the one thing that cannot be rushed |
+
+Under time pressure, compress the plan and never the proof.
+
+## Three common routes
+
+| Making | Chain |
+| --- | --- |
+| Thesis, paper, coursework | `propose`/`grilling` → `research`/`source-audit` → `architect` → `writing-plans` → `prose-id` → `review-plan` → `prose-edit` |
+| Product or business | `propose`/`decide` → `triage`/`writing-plans` → `implement`/`tdd` → `verify` → `review-diff` → `ship` |
+| Content | `research`/`source-audit` → `propose` → `prose-id`/`prose-edit` → `to-wa` → `retro` |
+
+## Lightweight team pilot
+
+When you join a project, its existing rules, tracker, and review process win,
+and artifacts live where the project already keeps them. In a new project, one
+shared page is enough. For every case, name the outcome, one owner, the
+reviewer, the proof, and the next decision; skip any ceremony that does not
+change one of those.
+
+| Context | Pilot | Proof of done |
+| --- | --- | --- |
+| Competition / hackathon | Start from the judging rubric; write one main demo flow; assign owners for demo, product, and pitch; one integrator freezes scope at an agreed time and after that fixes only demo-blocking issues. | Someone who did not build the demo runs the flow end to end and marks which rubric items it satisfies. Have a fallback if the live demo fails. |
+| Academic group assignment | Turn the rubric into a checklist; every section has a named author and cross-reviewer; merge a draft before the internal deadline so argument, method, and citations read as one work. Check the lecturer's rules before using agents; authors verify original sources and can explain their contribution. | The merged text answers the rubric, key claims trace to sources, and every member can explain their section. |
+| Family business | Write who may decide what (prices, spending, promises to customers); run one small experiment with a cost cap, a success measure, and a decision date; use a weekly one-pager: actual numbers, problem, decisions needed, who acts. Agents help tidy data or compare options, not approve transactions. | Transaction or customer-response data supports the next decision: continue, change, or stop. For a preorder test, use paid orders and actual margin, not interest. |
+
+## Running a grilling interview
+
+`grilling` has two modes. The short pass is the default: it states the
+inferred goal, its current focus, and any material assumption; answers what it
+safely can; parks side topics; and asks at most one decision-changing question.
+Round mode runs when the user asks to be grilled or stress-tested, or when
+choices are costly to undo or interdependent: it maps the design tree, asks the
+whole frontier as numbered questions in one round (each with its options and a
+recommendation on its own line, worded so a plain "yes" accepts it), waits for
+answers, recomputes, and repeats. A
+clear, reversible change needs no interview. A helper's answer returns to the
+open decision and is not approval. A confirmed decision goes to
+`writing-plans` only when a plan is requested.
+
+## Shipping a change
+
+`ship` is manual (`/skill:ship` in Pi). It reads the latest in-scope artifact
+and resumes at its first unfinished step without asking you to pick a skill. It
+stops and hands back when:
+
+- the next step would change scope, acceptance, or write paths;
+- required evidence cannot be obtained or a material finding persists after one
+  in-scope correction;
+- a decision or new permission is needed (delegation, model route, push,
+  activation, deploy, secret edits);
+- the work reaches its final checkpoint.
+
+`retro` stays manual; `ship` names it and stops. Full routing table is in
+[reference.md](reference.md).
+
+## No Plan mode in Pi
+
+Pi runs in Normal mode. Use `grilling` for decisions and `writing-plans` for
+the plan. OpenCode keeps its own Plan agent when a read-only boundary is
+wanted; the workflow does not depend on it.
+
+## Adding a skill
+
+Add `skills/<group>/<slug>/SKILL.md`. Frontmatter needs `name` and
+`description`; add `disable-model-invocation: true` for manual-only skills. The
+slug must match its directory. Run `python3 scripts/check-skills.py`.

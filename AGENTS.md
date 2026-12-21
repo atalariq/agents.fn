@@ -39,7 +39,7 @@ python3 scripts/check-skills.py      # skill frontmatter and policy
 nix flake check --no-build --all-systems --quiet
 git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
 nix run .#pi -- --version            # standalone Pi
-bash tests/test_pi_profiles.sh ...   # via flake check
+nix flake check                      # builds and runs the profile tests
 ```
 
 ## Where to edit
