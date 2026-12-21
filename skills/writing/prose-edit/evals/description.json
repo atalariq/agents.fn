@@ -1,0 +1,50 @@
+[
+  {
+    "query": "rapikan tulisan ini biar nggak kayak AI: 'Di era digital yang serba cepat ini, penting bagi kita untuk memahami bahwa teknologi bukan hanya sekadar alat, melainkan juga sebuah peluang.'",
+    "should_trigger": true
+  },
+  {
+    "query": "ini kok kaku banget, tolong bikin lebih natural: 'The system leverages a robust architecture that facilitates seamless integration across multiple verticals.'",
+    "should_trigger": true
+  },
+  {
+    "query": "rewrite this README section so it doesn't sound like ChatGPT wrote it — keep every command as it is",
+    "should_trigger": true
+  },
+  {
+    "query": "hapus slop dari draf artikel ini, jangan ubah fakta atau angkanya",
+    "should_trigger": true
+  },
+  {
+    "query": "make this commit message read like a person wrote it: 'feat: comprehensive enhancement of the authentication module'",
+    "should_trigger": true
+  },
+  {
+    "query": "cek tulisan ini, ada frasa AI-slop nggak? kalau ada, tunjukkan dan perbaiki",
+    "should_trigger": true
+  },
+  {
+    "query": "tulis caption Instagram untuk produk kopi lokal, bahasa Indonesia, 3 varian",
+    "should_trigger": false
+  },
+  {
+    "query": "buatkan draf artikel SEO 800 kata tentang harga emas hari ini untuk situs perusahaan",
+    "should_trigger": false
+  },
+  {
+    "query": "tulis script video 5 menit soal Docker untuk pemula, gaya santai",
+    "should_trigger": false
+  },
+  {
+    "query": "ringkas dokumen ini jadi lima poin utama, saya CFO mau memutuskan perpanjangan vendor",
+    "should_trigger": false
+  },
+  {
+    "query": "jelaskan CAP theorem ke anak SMA pakai analogi",
+    "should_trigger": false
+  },
+  {
+    "query": "ubah pengumuman rapat ini jadi format WhatsApp yang rapi buat grup",
+    "should_trigger": false
+  }
+]
