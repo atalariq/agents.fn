@@ -130,9 +130,12 @@ aven workspace state at session start when open issues exist.
 ## MCP
 
 `config/pi/mcp-adapter.json` is the canonical global adapter config: it declares
-`codegraph` and `context7` so `pi-subagents` can resolve their `mcp:` selectors
-from the metadata cache. There is no separate `config/pi/mcp.json`; built-in MCP
-stays disabled in `settings.json`, so the adapter config is the only global copy.
+`anymd`, `codegraph`, and `context7` so `pi-subagents` can resolve their `mcp:`
+selectors from the metadata cache. `anymd` runs its local stdio MCP server with
+`MCP_PDF_OCR_PRESET=tesseract-tsv` and allows reads under `$HOME`. The
+`pi-runtime` wrapper puts `anymd`, Tesseract with `eng` and `ind` data, and
+Poppler on PATH. There is no separate `config/pi/mcp.json`; built-in MCP stays
+disabled in `settings.json`, so the adapter config is the only global copy.
 Per-project servers belong in a project-root `.mcp.json`, shared with Claude
 Code:
 

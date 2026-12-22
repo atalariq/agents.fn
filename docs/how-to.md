@@ -62,6 +62,7 @@ collection owner to approve the generated deck.
 | `handoff-read` | Resuming from a handoff file or task note; reconcile before acting. |
 | `retro` | Manual. Record a work item's outcome and one next-run improvement. |
 | `standup` | An evidence-based standup report is requested. |
+| `read-pdf` | A local PDF needs evidence extraction, including scans, tables, or formulas. |
 | `distill` | A source should be learned by questions and written into a note. |
 | `card`, `card-approve` | `card` updates the vault's AnkiOps deck from a note; `card-approve` (manual) syncs the approved deck to Anki. |
 | `explain` | A document needs a decision-ready digest, or an idea, code, or error needs explaining at one reader's level. |

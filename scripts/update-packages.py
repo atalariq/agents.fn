@@ -49,6 +49,7 @@ class Recipe:
 
 RECIPES = [
     Recipe("agent-browser", "agent-browser.nix", "github", "vercel-labs/agent-browser", True),
+    Recipe("anymd", "anymd.nix", "github", "SylphxAI/anymd", True),
     Recipe("antigravity-cli", "antigravity-cli.nix", "antigravity", "cli"),
     Recipe("aven", "aven.nix", "github", "raine/aven"),
     Recipe("claude", "claude.nix", "github", "anthropics/claude-code", True),

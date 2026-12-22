@@ -60,7 +60,7 @@ nix run github:atalariq/agents.fn#herdr-app -- --version
 | `pi` | Pi 1.10.0 launcher with a separate standalone profile seeded from packaged defaults |
 | `pi-runtime` | the raw Pi 1.10.0 binary with PATH tools, used for the daily profile |
 | `opencode`, `codex`, `claude`, `antigravity-cli` | harness binaries from pinned official Linux releases |
-| `rtk`, `codegraph`, `agent-browser` | workflow CLIs from pinned official Linux releases |
+| `rtk`, `codegraph`, `agent-browser`, `anymd` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
 | `herdr-core` | persistent terminal and agent backend (`hc`), from the pinned official Linux release |
 | `herdr-app` | desktop client for `herdr-core`, from the pinned official Linux release |

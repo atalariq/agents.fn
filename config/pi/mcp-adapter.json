@@ -1,5 +1,15 @@
 {
   "mcpServers": {
+    "anymd": {
+      "command": "anymd",
+      "args": [
+        "mcp",
+        "--allow-dir=${HOME}"
+      ],
+      "env": {
+        "MCP_PDF_OCR_PRESET": "tesseract-tsv"
+      }
+    },
     "codegraph": {
       "command": "codegraph",
       "args": [

@@ -5,9 +5,12 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
+  anymd,
   fd,
   libxcb,
+  poppler-utils,
   ripgrep,
+  tesseract,
 }:
 let
   version = "1.10.0";
@@ -52,7 +55,15 @@ stdenvNoCC.mkDerivation {
     chmod +x "$out/libexec/pi/pi"
 
     makeWrapper "$out/libexec/pi/pi" "$out/bin/pi" \
-      --prefix PATH : ${lib.makeBinPath [ fd ripgrep ]} \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          anymd
+          fd
+          poppler-utils
+          ripgrep
+          tesseract
+        ]
+      } \
       --set-default PI_SKIP_VERSION_CHECK 1 \
       --set-default PI_PACKAGE_DIR "$out/libexec/pi"
     runHook postInstall

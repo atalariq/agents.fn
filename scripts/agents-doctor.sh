@@ -13,7 +13,7 @@ tool_version() {
   printf '%s' "${line:-version unknown}"
 }
 
-for bin in pi opencode codex claude agy aven rtk codegraph agent-browser herdr-app hc; do
+for bin in pi opencode codex claude agy aven rtk codegraph agent-browser anymd herdr-app hc; do
   if command -v "$bin" >/dev/null 2>&1; then
     row "$bin" "ok ($(tool_version "$bin")) $(command -v "$bin")"
   else

@@ -47,6 +47,7 @@ stub aven "aven 0.1.56"
 stub rtk "rtk 1.3.0"
 stub codegraph "1.6.7"
 stub agent-browser "agent-browser 0.41.1"
+stub anymd "anymd 8.5.19"
 stub herdr-app "herdr-app 0.1.21"
 stub hc "hc 0.1.23"
 

@@ -34,14 +34,23 @@
         system:
         let
           pkgs = pkgsFor system;
-          pi-runtime = pkgs.callPackage ./packages/pi-runtime.nix { };
+          anymd = pkgs.callPackage ./packages/anymd.nix { };
+          pi-runtime = pkgs.callPackage ./packages/pi-runtime.nix {
+            inherit anymd;
+            tesseract = pkgs.tesseract.override {
+              enableLanguages = [
+                "eng"
+                "ind"
+              ];
+            };
+          };
         in
         {
           config = pkgs.runCommand "agents-config" { } ''
             mkdir -p "$out"
             cp -R ${configTree}/. "$out/"
           '';
-          inherit pi-runtime;
+          inherit pi-runtime anymd;
           pi = pkgs.callPackage ./packages/pi.nix {
             inherit pi-runtime;
             configTree = ./config;

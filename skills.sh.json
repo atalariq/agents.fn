@@ -45,6 +45,7 @@
       "title": "Study",
       "description": "Understand a source through questions, record what survives, and turn it into cards you review.",
       "skills": [
+        "read-pdf",
         "distill",
         "card",
         "card-approve"
