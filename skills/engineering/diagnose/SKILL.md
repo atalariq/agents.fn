@@ -1,10 +1,10 @@
 ---
 name: diagnose
-compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: >-
   Diagnoses an observed failure by reproducing and isolating its cause.
-  Use for “debug this failure,” “why is this failing?” or an intermittent
+  Use for "debug this failure," "why is this failing?" or an intermittent
   test, build, or service error whose cause is unknown.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Diagnose
@@ -36,3 +36,12 @@ description: >-
 Report the failure class, exact reproducer, and the observed result that
 isolates the cause. If it remains unknown, name the next discriminating check
 and who can run it.
+
+## Gotchas
+
+- A passing retry after an intermittent failure is not a fix; record the
+  frequency and conditions before closing the diagnosis.
+- An import error, missing binary, or timeout is a setup failure, not a red
+  test or proof of the bug.
+- Do not leave temporary instrumentation in the tree; remove it before handing
+  the cause to implementation.

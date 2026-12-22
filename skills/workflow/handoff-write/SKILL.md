@@ -3,6 +3,7 @@ name: handoff-write
 description: >-
   Records worktree state, check evidence, and the next action for another
   session. Use to write or update a task handoff in a file or task note.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Write a handoff
@@ -30,3 +31,11 @@ description: >-
 Done when the saved handoff can be read back, its path or task ref is reported,
 and a fresh session can tell what changed, what was checked, who worked on it,
 and what to do next.
+
+## Gotchas
+
+- Never reconstruct output from memory; copy the receipt or write `unknown`.
+- A tracked path in a public repository is the wrong destination unless the
+  maintainer asks for it.
+- Leave staging and publication to the maintainer; saving a handoff is not
+  permission to push.

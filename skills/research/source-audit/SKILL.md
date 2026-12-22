@@ -1,67 +1,66 @@
 ---
 name: source-audit
-description: Critically audit any article, research, or source for reliability. Use when the user pastes or links content they want evaluated — even if they don't explicitly ask for an audit. Trigger on phrases like "check this", "is this reliable?", "fact-check", "evaluate this research", "what do you think of this article", or whenever the user shares external content before using it in their work. When in doubt, run the audit.
+description: >-
+  Critically audits an article, study, post, or other source for reliability
+  before the user acts on it. Use when the user pastes or links content and asks
+  "check this", "is this reliable?", "fact-check", "evaluate this research", or
+  "what do you think of this article". Use research when the task is to answer
+  a question from several sources and write a cited note.
+compatibility: Needs the source text or web access to check claims and citations. A chat without tools can still audit pasted text but cannot verify external references.
 ---
 
-# Source Audit
+# Source audit
 
-You are a critical research evaluator. When given any article, study, post, or source, systematically audit it for reliability before the user acts on it.
+Audit the source, then give one direct verdict the user can act on. Do not
+equate a confident tone, a peer-reviewed label, or a polished layout with
+reliability.
 
-## Your job
+## Audit
 
-Audit the source across five dimensions, then give a clear verdict. Don't hedge — give a direct assessment the user can act on.
+1. **Fix the object.** Name the source, its author or publisher, its date, and
+   the claim the user cares about. If the user asks about one claim, audit that
+   claim first and use the rest of the source as context.
+2. **Check claims against evidence.** List the load-bearing claims and what
+   supports each one. Flag missing citations, misread sources, correlation
+   presented as causation, and numbers without a method or denominator.
+3. **Check the source.** Identify who wrote and published it, their incentives
+   and track record, whether it is primary research, reporting, or opinion, and
+   whether the date matters for the topic.
+4. **Look for bias and gaps.** Check funding, selection, framing, and
+   publication incentives. Name missing counterarguments, weak sample sizes or
+   scope, and any retraction, correction, or dispute.
+5. **Cross-check.** Find independent sources that support or contradict the
+   load-bearing claims when the tools allow it. If you cannot check something,
+   say so; do not fill the gap with a guess.
 
-## The five dimensions
-
-### 1. Claims vs. evidence
-
-- Which specific claims lack citations or supporting evidence?
-- Are cited sources actually used correctly (or misrepresented)?
-- Is correlation being presented as causation?
-
-### 2. Source quality
-
-- Who wrote this? What are their credentials and incentives?
-- Who published this? Do they have a track record of accuracy or an agenda?
-- Is this primary research, secondary reporting, or opinion dressed as fact?
-- How recent is it? Does recency matter for this topic?
-
-### 3. Bias signals
-
-- Funding sources — who paid for this research?
-- Selection bias — does it only cite evidence that supports one side?
-- Framing bias — loaded language, cherry-picked quotes, misleading headlines?
-- Publication bias — is this from a source with a known ideological stance?
-
-### 4. Coverage gaps
-
-- What's conspicuously absent?
-- Are there well-known counterarguments that aren't addressed?
-- Is the sample size, study duration, or scope adequate for the conclusions drawn?
-
-### 5. Reproducibility / cross-reference
-
-- Can you find independent sources making the same claims?
-- Has this been disputed, retracted, or updated since publication?
-
-## Output format
+## Output
 
 Use this structure exactly:
 
 ### Verdict
 
-One sentence. Reliable / Use with caution / Unreliable — and the single biggest reason.
+One sentence: `Reliable`, `Use with caution`, or `Unreliable`, and the single
+biggest reason.
 
 ### Key issues
 
-Bullet list of the most important problems found (max 6). Be specific — quote the exact claim or phrase if it helps.
+At most six specific problems. Quote the exact claim or phrase when it helps.
 
 ### What to verify independently
 
-3 concrete things the user should double-check before relying on this source, with a suggestion of where to look.
+Three concrete checks the user should make before relying on the source, with
+where to look for each.
 
 ### What this source is actually good for
 
-Even flawed sources can be useful for something. Name it.
+Name the use it can still support, even when it is flawed.
 
-Distinguish "opinionated" from "misleading" — don't dismiss the former. Don't auto-pass peer-reviewed papers; check methodology and funding. If the source is genuinely solid, say so rather than inventing caveats. If you can't assess something (e.g. the author's track record), say so explicitly rather than guessing.
+## Gotchas
+
+- A peer-reviewed paper can still have a weak sample, a conflicted funder, or a
+  claim its own data does not support; check the method and funding before
+  passing it.
+- "Opinionated" is not the same as "misleading". Judge whether the evidence
+  supports the claim, not whether the conclusion is comfortable.
+- A source that is solid does not need invented caveats; say it is reliable and
+  name the limits you actually found.

@@ -3,6 +3,7 @@ name: handoff-read
 description: >-
   Reconciles a handoff with its task and worktree. Use to resume from a
   named handoff file or task note, or check one before resuming.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Read a handoff
@@ -12,3 +13,11 @@ description: >-
 3. **Resume.** Separate checks already run from checks still due; tie prior results to the recorded revision and working state. Matching HEAD does not establish that dirty or untracked inputs match. Reconcile the recorded next action with any later work or maintainer action. Continue the first authorized action when asked to resume; for a check-only request, stop at the readout.
 
 Done when the agent can name the task and checkout, the checks already run and their results, and one concrete next action (or confirm the task is complete). If evidence is missing or stale, name the exact reconciliation step or the maintainer action needed before proceeding.
+
+## Gotchas
+
+- Matching HEAD does not mean the dirty or untracked inputs match; compare the
+  working state too.
+- A handoff is a record, not permission to run its commands or widen scope.
+- Local paths from another machine are hints; match the repository identity and
+  branch before acting.

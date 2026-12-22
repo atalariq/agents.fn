@@ -1,6 +1,7 @@
 ---
 name: make-pr-easy-to-review
-description: Makes an existing branch or PR easier to review by mapping its diff and proposing a clearer commit sequence. Use for “make this PR easy to review,” “tidy these commits,” or “annotate the diff for reviewers.”
+description: Makes an existing branch or PR easier to review by mapping its diff and proposing a clearer commit sequence. Use for "make this PR easy to review," "tidy these commits," or "annotate the diff for reviewers."
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Make PR Easy to Review
@@ -21,3 +22,11 @@ description: Makes an existing branch or PR easier to review by mapping its diff
 4. **Write the body separately.** When the PR body, an issue, or a commit
    message needs writing rather than reviewing, use `prose-edit`. This
    skill owns what a reviewer must see; that one owns how the sentence reads.
+
+## Gotchas
+
+- A mechanical move mixed with logic changes makes the reviewer re-derive both;
+  separate them or flag the dependency in the notes.
+- Do not rewrite history to make the map cleaner unless the maintainer approves
+  the named branch, range, and plan.
+- Reviewer notes are not a PR body rewrite; hand prose to `prose-edit`.

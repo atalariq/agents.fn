@@ -1,7 +1,7 @@
 ---
 name: review-diff
-compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: Reviews a local patch against its base and plan, or audits a local checkout, and reports severity-ranked findings. Use for "review this diff", "review this branch against main", "audit this codebase", "review the whole repo", "what can I delete", or a read-only review of staged or local changes. Not for researching an external repository or deciding whether to adopt one.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Review diff

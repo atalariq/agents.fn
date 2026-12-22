@@ -1,12 +1,12 @@
 ---
 name: adopt-skill
-compatibility: Needs this repository checked out, because it compares against its own skill tree and scripts.
 description: >-
   Compares an external skill against this library and decides what, if anything,
   to take from it. Use for "should we adopt this skill", "compare this skill with
   ours", "is this trending skill better", "cek skill baru ini", or when a
   repository, plugin, or `/skills` listing is offered as an improvement. Ends
   with an adoption, a fold-in into an existing skill, or a recorded rejection.
+compatibility: Needs this repository checked out, because it compares against its own skill tree and scripts.
 ---
 
 # Adopt a skill

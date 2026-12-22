@@ -29,3 +29,12 @@ command, path, and code identifier. Match the writer's language and register.
 For Indonesian drafting from scratch, or for marketing and website copy that needs
 category rules, use `prose-id`. This skill covers the editing layer: the language it
 is handed, and the Indonesian and mixed cases that the English copy rules miss.
+
+## Gotchas
+
+- A fluent rewrite that loses a number, name, date, quote, citation, path, or
+  identifier is an error, not a style improvement.
+- Do not invent a missing fact to keep a sentence smooth; ask or write the
+  plain version without it.
+- Leave code blocks, YAML, commands, and link targets unchanged; this skill
+  edits prose, not code.

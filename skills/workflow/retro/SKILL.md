@@ -1,6 +1,7 @@
 ---
 name: retro
 description: Records a work item's outcome and evidence, and recommends a next-run improvement when warranted.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 disable-model-invocation: true
 ---
 
@@ -50,3 +51,11 @@ concrete dates first and include the real range in the output.
 
 This mode produces a status update, not a closeout: it does not decide whether
 anything was accepted, and it leaves task status alone.
+
+## Gotchas
+
+- Do not infer why a change was made from the diff; report what changed and
+  leave motive unknown.
+- An improvement with no evidence of recurrence is noise; record none and say
+  why.
+- This skill leaves task status unchanged and does not accept or reject work.

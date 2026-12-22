@@ -1,7 +1,7 @@
 ---
 name: verify
-compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: Verifies acceptance with the repository checks and targeted runtime evidence. Use for "verify this change", "prove it works", or when handing off QA for an implementation.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Verify

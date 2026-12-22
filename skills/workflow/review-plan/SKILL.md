@@ -5,6 +5,7 @@ description: >-
   never saw the conversation that produced it, then reports what the plan fails
   to say. Use for "review this plan before we build" or "is this spec
   implementable?" The review is read-only.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Review a plan
@@ -66,3 +67,11 @@ Report **Ready** only when every criterion has a usable proof, the Missing list
 is empty, and no Blocker or Major remains. Otherwise name what blocks readiness.
 If there are no findings, say so for the revision you read, and return the
 review in chat.
+
+## Gotchas
+
+- If a fact exists only in the planning conversation, that is a finding, not
+  context to fill in silently.
+- A plan can pass every criterion and still be unbuildable if two writers share
+  one path or a prerequisite has no owner.
+- Do not report Ready while the Missing list is non-empty or a Major remains.

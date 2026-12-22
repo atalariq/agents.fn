@@ -1,6 +1,7 @@
 ---
 name: ship
-description: Carry a request to a verified, reviewed delivery by running the model-invokable steps the current artifact needs.
+description: Carry a request to a verified, reviewed delivery by running the model-invocable steps the current artifact needs.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 disable-model-invocation: true
 ---
 
@@ -33,7 +34,7 @@ repeat a decision already on record. A draft is not approval to implement.
 `triage`, `propose`, `decide`, `grilling`, `writing-plans`, `to-spec`,
 `diagnose`, `tdd`, `implement`, `verify`, `review-diff`,
 `make-pr-easy-to-review`, `deslop`, `handoff-read`, and `handoff-write` are
-model-invokable, so run them. Manual-only skills stay manual: name them and
+model-invocable, so run them. Manual-only skills stay manual: name them and
 stop for the maintainer.
 
 Match the entry to the size. A one-file fix goes straight to `implement`; one
@@ -86,3 +87,11 @@ Manual-only hand-offs: `retro` (outcome and improvement), `card-approve`
 
 Never weaken SecretSpec or project trust to get a step through. A stop
 you cannot clear is a result, not an obstacle to route around.
+
+## Gotchas
+
+- Do not rerun an unchanged candidate's proof or review; carry evidence forward
+  only when the candidate and inputs still match.
+- Invoking `ship` is not approval for push, deploy, secret edits, spending, or
+  another maintainer-only action.
+- Manual-only skills stay manual; name the command instead of running it.

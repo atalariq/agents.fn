@@ -1,6 +1,5 @@
 ---
 name: prose-id
-compatibility: Requires python3 for scripts/check.py; every other rule in this skill is prose and works without a shell.
 description: >-
   Menulis teks bahasa Indonesia baru dari nol untuk semua ragam, dari obrolan,
   media sosial, dan blog sampai artikel, copy, laporan, dan naskah akademik.
@@ -8,6 +7,7 @@ description: >-
   permintaan "tulis dengan suara saya" yang menyertakan profil suara. Untuk
   merapikan atau memeriksa teks jadi, pakai prose-edit. Untuk alur UX dan
   dokumen teknis, pakai ux-design atau prose-edit.
+compatibility: Requires python3 for scripts/check.py; every other rule in this skill is prose and works without a shell.
 ---
 
 # prose-id: panduan teks bahasa Indonesia

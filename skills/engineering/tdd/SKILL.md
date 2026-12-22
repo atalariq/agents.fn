@@ -1,7 +1,7 @@
 ---
 name: tdd
+description: Develops behavior test-first with a red-green-refactor loop. Use for "use TDD," "write the failing test first," or a regression fix that needs a test proving the original bug.
 compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
-description: Develops behavior test-first with a red-green-refactor loop. Use for “use TDD,” “write the failing test first,” or a regression fix that needs a test proving the original bug.
 ---
 
 # TDD
@@ -24,3 +24,12 @@ description: Develops behavior test-first with a red-green-refactor loop. Use fo
 
 Report the test path, the red command and observed failure, and the commands
 and observed results from the final green run.
+
+## Gotchas
+
+- A test that fails because of a missing import, broken setup, or timeout is not
+  red; fix the harness and get a failure that matches the missing behavior.
+- Do not weaken the expectation to make the test pass; if the expectation was
+  wrong, correct it and show red again on the unchanged implementation.
+- Tests written after the code can still be useful, but they do not prove the
+  test-first claim.

@@ -2,7 +2,7 @@
 name: architect
 description: >-
   Designs system boundaries and records the choice in an architecture
-  decision record (ADR). Use for “architect this,” “write an ADR,” or
+  decision record (ADR). Use for "architect this," "write an ADR," or
   decisions about interfaces, state ownership, or where behavior belongs.
 ---
 
@@ -34,3 +34,12 @@ description: >-
    state owner has a specified change, a decision to keep it, or a named
    blocker. Suggest `to-spec` if behavior and acceptance still need
    definition. Stop at the ADR.
+
+## Gotchas
+
+- A diagram or ADR that names no rejected alternative is not a decision; tie
+  each rejection to a constraint or trade-off.
+- Do not mark an ADR accepted on the maintainer's behalf; leave it Proposed
+  until they accept or delegate it.
+- A sketch does not prove runtime behavior; name the unknown and who can
+  resolve it.

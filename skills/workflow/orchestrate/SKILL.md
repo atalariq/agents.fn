@@ -1,12 +1,12 @@
 ---
 name: orchestrate
-compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: >-
   Splits agreed work into lanes, assigns each to a person or an agent, and runs
   them without two writers touching one file. Use for "orkestrasi tim", "bagi
   kerjaan ini", "run these in parallel", "who does what", or once a spec has
   tickets and the work has to actually move. Not for slicing the work; use
   to-spec for that.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Orchestrate
@@ -110,6 +110,9 @@ different model family rather than a different person.
   finish after the release.
 - Do not merge before the integration proof, even when every lane passed alone.
   Each lane proved its own scope; nobody proved they compose.
+- Keep a ledger: lane, owner, base revision, state, and the last proof result.
+  When the session dies mid-run, the ledger is the only thing that tells the
+  next one which lanes landed and which need redoing.
 
 ## Output
 
@@ -126,9 +129,3 @@ Hand the candidate to `ship`, which owns delivery and the maintainer-only stops.
 
 Re-review at that boundary only if the work moved after this skill finished. A
 candidate that has not changed does not need its proof run twice.
-
-## Gotchas
-
-- Keep a ledger: lane, owner, base revision, state, and the last proof result.
-  When the session dies mid-run, the ledger is the only thing that tells the
-  next one which lanes landed and which need redoing.

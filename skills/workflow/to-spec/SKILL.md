@@ -40,3 +40,12 @@ description: >-
 Done when the spec is buildable without re-deciding scope or behavior, or is
 explicitly a draft with its blockers. Return it in chat or at the requested
 path. For one builder, use `writing-plans`; do not write both.
+
+## Gotchas
+
+- A spec with untestable acceptance criteria is a draft; add the command or
+  repeatable manual check and the expected result.
+- Two tickets with overlapping write paths are one lane or an ordered handoff,
+  never parallel work.
+- Do not write a spec and a plan for the same one-builder change; use
+  `writing-plans` instead.

@@ -37,3 +37,10 @@ Pick one option and record why. This skill does not generate new options; use
 Stop at the recommendation. Do not start implementation or chain into another
 skill. For a decision with open dependencies, hand the remaining questions to
 `grilling`.
+
+## Gotchas
+
+- A comparison built on guessed prices, versions, or capabilities is a guess
+  with a table around it; verify the facts or name them as missing.
+- Do not add options the user did not name; `propose` owns generating new ones.
+- A recommendation without a rejected alternative is not a decision yet.

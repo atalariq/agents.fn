@@ -7,6 +7,7 @@ description: >-
   "coba model baru", "model baru mana yang lebih bagus", or when a new
   opencode-go model ships. OpenAI candidates and the baseline run only when
   explicitly listed in `--models`.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Benchmark models
@@ -40,3 +41,11 @@ sanitized in `bench/probes/`; the comparison baseline is
 
 The creative probe writes a standalone `scene.svg`; open it directly in a
 browser, and the judge reads that file as its artifact.
+
+## Gotchas
+
+- Model names in `model-router/config.json` can be stale; discover candidates
+  from `pi --list-models opencode-go`.
+- Gate failures outrank rubric scores, and judge errors are not passes.
+- A benchmark run does not authorize a router or config change; that is a
+  separate maintainer decision.

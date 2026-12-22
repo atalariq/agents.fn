@@ -1,7 +1,7 @@
 ---
 name: implement
-compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 description: Implements the smallest safe code or configuration change for an agreed plan. Use for "implement this plan", "build this brief", "apply this fix", "simplest solution", or "yagni" once the intended behavior is known.
+compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 ---
 
 # Implement
@@ -55,3 +55,12 @@ once and then return a proposed diff with the checks it would need. Never
 describe a change as applied, and never invent command output. A patch nobody
 ran is a proposal, and calling it done is the one thing this skill cannot
 tolerate.
+
+## Gotchas
+
+- Reading the plan is not checking it: confirm paths, commands, and assumptions
+  still exist before editing.
+- A smaller diff that drops validation, error handling, security, or
+  accessibility is not the smallest complete change.
+- `shortcut:` comments are for deliberate limits with an upgrade trigger, not a
+  way to hide unfinished work.
