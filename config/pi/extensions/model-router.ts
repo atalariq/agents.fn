@@ -626,10 +626,10 @@ export function hasOpenTodos(messages: readonly Message[], ctx: ExtensionContext
   return false;
 }
 
-/** pi-intercom wakes an idle session with this user prompt and this message shape. */
+/** Cross-session message wakes (xmsg `[xmsg]` envelopes or legacy intercom prompts) stay on implementation. */
 export function isIntercomPrompt(text: string): boolean {
   const trimmed = text.trim();
-  return trimmed === "New intercom message above." || trimmed.startsWith("**From ");
+  return trimmed.startsWith("[xmsg]") || trimmed === "New intercom message above." || trimmed.startsWith("**From ");
 }
 
 function latestBranchEntry(ctx: ExtensionContext): Record<string, unknown> | undefined {

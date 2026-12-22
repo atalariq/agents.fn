@@ -20,7 +20,6 @@ cp "$root/config/pi/web-search.json" "$stage/workflow/pi/web-search.json"
 cp "$root/config/pi/pi-fff.json" "$stage/workflow/pi/pi-fff.json"
 cp -R "$root/config/pi/agents" "$stage/workflow/pi/agents"
 cp -R "$root/config/pi/extensions" "$stage/workflow/pi/extensions"
-cp -R "$root/config/pi/intercom" "$stage/workflow/pi/intercom"
 cp -R "$root/config/pi/prompts" "$stage/workflow/pi/prompts"
 
 cat > "$stage/workflow/INSTALL.md" <<'EOF'

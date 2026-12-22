@@ -26,7 +26,3 @@ extensions/subagent/*
 !extensions/subagent/config.json
 !prompts/
 !prompts/**
-!intercom/
-# Track only the authored intercom config; broker pid/socket and state stay ignored.
-intercom/*
-!intercom/config.json

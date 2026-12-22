@@ -207,10 +207,16 @@ test("open todo list keeps non-planning continuation in implementation", async (
   assert.equal(continuationPhase([], ctx({ branch: todoBranch }), { phase: "planning" }), undefined);
 });
 
-test("intercom wake prompt on a user turn stays on implementation", async () => {
-  const result = await route({ messages: [user("New intercom message above.")] });
-  assert.equal(result.state.phase, "implementation");
-  assert.equal(result.thinkingLevel, "high");
+test("intercom and xmsg wake prompts on a user turn stay on implementation", async () => {
+  const legacy = await route({ messages: [user("New intercom message above.")] });
+  assert.equal(legacy.state.phase, "implementation");
+  assert.equal(legacy.thinkingLevel, "high");
+
+  const xmsg = await route({
+    messages: [user('[xmsg] from="agy · id@node" ref=id@node message_id=01TEST\n\nping')],
+  });
+  assert.equal(xmsg.state.phase, "implementation");
+  assert.equal(xmsg.thinkingLevel, "high");
 });
 
 test("selected thinking level is a ceiling per tier", async () => {

@@ -1,8 +1,0 @@
-{
-  "enabled": true,
-  "inboundTrigger": "always",
-  "busyDelivery": "human-first",
-  "confirmSend": false,
-  "replyHint": true,
-  "toolExposure": "direct"
-}

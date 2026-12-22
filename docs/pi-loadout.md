@@ -17,7 +17,6 @@ auth, project trust, and npm caches stay in the profile that owns them.
 | `pi-agent-browser-native@0.9.65` | Native browser tool with a shared isolated profile instead of the MCP server. |
 | `@opencode/console@0.1.18` | Console integration, inactive until a profile signs in to a workspace. |
 | `pi-blackhole@0.6.0` | Deterministic compaction, observational memory, and recall for long sessions. |
-| `pi-intercom@0.19.0` | Session-to-session messaging and `/handover` over a local broker; supplies the `contact_supervisor` bridge. |
 | `@ff-labs/pi-fff@0.12.1` | SIMD fuzzy file and content search; `override` mode replaces `grep`/`find` and adds `multi_grep`; native binding verified on this host. |
 
 Local extensions under `config/pi/extensions/` replace the former packages:
@@ -96,8 +95,8 @@ Routing per request:
 - After the first successful `edit`/`write` in planning (the next request), the
   continuation switches to `implement` once (one prompt-cache miss). Retries stay pinned to
   the failed dispatch. Other continuations keep the previous physical model and
-  thinking, except that an active `goal-loop.ts` goal or a `pi-intercom`
-  `custom_message` wake switches to `implement`, and an open `tasklist.ts` list
+  thinking, except that an active `goal-loop.ts` goal or an incoming `xmsg`
+  (`[xmsg]`) wake switches to `implement`, and an open `tasklist.ts` list
   keeps non-planning work in `implement`. `direct` requests follow
   `routes.direct`.
 - Thinking is automatic per candidate. The selected virtual thinking level is
@@ -168,16 +167,15 @@ until a profile deliberately signs in to a workspace.
   `"goal": { "checkModel": "provider/model", "maxTurns": 12 }`. See
   `tasklist.ts` for plan items; with the router, an active goal keeps
   continuations in `implement`.
-- **`pi-intercom`** — Alt+M or `/intercom` lists sessions; `/alias planner`
-  names this session; the agent uses `intercom({action:"list|send|ask|reply"})`
-  and `/handover` passes this session to a peer. Typical flow: planner sends a
-  task, worker replies with `ask` for clarifications and completion; idle peers
-  wake on `always` (default) and busy turns steer.
-  `config/pi/intercom/config.json` sets `busyDelivery: "human-first"` so your
-  queued message wins over a peer's message; keep `inboundTrigger: "always"`
-  for planner-worker delegation, `"replies"` only if peers should wake you
-  solely for asks. The tool is prompt-visible (`toolExposure: "direct"`);
-  `"deferred"` moves it behind codemode to save prompt space.
+- **`xmsg.ts`** (local) — cross-harness message bridge (`sini/xmsg`, MIT) over
+  Unix domain sockets (`http.sock`, `agent.sock`, `register.sock`). Exposes
+  `list`, `send`, `reply`, `replies`, and `release_awaited` to talk with live
+  Pi, AGY, Claude Code, OpenCode, and Codex sessions. Incoming `[xmsg]`
+  envelopes arrive with `expandPromptTemplates: false` and route to
+  `implement`. Portable handoffs stay in `.local/handoff/<slug>.md` via
+  `handoff-write`/`handoff-read`. *(On Linux, Codex `0.179.0` sets
+  `PR_SET_DUMPABLE=0`, so `xmsg serve` rejects `--codex-exe` attestation unless
+  run with `CAP_SYS_PTRACE` or invoked via the `xmsg` CLI.)*
 - **`session-tools.ts`** (local) — seven tools for multi-session work:
   `set_session_name` (use `#N Stage — title` so the session selector shows the
   stage), `get_session_name`, `read_session` (page backward with `offset` and
@@ -198,7 +196,7 @@ until a profile deliberately signs in to a workspace.
   existing Hermes data is left untouched.
 
 Root config files above need explicit Hjem links in the private dotfiles
-(`~/.pi/agent/pi-blackhole/pi-blackhole-config.json`, `~/.pi/agent/intercom/config.json`,
+(`~/.pi/agent/pi-blackhole/pi-blackhole-config.json` and
 `~/.pi/agent/pi-fff.json`). Local extension configs under
 `~/.pi/agent/extensions/` are linked as a directory.
 
@@ -309,7 +307,6 @@ packages. Commands marked TUI need the interactive terminal.
 | `pi-subagents` | `/subagents`, `/run`, `/prompt-workflow`, `/subagents-guide`, `/subagents-doctor`, `/subagents-models`, `/subagents-profiles`, `/subagents-fleet`, `/subagents-watchdog`, `/subagents-steer <id> <message>`, `/subagents-stop <id>`, `/subagents-detach`, `/subagents-inspect-rpc`, `/subagents-generate-profiles`, `/subagents-load-profile`, `/subagents-check-profile`, `/subagents-refine`, `/subagents-refresh-provider-models`, `/subagent-cost`, `/pi-subagents-bridge`. Use `/subagents-guide` for workflow syntax, `/subagents-doctor` for setup, `/subagents-stop` to stop a runaway child; delegate through the `subagent` tool rather than slash commands for normal work. |
 | `pi-web-access` | `/websearch`, `/curator`, `/search`, `/google-account`. Use the `web_search`/`fetch_content`/`source_check` tools for research; `/curator` only when reviewing stored search results. |
 | `pi-blackhole` | `/blackhole` compacts, `/blackhole-memory` shows worker status, and `/blackhole-recall` searches earlier session history. |
-| `pi-intercom` | `/intercom`, `/alias <name>`, `/handover [target] [next task]`, `/intercom-id`, `/intercom-pool [name]`. Name peers (`/alias planner`) and use `/handover` for planner-worker transitions; `intercom` tool for direct messages. |
 | `@ff-labs/pi-fff` | `/fff-health`, `/fff-mode [tools-and-ui|tools-only|override]`, `/fff-rescan`. `override` replaces `grep`/`find` and takes effect after `/reload`; `/fff-health` confirms the index and DB. |
 | `pi-agent-browser-native` | `/browser-auth [url] [--profile <name>] [--headless]` open the shared browser once for sign-in. |
 | `pi-mcp-adapter` | `/mcp-auth <server>` authenticate an MCP server over OAuth; `/mcp` (Pi) manages servers. |

@@ -37,7 +37,6 @@
     "npm:pi-web-access@0.48.0",
     "npm:@opencode/console@0.1.18",
     "npm:pi-blackhole@0.6.0",
-    "npm:pi-intercom@0.19.0",
     "npm:@ff-labs/pi-fff@0.12.1"
   ],
   "quietStartup": "header",

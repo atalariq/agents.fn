@@ -43,6 +43,7 @@ separate license file.
 | `config/pi/extensions/next-prompt.ts`, `config/pi/extensions/licenses/pi-next-prompt.LICENSE` | [Pringled/pi-extensions](https://github.com/Pringled/pi-extensions) | MIT, © 2026 Thomas van Dongen | next-prompt adapted in-tree; license shipped |
 | `config/pi/extensions/session-tools/`, `config/pi/extensions/licenses/pi-session-tools.LICENSE` | [gotgenes/pi-packages](https://github.com/gotgenes/pi-packages) | MIT, © 2026 Christopher D. Lasher | session tools adapted in-tree; license shipped |
 | `config/pi/extensions/analytics/`, `config/pi/extensions/licenses/pi-analytics.LICENSE` | [narumiruna/pi-extensions](https://github.com/narumiruna/pi-extensions) | MIT, © 2026 narumiruna | analytics storage/collector adapted in-tree; menu rewritten locally; license shipped |
+| `config/pi/extensions/xmsg.ts`, `config/pi/extensions/licenses/xmsg.LICENSE` | [sini/xmsg](https://github.com/sini/xmsg) | MIT, © 2026 Jason Bowman | Pi bridge extension vendored from commit `dfbebe5`; license shipped |
 
 ## What was changed here
 

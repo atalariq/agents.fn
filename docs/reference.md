@@ -136,7 +136,7 @@ same library; the standalone launcher supplies the packaged copy explicitly.
 
 `config/pi/` holds the tracked config: settings, packages, role definitions,
 local extensions, prompts, MCP adapter config, and configs such as
-`pi-blackhole/pi-blackhole-config.json`, `intercom/config.json`, and `pi-fff.json`. `~/.pi/agent/`
+`pi-blackhole/pi-blackhole-config.json` and `pi-fff.json`. `~/.pi/agent/`
 holds ThinkPad links to those files plus untracked runtime data (`auth.json`,
 `mcp-auth.json`, sessions, caches). Direct edits through Pi are tracked diffs.
 
