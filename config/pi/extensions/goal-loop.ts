@@ -5,6 +5,7 @@ import { normalizeContext } from "@earendil-works/pi-ai";
 import { convertToLlm, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 
+import { createGoalInhibitor } from "./lib/goal-inhibitor.ts";
 import { redactMessages } from "./lib/redact.ts";
 import { recordSideCallUsage } from "./lib/usage.ts";
 import { setWidgetInOrder } from "./lib/widgets.ts";
@@ -49,6 +50,12 @@ const GOAL_HELP = [
 export default function (pi: ExtensionAPI) {
 	let goal: Goal | undefined;
 	let checking: AbortController | undefined;
+	let inhibitorContext: ExtensionContext | undefined;
+	const inhibitor = createGoalInhibitor((message) => inhibitorContext?.ui.notify(message, "warning"));
+	const keepAwake = (ctx: ExtensionContext) => {
+		inhibitorContext = ctx;
+		inhibitor.acquire();
+	};
 	// Runs in a row in which Pi used no tools
 	let quiet = 0;
 
@@ -103,6 +110,7 @@ export default function (pi: ExtensionAPI) {
 	// Saved in the session, so the goal comes back with /resume and follows /tree
 	const save = (ctx: ExtensionContext, next: Goal | undefined) => {
 		goal = next;
+		if (!next) inhibitor.release();
 		// A copy, since the cost on the live goal keeps counting
 		pi.appendEntry("goal", next ? { ...next } : null);
 		status(ctx);
@@ -128,9 +136,11 @@ export default function (pi: ExtensionAPI) {
 	pi.on("session_shutdown", async (event) => {
 		if (checking && !checking.signal.aborted && event.reason === "reload") (globalThis as any)[RECHECK] = true;
 		checking?.abort();
+		inhibitor.release();
 	});
 	const restore = async (event: { type: string; reason?: string }, ctx: ExtensionContext) => {
 		checking?.abort();
+		inhibitor.release();
 		goal = undefined;
 		quiet = 0;
 		const recheck = event.reason === "reload" && (globalThis as any)[RECHECK] === true;
@@ -144,7 +154,10 @@ export default function (pi: ExtensionAPI) {
 			goal.since ??= Date.now();
 		}
 		status(ctx);
-		if (recheck && goal) start(ctx, goal);
+		if (recheck && goal) {
+			keepAwake(ctx);
+			start(ctx, goal);
+		}
 	};
 	pi.on("session_start", restore);
 	pi.on("session_tree", restore);
@@ -177,6 +190,7 @@ export default function (pi: ExtensionAPI) {
 			const price = ctx.model?.cost;
 			if (limits.cost && price && !price.input && !price.output) ctx.ui.notify(`${ctx.model!.id} has no price, so --cost won't stop the goal; use --time.`, "warning");
 			save(ctx, { condition, turns: 0, maxTurns: limits.turns ?? maxTurns(), cost: 0, maxCost: limits.cost, since: Date.now(), maxTime: limits.time });
+			keepAwake(ctx);
 			say(`Goal: ${condition}`, { kind: "set" }, true);
 		},
 	});
@@ -218,6 +232,7 @@ export default function (pi: ExtensionAPI) {
 	// instead. A continuation the goal sent itself starts only after its check is done, so aborting it then changes nothing
 	pi.on("agent_start", async (_event, ctx) => {
 		checking?.abort();
+		if (goal) keepAwake(ctx);
 		status(ctx);
 	});
 	// A message from the user steers the work, so the count of runs without tools starts again. Only runs the goal started
@@ -237,6 +252,7 @@ export default function (pi: ExtensionAPI) {
 	});
 	// Paused, the goal stays set and is checked again after the user's next message
 	const pause = (ctx: ExtensionContext, why: string) => {
+		inhibitor.release();
 		quiet = 0;
 		// Saved with the cost so far, so a limit still holds after /resume
 		if (goal) save(ctx, goal);
@@ -307,7 +323,12 @@ export default function (pi: ExtensionAPI) {
 	// Once Pi has fully stopped, check the goal and send it back to work if it isn't met
 	pi.on("agent_settled", async (event, ctx) => {
 		// Escape hands control back to the user; the goal is checked again after their next message
-		if (!goal || event.aborted || !ctx.model || ctx.hasPendingMessages()) return;
+		if (!goal) return;
+		if (event.aborted || !ctx.model) {
+			inhibitor.release();
+			return;
+		}
+		if (ctx.hasPendingMessages()) return;
 		const current = goal;
 		// Before waiting for jobs, since Pi may keep one running all the time. Jobs still running carry on, but Pi isn't sent back
 		const hit = limit(current);

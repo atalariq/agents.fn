@@ -3,6 +3,9 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { EventEmitter } from "node:events";
+import { registerHooks } from "node:module";
+import { createGoalInhibitor } from "../config/pi/extensions/lib/goal-inhibitor.ts";
 
 import { setWidgetInOrder } from "../config/pi/extensions/lib/widgets.ts";
 import { recordSideCallUsage } from "../config/pi/extensions/lib/usage.ts";
@@ -11,6 +14,107 @@ import { querySnapshot, resolveTimeRange } from "../config/pi/extensions/analyti
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
+
+test("goal inhibitor keeps one lock, releases it, and reports failures", () => {
+  const children = [];
+  const warnings = [];
+  const spawn = (command, args) => {
+    const child = new EventEmitter();
+    child.stderr = new EventEmitter();
+    child.stdin = { end: () => { child.released = true; } };
+    children.push({ command, args, child });
+    return child;
+  };
+  const inhibitor = createGoalInhibitor((message) => warnings.push(message), spawn, "linux");
+  inhibitor.acquire();
+  inhibitor.acquire();
+  assert.equal(children.length, 1);
+  assert.equal(children[0].command, "systemd-inhibit");
+  assert.ok(children[0].args.includes("--what=sleep"));
+  inhibitor.release();
+  assert.equal(children[0].child.released, true);
+  children[0].child.emit("exit", 0, null);
+  assert.deepEqual(warnings, []);
+  inhibitor.acquire();
+  children[1].child.emit("error", new Error("missing"));
+  assert.match(warnings[0], /missing/);
+  inhibitor.acquire();
+  children[2].child.stderr.emit("data", "denied");
+  children[2].child.emit("exit", 1, null);
+  assert.match(warnings[1], /denied/);
+  createGoalInhibitor(() => assert.fail(), spawn, "darwin").acquire();
+  assert.equal(children.length, 3);
+});
+
+test("goal lifecycle holds the inhibitor through checks and releases it on pause, completion, clear, and shutdown", async () => {
+  const locks = [];
+  globalThis.__goalInhibitorTest = locks;
+  const modules = {
+    "@earendil-works/pi-ai": "export const normalizeContext = x => x",
+    "@earendil-works/pi-coding-agent": "export const convertToLlm = x => x",
+    "@earendil-works/pi-tui": "export const truncateToWidth = x => x; export const visibleWidth = x => x.length; export const wrapTextWithAnsi = x => [x]",
+    "./lib/goal-inhibitor.ts": "export const createGoalInhibitor = () => { let active = false; return { acquire() { if (!active) { active = true; globalThis.__goalInhibitorTest.push('acquire'); } }, release() { if (active) { active = false; globalThis.__goalInhibitorTest.push('release'); } } } }",
+  };
+  const hooks = registerHooks({ resolve(specifier, context, nextResolve) {
+    if (modules[specifier]) return { url: `data:text/javascript,${encodeURIComponent(modules[specifier])}`, shortCircuit: true };
+    return nextResolve(specifier, context);
+  } });
+  try {
+    const { default: goalLoop } = await import("../config/pi/extensions/goal-loop.ts?lifecycle-test");
+    const events = new Map();
+    let command;
+    const messages = [];
+    const pi = {
+      on: (name, handler) => events.set(name, handler),
+      registerCommand: (_name, spec) => { command = spec.handler; },
+      registerMessageRenderer: () => {},
+      appendEntry: () => {},
+      sendMessage: (message) => messages.push(message),
+      getSettings: () => ({}),
+      getThinkingLevel: () => "off",
+    };
+    let resolveCheck;
+    const ctx = {
+      mode: "test", hasUI: true, model: { id: "test" },
+      hasPendingMessages: () => false,
+      ui: { notify: () => {} },
+      sessionManager: { getBranch: () => [], getSessionId: () => "test", buildSessionProjection: () => ({ messages: [] }) },
+      modelRegistry: { find: () => undefined, streamSimple: () => ({ result: () => new Promise((resolve) => { resolveCheck = resolve; }) }) },
+    };
+    const emit = async (name, event = {}) => events.get(name)(event, ctx);
+    const settleCheck = async (verdict) => {
+      resolveCheck({ stopReason: "stop", content: [{ type: "text", text: verdict }], usage: { cost: { total: 0 } } });
+      await new Promise((resolve) => setImmediate(resolve));
+    };
+    goalLoop(pi);
+    await command("tests pass", ctx);
+    await emit("agent_start");
+    await emit("agent_end", { messages: [] });
+    await emit("agent_settled", { aborted: false });
+    assert.deepEqual(locks, ["acquire"], "lock remains held while the goal check runs");
+    await settleCheck("NOT MET: still working");
+    assert.deepEqual(locks, ["acquire"], "continuation retains the lock");
+    await emit("agent_start");
+    await emit("agent_settled", { aborted: false });
+    await settleCheck("STUCK: user decision needed");
+    assert.deepEqual(locks, ["acquire", "release"]);
+    await emit("agent_start");
+    await emit("agent_settled", { aborted: false });
+    await settleCheck("MET: tests passed");
+    assert.deepEqual(locks, ["acquire", "release", "acquire", "release"]);
+    assert.ok(messages.some((message) => message.details.kind === "met"));
+    await command("another goal", ctx);
+    await command("clear", ctx);
+    await command("third goal", ctx);
+    await emit("agent_settled", { aborted: true });
+    await emit("agent_start");
+    await emit("session_shutdown", { reason: "exit" });
+    assert.deepEqual(locks, ["acquire", "release", "acquire", "release", "acquire", "release", "acquire", "release", "acquire", "release"]);
+  } finally {
+    hooks.deregister();
+    delete globalThis.__goalInhibitorTest;
+  }
+});
 
 test("settings packages are pinned and unique", async () => {
   const settings = JSON.parse(await readFile(join(root, "config/pi/settings.json"), "utf8"));

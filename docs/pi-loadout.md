@@ -157,7 +157,9 @@ until a profile deliberately signs in to a workspace.
 ## Extension playbooks
 
 - **`goal-loop.ts`** — `/goal all tests pass`, then Pi stops only when a check
-  of the conversation verifies the condition; `/goal` shows it, `/goal clear`
+  of the conversation verifies the condition. On Linux, an active goal uses
+  `systemd-inhibit` to block system sleep while allowing the display to sleep;
+  an unavailable inhibitor raises a warning without stopping the goal. `/goal` shows it, `/goal clear`
   drops it. Limits: `/goal --cost 10 --time 8h [--turns 20] <condition>`; pause
   with Escape or three tool-less turns; `/goal help` prints examples. Limits
   stop new work and are rechecked before every continuation. The check runs on the current model at the current
