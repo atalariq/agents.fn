@@ -22,7 +22,7 @@ out.
 | `product` | `product-brief`, `product-discovery` |
 | `research` | `research`, `source-audit`, `adopt-skill`, `benchmark-models` |
 | `study` | `read-pdf`, `distill`, `card`, `card-approve` |
-| `workflow` | `propose`, `decide`, `grilling`, `triage`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate`, `herdr-core`, `ship`, `handoff-read`, `handoff-write`, `retro`, `standup` |
+| `workflow` | `propose`, `decide`, `grilling`, `triage`, `pre-mortem`, `architect`, `writing-plans`, `review-plan`, `to-spec`, `orchestrate`, `ship`, `handoff-read`, `handoff-write`, `retro`, `standup` |
 | `writing` | `prose-edit`, `prose-id`, `explain`, `to-wa`, `writing-skills` |
 
 ### Manual-only skills

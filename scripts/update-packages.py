@@ -3,9 +3,8 @@
 
 The scheduled GitHub workflow runs this with `--write` and opens a pull
 request when a version and its per-architecture hashes move. Binary recipes
-buy their assets from GitHub releases, the Herdr release server, or the
-Antigravity release bucket. Recipes that also build from source (`aven`) or pin
-a git revision (`herdr-usage-limits`) are reported for a manual update instead.
+get their assets from GitHub releases or the Antigravity release bucket.
+Recipes that also build from source (`aven`) are reported for a manual update.
 """
 from __future__ import annotations
 
@@ -55,12 +54,6 @@ RECIPES = [
     Recipe("claude", "claude.nix", "github", "anthropics/claude-code", True),
     Recipe("codegraph", "codegraph.nix", "github", "colbymchenry/codegraph", True),
     Recipe("codex", "codex.nix", "github", "openai/codex", True),
-    Recipe("herdr-app", "herdr-app.nix", "herdr", "app", True),
-    Recipe("herdr-app-ssh-links", "herdr-app-ssh-links.nix", "github", "ovestokke/herdr-app-ssh-links", True),
-    Recipe("herdr-core", "herdr-core.nix", "herdr", "core", True),
-    Recipe("herdr-gitview", "herdr-gitview.nix", "github", "ChmaraX/herdr-gitview", True),
-    Recipe("herdr-nvim", "herdr-nvim.nix", "github", "ChmaraX/herdr-nvim", True),
-    Recipe("herdr-usage-limits", "herdr-usage-limits.nix"),
     Recipe("opencode", "opencode.nix", "github", "anomalyco/opencode", True),
     Recipe("pi-runtime", "pi-runtime.nix", "github", "earendil-works/pi", True),
     Recipe("rtk", "rtk.nix", "github", "rtk-ai/rtk", True),
@@ -93,12 +86,6 @@ def http_json(url: str) -> object:
 
 
 def fetch_latest(recipe: Recipe) -> str:
-    if recipe.source_kind == "herdr":
-        data = http_json(f"https://releases.herdr.dev/{recipe.source}/latest.json")
-        version = data.get("version") if isinstance(data, dict) else None
-        if not isinstance(version, str) or not version:
-            raise ValueError(f"no version in Herdr {recipe.source} manifest")
-        return version
     if recipe.source_kind == "antigravity":
         url = f"https://storage.googleapis.com/antigravity-public/antigravity-{recipe.source}/latest"
         try:

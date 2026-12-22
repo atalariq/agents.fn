@@ -51,8 +51,6 @@ aven doctor
 nix run github:atalariq/agents.fn#pi -- --version
 nix run github:atalariq/agents.fn#opencode -- --version
 nix run github:atalariq/agents.fn#aven -- --version
-nix run github:atalariq/agents.fn#herdr-core -- --version
-nix run github:atalariq/agents.fn#herdr-app -- --version
 ```
 
 | Output | What it is |
@@ -62,9 +60,6 @@ nix run github:atalariq/agents.fn#herdr-app -- --version
 | `opencode`, `codex`, `claude`, `antigravity-cli` | harness binaries from pinned official Linux releases |
 | `rtk`, `codegraph`, `agent-browser`, `anymd` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary on Linux |
-| `herdr-core` | persistent terminal and agent backend (`hc`), from the pinned official Linux release |
-| `herdr-app` | desktop client for `herdr-core`, from the pinned official Linux release |
-| `herdr-nvim`, `herdr-gitview`, `herdr-app-ssh-links`, `herdr-usage-limits` | Herdr app mods from pinned upstream releases |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
@@ -72,19 +67,6 @@ The flake has one input, `nixpkgs`, for build tooling and helper packages. The
 workflow tools have their own version, release URL and per-architecture hash in
 `packages/`. They use upstream Linux binaries; Nix only patches dynamic loaders
 and wraps runtime dependencies, never compiles a replacement binary.
-
-Herdr runs as two programs. `herdr-core` (`hc`) keeps terminals alive and is the
-`#herdr-core` output; `herdr-app` is the GPU desktop window and the `#herdr-app`
-output. The flake no longer ships the terminal multiplexer (`herdr` TUI) or its
-bundled `config/herdr/config.toml`; a host that still wants the TUI takes it from
-nixpkgs directly.
-
-`hc` reads `~/.config/herdr-core/config.toml`; the app keeps its own home at
-`~/.config/herdr-app`. The app needs a desktop session and a working Vulkan
-driver on Linux. Neither output starts Pi or installs agent integrations: the
-app only shows Pi as working, blocked, or done once something reports state
-through OSC 7501. Herdr mobile connects to `herdr-core` over SSH (or Tailscale)
-from the phone, not to the TUI.
 
 ## Skills
 
@@ -195,10 +177,9 @@ only the rules were rewritten, and the licenses are listed in
 not touch a check keeps its earlier result, and an unavailable check is a coverage
 gap rather than not-applicable.
 
-`skills/workflow/herdr-core` was written here in repo voice for the same job
-[herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) (Apache-2.0) does:
-point a session at `hc --skill` and `herdr-app --skill`, with the ask-once rule.
-No upstream text or license file ships with it.
+The former `herdr-core` skill was written here in repo voice for the same job
+[herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) (Apache-2.0) does.
+It has been removed; no upstream text or license file was shipped with it.
 
 `skills/engineering/implement` and `skills/engineering/review-diff` fold in rules from
 [ponytail](https://github.com/DietrichGebert/ponytail) by DietrichGebert, MIT,

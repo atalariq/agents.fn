@@ -48,8 +48,6 @@ stub rtk "rtk 1.3.0"
 stub codegraph "1.6.7"
 stub agent-browser "agent-browser 0.41.1"
 stub anymd "anymd 8.5.19"
-stub herdr-app "herdr-app 0.1.21"
-stub hc "hc 0.1.23"
 
 run_doctor() {
   env -i PATH="$bin:$tools" HOME="$work/home" \
@@ -62,8 +60,6 @@ run_doctor >"$out" 2>&1 || status=$?
 if [[ "$status" -eq 0 ]]; then pass; else fail "a complete install exits zero"; fi
 if grep -q '^pi .*ok (1\.10\.0) ' "$out"; then pass; else fail "pi version is shown"; fi
 if grep -q '^agy .*ok (1\.6\.2) ' "$out"; then pass; else fail "agy version is shown"; fi
-if grep -q '^herdr-app .*ok (herdr-app 0\.1\.21) ' "$out"; then pass; else fail "herdr-app version is shown"; fi
-if grep -q '^hc .*ok (hc 0\.1\.23) ' "$out"; then pass; else fail "hc version is shown"; fi
 if grep -q '^settings\.json .*ok$' "$out"; then pass; else fail "agent settings are checked"; fi
 if grep -q '^lens marksman .*ok$' "$out"; then pass; else fail "absent marksman binary is ok"; fi
 
@@ -78,13 +74,13 @@ else
 fi
 rm "$work/home/.pi-lens/bin/marksman"
 
-rm "$bin/hc"
+rm "$bin/agy"
 status=0
 run_doctor >"$out" 2>&1 || status=$?
-if [[ "$status" -eq 1 ]] && grep -q '^hc .*missing$' "$out"; then
+if [[ "$status" -eq 1 ]] && grep -q '^agy .*missing$' "$out"; then
   pass
 else
-  fail "missing hc fails the check"
+  fail "missing agy fails the check"
 fi
 
 printf 'agents-doctor tests: %d checks, %d failed\n' "$checks" "$failures"

@@ -86,7 +86,6 @@ groups and facts, [reference.md](reference.md).
 
 | You have | Chain | First prompt |
 |---|---|---|
-| Long-running commands, other agents, remote machines, Herdr window | `herdr-core` | "Run this build in a herdr-core terminal and report when it finishes." |
 
 ## Prompt patterns that work
 

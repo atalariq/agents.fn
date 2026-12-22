@@ -30,9 +30,6 @@ assert "rust-v9.9.9" in codex_url and "codex-x86_64" in codex_url
 agy = parse_recipe(Path("packages/antigravity-cli.nix"))
 assert re.fullmatch(r"\d+(?:\.\d+)+", agy.version), agy.version
 assert len(agy.pairs) == 2
-herdr = parse_recipe(Path("packages/herdr-core.nix"))
-herdr_url = resolve_url(herdr.pairs[0][1], herdr.variables, "9.9.9")
-assert herdr_url == "https://releases.herdr.dev/core/9.9.9/herdr-core-linux-x86_64.tar.gz"
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)

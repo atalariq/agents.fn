@@ -183,7 +183,7 @@ until a profile deliberately signs in to a workspace.
   `read_parent_session` in subagents, `read_session_file`,
   `list_session_files`, `list_subagent_sessions`. Name a session with
   `set_session_name` at its first substantive turn: `title.ts` and `notify.ts`
-  prefer that name for the tab title, Herdr Agents row and notifications, and
+  prefer that name for the tab title and notifications, and
   their fallback strips injected `<skill …>` blocks from the first prompt line
   when no session name is set.
 - **`pi-blackhole`** — deterministic compaction with observational memory and
