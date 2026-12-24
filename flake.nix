@@ -10,10 +10,18 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    xmsg = {
+      url = "github:sini/xmsg/dfbebe5ecfae986e3b9c16ca7ebe9e0368da2dd2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { self, nixpkgs }:
+    {
+      self,
+      nixpkgs,
+      xmsg,
+    }:
     let
       systems = [
         "x86_64-linux"
@@ -64,6 +72,7 @@
           codegraph = pkgs.callPackage ./packages/codegraph.nix { };
           rtk = pkgs.callPackage ./packages/rtk.nix { };
           aven = pkgs.callPackage ./packages/aven.nix { };
+          xmsg = xmsg.packages.${system}.default;
           agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
             builtins.readFile ./scripts/agents-doctor.sh
           );

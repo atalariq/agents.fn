@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "crane": {
+      "locked": {
+        "lastModified": 1791754810,
+        "narHash": "sha256-cN0Mgk+sQtCJcGWs9H4M0CnLRAuC4I8aCwiBTcBJs6E=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "bd63bf1d0a0f6dcacd7549c714a671ee63b0db6a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -18,7 +33,30 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "xmsg": "xmsg"
+      }
+    },
+    "xmsg": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797891602,
+        "narHash": "sha256-l2A6B3M4wYM5pTf75Rp9cvWHRX24fRZgfS2V9XZHm90=",
+        "owner": "sini",
+        "repo": "xmsg",
+        "rev": "dfbebe5ecfae986e3b9c16ca7ebe9e0368da2dd2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sini",
+        "repo": "xmsg",
+        "rev": "dfbebe5ecfae986e3b9c16ca7ebe9e0368da2dd2",
+        "type": "github"
       }
     }
   },
