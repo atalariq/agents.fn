@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "xmsg": {
+      "command": "xmsg",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

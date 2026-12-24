@@ -1,0 +1,29 @@
+{
+  "xmsg-register": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && xmsg register agy --hook --event pre-invocation || true'"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|mcp_xmsg_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && xmsg register agy --hook --event pre-tool-use || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && xmsg register agy --hook --event stop || true'",
+        "timeout": 5
+      }
+    ]
+  }
+}

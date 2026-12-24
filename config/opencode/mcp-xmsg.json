@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "xmsg": {
+        "command": [
+          "xmsg",
+          "mcp"
+        ],
+        "type": "local"
+      }
+    }
+  }
+}

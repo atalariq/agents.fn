@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "xmsg": {
+      "args": [
+        "mcp"
+      ],
+      "command": "xmsg",
+      "type": "stdio"
+    }
+  }
+}

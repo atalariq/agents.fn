@@ -17,6 +17,7 @@ test:
     bash tests/test_skill_tools.sh
     bash tests/test_sync_wiki.sh
     bash tests/test_agents_doctor.sh
+    bash tests/test_modular_configs.sh
     bash tests/test_package_updates.sh
     bash tests/test_model_bench.sh
     python3 tests/test_eval_pi_loop.py

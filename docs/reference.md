@@ -112,13 +112,17 @@ sandbox; use them on trusted projects and approved briefs.
 | --- | --- |
 | `config/agents/GLOBAL.md` | shared rules; copied or linked as harness instructions |
 | `config/<harness>/` | adapter-specific instructions and settings |
-| `config/pi/extensions/` | local Pi extensions (model router, UI, tasklist, goal-loop, review-loop, session-tools, away, next-prompt, analytics, heads-up, guard, aven-context, notify, title, rtk, multi-skills, ssh-host) |
+| `config/agy/` | AGY base adapter (`AGENTS.md`, `mcp_config.json`) and optional `plugins/xmsg/` bundle |
+| `config/claude/` | Claude Code adapter, settings (`rex` hook), base `mcp.json`, and optional `mcp-xmsg.json` overlay |
+| `config/codex/` | Codex adapter, `hooks.json` (`rex` hook), base `settings.toml`, and optional `xmsg.toml` overlay |
+| `config/opencode/` | OpenCode adapter, base `opencode.jsonc`, and optional `mcp-xmsg.json` overlay |
+| `config/pi/extensions/` | local Pi extensions (model router, UI, tasklist, goal-loop, review-loop, session-tools, away, next-prompt, analytics, heads-up, guard, aven-context, notify, title, rtk, multi-skills, ssh-host, xmsg, limit-handoff) |
 | `config/pi/agents/` | native subagent role definitions |
 | `config/pi/prompts/` | Pi prompt templates (`implement-fresh`) |
 | `skills/` | the skill library |
 | `docs/` | this guide, the reference, and the Pi loadout |
 | `.local/handoff/` | local handoff briefs; gitignored and never published |
-| `packages/` | pinned official Linux binaries and the standalone Pi launcher |
+| `packages/` | pinned official Linux binaries and the standalone Pi launcher (`xmsg` is re-exported directly from the pinned `sini/xmsg` flake input) |
 | `bench/` | sanitized probe corpus, benchmark helpers, and pinned render shell |
 | `scripts/export-workflow.sh` | non-Nix archive of config and skills |
 | `scripts/migrate-standalone-settings.mjs` | migrates an existing standalone profile from the retired package loadout, preserving custom settings |
