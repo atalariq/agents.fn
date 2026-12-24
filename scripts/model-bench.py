@@ -733,7 +733,7 @@ def recommend(
             "and matched its rubric score."
         )
     lines.append(
-        "Suggestion only: review the report before changing model-router config."
+        "Suggestion only: review the report before changing default Pi model settings."
     )
     return lines
 

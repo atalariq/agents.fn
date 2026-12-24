@@ -20,9 +20,9 @@
     },
     "enabled": true
   },
-  "defaultModel": "auto",
+  "defaultModel": "deepseek-flash",
   "defaultProjectTrust": "ask",
-  "defaultProvider": "router",
+  "defaultProvider": "deepseek",
   "defaultTools": [
     "+codemode",
     "+tool_search",
@@ -82,7 +82,7 @@
     "reasoningDrops": true
   },
   "modelThinkingLevels": {
-    "router/auto": "max",
+    "deepseek/deepseek-flash": "high",
     "opencode-go/deepseek-v4.1-flash": "high",
     "openai/gpt-6.1-terra": "medium",
     "openai/gpt-6.2-sol": "medium",

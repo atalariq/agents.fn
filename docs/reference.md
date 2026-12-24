@@ -56,41 +56,19 @@ Manual-only skills (`retro`, `card-approve`) are named, never run by `ship`.
 Starting it does not grant new permission to delegate, change model routes,
 spend, or publish.
 
-## Model routing
+## Default model and subagents
 
-The main session default is the virtual `router/auto` model
-(`defaultProvider: router`, `defaultModel: auto`). Profiles are selected with
-`/model router/auto` (default, opencode-go 1M-context lane) or `/model
-router/openai` (explicit OpenAI 272K-context lane; config:
-`config/pi/extensions/model-router/config.json`). In `router/auto` every phase
-runs on `deepseek-v4.1-flash`; the tier only changes the thinking level:
-
-| Phase | Chain (candidate groups; `/` interchangeable, `>` fallback) |
-| --- | --- |
-| `quick` | `deepseek-v4.1-flash:low` |
-| `plan` | `deepseek-v4.1-flash:high` |
-| `implement` | `deepseek-v4.1-flash:high` |
-| `review` | `deepseek-v4.1-flash:max` |
-| `heavy` | `deepseek-v4.1-flash:max` |
-
-The explicit `openai` preset keeps the whole 272K-context family:
-`gpt-6.1-terra:medium` for quick/implement and terra:high for plan/review/heavy,
-with sol medium/high and astra high as fallbacks (never sol low).
-
-A user turn goes to a classifier model when one is authenticated (Jev via
-`opencode-go/jev-1.14` first, then other classifiers), falling back to keyword
-and threshold heuristics. `heavy` covers high-trust work such as agent skills,
-agent rules, security, credentials, secrets, and trust. `direct` requests
-(compaction summaries, extension calls) use the `quick` tier. Thinking is
-per-candidate; the selected virtual thinking level is a ceiling. While a
-virtual profile is active, a widget above the editor shows the physical
-model, thinking level, and phase of the most recent routed request.
+The main session default is the physical model `deepseek/deepseek-flash` at
+`thinking: high` (`defaultProvider: deepseek`, `defaultModel: deepseek-flash`).
+Switch models or reasoning effort explicitly with `/model` and `/thinking`.
+`config/pi/extensions/workhorse-guard.ts` provides zero-overhead runtime guards
+on healthy turns (`block-root-traversal`, `edit-mismatch` excerpt recovery, and
+`offload-large-output` >16 KiB to `$XDG_STATE_HOME/pi/offload/`).
 
 Role overrides (`subagents.agentOverrides`): `scout`, `researcher`, and `tester`
 run `opencode-go/deepseek-v4.1-flash` at low; `implementer` and `reviewer` run
-the same model at high. OpenAI models
-stay behind explicit selection or the `router/openai` preset. The standalone
-profile strips overrides; a missing model fails the role without fallback.
+the same model at high. The standalone profile strips overrides; a missing model
+fails the role without fallback.
 
 ### Subagent roles
 
@@ -116,7 +94,7 @@ sandbox; use them on trusted projects and approved briefs.
 | `config/claude/` | Claude Code adapter, settings (`rex` hook), base `mcp.json`, and optional `mcp-xmsg.json` overlay |
 | `config/codex/` | Codex adapter, `hooks.json` (`rex` hook), base `settings.toml`, and optional `xmsg.toml` overlay |
 | `config/opencode/` | OpenCode adapter, base `opencode.jsonc`, and optional `mcp-xmsg.json` overlay |
-| `config/pi/extensions/` | local Pi extensions (model router, UI, tasklist, goal-loop, review-loop, session-tools, away, next-prompt, analytics, heads-up, guard, aven-context, notify, title, rtk, multi-skills, ssh-host, xmsg, limit-handoff) |
+| `config/pi/extensions/` | local Pi extensions (workhorse-guard, UI, tasklist, goal-loop, review-loop, session-tools, away, next-prompt, analytics, heads-up, guard, aven-context, notify, title, rtk, multi-skills, ssh-host, xmsg, limit-handoff) |
 | `config/pi/agents/` | native subagent role definitions |
 | `config/pi/prompts/` | Pi prompt templates (`implement-fresh`) |
 | `skills/` | the skill library |
@@ -156,7 +134,7 @@ overrides.
 python3 scripts/check-skills.py
 ./scripts/check-public.sh
 just test
-node --test tests/model-router.test.mjs tests/loop-routing.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs
+node --test tests/workhorse-guard.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs tests/limit-handoff.test.mjs
 nix flake check --no-build --all-systems --quiet
 git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
 ```

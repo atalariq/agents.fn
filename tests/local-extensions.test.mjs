@@ -161,7 +161,7 @@ test("review loop and prompt template respect the same scope boundary", async ()
   assert.match(fallback, /fix those within the approved scope/);
 });
 
-test("router compatibility contracts remain present in local extensions", async () => {
+test("local goal-loop and tasklist contracts remain present", async () => {
   const goal = await readFile(join(root, "config/pi/extensions/goal-loop.ts"), "utf8");
   const tasklist = await readFile(join(root, "config/pi/extensions/tasklist.ts"), "utf8");
   assert.match(goal, /Symbol\.for\("pi-goal-loop\.active"\)/);
@@ -256,7 +256,6 @@ import { redactMessages, redactSecrets } from "../config/pi/extensions/lib/redac
 import { classifyDestructive } from "../config/pi/extensions/lib/destructive.ts";
 import { deriveParentSessionFile, deriveSubagentSessionsDir, listSubagentSessionFiles } from "../config/pi/extensions/session-tools/parent-session.ts";
 import { deriveSessionsRoot, readSessionHeader } from "../config/pi/extensions/session-tools/session-file.ts";
-import { hasOpenTodos } from "../config/pi/extensions/model-router.ts";
 
 test("compact tool summaries keep failed writes visible and do not replace them with content", () => {
   const summary = summarizeResult("write", { content: [{ type: "text", text: "EACCES: permission denied" }] }, {
@@ -330,14 +329,6 @@ test("subagent session layout resolves current and legacy paths with bounded rea
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-});
-
-test("tasklist clear marker overrides persisted open todo for the router", () => {
-  const branch = [
-    { type: "message", message: { role: "toolResult", toolName: "todo", isError: false, details: { todos: [{ content: "x", status: "pending" }] } } },
-    { type: "custom", customType: "tasklist", data: { cleared: true } },
-  ];
-  assert.equal(hasOpenTodos([], { sessionManager: { getBranch: () => branch } }), false);
 });
 
 test("analytics reads an old-store formatVersion 1 fixture", async () => {

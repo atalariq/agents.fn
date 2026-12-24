@@ -18,11 +18,12 @@ test:
     bash tests/test_sync_wiki.sh
     bash tests/test_agents_doctor.sh
     bash tests/test_modular_configs.sh
+    bash tests/test_env_sync.sh
     bash tests/test_package_updates.sh
     bash tests/test_model_bench.sh
     python3 tests/test_eval_pi_loop.py
     python3 tests/test_eval_pi_loop_live.py
-    node --test tests/model-router.test.mjs tests/loop-routing.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs tests/limit-handoff.test.mjs
+    node --test tests/workhorse-guard.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs tests/limit-handoff.test.mjs
 
 # The public guard alone. gitleaks comes from the dev shell, or from Nix when
 # the shell is not active.

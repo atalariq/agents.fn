@@ -56,63 +56,18 @@ allowed to delegate, and only to researcher. Implementer is the only role that
 edits source; tester runs checks and returns evidence; scout, researcher, and
 reviewer are read-only.
 
-## Model router
+## Default model and workhorse guard
 
-`config/pi/extensions/model-router.ts` registers one virtual model per profile:
-`router/auto` (default) and `router/openai`, built on Pi's
-`registerVirtualModel` and the tier idea of `@yeliu84/pi-model-router`. Its
-config lives in `config/pi/extensions/model-router/config.json`.
+The tracked default is the physical model `deepseek/deepseek-flash` at
+`thinking: high` (`defaultProvider: "deepseek"`, `defaultModel: "deepseek-flash"`).
+Switch models or reasoning effort explicitly with `/model` and `/thinking`.
 
-Each profile owns `tiers` keyed by name. A tier is an ordered `chain` of
-groups: candidates in one group are interchangeable (`/`), later groups are
-fallbacks (`>`). Every candidate carries its own model and thinking level.
-The `auto` preset is the opencode-go 1M-context lane, on
-`deepseek-v4.1-flash` in every tier:
+`config/pi/extensions/workhorse-guard.ts` provides three zero-overhead runtime
+guards (zero tokens added on healthy turns):
 
-- `quick`: deepseek-v4.1-flash low
-- `plan`: deepseek-v4.1-flash high
-- `implement`: deepseek-v4.1-flash high
-- `review`: deepseek-v4.1-flash max
-- `heavy`: deepseek-v4.1-flash max
-
-The explicit `openai` preset holds the 272K-context OpenAI family; terra
-medium/high is its default, with sol medium/high and astra high as fallbacks
-(never sol low). Keeping `openai` out of `auto` keeps context windows
-homogeneous per profile.
-
-Routing per request:
-
-- A user turn asks a classifier model when one is authenticated
-  (`classifier.enabled`, `model: "auto"` tries `opencode-go/jev-1.14` or
-  `typesafe/jev-latest`; `provider/model` pins one). Classifier usage is
-  recorded as `router-classifier`. When no classifier is available or the call
-  fails, keyword/threshold heuristics decide: a heavy/high-trust keyword
-  (skills, agent rules, security, credentials, secrets, trust) → heavy; review
-  or plan keyword; short question → quick; single-block prompt ≥ 220 chars and
-  ≤ 8 lines → planning; otherwise implement. The classifier criteria include a
-  `heavy` choice (gpt-6.1-terra or gpt-6.2-sol) for the same kind of work, so
-  Jev can route heavy tasks to the heavier model.
-- After the first successful `edit`/`write` in planning (the next request), the
-  continuation switches to `implement` once (one prompt-cache miss). Retries stay pinned to
-  the failed dispatch. Other continuations keep the previous physical model and
-  thinking, except that an active `goal-loop.ts` goal or an incoming `xmsg`
-  (`[xmsg]`) wake switches to `implement`, and an open `tasklist.ts` list
-  keeps non-planning work in `implement`. `direct` requests follow
-  `routes.direct`.
-- Thinking is automatic per candidate. The selected virtual thinking level is
-  a ceiling (`modelThinkingLevels["router/auto"] = "max"` lets each candidate
-  decide). While a virtual profile is active, a one-line widget above the
-  editor shows the most recent routed request
-  (`router/auto → opencode-go/deepseek-v4.1-flash · max · heavy`) and a pending line
-  before the first request; it clears when a physical model is selected.
-- A tier walks its groups and picks the first candidate whose model is in the
-  catalog, is not virtual, and has configured credentials. The request errors
-  only when no candidate in the chain is usable. Unknown or malformed config
-  fields fall back to the built-in defaults.
-
-The tracked default is `router/auto` (`defaultProvider: "router"`,
-`defaultModel: "auto"`). Profiles remain selectable per session with
-`/model router/auto` (or `/model router/openai`).
+- `block-root-traversal`: refuses `find`/`ls`/`grep`/`multi_grep` calls targeting `/`, `$HOME`, or escaping outside the repository root.
+- `edit-mismatch` recovery: when an `edit` fails to match target text, appends a bounded numbered excerpt around the closest matching lines so the next turn recovers cleanly.
+- `offload-large-output`: writes tool outputs larger than 16 KiB to `${XDG_STATE_HOME:-~/.local/state}/pi/offload/` (mode `0600`, outside the checkout) and returns a compact error-preserving head/error/tail summary with the offload path.
 
 ## Tools, context, and caching
 
@@ -162,11 +117,9 @@ until a profile deliberately signs in to a workspace.
   drops it. Limits: `/goal --cost 10 --time 8h [--turns 20] <condition>`; pause
   with Escape or three tool-less turns; `/goal help` prints examples. Limits
   stop new work and are rechecked before every continuation. The check runs on the current model at the current
-  thinking level to reuse the prompt cache (with `router/auto` selected it
-  routes as a `direct` request → quick tier). Optional settings:
+  thinking level to reuse the prompt cache. Optional settings:
   `"goal": { "checkModel": "provider/model", "maxTurns": 12 }`. See
-  `tasklist.ts` for plan items; with the router, an active goal keeps
-  continuations in `implement`.
+  `tasklist.ts` for plan items.
 - **`xmsg.ts`** (local) — cross-harness message bridge (`sini/xmsg`, MIT) over
   Unix domain sockets (`http.sock`, `agent.sock`, `register.sock`). Exposes
   `list`, `send`, `reply`, `replies`, and `release_awaited` to talk with live
@@ -239,7 +192,7 @@ Sweep decisions (rejected runners-up skipped on the maintainer's call):
 - Web and subagents keep `pi-web-access` and `pi-subagents`; `pi-web-search`
   rejected because it lacks fetch/source tools and needs provider-native model
   search.
-- The model router is the local `model-router.ts` extension, not a package.
+- Local `model-router.ts` was retired in favor of physical default `deepseek/deepseek-flash` (`high`) plus `workhorse-guard.ts`.
 - Awesome-list picks (`@plannotator/pi-extension`,
   `@juicesharp/rpiv-ask-user-question`, `pi-sandbox`, `pi-context-view`, …)
   were skipped on the maintainer's call.
@@ -265,8 +218,8 @@ packages. Commands marked TUI need the interactive terminal.
 | Command | Use / best practice |
 | --- | --- |
 | `/settings` | Open Pi settings. Use `/reload` after changing discovered resources. |
-| `/model [provider/model]` | Select a model. Prefer `router/auto` or `router/openai`; avoid repeated mid-session physical model switches on a large cached session. |
-| `/thinking [level]` | Set the reasoning ceiling. `router/auto` uses each routed candidate's level. |
+| `/model [provider/model]` | Select a model (`deepseek/deepseek-flash` is the default); avoid repeated mid-session physical model switches on a large cached session. |
+| `/thinking [level]` | Set the reasoning effort directly (`high` by default on `deepseek/deepseek-flash`). |
 | `/scoped-models` | Choose models available to Ctrl+P cycling. Keep only models you actually switch between. |
 | `/login [provider]`, `/logout` | Manage provider auth. Never paste tokens into the repository. |
 | `/llama` | Manage configured local llama.cpp models. |

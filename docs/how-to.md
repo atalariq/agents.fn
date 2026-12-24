@@ -74,12 +74,13 @@ collection owner to approve the generated deck.
 
 | Need | Use | Notes |
 | --- | --- | --- |
-| Automatic model routing | `/model router/auto` (default) or explicit `/model router/openai` | `auto` is the 1M opencode-go lane on `deepseek-v4.1-flash` for every phase (thinking low, high, high, max, max); `openai` defaults to `gpt-6.1-terra` at medium/high (all 272K); config in `config/pi/extensions/model-router/config.json`. |
-| Default session model | `router/auto` | Virtual default; selecting a physical model switches away from the router. |
-| Keep working until a condition is verified | `/goal [--cost N] [--time 8h] [--turns N] <condition>` (`/goal help`) | Local `goal-loop.ts`; pairs with tasklist; limits stop new work; Escape pauses; goal active forces router `implement`. |
+| Default session model | `deepseek/deepseek-flash` (`thinking: high`) | Physical default; use `/model` and `/thinking` when switching models or reasoning effort. |
+| Workhorse runtime guards | local `workhorse-guard.ts` | Zero tokens on healthy turns; blocks broad root/home traversal, appends bounded file excerpt on `edit` mismatch, and offloads >16 KiB tool outputs outside the repo. |
+| Keep working until a condition is verified | `/goal [--cost N] [--time 8h] [--turns N] <condition>` (`/goal help`) | Local `goal-loop.ts`; pairs with tasklist; limits stop new work; Escape pauses. |
 | Task list across compaction | `/tasks`, `alt+t`, `todo` tool | Local `tasklist.ts`; cleared after two untouched prompts; stays while a goal is set. |
 | Talk to another session across harnesses (`pi`, `agy`, `claude`, `opencode`, `codex`) | `packages.xmsg` (`xmsg serve`) + modular overlays (`xmsg.ts`, `config/agy/plugins/xmsg/`, `mcp-xmsg.json`, `xmsg.toml`) | Cross-harness local Unix-socket bus (`sini/xmsg`); base harness configs remain standalone-safe when `xmsg` is omitted. Incoming `[xmsg]` envelopes wake Pi and route to `implement`. Portable handoffs stay in `.local/handoff/<slug>.md`. |
 | Emergency zero-LLM handover on usage/rate limit | `/handover [slug] [--to <peer>] [--no-xmsg]` + `./scripts/handover.sh [agy\|claude\|codex\|opencode\|pi]` | Local `limit-handoff.ts`; auto-writes `.local/handoff/auto-limit.md` on settled quota/rate-limit errors, pings a live non-Pi `xmsg` peer when available, and resumes cleanly on any host. |
+| Portable API keys across hosts | `./scripts/env-sync.sh bw <item>` or `pack`/`unpack` (`age`) | Writes `0600` `env.sh` + `env.fish` to `$XDG_STATE_HOME/agents-fn/`; supports Bitwarden sync or direct encrypted `.env.age` transfer (`scp`/`rex cp`) without storing secrets in Git. |
 | Long-session compaction | `pi-blackhole`: `/blackhole`, `/blackhole-memory`, `/blackhole-recall` | Deterministic compaction and observational memory; workers use a cheap model. This does not replace cross-session memory search. See the [offline evaluation](pi-loop-evaluation.md). |
 | Aven workspace state at session start | `aven-context` local extension | Injects the live `aven prime` tail (`## Local Conventions` onward) when open issues exist; skips child sessions, 5s timeout. |
 | Multi-session names and transcripts | local `session-tools.ts`: `set_session_name`, `read_session`, `read_parent_session` | 7 tools; worth it only for multi-session/retro work. |
