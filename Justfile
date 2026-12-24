@@ -21,7 +21,7 @@ test:
     bash tests/test_model_bench.sh
     python3 tests/test_eval_pi_loop.py
     python3 tests/test_eval_pi_loop_live.py
-    node --test tests/model-router.test.mjs tests/loop-routing.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs
+    node --test tests/model-router.test.mjs tests/loop-routing.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs tests/limit-handoff.test.mjs
 
 # The public guard alone. gitleaks comes from the dev shell, or from Nix when
 # the shell is not active.
