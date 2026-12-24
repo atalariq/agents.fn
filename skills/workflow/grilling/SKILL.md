@@ -30,9 +30,10 @@ confirmed decisions and never start building.
    ask before proceeding on that part. Park substantial side topics by name; do
    not replace the main question with one of them.
 2. **Ask only what changes the decision.** Check what the plan, repository, and
-   authoritative sources already answer. Ask at most one decision-changing
-   question. Track open questions and their prerequisites; defer any question
-   whose options, recommendation, or relevance depends on an earlier answer.
+   authoritative sources already answer. Ask independent decision-changing
+   questions together, each separately answerable. Track open questions and
+   their prerequisites; defer any question whose options, recommendation, or
+   relevance depends on an earlier answer.
 3. **Show the cost of being wrong.** For a consequential choice, name what
    would need changing or migration, who depends on it, and how hard recovery
    would be. Present a materially different option with its upside and cost,

@@ -146,9 +146,10 @@ change one of those.
 
 `grilling` has two modes. The short pass is the default: it states the
 inferred goal, its current focus, and any material assumption; answers what it
-safely can; parks side topics; and asks at most one decision-changing question.
-Round mode runs when the user asks to be grilled or stress-tested, or when
-choices are costly to undo or interdependent: it maps the design tree, asks the
+safely can; parks side topics; and asks independent decision-changing questions
+together, each separately answerable. Round mode runs when the user asks to be
+grilled or stress-tested, or when choices are costly to undo or
+interdependent: it maps the design tree, asks the
 whole frontier as numbered questions in one round (each with its options and a
 recommendation on its own line, worded so a plain "yes" accepts it), waits for
 answers, recomputes, and repeats. A

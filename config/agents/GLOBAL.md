@@ -56,9 +56,9 @@ weaken it.
 - A review finding that removes an existing capability, changes a licence or
   credit policy, or adds a dependency is a maintainer decision: propose it
   first, do not apply it directly.
-- One decision per round. Do not bundle a rename, a new artifact, and a rule
-  change into one question, because a single answer cannot accept one and
-  refuse another.
+- Ask independent decisions together in a numbered round. Keep each decision
+  separately answerable so the maintainer can accept one and refuse another;
+  defer questions whose answers depend on an earlier decision.
 - Where project rules permit, stage named paths, sign the commit normally, and
   fast-forward the named local branch after verifying the candidate. Stop on
   divergence, a changed base, overlap with another writer, or signing failure.

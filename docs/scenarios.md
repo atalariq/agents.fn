@@ -93,8 +93,8 @@ groups and facts, [reference.md](reference.md).
 - **State the boundary.** What may change, what must not, and whether the
   output may be written to disk.
 - **State acceptance.** "Done when test X passes and Y is unchanged".
-- **One decision per turn.** When a skill asks a round, answer by number:
-  "1 yes, 2 option B, 3 no because …".
+- **One decision per question.** Answer independent questions in a round by
+  number: "1 yes, 2 option B, 3 no because …".
 - **Stop and confirm.** `grilling` ends with a confirmation gate; a confirmed
   plan goes to `writing-plans`, not straight to code.
 

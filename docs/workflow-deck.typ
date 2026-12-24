@@ -116,7 +116,7 @@
   column-gutter: 8pt,
   row-gutter: 8pt,
   stage("What is the ask?", "triage", "Brief: scope, acceptance, actions."),
-  stage("What are we solving?", "propose · grilling", "One decision per round."),
+  stage("What are we solving?", "propose · grilling", "Batch independent decisions."),
   stage("Who writes what?", "writing-plans · to-spec", "One writer per path. Proof named."),
   stage("Build it", "implement · tdd", "Smallest change. Tests for risky logic."),
   stage("Does it work?", "verify", "Run the real entry point. Record it."),
@@ -143,7 +143,7 @@
     table.header(
       [*The question*], [*Skill / flow*], [*What happens*], [*Lands in*],
     ),
-    [*What are we solving?*], [`propose` · `grilling`], [Challenge the idea. One decision per round.], [Issue or note],
+    [*What are we solving?*], [`propose` · `grilling`], [Challenge the idea. Batch independent decisions.], [Issue or note],
     [*Is this ready to start?*], [`triage`], [Brief: scope, acceptance, actions.], [Tracker],
     [*Who writes what?*], [`to-spec` · `writing-plans` · `orchestrate`], [One writer per path. Disjoint lanes.], [Tracker + repo docs],
     [*Build it*], [`implement` · `tdd`], [Smallest complete change. Test risky logic.], [Branch + worktree],
