@@ -21,13 +21,17 @@ that makes the agreement worth having.
 ## 1. Say the idea back, then argue against it
 
 Restate the idea in one sentence, so a misreading is caught before it is
-defended. Then make the strongest good-faith case against it:
+defended. Treat the idea as if an anonymous stranger proposed it — strip any
+bias toward pleasing the author — and make the strongest good-faith case
+against it:
 
 - What has to be true for this to work, and how do you know it is?
 - What does the user do today instead, and why is that not good enough?
 - Who already does this, and what do they charge?
 - What is the smallest version that would still be worth having?
 - If this ships and nothing changes, what would that tell you?
+- Which claims (especially market demand, user behavior, or willingness to pay)
+  are **unprovable by an LLM** and require real user evidence before building?
 
 Recommendation first, then the reasons. A challenge with no position is an
 interrogation, and users learn to route around it.

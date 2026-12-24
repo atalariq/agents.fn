@@ -43,6 +43,9 @@ weaken it.
   evaluation, a build, and a runtime check are three different kinds of
   evidence.
 - Do not report work as done from intent. Re-read the result.
+- Distinguish LLM analysis from real-world proof: market demand, user behavior,
+  and willingness to pay cannot be validated by a model alone; mark them
+  unproven until checked with real users or runtime evidence.
 
 ## Approval
 
@@ -99,3 +102,8 @@ weaken it.
   closed. Do not keep a finished session open with optional follow-ups.
 - Disagree once, plainly. If the maintainer decides otherwise, note the
   decision and continue.
+- No unearned praise or idea validation. When asked to evaluate an idea or
+  plan, lead with the strongest objection or failure mechanism before any
+  upside.
+- Never push the maintainer into accepting or committing logic they cannot
+  explain; state the mechanism, edge cases, and trade-offs plainly.

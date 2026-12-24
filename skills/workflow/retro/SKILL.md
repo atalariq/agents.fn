@@ -1,14 +1,14 @@
 ---
 name: retro
-description: Records a work item's outcome and evidence, and recommends a next-run improvement when warranted.
+description: Records a work item's outcome and evidence, summarizes a date range, or audits toolkit and release drift across harnesses.
 compatibility: Needs a working copy and a shell. A chat without tools can read this skill but cannot carry it out.
 disable-model-invocation: true
 ---
 
 # Retro
 
-Run only when the user explicitly invokes `retro`. Two modes, chosen by what the
-user asks for.
+Run only when the user explicitly invokes `retro`. Three modes, chosen by what
+the user asks for.
 
 ## One work item
 
@@ -51,6 +51,28 @@ concrete dates first and include the real range in the output.
 
 This mode produces a status update, not a closeout: it does not decide whether
 anything was accepted, and it leaves task status alone.
+
+## Toolkit and release drift
+
+When the user asks to audit the agent toolkit against recent harness releases
+or recurring session friction (works on any harness: Pi, Claude Code, Codex,
+OpenCode, or AGY):
+
+1. **Gather real versions and release notes.** Check installed/pinned harness
+   versions (`pi`, `claude`, `codex`, `opencode`, `agy`, `xmsg`, `rex`) and
+   read their recent release notes or changelogs (plus recent local friction
+   notes if available). Cite the exact release version or commit for every
+   claim; mark unavailable release notes as unknown instead of guessing.
+2. **Audit the active toolkit.** Inspect `config/agents/GLOBAL.md`, harness
+   configs (`config/<harness>/`), local extensions, prompts, and `skills/` for:
+   - Contradictions with newer harness behavior or defaults.
+   - Deprecated flags, hooks, settings keys, or broken workarounds.
+   - Local extensions or rules now superseded by built-in harness features.
+   - Recurring friction patterns observed across recent sessions.
+3. **Report read-only proposals.** Return a short table with columns:
+   `Finding | Source release / evidence | Affected path | Smallest fix or removal`.
+   Never silently delete capabilities, change dependencies, or rewrite rules
+   without maintainer approval.
 
 ## Gotchas
 
