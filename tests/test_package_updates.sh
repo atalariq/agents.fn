@@ -52,10 +52,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
     code, summary = check_updates(root, latest, prefetch, write=True)
     assert code == 0
-    assert len(calls) == 2 and all("rust-v0.999.0" in url for url in calls)
+    assert len(calls) == 4 and all("rust-v0.999.0" in url for url in calls)
     text = (root / "packages/codex.nix").read_text()
     assert 'version = "0.999.0";' in text
     assert text.count('hash = "sha256-' + ("A" * 43) + '=";') == 2
+    assert text.count('codeModeHostHash = "sha256-' + ("A" * 43) + '=";') == 2
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)

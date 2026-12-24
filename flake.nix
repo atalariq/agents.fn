@@ -11,7 +11,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     xmsg = {
-      url = "github:sini/xmsg/dfbebe5ecfae986e3b9c16ca7ebe9e0368da2dd2";
+      url = "github:sini/xmsg/5bcb9d8999156dcf924850a1c1411185f116245c";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

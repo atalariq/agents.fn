@@ -45,9 +45,11 @@ json_files = [
     root / "config/agy/plugins/xmsg/hooks.json",
     root / "config/agy/plugins/xmsg/mcp_config.json",
     root / "config/claude/settings.json",
+    root / "config/claude/settings-xmsg.json",
     root / "config/claude/mcp.json",
     root / "config/claude/mcp-xmsg.json",
     root / "config/codex/hooks.json",
+    root / "config/codex/hooks-xmsg.json",
     root / "config/opencode/opencode.jsonc",
     root / "config/opencode/mcp-xmsg.json",
 ]
@@ -59,6 +61,11 @@ for path in json_files:
 assert json.loads((root / "config/agy/plugins/xmsg/plugin.json").read_text())["name"] == "xmsg"
 assert "xmsg" in json.loads((root / "config/agy/plugins/xmsg/mcp_config.json").read_text())["mcpServers"]
 assert "xmsg" in json.loads((root / "config/claude/mcp-xmsg.json").read_text())["mcpServers"]
+claude_xmsg_settings = json.loads((root / "config/claude/settings-xmsg.json").read_text())
+assert {"PreToolUse", "PostToolUse", "SubagentStart", "SubagentStop", "Stop", "StopFailure", "UserPromptSubmit"} <= set(claude_xmsg_settings["hooks"])
+assert "mcp__xmsg__list" in claude_xmsg_settings["permissions"]["allow"]
+codex_xmsg_hooks = json.loads((root / "config/codex/hooks-xmsg.json").read_text())
+assert {"SessionStart", "UserPromptSubmit", "PreModelRequest", "SubagentStart", "SubagentStop", "Stop", "SessionEnd"} <= set(codex_xmsg_hooks["hooks"])
 assert "xmsg" in json.loads((root / "config/opencode/mcp-xmsg.json").read_text())["mcp"]["servers"]
 
 # Validate TOML base + overlay
@@ -71,6 +78,8 @@ merged_toml = tomllib.loads(
 )
 assert merged_toml["mcp_servers"]["xmsg"]["command"] == "xmsg"
 assert merged_toml["mcp_servers"]["xmsg"]["args"] == ["mcp"]
+assert "XDG_RUNTIME_DIR" in merged_toml["mcp_servers"]["xmsg"]["env_vars"]
+assert merged_toml["mcp_servers"]["xmsg"]["default_tools_approval_mode"] == "approve"
 PY
 then
   pass
@@ -88,8 +97,13 @@ from pathlib import Path
 root = Path(sys.argv[1])
 commands = []
 
-# Claude & Codex hooks format
-for rel in ("config/claude/settings.json", "config/codex/hooks.json"):
+# Claude & Codex hooks format (base + xmsg overlays)
+for rel in (
+    "config/claude/settings.json",
+    "config/claude/settings-xmsg.json",
+    "config/codex/hooks.json",
+    "config/codex/hooks-xmsg.json",
+):
     data = json.loads((root / rel).read_text(encoding="utf-8"))
     for entries in data.get("hooks", {}).values():
         for group in entries:

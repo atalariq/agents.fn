@@ -6,24 +6,24 @@
   autoPatchelfHook,
 }:
 let
-  version = "0.179.0";
+  version = "0.180.0";
   tag = "rust-v${version}";
   assets = {
     x86_64-linux = {
       file = "codex-x86_64-unknown-linux-musl";
       url = "https://github.com/openai/codex/releases/download/${tag}/codex-x86_64-unknown-linux-musl.tar.gz";
-      hash = "sha256-i0ZdIchVR5g+K0x4n1wFB1t0b8/3zWdFW2VIHHjJPnQ=";
+      hash = "sha256-XnHQFKeY8VTwv1afeztYC2UG3cOYH62+jHlHybuOoAg=";
       codeModeHostFile = "codex-code-mode-host-x86_64-unknown-linux-musl";
       codeModeHostUrl = "https://github.com/openai/codex/releases/download/${tag}/codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz";
-      codeModeHostHash = "sha256-ONbu0Km9fHqtnQOMmpw7rTbt9mm5UjrsRyOr7xGzdjo=";
+      codeModeHostHash = "sha256-LejEbKGAlGIB4E4My9rcWVyFm5WkUwMQrge55qljbJg=";
     };
     aarch64-linux = {
       file = "codex-aarch64-unknown-linux-musl";
       url = "https://github.com/openai/codex/releases/download/${tag}/codex-aarch64-unknown-linux-musl.tar.gz";
-      hash = "sha256-gi163cjBlsthpuNKb1+Vu9imCTLDSHhOcNZTVYIJegQ=";
+      hash = "sha256-TtjojVQ/kPtdaVMD9znz7FClFc8djPBPbCTj1cm3QJw=";
       codeModeHostFile = "codex-code-mode-host-aarch64-unknown-linux-musl";
       codeModeHostUrl = "https://github.com/openai/codex/releases/download/${tag}/codex-code-mode-host-aarch64-unknown-linux-musl.tar.gz";
-      codeModeHostHash = "sha256-fdZE+CSAoLRep+BZGypRU9MFLYST2VLvLb1NhWKyDTU=";
+      codeModeHostHash = "sha256-6L+GJInXZ/OHgH3f07HCxf1R7PujjZ/EMqNcg7klkOg=";
     };
   };
   asset =

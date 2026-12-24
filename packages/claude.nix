@@ -6,15 +6,15 @@
   autoPatchelfHook,
 }:
 let
-  version = "2.1.353";
+  version = "2.1.358";
   assets = {
     x86_64-linux = {
       url = "https://github.com/anthropics/claude-code/releases/download/v${version}/claude-linux-x64.tar.gz";
-      hash = "sha256-W5xILtryQmqSO/4MGqVPV0LBu/fJEMrfIwV0rjhBytQ=";
+      hash = "sha256-y/ADlCUFwk6ZdAEeWwboIo23/aeQ7EbQhTqd3d1ZpHY=";
     };
     aarch64-linux = {
       url = "https://github.com/anthropics/claude-code/releases/download/v${version}/claude-linux-arm64.tar.gz";
-      hash = "sha256-FF69R1ulW3sg3zJvHxwYRfLIs9g+DOicwFE4lJEiNsQ=";
+      hash = "sha256-jJ0ylCCtEOpQhtq+we3MqhgjPJ/cx2thxXXEmfzCP5c=";
     };
   };
   asset =

@@ -21,8 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION_LINE = re.compile(r'^(\s*version = ")([^"$]+)(";.*)$')
-URL_LINE = re.compile(r'\burl = "([^"]+)";')
-HASH_LINE = re.compile(r'^(\s*hash = ")(sha256-[A-Za-z0-9+/=]+)(";.*)$')
+URL_LINE = re.compile(r'\b(?:url|[A-Za-z_][A-Za-z0-9_]*Url) = "([^"]+)";')
+HASH_LINE = re.compile(
+    r'^(\s*(?:hash|[A-Za-z_][A-Za-z0-9_]*Hash) = ")(sha(?:256|512)-[A-Za-z0-9+/=]+)(";.*)$'
+)
 LOCAL_STRING = re.compile(r'^\s*([A-Za-z_][A-Za-z0-9_]*) = "([^"]*)";')
 PLACEHOLDER = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 TAG_VERSION = re.compile(r"(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)")

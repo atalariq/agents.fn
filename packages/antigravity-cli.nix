@@ -6,17 +6,17 @@
   autoPatchelfHook,
 }:
 let
-  version = "1.6.2";
-  buildId = "5778170989903872";
+  version = "1.6.5";
+  buildId = "6498778992214016";
   wholeVersion = "${version}-${buildId}";
   assets = {
     x86_64-linux = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha256-0SATMPv6cWapSLBZzvDkdIobHB1gTpESig2MiwVDSfc=";
+      hash = "sha512-K5RWxG3SvnoYzy4rr4DWB3KgW2nT7WUwNRzGmBRxwCfcuT5vduqF2V6pDb9mMQFT9TDeEgeKKT8fiamh4e9AFQ==";
     };
     aarch64-linux = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha256-N4oxscFjyKXJXq9bv9/vpsybgwfolH5q9AdWtzTUuio=";
+      hash = "sha512-wjXFCoVvxQQ1CBBov+sks092u5U35GdWsPszzl0Qn+50SID0qIC2Pu7A9ICfRjWtHRc8PN3nCnWJW0Xr5rwbRg==";
     };
   };
   asset =

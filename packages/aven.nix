@@ -26,7 +26,7 @@
 
 let
   pname = "aven";
-  version = "0.1.56";
+  version = "0.1.58";
 
   arch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
 
@@ -35,7 +35,7 @@ let
     owner = "raine";
     repo = "aven";
     tag = "v${version}";
-    hash = "sha256-1If2URNOXgKxyisXqGLxCmeBF7n5BY7MOh35eLc6dz8=";
+    hash = "sha256-8Us1Kdg+BTiZqH+qRTxFMm6KMTlDVQUncjDE+TIzxMM=";
   };
 
   meta = {
@@ -55,9 +55,9 @@ if stdenv.hostPlatform.isLinux then
       url = "https://github.com/raine/aven/releases/download/v${version}/${pname}-linux-${arch}.tar.gz";
       hash =
         if arch == "arm64" then
-          "sha256-+ONunvYmQvpi9aGZmsr81LsVoRaGmV8j6itRihf0BX8="
+          "sha256-gdMoYDDZkJDiyrOlysCgX1w6lyOcDSGX2oUJjQxgqFk="
         else
-          "sha256-7DqAZqqi4BS8QL0wlzufeoYDsmLvozaQ9Afe0AI4y7E=";
+          "sha256-+Jid+Xceh1B7c+5AIwtniqOA8y9FehdUH2Md4qUdZYU=";
     };
 
     # The tarball holds `aven` at its root, with no directory to call a source

@@ -1,0 +1,128 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__xmsg__list",
+      "mcp__xmsg__send",
+      "mcp__xmsg__reply",
+      "mcp__xmsg__replies",
+      "mcp__xmsg__inbox",
+      "mcp__xmsg__tag",
+      "mcp__xmsg__read_attachment",
+      "mcp__xmsg__release_awaited"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__xmsg__(send|reply|inbox|list|replies)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Agent|SendMessage)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'command -v xmsg >/dev/null 2>&1 && exec xmsg register claude --hook || exit 0'"
+          }
+        ]
+      }
+    ]
+  }
+}
