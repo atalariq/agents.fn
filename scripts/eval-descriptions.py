@@ -13,6 +13,10 @@ answer is how a test starts lying.
 Usage:
   scripts/eval-descriptions.py skills/writing/prose-edit [--runs 3] [--limit N]
                                  [--model openai/gpt-6.2-sol:medium] [--dry-run]
+                                 [--skills-dir PATH]
+
+`--skills-dir` is the tree the headless session loads skills from (default: this
+repository's skills/), so a skill outside the repository can be measured too.
 
 This spends money on every run. `--dry-run` lists the queries and exits.
 """
@@ -25,7 +29,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 SKILLS = REPO / "skills"
-DEFAULT_MODEL = "opencode-go/deepseek-v4.1-flash:high"
+DEFAULT_MODEL = "deepseek/deepseek-flash:high"
 THRESHOLD = 0.5
 
 
@@ -64,7 +68,15 @@ def triggered(stdout, slug):
     return False
 
 
-def run_once(query, model):
+def display_path(path):
+    """Repository-relative when inside the repository, absolute otherwise."""
+    try:
+        return path.relative_to(REPO)
+    except ValueError:
+        return path
+
+
+def run_once(query, model, skills_dir=SKILLS):
     command = [
         "pi",
         "-p",
@@ -74,7 +86,7 @@ def run_once(query, model):
         "--no-session",
         "--no-skills",
         "--skill",
-        str(SKILLS),
+        str(skills_dir),
         "--model",
         model,
     ]
@@ -90,12 +102,21 @@ def main(argv=None):
     parser.add_argument("--only", type=int, help="only the Nth query, 1-based")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--skills-dir",
+        type=Path,
+        default=SKILLS,
+        help="skill tree the session loads (default: the repository's skills/)",
+    )
     args = parser.parse_args(argv)
 
     skill = args.skill.resolve()
     if not (skill / "SKILL.md").is_file():
         raise SystemExit(f"{skill}: not a skill directory")
     slug = skill.name
+    skills_dir = args.skills_dir.resolve()
+    if not skills_dir.is_dir():
+        raise SystemExit(f"{skills_dir}: --skills-dir is not a directory")
     queries = queries_for(skill)
     if args.only:
         if not 1 <= args.only <= len(queries):
@@ -116,7 +137,7 @@ def main(argv=None):
     for index, entry in enumerate(queries, 1):
         hits = 0
         for _ in range(args.runs):
-            if triggered(run_once(entry["query"], args.model), slug):
+            if triggered(run_once(entry["query"], args.model, skills_dir), slug):
                 hits += 1
         rate = hits / args.runs
         wanted = entry["should_trigger"]
@@ -133,7 +154,7 @@ def main(argv=None):
 
     out = skill / "evals" / "description-results.json"
     out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\n{len(results) - failures}/{len(results)} queries pass; wrote {out.relative_to(REPO)}")
+    print(f"\n{len(results) - failures}/{len(results)} queries pass; wrote {display_path(out)}")
     return 1 if failures else 0
 
 

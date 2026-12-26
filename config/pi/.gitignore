@@ -26,3 +26,5 @@ extensions/subagent/*
 !extensions/subagent/config.json
 !prompts/
 !prompts/**
+!themes/
+!themes/*.json

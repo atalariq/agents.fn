@@ -2,12 +2,6 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "compaction": {
     "modelOverrides": {
-      "opencode-go/deepseek-v4.1-flash": {
-        "keepRecentTokens": 100000
-      },
-      "opencode-go/muse-ember-1.1": {
-        "keepRecentTokens": 100000
-      },
       "openai/gpt-6.2-sol": {
         "keepRecentTokens": 48000
       },
@@ -46,7 +40,7 @@
     "showImages": false,
     "imageWidthCells": 120
   },
-  "theme": "system/system",
+  "theme": "wana",
   "tuiMode": "fullscreen",
   "extensions": [
     "-builtin:mcp"
@@ -83,11 +77,9 @@
   },
   "modelThinkingLevels": {
     "deepseek/deepseek-flash": "high",
-    "opencode-go/deepseek-v4.1-flash": "high",
     "openai/gpt-6.1-terra": "medium",
     "openai/gpt-6.2-sol": "medium",
-    "openai/gpt-6.3-astra": "high",
-    "opencode-go/muse-ember-1.1": "high"
+    "openai/gpt-6.3-astra": "high"
   },
   "fullscreenExitOutput": "resume-hint",
   "fullscreenScrollbar": "hidden",
@@ -97,23 +89,18 @@
     "maxSubagentDepth": 2,
     "agentOverrides": {
       "scout": {
-        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "low"
       },
       "researcher": {
-        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "low"
       },
       "implementer": {
-        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "high"
       },
       "reviewer": {
-        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "high"
       },
       "tester": {
-        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "low"
       }
     }

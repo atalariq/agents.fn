@@ -191,6 +191,7 @@
         ".pi/agent/agents".source = sourceFor "config/pi/agents";
         ".pi/agent/extensions".source = sourceFor "config/pi/extensions";
         ".pi/agent/prompts".source = sourceFor "config/pi/prompts";
+        ".pi/agent/themes/wana.json".source = sourceFor "config/pi/themes/wana.json";
         ".pi-lens/config.json".source = sourceFor "config/pi-lens/config.json";
       };
 
@@ -205,6 +206,8 @@
       claudeFiles = lib.optionalAttrs cfg.harnesses.claude.enable (
         {
           ".claude/CLAUDE.md".source = sourceFor "config/claude/CLAUDE.md";
+          ".claude/themes/wana.json".source = sourceFor "config/claude/themes/wana.json";
+          ".claude/statusline.sh".source = sourceFor "config/claude/statusline.sh";
           ".claude/mcp.json".source =
             if xmsgEnabled then claudeMcpWithXmsg else sourceFor "config/claude/mcp.json";
         }

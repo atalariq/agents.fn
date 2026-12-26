@@ -35,7 +35,7 @@
   },
   "autoUpdatesChannel": "stable",
   "prefersReducedMotion": true,
-  "theme": "custom:noctalia",
+  "theme": "custom:wana",
   "editorMode": "normal",
   "preferredNotifChannel": "ghostty",
   "modelSettings": {
@@ -43,13 +43,17 @@
       "autoCompactWindow": "auto"
     },
     "claude-fable-5-2": {
-      "autoCompactWindow": 1000000
+      "autoCompactWindow": 500000
     },
     "claude-sonnet-5-6": {
-      "autoCompactWindow": 1000000
+      "autoCompactWindow": 500000
     },
     "claude-haiku-5-5": {
-      "autoCompactWindow": 1000000
+      "autoCompactWindow": 500000
     }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "$HOME/.claude/statusline.sh"
   }
 }

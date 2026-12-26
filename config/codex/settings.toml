@@ -6,6 +6,16 @@ model = "gpt-6.2-sol"
 
 [tui]
 vim_mode_default = false
+# Wana statusline order shared with Claude and Pi. Item IDs verified against
+# the codex 0.180.0 known-items list (unknown IDs are reported by `codex doctor`).
+status_line = [
+  "current-dir",
+  "git-branch",
+  "model-with-reasoning",
+  "context-used",
+  "five-hour-limit",
+  "weekly-limit",
+]
 
 [tui.keymap.global]
 open_external_editor = "ctrl-g"

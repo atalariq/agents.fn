@@ -30,6 +30,13 @@ import {
 import type { FooterState, ModelMeta, UsageTotals } from "./state.ts";
 import { getContextUsageCached, getUsageTotals, type ContextUsage } from "./state.ts";
 
+// Shared Wana statusline roles (Claude statusline.sh, Codex status_line):
+// blue cwd, purple git, orange model. thinkingHigh is purple in Wana and in
+// Pi's built-in dark theme, so the branch stays purple without a custom role.
+const CWD_COLOR: ThemeColor = "mdLink";
+const GIT_COLOR: ThemeColor = "thinkingHigh";
+const MODEL_COLOR: ThemeColor = "accent";
+
 export function shortHostname(hostname: string): string {
 	return hostname.split(".")[0] ?? "";
 }
@@ -75,11 +82,11 @@ function renderGitSegment(
 	let identity = "";
 	let compactIdentity = "";
 	const branch = segments.gitBranch ? git.branch : undefined;
-	const branchPrefix = `${theme.fg("mdLink", glyphs.git)} `;
+	const branchPrefix = `${theme.fg(GIT_COLOR, glyphs.git)} `;
 	if (segments.gitBranch) {
 		if (git.branch) {
-			identity = branchPrefix + theme.fg("mdLink", git.branch);
-			compactIdentity = branchPrefix + theme.fg("mdLink", truncateBranch(git.branch, 20));
+			identity = branchPrefix + theme.fg(GIT_COLOR, git.branch);
+			compactIdentity = branchPrefix + theme.fg(GIT_COLOR, truncateBranch(git.branch, 20));
 		} else if (git.commit?.detached) {
 			identity = `${theme.fg("warning", glyphs.git)} ${theme.fg("warning", "HEAD")}`;
 			if (git.commit.oid) {
@@ -136,7 +143,7 @@ function renderGitSegment(
 			if (branch) {
 				const branchBudget = identityBudget - visibleWidth(branchPrefix);
 				if (branchBudget > visibleWidth(ellipsis)) {
-					return combine(branchPrefix + theme.fg("mdLink", truncateBranch(branch, branchBudget)));
+					return combine(branchPrefix + theme.fg(GIT_COLOR, truncateBranch(branch, branchBudget)));
 				}
 			}
 			// Detached HEAD and its hash stay together when status needs the space.
@@ -434,7 +441,7 @@ function renderFooterContent(
 		const displayPath = full ? cwd : config.footerCwdFormat === "auto" ? autoPath : basename;
 		const compactPath = full ? truncatePath(cwd, maxCwd) : truncateToWidth(basename, maxCwd, "...");
 		const cwdPrefix = `${theme.fg("mdLink", glyphs.cwd)} `;
-		const accent = (text: string) => theme.fg("accent", text);
+		const accent = (text: string) => theme.bold(theme.fg(CWD_COLOR, text));
 		leftParts.push({
 			text: `${cwdPrefix}${accent(displayPath)}`,
 			compactText: `${cwdPrefix}${accent(compactPath)}`,
@@ -542,7 +549,7 @@ function renderFooterContent(
 	if (meta.provider && meta.provider !== "Unknown") {
 		modelParts.push(theme.fg(providerColor(ctx.model?.provider ?? "none"), meta.provider));
 	}
-	modelParts.push(theme.fg("text", meta.model));
+	modelParts.push(theme.fg(MODEL_COLOR, meta.model));
 	if (meta.effort && meta.effort !== "off") {
 		modelParts.push(theme.fg(effortColor(meta.effort), `${glyphs.thinking} ${meta.effort}`));
 	}

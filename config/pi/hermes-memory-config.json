@@ -2,9 +2,7 @@
   "memoryMode": "policy-only",
   "memoryPolicyStyle": "compact",
   "lazyInitialization": true,
-  "llmModelOverride": [
-    "opencode-go/deepseek-v4.1-flash"
-  ],
+  "llmModelOverride": [],
   "llmThinkingOverride": "low",
   "nudgeInterval": 20,
   "nudgeToolCalls": 30,

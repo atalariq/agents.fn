@@ -121,6 +121,38 @@ change.
 
 Under time pressure, compress the plan and never the proof.
 
+## Four habits that compound
+
+**Start from a six-line brief.** Before a non-trivial request, write
+`BRIEF.md` (or paste it as the first message):
+
+```markdown
+Goal: <the outcome, one sentence>
+Reader: <who uses the result and what they already know>
+Constraints: <hard limits: paths, versions, time, budget, voice>
+Deliverable: <the exact file, PR, or message that comes back>
+Done when: <a check someone else can run, e.g. `just test` passes and X shows Y>
+Out of scope: <what to leave alone even if it looks wrong>
+```
+
+"Done when" is a command or an observation, not an adjective. If you cannot
+write it, the request is still a `grilling` question.
+
+**Rewind instead of correcting.** When the first answer misses, do not stack
+corrections on top of it. Use `/rewind` (Claude Code) or the session tree
+(Pi) to return to the first prompt, rewrite that prompt with what the miss
+taught you, and run it again. The wrong turn leaves the context instead of
+steering everything after it.
+
+**Ask for three variants on design work.** For a layout, a name, an API shape,
+or a paragraph, ask for three deliberately different versions and pick or
+merge. One draft anchors you; three show you the space.
+
+**Audit the instructions after a miss.** When an agent could not find a
+file, a command, or a convention, ask it: "Why couldn't you find X? What
+would have told you?" Put the answer into the nearest `CLAUDE.md` or
+`AGENTS.md` as one line, or delete the stale line that misled it.
+
 ## Three common routes
 
 | Making | Chain |

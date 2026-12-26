@@ -2,14 +2,15 @@
 // Compile locally with: typst compile docs/workflow-deck.typ
 // Tooling is intentionally not pinned or packaged in this repository.
 
-#let ink = rgb("#1d1c19")
-#let paper = rgb("#f7f4ec")
-#let card = rgb("#fffdf7")
-#let accent = rgb("#116149")
-#let accent-soft = rgb("#dfeee6")
-#let muted = rgb("#6b665b")
-#let rule = rgb("#d6d0c1")
-#let warm = rgb("#f1e7d3")
+// Wana Sietch Light (fn/wana/wana-light.json): canonical tokens only.
+#let ink = rgb("#1f1915") // text
+#let paper = rgb("#f4f0e7") // bg
+#let card = rgb("#e6e1d7") // surface
+#let accent = rgb("#9b540e") // orange, the accent
+#let accent-soft = rgb("#dcd7cd") // overlay
+#let muted = rgb("#625d56") // muted
+#let rule = rgb("#ccc6bd") // border
+#let warm = rgb("#ece7de") // bgDim
 #let mono = "Fira Code"
 
 #set page(

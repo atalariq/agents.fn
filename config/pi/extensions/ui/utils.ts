@@ -223,10 +223,11 @@ export function fitSegmentsByPriority(
 	return items.map((it) => it.text);
 }
 
-export function stressColor(value: number, warn = 70, danger = 90): ThemeColor {
+// Same bands as the Claude statusline: green under 50%, yellow under 80%, red after.
+export function stressColor(value: number, warn = 50, danger = 80): ThemeColor {
 	if (value >= danger) return "error";
 	if (value >= warn) return "warning";
-	return "accent";
+	return "success";
 }
 
 export function cacheHitColor(value: number): ThemeColor {
