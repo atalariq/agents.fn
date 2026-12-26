@@ -1,5 +1,5 @@
 # Platform-neutral Hjem module for agents.fn.
-# Links harness configs, skills, and selected packages without referencing NixOS or Darwin.
+# Standalone Hjem owns Claude settings. Platform modules enable mutable sync on activation.
 {
   self,
   xmsg,
@@ -24,11 +24,30 @@ in
         assertion = cfg.user != "";
         message = "programs.agents-fn.user must be set when programs.agents-fn.enable is true";
       }
+      {
+        assertion = !cfg.tools.xmsg.federation.enable || cfg.tools.xmsg.federation.listen != null;
+        message = "programs.agents-fn.tools.xmsg.federation.listen must be set when federation is enabled";
+      }
+      {
+        assertion = !cfg.tools.xmsg.federation.enable || cfg.tools.xmsg.federation.certFile != null;
+        message = "programs.agents-fn.tools.xmsg.federation.certFile must be set when federation is enabled";
+      }
+      {
+        assertion = !cfg.tools.xmsg.federation.enable || cfg.tools.xmsg.federation.keyFile != null;
+        message = "programs.agents-fn.tools.xmsg.federation.keyFile must be set when federation is enabled";
+      }
+      {
+        assertion = !cfg.tools.xmsg.federation.enable || cfg.tools.xmsg.federation.peersFile != null;
+        message = "programs.agents-fn.tools.xmsg.federation.peersFile must be set when federation is enabled";
+      }
     ];
 
     hjem.users.${cfg.user} = {
       packages = spec.packages;
       files = spec.files;
+      environment.sessionVariables = lib.mkIf cfg.harnesses.claude.enable {
+        DISABLE_AUTOUPDATER = "1";
+      };
     };
   };
 }

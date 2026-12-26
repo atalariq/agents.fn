@@ -18,6 +18,8 @@ in
   imports = [ (import ./hjem.nix { inherit self xmsg; }) ];
 
   config = lib.mkIf cfg.enable {
+    programs.agents-fn.syncMutableConfigs.enable = lib.mkDefault true;
+
     system.userActivationScripts =
       lib.mkIf
         (cfg.syncMutableConfigs.enable && (cfg.harnesses.claude.enable || cfg.harnesses.codex.enable))
@@ -46,9 +48,9 @@ in
             RestartSec = "10s";
             UnsetEnvironment = [
               "XMSG_LISTEN"
-              "XMSG_FED_LISTEN"
               "XMSG_ENROLL_LISTEN"
-            ];
+            ]
+            ++ lib.optional (!spec.fedEnabled) "XMSG_FED_LISTEN";
           };
         };
   };

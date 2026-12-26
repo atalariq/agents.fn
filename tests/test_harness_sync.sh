@@ -8,6 +8,8 @@ root="$here/.."
 python3 - "$root" <<'PY'
 import hashlib
 import json
+import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -30,7 +32,12 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
     )
     (home / ".codex").mkdir()
     (home / ".codex/config.toml").write_text(
-        '# keep comment\nmodel = "gpt-6.2-sol"\n\n[projects."/tmp/demo"]\ntrust_level = "trusted"\n',
+        '# keep comment\nmodel = "gpt-6.2-sol"\n\n[projects."/tmp/demo"]\ntrust_level = "trusted"\n'
+        '[mcp_servers.xmsg]\ncommand = "old"\n'
+        '[[profiles]] # keep both entries\nname = "first"\n'
+        '[features]\ncustom = true\n'
+        '[[profiles]]\nname = "second"\n'
+        '[[profiles.tools]]\nname = "custom"\n',
         encoding="utf-8",
     )
 
@@ -46,6 +53,60 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
         ),
         encoding="utf-8",
     )
+
+    base_claude_settings = json.loads((root / "config/claude/settings.json").read_text())
+    xmsg_claude_settings = json.loads((root / "config/claude/settings-xmsg.json").read_text())
+    merged_claude_settings = {
+        **base_claude_settings,
+        **xmsg_claude_settings,
+        "hooks": {
+            k: base_claude_settings.get("hooks", {}).get(k, [])
+            + xmsg_claude_settings.get("hooks", {}).get(k, [])
+            for k in sorted(
+                set(base_claude_settings.get("hooks", {}))
+                | set(xmsg_claude_settings.get("hooks", {}))
+            )
+        },
+        "permissions": {
+            **(base_claude_settings.get("permissions", {})),
+            **(xmsg_claude_settings.get("permissions", {})),
+            "allow": sorted(
+                set(base_claude_settings.get("permissions", {}).get("allow", []))
+                | set(xmsg_claude_settings.get("permissions", {}).get("allow", []))
+            ),
+        },
+    }
+    claude_settings = home / "claude-settings.json"
+    claude_settings.write_text(json.dumps(merged_claude_settings), encoding="utf-8")
+
+    # Seed ~/.claude/settings.json as a read-only symlink (simulating a legacy /nix/store link)
+    # carrying user customizations that must survive migration to a regular writable file.
+    (home / ".claude").mkdir()
+    readonly_store_seed = home / "nix-store-claude-settings.json"
+    readonly_store_seed.write_text(
+        json.dumps(
+            {
+                "theme": "custom:user-theme",
+                "statusLine": {"type": "command", "command": "my-statusline"},
+                "hooks": {
+                    "Stop": [
+                        {
+                            "hooks": [
+                                {"type": "command", "command": "echo user-custom-stop"}
+                            ]
+                        }
+                    ]
+                },
+                "permissions": {
+                    "defaultMode": "plan",
+                    "allow": ["Bash(git status)"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    os.chmod(readonly_store_seed, 0o444)
+    (home / ".claude/settings.json").symlink_to(readonly_store_seed)
 
     codex_settings = home / "codex-settings.toml"
     codex_settings.write_text(
@@ -78,6 +139,8 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
                 "true",
                 "--claude-mcp",
                 str(claude_mcp),
+                "--claude-settings",
+                str(claude_settings),
                 "--codex-settings",
                 str(codex_settings),
                 "--codex-hooks",
@@ -92,12 +155,39 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
         claude_out["mcpServers"]
     )
 
+    claude_settings_path = home / ".claude/settings.json"
+    assert not claude_settings_path.is_symlink(), "symlink must be replaced with regular file"
+    assert stat.S_IMODE(claude_settings_path.stat().st_mode) & stat.S_IWUSR, "file must be writable"
+    claude_settings_out = json.loads(claude_settings_path.read_text(encoding="utf-8"))
+    assert claude_settings_out["theme"] == "custom:user-theme"
+    assert claude_settings_out["statusLine"] == {"type": "command", "command": "my-statusline"}
+    assert claude_settings_out["editorMode"] == base_claude_settings["editorMode"]
+    assert claude_settings_out["permissions"]["defaultMode"] == "plan"
+    assert "Bash(git status)" in claude_settings_out["permissions"]["allow"]
+    assert "mcp__xmsg__list" in claude_settings_out["permissions"]["allow"]
+    assert len(claude_settings_out["hooks"]["SessionStart"]) == 1
+    assert len(claude_settings_out["hooks"]["Stop"]) == 2
+    assert any(
+        h.get("command") == "echo user-custom-stop"
+        for g in claude_settings_out["hooks"]["Stop"]
+        for h in g.get("hooks", [])
+    )
+    assert any(
+        "xmsg register claude --hook" in h.get("command", "")
+        for g in claude_settings_out["hooks"]["Stop"]
+        for h in g.get("hooks", [])
+    )
+    assert len(claude_settings_out["hooks"]["PreToolUse"]) == 1
+
     codex_text = (home / ".codex/config.toml").read_text(encoding="utf-8")
     assert "# keep comment" in codex_text
     codex_out = tomllib.loads(codex_text)
     assert codex_out["model"] == "gpt-6.2-sol"
     assert codex_out["projects"]["/tmp/demo"]["trust_level"] == "trusted"
     assert codex_out["features"]["codex_hooks"] is True
+    assert codex_out["features"]["custom"] is True
+    profiles = [{"name": "first"}, {"name": "second", "tools": [{"name": "custom"}]}]
+    assert codex_out["profiles"] == profiles
     assert codex_out["mcp_servers"]["xmsg"]["env_vars"] == ["XDG_RUNTIME_DIR"]
     assert codex_out["mcp_servers"]["xmsg"]["default_tools_approval_mode"] == "approve"
 
@@ -145,6 +235,8 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
             "false",
             "--claude-mcp",
             str(root / "config/claude/mcp.json"),
+            "--claude-settings",
+            str(root / "config/claude/settings.json"),
             "--codex-settings",
             str(root / "config/codex/settings.toml"),
             "--codex-hooks",
@@ -155,10 +247,33 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
     claude_off = json.loads((home / ".claude.json").read_text(encoding="utf-8"))
     assert "xmsg" not in claude_off["mcpServers"]
     assert "custom" in claude_off["mcpServers"]
+
+    claude_settings_off = json.loads(claude_settings_path.read_text(encoding="utf-8"))
+    assert claude_settings_off["theme"] == "custom:user-theme"
+    assert claude_settings_off["statusLine"] == {"type": "command", "command": "my-statusline"}
+    assert claude_settings_off["permissions"]["defaultMode"] == "plan"
+    assert claude_settings_off["permissions"]["allow"] == ["Bash(git status)"]
+    assert "PreToolUse" not in claude_settings_off["hooks"]
+    assert len(claude_settings_off["hooks"]["SessionStart"]) == 1
+    assert len(claude_settings_off["hooks"]["Stop"]) == 1
+    assert claude_settings_off["hooks"]["Stop"][0]["hooks"][0]["command"] == "echo user-custom-stop"
     codex_off = tomllib.loads((home / ".codex/config.toml").read_text(encoding="utf-8"))
     assert "xmsg" not in codex_off["mcp_servers"]
+    assert codex_off["profiles"] == profiles
     assert f"{home}/.codex/hooks.json:session_start:0:0" in codex_off["hooks"]["state"]
     assert f"{home}/.codex/hooks.json:session_start:1:0" not in codex_off["hooks"]["state"]
+
+    # A header-like line inside a multiline string can yield a valid but lossy rewrite.
+    target = home / ".codex/config.toml"
+    original = 'note = """\n[features]\ncodex_hooks = false\n"""\n'
+    target.write_text(original, encoding="utf-8")
+    rejected = subprocess.run(
+        [sys.executable, str(script), "--home", str(home), "--codex-hooks", str(codex_hooks)],
+        capture_output=True,
+        text=True,
+    )
+    assert rejected.returncode != 0 and "unrelated Codex setting" in rejected.stderr
+    assert target.read_text(encoding="utf-8") == original
 
 print("harness sync tests: ok")
 PY

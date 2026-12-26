@@ -8,7 +8,11 @@ const [targetPath, defaultsPath] = process.argv.slice(2);
 if (!targetPath || !defaultsPath) process.exit(2);
 
 const RETIRED = ["pi-warden", "pi-btw", "pi-away", "pi-goal-loop", "pi-next-prompt", "pi-tasklist", "pi-declutter", "pi-zentui", "@gotgenes/pi-session-tools", "@narumitw/pi-analytics"];
-const isRetired = (value) => typeof value === "string" && RETIRED.some((name) => value.includes(name));
+function isRetired(value) {
+	if (typeof value !== "string") return false;
+	const match = /^(?:npm:)?((?:@[^/@\s]+\/)?[^/@:\s]+)(?:@[^/@\s]+)?$/.exec(value);
+	return match !== null && RETIRED.includes(match[1]);
+}
 
 let current;
 try {

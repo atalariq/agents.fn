@@ -1,11 +1,11 @@
 # agents.fn
 
-Portable agent configuration: shared skills, harness settings, and the small
-package set the workflow actually uses. Pi is the primary harness; OpenCode,
-Codex, Claude Code, and Antigravity CLI remain available. There is no Home
-Manager module and no generic link manifest: Hjem declares the private host
-files, while the Pi launcher seeds its standalone profile from packaged
-defaults.
+Portable agent configuration: shared skills, harness settings, reusable Nix
+modules (`hjemModules`, `nixosModules`, `darwinModules`), and the small package
+set the workflow actually uses. Pi is the primary harness; OpenCode, Codex,
+Claude Code, and Antigravity CLI remain available. There is no Home Manager
+module: Hjem declares the user files on NixOS and nix-darwin, while the Pi
+launcher seeds its standalone profile from packaged defaults.
 
 For a short pitch to a team, [`docs/workflow-deck.typ`](docs/workflow-deck.typ)
 is a Typst deck; compile it with a local `typst` install. Contribution rules
@@ -55,18 +55,72 @@ nix run github:atalariq/agents.fn#aven -- --version
 
 | Output | What it is |
 |---|---|
+| `suite` | combined environment of all harnesses and workflow CLIs available for the host platform |
 | `pi` | Pi 1.10.0 launcher with a separate standalone profile seeded from packaged defaults |
 | `pi-runtime` | the raw Pi 1.10.0 binary with PATH tools, used for the daily profile |
 | `opencode`, `codex`, `claude`, `antigravity-cli` | harness binaries from pinned official Linux releases |
 | `rtk`, `codegraph`, `agent-browser`, `anymd` | workflow CLIs from pinned official Linux releases |
-| `aven` | the local task queue, from the `raine/aven` release binary on Linux |
+| `aven` | the local task queue, from the `raine/aven` release binary |
+| `xmsg` | cross-harness messaging bus and MCP bridge |
 | `config` | the tracked config tree, for a host that wants the store copy |
 | `agents-doctor` | read-only check of the installed workflow |
 
-The flake has one input, `nixpkgs`, for build tooling and helper packages. The
-workflow tools have their own version, release URL and per-architecture hash in
-`packages/`. They use upstream Linux binaries; Nix only patches dynamic loaders
-and wraps runtime dependencies, never compiles a replacement binary.
+The flake inputs are `nixpkgs` (build tooling and helper packages) and `xmsg`.
+The workflow tools have their own version, release URL and per-architecture hash
+in `packages/`. They use upstream release binaries; Nix only patches dynamic
+loaders and wraps runtime dependencies, never compiles a replacement binary.
+
+### Nix modules (`hjemModules`, `nixosModules`, `darwinModules`)
+
+The flake exports three composable modules under `programs.agents-fn`:
+
+- `hjemModules.default` (`hjemModules.agents-fn`): platform-neutral Hjem layer
+  that links selected harness configs and flattened skills, installs selected
+  packages, and sets `DISABLE_AUTOUPDATER = "1"` when Claude Code is enabled so
+  its self-updater does not shadow the Nix package.
+- `nixosModules.default` (`nixosModules.agents-fn`): imports `hjemModules.default`,
+  runs `scripts/sync-agent-harnesses.py` in `system.userActivationScripts` for
+  mutable configs, and configures `systemd.user.services.xmsg`.
+- `darwinModules.default` (`darwinModules.agents-fn`): imports
+  `hjemModules.default`, runs `scripts/sync-agent-harnesses.py` in
+  `system.activationScripts.postActivation`, and configures
+  `launchd.user.agents.xmsg`.
+
+```nix
+{
+  imports = [ inputs.agents-fn.nixosModules.default ];
+
+  programs.agents-fn = {
+    enable = true;
+    user = "alice";
+    # Optional: symlink configs and skills to a local checkout for live edits.
+    live = "/home/alice/Repos/agents.fn";
+    # Optional: opt-in Tailscale/LAN mTLS federation for xmsg serve.
+    tools.xmsg.federation = {
+      enable = false;
+      listen = "100.64.0.10:7788";
+      # Defaults to ~/.config/xmsg/{fed.crt,fed.key,peers.json}
+    };
+  };
+}
+```
+
+Key behaviors:
+
+- **Live skill and config editing:** Setting `live` to a local checkout links
+  plain harness configs and every discovered `skills/<group>/<slug>` into
+  `~/.agents/skills/<slug>` directly against the working tree, so edits to
+  existing `SKILL.md` files take effect without a rebuild.
+- **Mutable harness configs (`syncMutableConfigs.enable`, default `true`):**
+  `~/.claude.json`, `~/.claude/settings.json`, and `~/.codex/config.toml` stay
+  writable regular files instead of read-only store symlinks. On activation,
+  `scripts/sync-agent-harnesses.py` atomically merges managed MCP servers,
+  `rex`/`xmsg` hooks, `mcp__xmsg__*` permissions, and Codex hook trust hashes
+  while preserving local user preferences (`statusLine`, `theme`, `editorMode`,
+  `model`, plugins, auth, and project trust).
+- **Opt-in `xmsg` federation (`tools.xmsg.federation`):** Disabled by default
+  (local Unix sockets only, with `XMSG_FED_LISTEN` unset). Enabling it passes
+  `--fed-listen`, `--fed-cert`, `--fed-key`, and `--peers-file` to `xmsg serve`.
 
 ## Skills
 
@@ -97,11 +151,13 @@ The archives are build output; `dist/` stays out of Git.
 config/agents/GLOBAL.md   shared working rules, every harness
 config/pi/                Pi settings, agents, extensions, themes
 config/opencode/          OpenCode config and plugins
-config/claude/            Claude Code settings
-config/codex/             Codex settings
-packages/                 pinned Linux binary recipes and Pi launcher
-skills/                           shared skill library
-docs/                             workflow documentation
+config/claude/            Claude Code settings and modular xmsg overlays
+config/codex/             Codex settings, hooks, and modular xmsg overlays
+config/agy/               Antigravity CLI config and xmsg plugin
+modules/                  hjemModules, nixosModules, and darwinModules
+packages/                 pinned release binary recipes, Pi launcher, and suite
+skills/                   shared skill library
+docs/                     workflow documentation
 ```
 
 ## Commands

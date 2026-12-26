@@ -40,7 +40,7 @@
         description = "Local checkout of agents.fn to symlink configs and skills against for zero-rebuild edits.";
       };
       skills.enable = mkDefaultEnable "shared flattened skills from agents.fn";
-      syncMutableConfigs.enable = mkDefaultEnable "sync managed MCP and hook entries into mutable ~/.claude.json and ~/.codex/config.toml on activation";
+      syncMutableConfigs.enable = lib.mkEnableOption "syncing managed MCP, hook, and permission entries into mutable Claude and Codex configs on activation";
       harnesses = {
         pi.enable = mkDefaultEnable "Pi runtime and profile files";
         opencode.enable = mkDefaultEnable "OpenCode CLI and config";
@@ -58,6 +58,33 @@
         xmsg = {
           enable = mkDefaultEnable "xmsg cross-harness messaging bus and overlays";
           service.enable = mkDefaultEnable "user service for local xmsg serve";
+          federation = {
+            enable = lib.mkEnableOption "xmsg mTLS federation listener and peers configuration";
+            listen = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              example = "100.64.0.10:7788";
+              description = "Federation listen address (IP:PORT), typically bound to a Tailscale address.";
+            };
+            certFile = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = "${cfg.homeDirectory}/.config/xmsg/fed.crt";
+              defaultText = lib.literalExpression ''"${cfg.homeDirectory}/.config/xmsg/fed.crt"'';
+              description = "Path to the federation TLS certificate (PEM).";
+            };
+            keyFile = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = "${cfg.homeDirectory}/.config/xmsg/fed.key";
+              defaultText = lib.literalExpression ''"${cfg.homeDirectory}/.config/xmsg/fed.key"'';
+              description = "Path to the federation TLS private key (PEM).";
+            };
+            peersFile = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = "${cfg.homeDirectory}/.config/xmsg/peers.json";
+              defaultText = lib.literalExpression ''"${cfg.homeDirectory}/.config/xmsg/peers.json"'';
+              description = "Path to the federation peers configuration file (JSON).";
+            };
+          };
         };
       };
     };
@@ -144,6 +171,8 @@
       '';
 
       claudeMcpStore = if xmsgEnabled then claudeMcpWithXmsg else "${../config/claude/mcp.json}";
+      claudeSettingsStore =
+        if xmsgEnabled then claudeSettingsWithXmsg else "${../config/claude/settings.json}";
       codexSettingsStore =
         if xmsgEnabled then codexSettingsWithXmsg else "${../config/codex/settings.toml}";
       codexHooksStore = if xmsgEnabled then codexHooksWithXmsg else "${../config/codex/hooks.json}";
@@ -176,10 +205,12 @@
       claudeFiles = lib.optionalAttrs cfg.harnesses.claude.enable (
         {
           ".claude/CLAUDE.md".source = sourceFor "config/claude/CLAUDE.md";
-          ".claude/settings.json".source =
-            if xmsgEnabled then claudeSettingsWithXmsg else sourceFor "config/claude/settings.json";
           ".claude/mcp.json".source =
             if xmsgEnabled then claudeMcpWithXmsg else sourceFor "config/claude/mcp.json";
+        }
+        // lib.optionalAttrs (!cfg.syncMutableConfigs.enable) {
+          ".claude/settings.json".source =
+            if xmsgEnabled then claudeSettingsWithXmsg else sourceFor "config/claude/settings.json";
         }
         // lib.optionalAttrs xmsgEnabled {
           ".claude/skills/xmsg" = {
@@ -262,6 +293,9 @@
         ++ maybePkg cfg.tools.doctor.enable (packages.agents-doctor or null)
         ++ maybePkg xmsgEnabled xmsgPkg;
 
+      fed = cfg.tools.xmsg.federation;
+      fedEnabled = xmsgEnabled && fed.enable;
+
       xmsgServeArgs = [
         "${xmsgPkg}/bin/xmsg"
         "serve"
@@ -275,7 +309,25 @@
         "${codexPkg}/bin/codex"
         "--codex-home"
         "${cfg.homeDirectory}/.codex"
-      ];
+      ]
+      ++ lib.optionals fedEnabled (
+        lib.optionals (fed.listen != null) [
+          "--fed-listen"
+          fed.listen
+        ]
+        ++ lib.optionals (fed.certFile != null) [
+          "--fed-cert"
+          fed.certFile
+        ]
+        ++ lib.optionals (fed.keyFile != null) [
+          "--fed-key"
+          fed.keyFile
+        ]
+        ++ lib.optionals (fed.peersFile != null) [
+          "--peers-file"
+          fed.peersFile
+        ]
+      );
 
       syncArgs = [
         "${pkgs.python3}/bin/python3"
@@ -288,6 +340,8 @@
       ++ lib.optionals cfg.harnesses.claude.enable [
         "--claude-mcp"
         "${claudeMcpStore}"
+        "--claude-settings"
+        "${claudeSettingsStore}"
       ]
       ++ lib.optionals cfg.harnesses.codex.enable [
         "--codex-settings"
@@ -299,6 +353,7 @@
     {
       inherit
         xmsgEnabled
+        fedEnabled
         xmsgPkg
         codexPkg
         agyPkg

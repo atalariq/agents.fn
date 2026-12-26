@@ -185,3 +185,29 @@ wanted; the workflow does not depend on it.
 Add `skills/<group>/<slug>/SKILL.md`. Frontmatter needs `name` and
 `description`; add `disable-model-invocation: true` for manual-only skills. The
 slug must match its directory. Run `python3 scripts/check-skills.py`.
+
+When a host configures `programs.agents-fn.live` to a local checkout, edits to
+existing skills apply immediately with no rebuild; only adding or removing a
+skill directory needs a rebuild to update the flattened `~/.agents/skills/`
+symlink list.
+
+## Nix modules, mutable configs, and `xmsg` federation
+
+Hosts consume `agents.fn` through `hjemModules.default`, `nixosModules.default`,
+`darwinModules.default`, or `packages.<system>.suite`:
+
+- **Mutable Claude and Codex configs:** With `syncMutableConfigs.enable = true`
+  (the default), `~/.claude.json`, `~/.claude/settings.json`, and
+  `~/.codex/config.toml` remain writable regular files. Activation runs
+  `scripts/sync-agent-harnesses.py` to merge managed MCP servers, `rex`/`xmsg`
+  hooks, `mcp__xmsg__*` permissions, and Codex hook trust hashes without
+  overwriting local user preferences (`statusLine`, `theme`, `model`, plugins,
+  or custom hooks). Set `syncMutableConfigs.enable = false` to fall back to a
+  read-only declarative symlink for `~/.claude/settings.json`.
+- **Cross-host `xmsg` federation:** Local Unix sockets are the default. To
+  enable mTLS federation across hosts, set `programs.agents-fn.tools.xmsg.federation`
+  (`enable = true`, `listen = "<ip>:7788"`, plus optional overrides for
+  `certFile`, `keyFile`, and `peersFile`, which default to
+  `~/.config/xmsg/{fed.crt,fed.key,peers.json}`). Keep keys and `peers.json`
+  outside Git and `/nix/store`, and validate `peers.json` with
+  `xmsg check-peers` before enabling the service flag.

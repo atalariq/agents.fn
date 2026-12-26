@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Sync managed MCP and hook entries into mutable Claude Code and Codex configs.
+"""Sync managed MCP, hook, and permission entries into mutable Claude and Codex configs.
 
 Requires: python3 (stdlib only).
 
-Claude Code reads user-scoped MCP servers from ~/.claude.json, and Codex reads
-settings, features, MCP servers, and hook trust hashes from ~/.codex/config.toml.
-Both files also carry runtime state (auth metadata, project trust, TUI prefs),
-so activation updates only the declared entries and leaves all user state intact.
+Claude Code reads user-scoped MCP servers from ~/.claude.json and user settings
+(hooks, permissions, theme, statusLine, plugins) from ~/.claude/settings.json.
+Codex reads settings, features, MCP servers, and hook trust hashes from
+~/.codex/config.toml. All three files carry user/runtime state, so activation
+updates only the declared entries and leaves user preferences and state intact.
 """
 from __future__ import annotations
 
@@ -54,13 +55,16 @@ CODEX_ADDITIONAL = {
     "UserPromptSubmit",
     "SubagentStart",
 }
-SECTION_HEADER = re.compile(r"^\s*\[([^\[\]]+)\]\s*(?:#.*)?$")
+SECTION_HEADER = re.compile(r"^\s*(\[\[.+?\]\]|\[.+?\])\s*(?:#.*)?$")
 BARE_KEY = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
 def atomic_write(path: Path, content: str, default_mode: int = 0o600) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else default_mode
+    if path.exists() and not path.is_symlink():
+        mode = stat.S_IMODE(path.stat().st_mode) | 0o200
+    else:
+        mode = default_mode
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -128,8 +132,11 @@ def split_toml_sections(text: str) -> list[tuple[tuple[str, ...] | None, list[st
     sections: list[tuple[tuple[str, ...] | None, list[str]]] = [(None, [])]
     for line in text.splitlines():
         match = SECTION_HEADER.match(line)
-        if match and not line.lstrip().startswith("[["):
-            sections.append((parse_header_parts(match.group(1)), [line]))
+        if match:
+            # An array starts a new section but is never a managed singleton.
+            header = match.group(1)
+            path = None if header.startswith("[[") else parse_header_parts(header[1:-1])
+            sections.append((path, [line]))
         else:
             sections[-1][1].append(line)
     return sections
@@ -196,8 +203,147 @@ def sync_claude_json(home: Path, mcp_path: Path, xmsg_enabled: bool) -> None:
         del servers["xmsg"]
 
     rendered = json.dumps(data, indent=2) + "\n"
-    if not target.exists() or target.read_text(encoding="utf-8") != rendered:
+    if target.is_symlink() or not target.exists() or target.read_text(encoding="utf-8") != rendered:
         atomic_write(target, rendered)
+
+
+def is_xmsg_claude_hook(handler: object) -> bool:
+    return (
+        isinstance(handler, dict)
+        and handler.get("type") == "command"
+        and isinstance(handler.get("command"), str)
+        and "xmsg register claude --hook" in handler["command"]
+    )
+
+
+def managed_claude_hook_signature(group: object) -> tuple[str, object] | None:
+    if not isinstance(group, dict):
+        return None
+    handlers = group.get("hooks")
+    if not isinstance(handlers, list) or len(handlers) != 1:
+        return None
+    handler = handlers[0]
+    if not isinstance(handler, dict) or handler.get("type") != "command":
+        return None
+    cmd = handler.get("command")
+    if not isinstance(cmd, str):
+        return None
+    if "xmsg register claude --hook" in cmd:
+        return ("xmsg", group.get("matcher"))
+    if "rex __internal session-start --agent claude" in cmd:
+        return ("rex", group.get("matcher"))
+    return None
+
+
+def sync_claude_settings(home: Path, settings_path: Path, xmsg_enabled: bool) -> None:
+    managed = json.loads(settings_path.read_text(encoding="utf-8"))
+    if not isinstance(managed, dict):
+        return
+
+    target = home / ".claude" / "settings.json"
+    if target.exists():
+        data = json.loads(target.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return
+    else:
+        data = {}
+
+    # Seed missing top-level defaults without overwriting local user edits.
+    for key, value in managed.items():
+        if key in ("hooks", "permissions"):
+            continue
+        if key not in data:
+            data[key] = value
+
+    # Merge managed hooks while preserving user hooks and cleanly dropping xmsg hooks when disabled.
+    hooks = data.get("hooks")
+    if hooks is None:
+        hooks = {}
+        data["hooks"] = hooks
+    if isinstance(hooks, dict):
+        if not xmsg_enabled:
+            for event in list(hooks):
+                groups = hooks[event]
+                if not isinstance(groups, list):
+                    continue
+                kept_groups: list[object] = []
+                for group in groups:
+                    if isinstance(group, dict) and isinstance(group.get("hooks"), list):
+                        kept_handlers = [
+                            h for h in group["hooks"] if not is_xmsg_claude_hook(h)
+                        ]
+                        if kept_handlers:
+                            updated_group = dict(group)
+                            updated_group["hooks"] = kept_handlers
+                            kept_groups.append(updated_group)
+                    else:
+                        kept_groups.append(group)
+                if kept_groups:
+                    hooks[event] = kept_groups
+                else:
+                    del hooks[event]
+
+        managed_hooks = managed.get("hooks", {})
+        if isinstance(managed_hooks, dict):
+            for event, managed_groups in managed_hooks.items():
+                if not isinstance(managed_groups, list):
+                    continue
+                existing_groups = hooks.setdefault(event, [])
+                if not isinstance(existing_groups, list):
+                    continue
+                for mgroup in managed_groups:
+                    if mgroup in existing_groups:
+                        continue
+                    sig = managed_claude_hook_signature(mgroup)
+                    replaced = False
+                    if sig is not None:
+                        for idx, egroup in enumerate(existing_groups):
+                            if managed_claude_hook_signature(egroup) == sig:
+                                existing_groups[idx] = mgroup
+                                replaced = True
+                                break
+                    if not replaced:
+                        existing_groups.append(mgroup)
+
+    # Merge permissions.allow (adding managed entries; removing mcp__xmsg__* when xmsg is disabled).
+    managed_perms = managed.get("permissions", {})
+    managed_allow = (
+        managed_perms.get("allow", [])
+        if isinstance(managed_perms, dict) and isinstance(managed_perms.get("allow"), list)
+        else []
+    )
+    if managed_allow or (not xmsg_enabled and isinstance(data.get("permissions"), dict)):
+        perms = data.get("permissions")
+        if perms is None and managed_allow:
+            perms = {}
+            data["permissions"] = perms
+        if isinstance(perms, dict):
+            allow = perms.get("allow")
+            if allow is None and managed_allow:
+                allow = []
+                perms["allow"] = allow
+            if isinstance(allow, list):
+                if not xmsg_enabled:
+                    allow[:] = [
+                        entry
+                        for entry in allow
+                        if not (
+                            isinstance(entry, str)
+                            and entry.startswith("mcp__xmsg__")
+                            and entry not in managed_allow
+                        )
+                    ]
+                for entry in managed_allow:
+                    if entry not in allow:
+                        allow.append(entry)
+                if not xmsg_enabled and not allow:
+                    del perms["allow"]
+                    if not perms:
+                        del data["permissions"]
+
+    rendered = json.dumps(data, indent=2) + "\n"
+    if target.is_symlink() or not target.exists() or target.read_text(encoding="utf-8") != rendered:
+        atomic_write(target, rendered, default_mode=0o644)
 
 
 def set_key_in_section(lines: list[str], key: str, value: object) -> list[str]:
@@ -222,7 +368,7 @@ def sync_codex_config(
 ) -> None:
     target = home / ".codex" / "config.toml"
     before = target.read_text(encoding="utf-8") if target.exists() else ""
-    parsed_before = tomllib.loads(before) if before else {}
+    parsed_before = tomllib.loads(before)
     sections = split_toml_sections(before) if before else [(None, [])]
 
     desired_tables: dict[tuple[str, ...], dict[str, object]] = {}
@@ -308,7 +454,13 @@ def sync_codex_config(
             chunks.append(block)
     rendered = ("\n\n".join(chunks) + "\n") if chunks else ""
 
-    tomllib.loads(rendered)
+    parsed_after = tomllib.loads(rendered)
+    managed_roots = {path[0] for path in desired_tables.keys() | remove_exact}
+    if hooks_path is not None:
+        managed_roots.update(("features", "hooks"))
+    for key, original in parsed_before.items():
+        if key not in managed_roots and parsed_after.get(key) != original:
+            raise ValueError(f"refusing to overwrite unrelated Codex setting {key!r}")
     if rendered != before:
         atomic_write(target, rendered)
 
@@ -317,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--home", type=Path, default=Path.home())
     parser.add_argument("--claude-mcp", type=Path)
+    parser.add_argument("--claude-settings", type=Path)
     parser.add_argument("--codex-settings", type=Path)
     parser.add_argument("--codex-hooks", type=Path)
     parser.add_argument("--xmsg-enabled", choices=("true", "false"), default="true")
@@ -325,6 +478,8 @@ def main(argv: list[str] | None = None) -> int:
     xmsg_enabled = args.xmsg_enabled == "true"
     if args.claude_mcp is not None:
         sync_claude_json(args.home, args.claude_mcp, xmsg_enabled)
+    if args.claude_settings is not None:
+        sync_claude_settings(args.home, args.claude_settings, xmsg_enabled)
     if args.codex_settings is not None or args.codex_hooks is not None:
         sync_codex_config(args.home, args.codex_settings, args.codex_hooks, xmsg_enabled)
     return 0

@@ -6,7 +6,8 @@ runtime_bin="$2"
 test_dir="$(mktemp -d)"
 trap 'rm -rf -- "$test_dir"' EXIT
 
-"$runtime_bin" --version | grep -Fqx '1.10.0'
+runtime_version="$("$runtime_bin" --version)"
+test -n "$runtime_version"
 
 home="$test_dir/home"
 state="$test_dir/state"
@@ -18,7 +19,7 @@ run_pi() {
   HOME="$home" XDG_STATE_HOME="$state" "$pi_bin" "$@"
 }
 
-run_pi --version | grep -Fqx '1.10.0'
+run_pi --version | grep -Fqx "$runtime_version"
 test "$(cat "$home/.pi/agent/settings.json")" = 'owner settings sentinel'
 test "$(cat "$home/.pi/agent/auth.json")" = 'owner auth sentinel'
 
@@ -59,10 +60,15 @@ python3 - "$agent/settings.json" <<'PY2'
 import json, pathlib, sys
 path = pathlib.Path(sys.argv[1])
 path.write_text(json.dumps({
-  "packages": ["npm:pi-warden@2.21.4", "npm:pi-tasklist@0.2.8", "npm:pi-custom@1.0.0"],
+  "packages": [
+    "npm:pi-warden@2.21.4", "npm:pi-tasklist@0.2.8", "npm:@gotgenes/pi-session-tools@1.0.0",
+    "npm:pi-custom@1.0.0", "npm:pi-warden-extra@1.0.0", "npm:@custom/pi-tasklist@1.0.0",
+    "./plugins/pi-warden"
+  ],
   "extensionChangelogVersions": {
     "npm:pi-custom@1.0.0": "1.0.0",
     "npm:pi-warden@2.21.4": "2.21.4",
+    "npm:pi-warden-extra@1.0.0": "1.0.0",
     "old": "1.0.0",
   },
   "custom": "keep-me",
@@ -75,7 +81,13 @@ settings = json.loads(pathlib.Path(sys.argv[1]).read_text())
 assert settings["custom"] == "keep-me"
 assert "npm:@ff-labs/pi-fff@0.12.1" in settings["packages"]
 assert "npm:pi-custom@1.0.0" in settings["packages"]
-assert not any("pi-warden" in p or "pi-tasklist" in p for p in settings["packages"])
+assert "npm:pi-warden-extra@1.0.0" in settings["packages"]
+assert "npm:@custom/pi-tasklist@1.0.0" in settings["packages"]
+assert "./plugins/pi-warden" in settings["packages"]
+assert "npm:pi-warden@2.21.4" not in settings["packages"]
+assert "npm:pi-tasklist@0.2.8" not in settings["packages"]
+assert "npm:@gotgenes/pi-session-tools@1.0.0" not in settings["packages"]
+assert settings["extensionChangelogVersions"]["npm:pi-warden-extra@1.0.0"] == "1.0.0"
 assert settings["extensionChangelogVersions"]["npm:pi-custom@1.0.0"] == "1.0.0"
 assert "npm:pi-warden@2.21.4" not in settings["extensionChangelogVersions"]
 assert "old" in settings["extensionChangelogVersions"]

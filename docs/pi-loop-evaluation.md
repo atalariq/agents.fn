@@ -1,4 +1,4 @@
-# Evaluate routing and compaction offline
+# Evaluate Pi compaction offline
 
 This check uses a synthetic session, not a transcript from a real project. It
 exercises `/blackhole` through Pi RPC with an isolated agent directory and home,
@@ -23,18 +23,15 @@ trying to reconstruct their effects. Character counts cover the synthetic user
 text and summary, not total provider tokens. It does
 not save a report or touch your Pi session.
 
-Run the offline routing and evaluator checks with:
+Run the offline tests for both evaluators with:
 
 ```fish
 python3 tests/test_eval_pi_loop.py
 python3 tests/test_eval_pi_loop_live.py
-node --test tests/loop-routing.test.mjs
 ```
 
-The routing test calls the router with a mocked registry and no classifier: it
-checks a planning-to-approval-to-review sequence and a failed-edit continuation.
-A router phase is not authorization to edit. The compaction check only matches
-exact strings in synthetic context. These tests do not run a model, check agent
+The compaction check matches exact strings in synthetic context.
+These tests do not run a model, check agent
 compliance or recall, exercise observational-memory workers, compare Pi's native
 compaction, or measure cost.
 

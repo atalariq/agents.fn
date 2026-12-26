@@ -18,6 +18,8 @@ in
   imports = [ (import ./hjem.nix { inherit self xmsg; }) ];
 
   config = lib.mkIf cfg.enable {
+    programs.agents-fn.syncMutableConfigs.enable = lib.mkDefault true;
+
     system.activationScripts.postActivation.text =
       lib.mkIf
         (cfg.syncMutableConfigs.enable && (cfg.harnesses.claude.enable || cfg.harnesses.codex.enable))

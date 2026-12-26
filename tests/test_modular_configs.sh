@@ -142,5 +142,65 @@ else
   fail "one or more shell hooks failed with empty PATH"
 fi
 
+# Evaluate the exported modules with minimal host options and the locked library.
+if (cd "$root" && nix eval --impure --expr '
+  let
+    flake = builtins.getFlake ("git+file://" + toString ./.);
+    lib = flake.inputs.nixpkgs.lib;
+    evaluate = module: darwin: overrides:
+      (lib.evalModules {
+        specialArgs.pkgs = {
+          stdenv.hostPlatform = {
+            isDarwin = darwin;
+            system = if darwin then "aarch64-darwin" else "x86_64-linux";
+          };
+          python3 = "/python";
+        };
+        modules = [
+          module
+          {
+            options = lib.genAttrs
+              [ "assertions" "hjem" "systemd" "launchd" ]
+              (_: lib.mkOption { type = lib.types.anything; default = {}; }) // {
+                system.userActivationScripts = lib.mkOption {
+                  type = lib.types.attrs;
+                  default = {};
+                };
+                system.activationScripts.postActivation = lib.mkOption {
+                  type = lib.types.attrs;
+                  default = {};
+                };
+              };
+            config.programs.agents-fn = {
+              enable = true;
+              user = "demo";
+              skills.enable = false;
+              tools.xmsg.enable = false;
+            } // overrides;
+          }
+        ];
+      }).config;
+    ownsSettings = cfg: cfg.hjem.users.demo.files ? ".claude/settings.json";
+    check = module: darwin: activation:
+      let
+        cfg = evaluate module darwin {};
+        disabled = evaluate module darwin { syncMutableConfigs.enable = false; };
+      in
+      assert cfg.programs.agents-fn.syncMutableConfigs.enable && !ownsSettings cfg;
+      assert activation cfg;
+      assert ownsSettings disabled && !(activation disabled);
+      true;
+    hjem = evaluate flake.hjemModules.default false {};
+  in
+  assert !hjem.programs.agents-fn.syncMutableConfigs.enable && ownsSettings hjem;
+  assert check flake.nixosModules.default false (cfg: cfg.system ? userActivationScripts.agentsHarnessSync.text);
+  assert check flake.darwinModules.default true (cfg: cfg.system.activationScripts.postActivation.text.condition);
+  true
+') >/dev/null; then
+  pass
+else
+  fail "Hjem, NixOS and Darwin must each have one Claude settings owner"
+fi
+
 printf 'modular config tests: %d checks, %d failed\n' "$checks" "$failures"
 [ "$failures" -eq 0 ]

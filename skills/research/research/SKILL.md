@@ -47,6 +47,40 @@ Before handing off, reread each material finding against its cited passage.
 Narrow unsupported claims or move them to **Open questions**, with the
 evidence needed to resolve them.
 
+## Academic papers
+
+When the evidence is a research paper (computer science or any empirical field),
+read it in passes instead of front to back, following S. Keshav, "How to Read a
+Paper" (ACM SIGCOMM CCR, 2007):
+
+1. **First pass, about ten minutes.** Title, abstract, introduction, section and
+   subsection headings, conclusion, and a glance at the references. Answer the
+   five Cs: category, context, correctness of the assumptions, contributions,
+   and clarity. Stop here if the paper does not bear on the question.
+2. **Second pass, about an hour.** Read the body and the figures closely, but
+   skip proofs. Check axes, error bars, and baselines. List the unread
+   references the argument depends on.
+3. **Third pass, when the claim carries the note.** Re-derive the work under the
+   paper's own assumptions and note every hidden assumption and missing
+   comparison.
+
+Before a paper's result supports a finding, record:
+
+- **Threats to validity.** Internal (confounds, measurement, tuning on the test
+  set), external (benchmarks, datasets, or populations that may not transfer),
+  construct (does the metric measure the claim?), and conclusion (sample size,
+  statistics, multiple comparisons).
+- **Reproducibility.** Are artifacts, code, data, and versions published? Can
+  the setup be rerun, and has anyone independent reproduced it? Prefer the
+  venue's artifact-evaluation badge or an independent replication over the
+  authors' word.
+- **Standing.** Venue and year, peer-reviewed or preprint, later errata,
+  retractions, or rebuttals. A preprint, a workshop paper, and a journal
+  article are different strengths of evidence; say which one you cite.
+
+Cite the paper's version (DOI or arXiv version number), and quote the sentence or
+table that carries the claim.
+
 ## Repository and link audits
 
 When the request names a repository, or a link that points at a software

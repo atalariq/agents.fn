@@ -12,24 +12,7 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
       - run: python3 scripts/check-skills.py
-      - run: bash tests/test_skill_bundles.sh
-      - run: bash tests/test_skill_paths.sh
-      - run: bash tests/test_proof_runner.sh
-      - run: bash tests/test_skill_tools.sh
-      - run: bash tests/test_sync_wiki.sh
-      - run: bash tests/test_agents_doctor.sh
-      - run: bash tests/test_package_updates.sh
-      - run: bash tests/test_model_bench.sh
-      - run: python3 tests/test_eval_pi_loop.py
-      - run: python3 tests/test_eval_pi_loop_live.py
-      - name: Extension unit tests
-        run: >
-          nix shell nixpkgs#nodejs -c node --test
-          tests/model-router.test.mjs
-          tests/loop-routing.test.mjs
-          tests/aven-context.test.mjs
-          tests/local-extensions.test.mjs
-          tests/pi-multi-skills.test.mjs
+      - run: nix shell nixpkgs#just nixpkgs#nodejs -c just test
       - run: python3 scripts/build-skill-bundles.py
       - run: nix flake check --no-build --all-systems --quiet
       - name: Standalone Pi profile tests
