@@ -6,7 +6,7 @@ ci:
     python3 scripts/check-skills.py
     python3 scripts/build-skill-bundles.py
     nix flake check --no-build --all-systems --quiet
-    git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
+    git ls-files -z -- flake.nix 'modules/*.nix' 'packages/*.nix' 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
     ./scripts/check-public.sh
 
 # Configuration and skill guards.
@@ -18,6 +18,7 @@ test:
     bash tests/test_sync_wiki.sh
     bash tests/test_agents_doctor.sh
     bash tests/test_modular_configs.sh
+    bash tests/test_harness_sync.sh
     bash tests/test_env_sync.sh
     bash tests/test_package_updates.sh
     bash tests/test_model_bench.sh

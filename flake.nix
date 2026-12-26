@@ -26,6 +26,7 @@
       systems = [
         "x86_64-linux"
         "aarch64-linux"
+        "aarch64-darwin"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
       pkgsFor =
@@ -42,6 +43,7 @@
         system:
         let
           pkgs = pkgsFor system;
+          isLinux = pkgs.stdenv.hostPlatform.isLinux;
           anymd = pkgs.callPackage ./packages/anymd.nix { };
           pi-runtime = pkgs.callPackage ./packages/pi-runtime.nix {
             inherit anymd;
@@ -52,33 +54,75 @@
               ];
             };
           };
-        in
-        {
-          config = pkgs.runCommand "agents-config" { } ''
-            mkdir -p "$out"
-            cp -R ${configTree}/. "$out/"
-          '';
-          inherit pi-runtime anymd;
-          pi = pkgs.callPackage ./packages/pi.nix {
-            inherit pi-runtime;
-            configTree = ./config;
-            skillsTree = ./skills;
+          linuxPackages = pkgs.lib.optionalAttrs isLinux {
+            inherit pi-runtime anymd;
+            pi = pkgs.callPackage ./packages/pi.nix {
+              inherit pi-runtime;
+              configTree = ./config;
+              skillsTree = ./skills;
+            };
+            opencode = pkgs.callPackage ./packages/opencode.nix { };
+            codex = pkgs.callPackage ./packages/codex.nix { };
+            claude = pkgs.callPackage ./packages/claude.nix { };
+            antigravity-cli = pkgs.callPackage ./packages/antigravity-cli.nix { };
+            agent-browser = pkgs.callPackage ./packages/agent-browser.nix { };
+            codegraph = pkgs.callPackage ./packages/codegraph.nix { };
+            rtk = pkgs.callPackage ./packages/rtk.nix { };
           };
-          opencode = pkgs.callPackage ./packages/opencode.nix { };
-          codex = pkgs.callPackage ./packages/codex.nix { };
-          claude = pkgs.callPackage ./packages/claude.nix { };
-          antigravity-cli = pkgs.callPackage ./packages/antigravity-cli.nix { };
-          agent-browser = pkgs.callPackage ./packages/agent-browser.nix { };
-          codegraph = pkgs.callPackage ./packages/codegraph.nix { };
-          rtk = pkgs.callPackage ./packages/rtk.nix { };
-          aven = pkgs.callPackage ./packages/aven.nix { };
-          xmsg = xmsg.packages.${system}.default;
-          agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
-            builtins.readFile ./scripts/agents-doctor.sh
-          );
-          default = self.packages.${system}.pi;
+          commonPackages = {
+            config = pkgs.runCommand "agents-config" { } ''
+              mkdir -p "$out"
+              cp -R ${configTree}/. "$out/"
+            '';
+            aven = pkgs.callPackage ./packages/aven.nix { };
+            xmsg = xmsg.packages.${system}.default;
+            agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
+              builtins.readFile ./scripts/agents-doctor.sh
+            );
+          };
+          suitePaths = [
+            commonPackages.aven
+            commonPackages.xmsg
+            commonPackages.agents-doctor
+          ]
+          ++ pkgs.lib.optionals isLinux [
+            linuxPackages.pi-runtime
+            linuxPackages.opencode
+            linuxPackages.codex
+            linuxPackages.claude
+            linuxPackages.antigravity-cli
+            linuxPackages.agent-browser
+            linuxPackages.codegraph
+            linuxPackages.rtk
+            linuxPackages.anymd
+          ];
+          suite = pkgs.buildEnv {
+            name = "agents-fn-suite";
+            paths = suitePaths;
+          };
+        in
+        commonPackages
+        // linuxPackages
+        // {
+          inherit suite;
+          default = if isLinux then linuxPackages.pi else suite;
         }
       );
+
+      hjemModules = {
+        default = import ./modules/hjem.nix { inherit self xmsg; };
+        agents-fn = self.hjemModules.default;
+      };
+
+      nixosModules = {
+        default = import ./modules/nixos.nix { inherit self xmsg; };
+        agents-fn = self.nixosModules.default;
+      };
+
+      darwinModules = {
+        default = import ./modules/darwin.nix { inherit self xmsg; };
+        agents-fn = self.darwinModules.default;
+      };
 
       checks = forAllSystems (
         system:
@@ -89,6 +133,9 @@
           # The package is the tracked config tree; runtime state (auth,
           # sessions, plugin caches) is ignored by Git and must not appear.
           config = self.packages.${system}.config;
+          suite = self.packages.${system}.suite;
+        }
+        // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           pi-profiles =
             pkgs.runCommand "pi-profile-tests"
               {

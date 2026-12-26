@@ -1,0 +1,311 @@
+# Shared option schema and file/package builder for agents.fn modules.
+# Platform modules (hjem, nixos, darwin) stay thin wrappers around this helper.
+{
+  self,
+  xmsg,
+}:
+{
+  mkOptions =
+    {
+      lib,
+      pkgs,
+      cfg,
+    }:
+    let
+      isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+      mkDefaultEnable =
+        description:
+        lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          inherit description;
+        };
+    in
+    {
+      enable = lib.mkEnableOption "the agents.fn harnesses, config, skills, and tools";
+      user = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = "Account that owns the linked files, packages, and user services.";
+      };
+      homeDirectory = lib.mkOption {
+        type = lib.types.str;
+        default = if isDarwin then "/Users/${cfg.user}" else "/home/${cfg.user}";
+        defaultText = lib.literalExpression ''"/home/<user>" or "/Users/<user>"'';
+        description = "Home directory of the managed user.";
+      };
+      live = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "Local checkout of agents.fn to symlink configs and skills against for zero-rebuild edits.";
+      };
+      skills.enable = mkDefaultEnable "shared flattened skills from agents.fn";
+      syncMutableConfigs.enable = mkDefaultEnable "sync managed MCP and hook entries into mutable ~/.claude.json and ~/.codex/config.toml on activation";
+      harnesses = {
+        pi.enable = mkDefaultEnable "Pi runtime and profile files";
+        opencode.enable = mkDefaultEnable "OpenCode CLI and config";
+        codex.enable = mkDefaultEnable "Codex CLI and config";
+        claude.enable = mkDefaultEnable "Claude Code CLI and config";
+        agy.enable = mkDefaultEnable "Antigravity CLI (agy) and config";
+      };
+      tools = {
+        aven.enable = mkDefaultEnable "Aven task manager";
+        rtk.enable = mkDefaultEnable "rtk output optimizer";
+        codegraph.enable = mkDefaultEnable "CodeGraph MCP server and CLI";
+        agentBrowser.enable = mkDefaultEnable "agent-browser CLI and MCP server";
+        anymd.enable = mkDefaultEnable "anymd PDF/document converter";
+        doctor.enable = mkDefaultEnable "agents-doctor diagnostic script";
+        xmsg = {
+          enable = mkDefaultEnable "xmsg cross-harness messaging bus and overlays";
+          service.enable = mkDefaultEnable "user service for local xmsg serve";
+        };
+      };
+    };
+
+  mkSpec =
+    {
+      lib,
+      pkgs,
+      cfg,
+    }:
+    let
+      system = pkgs.stdenv.hostPlatform.system;
+      packages = self.packages.${system} or { };
+      xmsgPkg = packages.xmsg or (xmsg.packages.${system}.default or null);
+      codexPkg = packages.codex or null;
+      agyPkg = packages.antigravity-cli or null;
+      selfStore = "${../.}";
+      base = if cfg.live != null then cfg.live else selfStore;
+      sourceFor = relative: "${base}/${relative}";
+      xmsgEnabled = cfg.tools.xmsg.enable;
+
+      mergeHooksJq = ''
+        .[0] as $base | .[1] as $ov |
+        ($base * $ov)
+        | .hooks = (
+            ((($base.hooks // {}) | keys) + (($ov.hooks // {}) | keys) | unique)
+            | map({ key: ., value: (($base.hooks[.] // []) + ($ov.hooks[.] // [])) })
+            | from_entries
+          )
+      '';
+
+      claudeMcpWithXmsg =
+        pkgs.runCommand "claude-mcp-with-xmsg.json"
+          {
+            nativeBuildInputs = [ pkgs.jq ];
+          }
+          ''
+            jq -s '.[0] * .[1]' \
+              ${../config/claude/mcp.json} \
+              ${../config/claude/mcp-xmsg.json} > "$out"
+          '';
+
+      claudeSettingsWithXmsg =
+        pkgs.runCommand "claude-settings-with-xmsg.json"
+          {
+            nativeBuildInputs = [ pkgs.jq ];
+          }
+          ''
+            jq -s '${mergeHooksJq}
+              | .permissions = (
+                  (($base.permissions // {}) * ($ov.permissions // {}))
+                  | .allow = ((($base.permissions.allow // []) + ($ov.permissions.allow // [])) | unique)
+                )' \
+              ${../config/claude/settings.json} \
+              ${../config/claude/settings-xmsg.json} > "$out"
+          '';
+
+      opencodeConfigWithXmsg =
+        pkgs.runCommand "opencode-config-with-xmsg.jsonc"
+          {
+            nativeBuildInputs = [ pkgs.jq ];
+          }
+          ''
+            jq -s '.[0] * .[1]' \
+              ${../config/opencode/opencode.jsonc} \
+              ${../config/opencode/mcp-xmsg.json} > "$out"
+          '';
+
+      codexHooksWithXmsg =
+        pkgs.runCommand "codex-hooks-with-xmsg.json"
+          {
+            nativeBuildInputs = [ pkgs.jq ];
+          }
+          ''
+            jq -s '${mergeHooksJq}' \
+              ${../config/codex/hooks.json} \
+              ${../config/codex/hooks-xmsg.json} > "$out"
+          '';
+
+      codexSettingsWithXmsg = pkgs.runCommand "codex-settings-with-xmsg.toml" { } ''
+        cat ${../config/codex/settings.toml} > "$out"
+        printf '\n' >> "$out"
+        cat ${../config/codex/xmsg.toml} >> "$out"
+      '';
+
+      claudeMcpStore = if xmsgEnabled then claudeMcpWithXmsg else "${../config/claude/mcp.json}";
+      codexSettingsStore =
+        if xmsgEnabled then codexSettingsWithXmsg else "${../config/codex/settings.toml}";
+      codexHooksStore = if xmsgEnabled then codexHooksWithXmsg else "${../config/codex/hooks.json}";
+
+      piFiles = lib.optionalAttrs cfg.harnesses.pi.enable {
+        ".pi/agent/AGENTS.md".source = sourceFor "config/agents/GLOBAL.md";
+        ".pi/agent/settings.json".source = sourceFor "config/pi/settings.json";
+        ".pi/agent/pi-fff.json".source = sourceFor "config/pi/pi-fff.json";
+        ".pi/agent/keybindings.json".source = sourceFor "config/pi/keybindings.json";
+        ".pi/agent/mcp-adapter.json".source = sourceFor "config/pi/mcp-adapter.json";
+        ".pi/agent/package.json".source = sourceFor "config/pi/package.json";
+        ".pi/agent/web-search.json".source = sourceFor "config/pi/web-search.json";
+        ".config/pi/web-search.json".source = sourceFor "config/pi/web-search.json";
+        ".pi/agent/pi-blackhole/pi-blackhole-config.json".source =
+          sourceFor "config/pi/pi-blackhole/pi-blackhole-config.json";
+        ".pi/agent/agents".source = sourceFor "config/pi/agents";
+        ".pi/agent/extensions".source = sourceFor "config/pi/extensions";
+        ".pi/agent/prompts".source = sourceFor "config/pi/prompts";
+        ".pi-lens/config.json".source = sourceFor "config/pi-lens/config.json";
+      };
+
+      opencodeFiles = lib.optionalAttrs cfg.harnesses.opencode.enable {
+        ".config/opencode/AGENTS.md".source = sourceFor "config/opencode/AGENTS.md";
+        ".config/opencode/cli.json".source = sourceFor "config/opencode/cli.json";
+        ".config/opencode/opencode.jsonc".source =
+          if xmsgEnabled then opencodeConfigWithXmsg else sourceFor "config/opencode/opencode.jsonc";
+        ".config/opencode/providers.json".source = sourceFor "config/opencode/providers.json";
+      };
+
+      claudeFiles = lib.optionalAttrs cfg.harnesses.claude.enable (
+        {
+          ".claude/CLAUDE.md".source = sourceFor "config/claude/CLAUDE.md";
+          ".claude/settings.json".source =
+            if xmsgEnabled then claudeSettingsWithXmsg else sourceFor "config/claude/settings.json";
+          ".claude/mcp.json".source =
+            if xmsgEnabled then claudeMcpWithXmsg else sourceFor "config/claude/mcp.json";
+        }
+        // lib.optionalAttrs xmsgEnabled {
+          ".claude/skills/xmsg" = {
+            source = "${xmsg}/assets/claude/xmsg";
+            clobber = false;
+          };
+        }
+      );
+
+      codexFiles = lib.optionalAttrs cfg.harnesses.codex.enable {
+        ".codex/AGENTS.md".source = sourceFor "config/codex/AGENTS.md";
+        ".codex/hooks.json".source =
+          if xmsgEnabled then codexHooksWithXmsg else sourceFor "config/codex/hooks.json";
+        ".codex/settings.toml".source =
+          if xmsgEnabled then codexSettingsWithXmsg else sourceFor "config/codex/settings.toml";
+      };
+
+      agyFiles = lib.optionalAttrs cfg.harnesses.agy.enable (
+        {
+          ".gemini/config/AGENTS.md".source = sourceFor "config/agy/AGENTS.md";
+          ".gemini/config/mcp_config.json".source = sourceFor "config/agy/mcp_config.json";
+        }
+        // lib.optionalAttrs xmsgEnabled {
+          ".gemini/config/plugins/xmsg".source = sourceFor "config/agy/plugins/xmsg";
+        }
+      );
+
+      # Skill slugs are discovered purely from the flake tree, while their
+      # symlinks follow `base` so edits to existing SKILL.md files apply live.
+      skillTree = ../skills;
+      skills = lib.optionalAttrs cfg.skills.enable (
+        lib.listToAttrs (
+          lib.concatMap
+            (
+              category:
+              let
+                categoryPath = "${skillTree}/${category}";
+              in
+              map
+                (name: {
+                  name = ".agents/skills/${name}";
+                  value = {
+                    source = sourceFor "skills/${category}/${name}";
+                    clobber = false;
+                  };
+                })
+                (
+                  lib.filter (name: builtins.pathExists "${categoryPath}/${name}/SKILL.md") (
+                    builtins.attrNames (builtins.readDir categoryPath)
+                  )
+                )
+            )
+            (
+              lib.filter (name: (builtins.readDir skillTree).${name} == "directory") (
+                builtins.attrNames (builtins.readDir skillTree)
+              )
+            )
+        )
+        // lib.optionalAttrs xmsgEnabled {
+          ".agents/skills/xmsg" = {
+            source = "${xmsg}/assets/claude/xmsg";
+            clobber = false;
+          };
+        }
+      );
+
+      maybePkg = enabled: pkg: lib.optional (enabled && pkg != null) pkg;
+
+      selectedPackages =
+        maybePkg cfg.harnesses.pi.enable (packages.pi-runtime or null)
+        ++ maybePkg cfg.harnesses.opencode.enable (packages.opencode or null)
+        ++ maybePkg cfg.harnesses.codex.enable codexPkg
+        ++ maybePkg cfg.harnesses.claude.enable (packages.claude or null)
+        ++ maybePkg cfg.harnesses.agy.enable agyPkg
+        ++ maybePkg cfg.tools.rtk.enable (packages.rtk or null)
+        ++ maybePkg cfg.tools.codegraph.enable (packages.codegraph or null)
+        ++ maybePkg cfg.tools.agentBrowser.enable (packages.agent-browser or null)
+        ++ maybePkg cfg.tools.aven.enable (packages.aven or null)
+        ++ maybePkg cfg.tools.anymd.enable (packages.anymd or null)
+        ++ maybePkg cfg.tools.doctor.enable (packages.agents-doctor or null)
+        ++ maybePkg xmsgEnabled xmsgPkg;
+
+      xmsgServeArgs = [
+        "${xmsgPkg}/bin/xmsg"
+        "serve"
+      ]
+      ++ lib.optionals (cfg.harnesses.agy.enable && agyPkg != null) [
+        "--agy-exe"
+        "${agyPkg}/bin/agy"
+      ]
+      ++ lib.optionals (cfg.harnesses.codex.enable && codexPkg != null) [
+        "--codex-exe"
+        "${codexPkg}/bin/codex"
+        "--codex-home"
+        "${cfg.homeDirectory}/.codex"
+      ];
+
+      syncArgs = [
+        "${pkgs.python3}/bin/python3"
+        "${../scripts/sync-agent-harnesses.py}"
+        "--home"
+        cfg.homeDirectory
+        "--xmsg-enabled"
+        (lib.boolToString xmsgEnabled)
+      ]
+      ++ lib.optionals cfg.harnesses.claude.enable [
+        "--claude-mcp"
+        "${claudeMcpStore}"
+      ]
+      ++ lib.optionals cfg.harnesses.codex.enable [
+        "--codex-settings"
+        "${codexSettingsStore}"
+        "--codex-hooks"
+        "${codexHooksStore}"
+      ];
+    in
+    {
+      inherit
+        xmsgEnabled
+        xmsgPkg
+        codexPkg
+        agyPkg
+        xmsgServeArgs
+        syncArgs
+        ;
+      files = piFiles // opencodeFiles // claudeFiles // codexFiles // agyFiles // skills;
+      packages = selectedPackages;
+    };
+}
