@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
     )
     (home / ".codex").mkdir()
     (home / ".codex/config.toml").write_text(
-        '# keep comment\nmodel = "gpt-6.2-sol"\n\n[projects."/tmp/demo"]\ntrust_level = "trusted"\n'
+        '# keep comment\nmodel = "gpt-6.2-sol"\n\n[projects."/tmp/demo[1]#a"]\ntrust_level = "trusted"\n'
         '[mcp_servers.xmsg]\ncommand = "old"\n'
         '[[profiles]] # keep both entries\nname = "first"\n'
         '[features]\ncustom = true\n'
@@ -112,7 +112,8 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
     codex_settings.write_text(
         (root / "config/codex/settings.toml").read_text()
         + "\n"
-        + (root / "config/codex/xmsg.toml").read_text(),
+        + (root / "config/codex/xmsg.toml").read_text()
+        + '\n[mcp_servers.custom_inline]\ncommand = "demo"\ntool_timeout_sec = 12.5\nenv = { DEMO_MODE = "1" }\n',
         encoding="utf-8",
     )
 
@@ -183,7 +184,9 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
     assert "# keep comment" in codex_text
     codex_out = tomllib.loads(codex_text)
     assert codex_out["model"] == "gpt-6.2-sol"
-    assert codex_out["projects"]["/tmp/demo"]["trust_level"] == "trusted"
+    assert codex_out["projects"]["/tmp/demo[1]#a"]["trust_level"] == "trusted"
+    assert codex_out["mcp_servers"]["custom_inline"]["tool_timeout_sec"] == 12.5
+    assert codex_out["mcp_servers"]["custom_inline"]["env"] == {"DEMO_MODE": "1"}
     assert codex_out["features"]["codex_hooks"] is True
     assert codex_out["features"]["custom"] is True
     profiles = [{"name": "first"}, {"name": "second", "tools": [{"name": "custom"}]}]

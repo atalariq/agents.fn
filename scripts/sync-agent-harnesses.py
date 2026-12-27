@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import stat
@@ -55,7 +56,9 @@ CODEX_ADDITIONAL = {
     "UserPromptSubmit",
     "SubagentStart",
 }
-SECTION_HEADER = re.compile(r"^\s*(\[\[.+?\]\]|\[.+?\])\s*(?:#.*)?$")
+SECTION_HEADER = re.compile(
+    r"""^\s*(\[\[(?:[^\]"']|"(?:\\.|[^"\\])*"|'[^']*')+\]\]|\[(?:[^\]"']|"(?:\\.|[^"\\])*"|'[^']*')+\])\s*(?:#.*)?$"""
+)
 BARE_KEY = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
@@ -88,10 +91,19 @@ def toml_value(value: object) -> str:
         return "true" if value else "false"
     if isinstance(value, int):
         return str(value)
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError(f"non-finite TOML float is unsupported: {value!r}")
+        return repr(value)
     if isinstance(value, str):
         return json.dumps(value)
     if isinstance(value, list):
         return "[" + ", ".join(toml_value(item) for item in value) + "]"
+    if isinstance(value, dict):
+        if not value:
+            return "{}"
+        inner = ", ".join(f"{toml_key(str(k))} = {toml_value(v)}" for k, v in value.items())
+        return "{ " + inner + " }"
     raise TypeError(f"unsupported TOML value: {value!r}")
 
 
