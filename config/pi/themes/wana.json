@@ -9,9 +9,9 @@
     "overlay": "#354144",
     "border": "#465256",
     "text": "#e5d4b5",
-    "muted": "#9aacaa",
+    "muted": "#9caeac",
     "faint": "#798a8a",
-    "red": "#e47d6d",
+    "red": "#e78070",
     "orange": "#f29e5b",
     "yellow": "#e8c270",
     "green": "#98be84",
@@ -19,7 +19,7 @@
     "blue": "#80b1da",
     "purple": "#b497cb",
     "magenta": "#d08dac",
-    "brown": "#b48769"
+    "brown": "#c19375"
   },
   "colors": {
     "accent": "orange",
@@ -30,7 +30,7 @@
     "customMessageBg": "surface",
     "customMessageLabel": "purple",
     "customMessageText": "text",
-    "dim": "faint",
+    "dim": "muted",
     "error": "red",
     "mdCode": "green",
     "mdCodeBlock": "text",
@@ -54,7 +54,7 @@
     "syntaxKeyword": "orange",
     "syntaxNumber": "magenta",
     "syntaxOperator": "brown",
-    "syntaxPunctuation": "faint",
+    "syntaxPunctuation": "muted",
     "syntaxString": "green",
     "syntaxType": "cyan",
     "syntaxVariable": "text",

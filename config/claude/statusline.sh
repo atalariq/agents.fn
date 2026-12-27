@@ -35,8 +35,8 @@ CYAN=$(fg 75c0c0)
 ORANGE=$(fg f29e5b)
 GREEN=$(fg 98be84)
 YELLOW=$(fg e8c270)
-RED=$(fg e47d6d)
-MUTED=$(fg 9aacaa)
+RED=$(fg e78070)
+MUTED=$(fg 9caeac)
 FAINT=$(fg 798a8a)
 
 # Green below 50%, yellow below 80%, red from 80%.
