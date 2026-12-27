@@ -37,7 +37,7 @@ This file adds repository facts; it does not repeat the shared floor.
 python3 scripts/check-skills.py      # skill frontmatter and policy
 ./scripts/check-public.sh            # forbidden paths, private data, secrets
 nix flake check --no-build --all-systems --quiet
-git ls-files -z -- flake.nix 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
+git ls-files -z -- flake.nix 'modules/*.nix' 'packages/*.nix' 'config/*.nix' | xargs -0 nix fmt --quiet -- --check
 nix run .#pi -- --version            # standalone Pi
 nix flake check                      # builds and runs the profile tests
 ```

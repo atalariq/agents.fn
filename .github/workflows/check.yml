@@ -19,7 +19,7 @@ jobs:
         run: nix build --no-link .#checks.x86_64-linux.pi-profiles
       - shell: bash
         run: |
-          git ls-files -z -- flake.nix 'config/*.nix' |
+          git ls-files -z -- flake.nix 'modules/*.nix' 'packages/*.nix' 'config/*.nix' |
             xargs -0 nix fmt --quiet -- --check
   public:
     runs-on: ubuntu-latest
