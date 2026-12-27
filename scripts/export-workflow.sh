@@ -21,6 +21,7 @@ cp "$root/config/pi/pi-fff.json" "$stage/workflow/pi/pi-fff.json"
 cp -R "$root/config/pi/agents" "$stage/workflow/pi/agents"
 cp -R "$root/config/pi/extensions" "$stage/workflow/pi/extensions"
 cp -R "$root/config/pi/prompts" "$stage/workflow/pi/prompts"
+cp -R "$root/config/pi/themes" "$stage/workflow/pi/themes"
 
 cat > "$stage/workflow/INSTALL.md" <<'EOF'
 # Workflow without Nix
