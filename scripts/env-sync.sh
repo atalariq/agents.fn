@@ -40,9 +40,11 @@ require_cmd() {
 }
 
 write_env_files() {
+  local mode="${1:-dotenv}"
   mkdir -p "$out_dir"
   chmod 700 "$out_dir"
   python3 -c '
+import json
 import os
 import re
 import shlex
@@ -51,36 +53,55 @@ import tempfile
 from pathlib import Path
 
 out_dir = Path(sys.argv[1])
+mode = sys.argv[2]
 raw = sys.stdin.read()
 
 key_re = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+unescape_map = {chr(34): chr(34), "\\": "\\", "n": "\n", "r": "\r", "t": "\t"}
 entries = []
 seen = {}
 
-for lineno, line in enumerate(raw.splitlines(), 1):
-    s = line.strip()
-    if not s or s.startswith("#"):
-        continue
-    if s.startswith("export "):
-        s = s[len("export "):].lstrip()
-    if "=" not in s:
-        continue
-    k, v = s.split("=", 1)
-    k = k.strip()
-    v = v.strip()
+def record(k: str, v: str, label: str) -> None:
     if not key_re.match(k):
-        raise SystemExit(f"env-sync: invalid variable name on line {lineno}: {k!r}")
-    if len(v) >= 2 and ((v[0] == v[-1] == chr(34)) or (v[0] == v[-1] == chr(39))):
-        quote = v[0]
-        inner = v[1:-1]
-        if quote == chr(34):
-            inner = inner.replace("\\" + chr(34), chr(34)).replace("\\\\", "\\").replace("\\n", "\n")
-        v = inner
+        raise SystemExit(f"env-sync: invalid variable name on {label}: {k!r}")
     if k in seen:
         entries[seen[k]] = (k, v)
     else:
         seen[k] = len(entries)
         entries.append((k, v))
+
+def parse_dotenv(text: str) -> None:
+    for lineno, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("export "):
+            s = s[len("export "):].lstrip()
+        if "=" not in s:
+            continue
+        k, v = s.split("=", 1)
+        k = k.strip()
+        v = v.strip()
+        if len(v) >= 2 and ((v[0] == v[-1] == chr(34)) or (v[0] == v[-1] == chr(39))):
+            quote = v[0]
+            inner = v[1:-1]
+            if quote == chr(34):
+                inner = re.sub(r"\\([\"\\nrt])", lambda m: unescape_map[m.group(1)], inner)
+            v = inner
+        record(k, v, f"line {lineno}")
+
+if mode == "bw-json":
+    data = json.loads(raw)
+    notes = data.get("notes") or ""
+    if notes:
+        parse_dotenv(notes)
+    for idx, field in enumerate(data.get("fields") or [], 1):
+        name = (field.get("name") or "").strip()
+        value = field.get("value")
+        if name and value is not None:
+            record(name, str(value), f"field {idx}")
+else:
+    parse_dotenv(raw)
 
 if not entries:
     raise SystemExit("env-sync: no KEY=VALUE entries found in input")
@@ -109,7 +130,7 @@ for filename, lines in (("env.sh", sh_lines), ("env.fish", fish_lines)):
         raise
 
 print(f"wrote {len(entries)} vars to {out_dir}/env.sh and {out_dir}/env.fish (0600)")
-' "$out_dir"
+' "$out_dir" "$mode"
 }
 
 cmd_bw() {
@@ -121,22 +142,7 @@ cmd_bw() {
   require_cmd bw
   require_cmd python3
 
-  bw get item "$item" | python3 -c '
-import json
-import sys
-
-data = json.load(sys.stdin)
-lines = []
-notes = data.get("notes") or ""
-if notes:
-    lines.append(notes)
-for field in data.get("fields") or []:
-    name = (field.get("name") or "").strip()
-    value = field.get("value")
-    if name and value is not None:
-        lines.append(f"{name}={value}")
-sys.stdout.write("\n".join(lines) + "\n")
-' | write_env_files
+  bw get item "$item" | write_env_files bw-json
 }
 
 cmd_pack() {

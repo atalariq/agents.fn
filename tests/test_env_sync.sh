@@ -30,9 +30,10 @@ cat >"$mock_bin/bw" <<'SH'
 if [ "${1:-}" = "get" ] && [ "${2:-}" = "item" ] && [ "${3:-}" = "agent-keys" ]; then
   cat <<'JSON'
 {
-  "notes": "# provider keys\nexport DEEPSEEK_API_KEY=\"sk-demo-123\"\nQUOTED_VAL='hello world'",
+  "notes": "# provider keys\nexport DEEPSEEK_API_KEY=\"sk-demo-123\"\nQUOTED_VAL='hello world'\nESCAPED_BACKSLASH=\"foo\\\\nbar\"",
   "fields": [
-    {"name": "CONTEXT7_API_KEY", "value": "ctx-456"}
+    {"name": "CONTEXT7_API_KEY", "value": "ctx-456"},
+    {"name": "MULTILINE_TOKEN", "value": "line1=abc\nline2=def"}
   ]
 }
 JSON
@@ -56,7 +57,7 @@ else
   fail "bw sync writes 0600 env.sh and env.fish"
 fi
 
-if bash -c "source '$out_bw/env.sh' && [ \"\$DEEPSEEK_API_KEY\" = 'sk-demo-123' ] && [ \"\$CONTEXT7_API_KEY\" = 'ctx-456' ]"; then
+if bash -c "source '$out_bw/env.sh' && [ \"\$DEEPSEEK_API_KEY\" = 'sk-demo-123' ] && [ \"\$CONTEXT7_API_KEY\" = 'ctx-456' ] && [ \"\$ESCAPED_BACKSLASH\" = 'foo\\nbar' ] && [ \"\$MULTILINE_TOKEN\" = \$'line1=abc\nline2=def' ]"; then
   pass
 else
   fail "generated env.sh exports expected values"
