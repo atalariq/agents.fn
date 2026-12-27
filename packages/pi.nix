@@ -23,7 +23,7 @@ let
         nativeBuildInputs = [ jq ];
       }
       ''
-        jq 'del(.subagents.agentOverrides)' ${configTree}/pi/settings.json > "$out"
+        jq 'del(.subagents.agentOverrides, .deviceId)' ${configTree}/pi/settings.json > "$out"
       '';
   defaults = runCommand "pi-defaults" { } ''
     mkdir -p "$out"

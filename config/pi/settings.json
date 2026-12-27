@@ -53,7 +53,6 @@
     "{\"source\":\"npm:pi-blackhole@0.6.0\",\"scope\":\"user\"}": "0.6.0",
     "{\"source\":\"npm:pi-subagents@0.91.0\",\"scope\":\"user\"}": "0.91.0"
   },
-  "deviceId": "0f3d0402-0074-45d1-b22e-3616599ffe46",
   "showHardwareCursor": true,
   "editorPaddingX": 0,
   "outputPad": 0,
