@@ -3,8 +3,8 @@
 // `/handover [slug] [--to <target>] [--no-xmsg]`. When `xmsg` is available and a
 // live non-Pi harness is registered, it pings that peer automatically.
 
-import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { redactSecrets } from "./lib/redact.ts";
@@ -456,6 +456,47 @@ export function parseHandoverArgs(raw: string): { slug?: string; target?: string
 export default function limitHandoff(pi: ExtensionAPI) {
   let pendingLimitError: { message: string; timestamp: number } | undefined;
   let lastHandledTimestamp = 0;
+  const enabled = process.env.PATH?.split(":").some(dir => dir && existsSync(join(dir, "agent-retry")));
+  let waiting: ReturnType<typeof spawn> | undefined;
+  const cancel = () => {
+    waiting?.kill();
+    waiting = undefined;
+    pendingLimitError = undefined;
+  };
+  pi.on("agent_start", cancel);
+  pi.on("session_shutdown", cancel);
+  pi.on("session_start", cancel);
+  pi.on("model_select", cancel);
+
+  function retry(ctx: ExtensionContext, error: { message: string; timestamp: number }) {
+    if (!enabled || !ctx.hasUI || !ctx.model || ctx.hasPendingMessages()) return;
+    const sid = ctx.sessionManager.getSessionId();
+    waiting?.kill();
+    const guard = (globalThis as any)[Symbol.for("pi-goal-loop.retry")];
+    const allowed = guard?.();
+    const child = spawn("agent-retry", ["wait", "pi", sid], {
+      cwd: ctx.cwd, stdio: ["pipe", "pipe", "ignore"],
+    });
+    waiting = child;
+    child.on("error", () => {
+      if (waiting === child) waiting = undefined;
+    });
+    child.stdin.on("error", () => {});
+    child.stdin.end(JSON.stringify({ at: error.timestamp, error: error.message, provider: ctx.model.provider }));
+    let prompt = "";
+    child.stdout.setEncoding("utf8").on("data", chunk => { prompt += chunk; });
+    child.on("close", code => {
+      if (waiting !== child) return;
+      waiting = undefined;
+      if (code !== 0 || !prompt.trim() || !ctx.isIdle() || ctx.hasPendingMessages()) return;
+      if (sid !== ctx.sessionManager.getSessionId() || (allowed && !allowed())) return;
+      pi.sendUserMessage(prompt.trim(), { deliverAs: "followUp" });
+    });
+  }
+
+  pi.events?.on("goal:quota", ({ ctx, message }) => {
+    retry(ctx, { timestamp: Date.now(), message });
+  });
 
   pi.on("message_end", (event) => {
     const msg = event?.message as { role?: string; stopReason?: string; errorMessage?: string; timestamp?: number } | undefined;
@@ -465,25 +506,27 @@ export default function limitHandoff(pi: ExtensionAPI) {
         message: msg.errorMessage!,
         timestamp: typeof msg.timestamp === "number" ? msg.timestamp : Date.now(),
       };
-    } else if (msg.stopReason === "stop") {
+    } else {
       pendingLimitError = undefined;
     }
   });
 
-  pi.on("agent_settled", (_event, ctx) => {
+  pi.on("agent_settled", (event, ctx) => {
+    if (event.aborted) return cancel();
     if (!pendingLimitError || pendingLimitError.timestamp <= lastHandledTimestamp) return;
     const error = pendingLimitError;
     lastHandledTimestamp = error.timestamp;
     pendingLimitError = undefined;
 
+    retry(ctx, error);
     try {
       const result = writeLimitHandoff(ctx, {
         slug: "auto-limit",
         trigger: "usage-limit",
         errorMessage: error.message,
-        notifyXmsg: true,
+        notifyXmsg: !enabled,
       });
-      const peerNote = result.xmsg.sent
+      const peerNote = waiting ? " Checking reset time for this session." : result.xmsg.sent
         ? ` Pinged ${result.xmsg.recipient} via xmsg.`
         : ` Resume: ./scripts/handover.sh --file ${result.relativePath} agy`;
       ctx.ui?.notify?.(`Usage limit hit — wrote ${result.relativePath}.${peerNote}`, "warning");

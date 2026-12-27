@@ -55,6 +55,11 @@
         agentBrowser.enable = mkDefaultEnable "agent-browser CLI and MCP server";
         anymd.enable = mkDefaultEnable "anymd PDF/document converter";
         doctor.enable = mkDefaultEnable "agents-doctor diagnostic script";
+        agentRetry = {
+          enable = lib.mkEnableOption "agent-retry daemon and CLI for resuming quota-stopped sessions";
+          service.enable = mkDefaultEnable "background user service for agent-retry serve";
+          linkPluginDirectory = lib.mkEnableOption "linking the entire OpenCode plugins directory for homes already symlinked to a live checkout";
+        };
         xmsg = {
           enable = mkDefaultEnable "xmsg cross-harness messaging bus and overlays";
           service.enable = mkDefaultEnable "user service for local xmsg serve";
@@ -64,7 +69,15 @@
               type = lib.types.nullOr lib.types.str;
               default = null;
               example = "100.64.0.10:7788";
-              description = "Federation listen address (IP:PORT), typically bound to a Tailscale address.";
+              description = "Explicit federation listen address (IP:PORT). Leave null when tailscale.enable is true.";
+            };
+            tailscale = {
+              enable = lib.mkEnableOption "dynamic Tailscale CGNAT (100.64.0.0/10) address discovery with local-only fallback when offline or unprovisioned";
+              port = lib.mkOption {
+                type = lib.types.port;
+                default = 7788;
+                description = "TCP port bound on the host's Tailscale IPv4 address for mTLS federation.";
+              };
             };
             certFile = lib.mkOption {
               type = lib.types.nullOr lib.types.str;
@@ -99,6 +112,7 @@
       system = pkgs.stdenv.hostPlatform.system;
       packages = self.packages.${system} or { };
       xmsgPkg = packages.xmsg or (xmsg.packages.${system}.default or null);
+      agentRetryPkg = packages.agent-retry or null;
       codexPkg = packages.codex or null;
       agyPkg = packages.antigravity-cli or null;
       selfStore = "${../.}";
@@ -145,11 +159,26 @@
       opencodeConfigWithXmsg =
         pkgs.runCommand "opencode-config-with-xmsg.jsonc"
           {
-            nativeBuildInputs = [ pkgs.jq ];
+            nativeBuildInputs = [
+              pkgs.python3
+              pkgs.jq
+            ];
           }
           ''
+            python3 - ${../config/opencode/opencode.jsonc} > base.json <<'PY'
+            import json, re, sys
+            from pathlib import Path
+
+            raw = Path(sys.argv[1]).read_text(encoding="utf-8")
+            # Strip // and /* */ comments outside JSON string literals, plus trailing commas.
+            token_re = re.compile(r'"(?:\\.|[^"\\])*"|//[^\r\n]*|/\*[\s\S]*?\*/')
+            cleaned = token_re.sub(lambda m: m.group(0) if m.group(0).startswith('"') else "", raw)
+            cleaned = re.sub(r",(\s*[}\]])", r"\1", cleaned)
+            json.loads(cleaned)
+            sys.stdout.write(cleaned)
+            PY
             jq -s '.[0] * .[1]' \
-              ${../config/opencode/opencode.jsonc} \
+              base.json \
               ${../config/opencode/mcp-xmsg.json} > "$out"
           '';
 
@@ -202,6 +231,20 @@
           if xmsgEnabled then opencodeConfigWithXmsg else sourceFor "config/opencode/opencode.jsonc";
         ".config/opencode/providers.json".source = sourceFor "config/opencode/providers.json";
       };
+
+      # A link below a live plugins symlink would overwrite the checkout itself.
+      retryPlugin =
+        lib.optionalAttrs
+          (cfg.harnesses.opencode.enable && cfg.tools.agentRetry.enable && agentRetryPkg != null)
+          (
+            if cfg.tools.agentRetry.linkPluginDirectory then
+              { ".config/opencode/plugins".source = sourceFor "config/opencode/plugins"; }
+            else
+              {
+                ".config/opencode/plugins/agent-retry.ts".source =
+                  sourceFor "config/opencode/plugins/agent-retry.ts";
+              }
+          );
 
       claudeFiles = lib.optionalAttrs cfg.harnesses.claude.enable (
         {
@@ -294,13 +337,13 @@
         ++ maybePkg cfg.tools.aven.enable (packages.aven or null)
         ++ maybePkg cfg.tools.anymd.enable (packages.anymd or null)
         ++ maybePkg cfg.tools.doctor.enable (packages.agents-doctor or null)
+        ++ maybePkg cfg.tools.agentRetry.enable agentRetryPkg
         ++ maybePkg xmsgEnabled xmsgPkg;
 
       fed = cfg.tools.xmsg.federation;
       fedEnabled = xmsgEnabled && fed.enable;
 
-      xmsgServeArgs = [
-        "${xmsgPkg}/bin/xmsg"
+      xmsgBaseServeArgs = [
         "serve"
       ]
       ++ lib.optionals (cfg.harnesses.agy.enable && agyPkg != null) [
@@ -312,25 +355,49 @@
         "${codexPkg}/bin/codex"
         "--codex-home"
         "${cfg.homeDirectory}/.codex"
-      ]
-      ++ lib.optionals fedEnabled (
-        lib.optionals (fed.listen != null) [
-          "--fed-listen"
-          fed.listen
-        ]
-        ++ lib.optionals (fed.certFile != null) [
-          "--fed-cert"
-          fed.certFile
-        ]
-        ++ lib.optionals (fed.keyFile != null) [
-          "--fed-key"
-          fed.keyFile
-        ]
-        ++ lib.optionals (fed.peersFile != null) [
-          "--peers-file"
-          fed.peersFile
-        ]
-      );
+      ];
+
+      xmsgServeArgs =
+        if fedEnabled && fed.tailscale.enable && fed.listen == null then
+          [
+            "${pkgs.python3}/bin/python3"
+            "${../scripts/xmsg-federation-launch.py}"
+            "--xmsg-bin"
+            "${xmsgPkg}/bin/xmsg"
+            "--port"
+            (toString fed.tailscale.port)
+            "--cert"
+            fed.certFile
+            "--key"
+            fed.keyFile
+            "--peers"
+            fed.peersFile
+            "--"
+          ]
+          ++ xmsgBaseServeArgs
+        else
+          [
+            "${xmsgPkg}/bin/xmsg"
+          ]
+          ++ xmsgBaseServeArgs
+          ++ lib.optionals fedEnabled (
+            lib.optionals (fed.listen != null) [
+              "--fed-listen"
+              fed.listen
+            ]
+            ++ lib.optionals (fed.certFile != null) [
+              "--fed-cert"
+              fed.certFile
+            ]
+            ++ lib.optionals (fed.keyFile != null) [
+              "--fed-key"
+              fed.keyFile
+            ]
+            ++ lib.optionals (fed.peersFile != null) [
+              "--peers-file"
+              fed.peersFile
+            ]
+          );
 
       syncArgs = [
         "${pkgs.python3}/bin/python3"
@@ -358,12 +425,13 @@
         xmsgEnabled
         fedEnabled
         xmsgPkg
+        agentRetryPkg
         codexPkg
         agyPkg
         xmsgServeArgs
         syncArgs
         ;
-      files = piFiles // opencodeFiles // claudeFiles // codexFiles // agyFiles // skills;
+      files = piFiles // opencodeFiles // retryPlugin // claudeFiles // codexFiles // agyFiles // skills;
       packages = selectedPackages;
     };
 }

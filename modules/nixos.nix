@@ -53,5 +53,64 @@ in
             ++ lib.optional (!spec.fedEnabled) "XMSG_FED_LISTEN";
           };
         };
+
+    systemd.user.paths.xmsg-federation =
+      lib.mkIf
+        (
+          spec.fedEnabled
+          && cfg.tools.xmsg.service.enable
+          && spec.xmsgPkg != null
+          && cfg.tools.xmsg.federation.peersFile != null
+          && cfg.tools.xmsg.federation.certFile != null
+        )
+        {
+          description = "Watch xmsg federation credentials for provisioning or peer updates";
+          wantedBy = [ "default.target" ];
+          unitConfig.ConditionUser = cfg.user;
+          pathConfig = {
+            PathChanged = [
+              cfg.tools.xmsg.federation.peersFile
+              cfg.tools.xmsg.federation.certFile
+            ];
+            Unit = "xmsg-federation-reload.service";
+          };
+        };
+
+    systemd.user.services.xmsg-federation-reload =
+      lib.mkIf
+        (
+          spec.fedEnabled
+          && cfg.tools.xmsg.service.enable
+          && spec.xmsgPkg != null
+          && cfg.tools.xmsg.federation.peersFile != null
+          && cfg.tools.xmsg.federation.certFile != null
+        )
+        {
+          description = "Reload xmsg after federation credentials change";
+          unitConfig.ConditionUser = cfg.user;
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.systemd}/bin/systemctl --user try-restart xmsg.service";
+          };
+        };
+
+    systemd.user.services.agent-retry =
+      lib.mkIf
+        (cfg.tools.agentRetry.enable && cfg.tools.agentRetry.service.enable && spec.agentRetryPkg != null)
+        {
+          description = "Resume live agent sessions after quota resets";
+          wantedBy = [ "default.target" ];
+          after = lib.optional (spec.xmsgEnabled && cfg.tools.xmsg.service.enable) "xmsg.service";
+          wants = lib.optional (spec.xmsgEnabled && cfg.tools.xmsg.service.enable) "xmsg.service";
+          unitConfig.ConditionUser = cfg.user;
+          serviceConfig = {
+            ExecStart = "${spec.agentRetryPkg}/bin/agent-retry serve";
+            Restart = "on-failure";
+            RestartSec = "15s";
+            UMask = "0077";
+            NoNewPrivileges = true;
+            PrivateTmp = true;
+          };
+        };
   };
 }

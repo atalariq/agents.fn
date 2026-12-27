@@ -5,6 +5,7 @@ import { normalizeContext } from "@earendil-works/pi-ai";
 import { convertToLlm, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 
+import { isUsageLimitError } from "./limit-handoff.ts";
 import { createGoalInhibitor } from "./lib/goal-inhibitor.ts";
 import { redactMessages } from "./lib/redact.ts";
 import { recordSideCallUsage } from "./lib/usage.ts";
@@ -49,6 +50,11 @@ const GOAL_HELP = [
 
 export default function (pi: ExtensionAPI) {
 	let goal: Goal | undefined;
+	let quotaStopped = false;
+	(globalThis as any)[Symbol.for("pi-goal-loop.retry")] = () => {
+		const original = goal;
+		return () => goal === original && (!goal || !limit(goal));
+	};
 	let checking: AbortController | undefined;
 	let inhibitorContext: ExtensionContext | undefined;
 	const inhibitor = createGoalInhibitor((message) => inhibitorContext?.ui.notify(message, "warning"));
@@ -199,7 +205,9 @@ export default function (pi: ExtensionAPI) {
 		if (target && amount && Number.isFinite(amount)) target.cost += amount;
 	};
 	pi.on("message_end", async (event, ctx) => {
-		if (!goal || event.message.role !== "assistant") return;
+		if (event.message.role !== "assistant") return;
+		quotaStopped = event.message.stopReason === "error" && isUsageLimitError(event.message.errorMessage);
+		if (!goal) return;
 		addCost(goal, event.message.usage?.cost?.total);
 		status(ctx);
 	});
@@ -232,6 +240,7 @@ export default function (pi: ExtensionAPI) {
 	// instead. A continuation the goal sent itself starts only after its check is done, so aborting it then changes nothing
 	pi.on("agent_start", async (_event, ctx) => {
 		checking?.abort();
+		quotaStopped = false;
 		if (goal) keepAwake(ctx);
 		status(ctx);
 	});
@@ -299,6 +308,9 @@ export default function (pi: ExtensionAPI) {
 			reason = verdict.reason;
 		} catch (error) {
 			if (signal.aborted || goal !== current) return;
+			if (isUsageLimitError((error as Error).message)) {
+				pi.events?.emit("goal:quota", { ctx, message: (error as Error).message });
+			}
 			return pause(ctx, `the check failed (${(error as Error).message}).`);
 		}
 		const next = { ...current, turns: current.turns + 1 };
@@ -324,7 +336,7 @@ export default function (pi: ExtensionAPI) {
 	pi.on("agent_settled", async (event, ctx) => {
 		// Escape hands control back to the user; the goal is checked again after their next message
 		if (!goal) return;
-		if (event.aborted || !ctx.model) {
+		if (event.aborted || quotaStopped || !ctx.model) {
 			inhibitor.release();
 			return;
 		}

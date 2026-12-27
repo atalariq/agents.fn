@@ -79,11 +79,20 @@
             agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
               builtins.readFile ./scripts/agents-doctor.sh
             );
+            agent-retry = pkgs.writeShellApplication {
+              name = "agent-retry";
+              runtimeInputs = [
+                pkgs.python3
+                xmsg.packages.${system}.default
+              ];
+              text = ''exec ${pkgs.python3}/bin/python3 ${./scripts/agent-retry.py} "$@"'';
+            };
           };
           suitePaths = [
             commonPackages.aven
             commonPackages.xmsg
             commonPackages.agents-doctor
+            commonPackages.agent-retry
           ]
           ++ pkgs.lib.optionals isLinux [
             linuxPackages.pi-runtime

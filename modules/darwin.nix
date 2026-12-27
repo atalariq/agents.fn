@@ -44,5 +44,23 @@ in
             StandardErrorPath = "${cfg.homeDirectory}/Library/Logs/xmsg.err.log";
           };
         };
+
+    launchd.user.agents.agent-retry =
+      lib.mkIf
+        (cfg.tools.agentRetry.enable && cfg.tools.agentRetry.service.enable && spec.agentRetryPkg != null)
+        {
+          serviceConfig = {
+            ProgramArguments = [
+              "${spec.agentRetryPkg}/bin/agent-retry"
+              "serve"
+            ];
+            RunAtLoad = true;
+            KeepAlive = {
+              Crashed = true;
+            };
+            StandardOutPath = "${cfg.homeDirectory}/Library/Logs/agent-retry.log";
+            StandardErrorPath = "${cfg.homeDirectory}/Library/Logs/agent-retry.err.log";
+          };
+        };
   };
 }

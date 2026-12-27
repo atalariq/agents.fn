@@ -150,6 +150,14 @@ test("pi-fff config is tracked, valid, and exported", async () => {
   assert.match(exportScript, /config\/pi\/pi-fff\.json/);
 });
 
+test("settings omits runtime deviceId and export-workflow ships themes", async () => {
+  const settings = JSON.parse(await readFile(join(root, "config/pi/settings.json"), "utf8"));
+  assert.equal("deviceId" in settings, false, "runtime deviceId must not be committed");
+  assert.equal(settings.theme, "wana");
+  const exportScript = await readFile(join(root, "scripts/export-workflow.sh"), "utf8");
+  assert.match(exportScript, /config\/pi\/themes/);
+});
+
 test("review loop and prompt template respect the same scope boundary", async () => {
   const settings = await readFile(join(root, "config/pi/extensions/review-loop/settings.ts"), "utf8");
   const template = await readFile(join(root, "config/pi/prompts/double-check.md"), "utf8");

@@ -25,8 +25,11 @@ in
         message = "programs.agents-fn.user must be set when programs.agents-fn.enable is true";
       }
       {
-        assertion = !cfg.tools.xmsg.federation.enable || cfg.tools.xmsg.federation.listen != null;
-        message = "programs.agents-fn.tools.xmsg.federation.listen must be set when federation is enabled";
+        assertion =
+          !cfg.tools.xmsg.federation.enable
+          || cfg.tools.xmsg.federation.listen != null
+          || cfg.tools.xmsg.federation.tailscale.enable;
+        message = "programs.agents-fn.tools.xmsg.federation requires either listen or tailscale.enable when federation is enabled";
       }
       {
         assertion = !cfg.tools.xmsg.federation.enable || cfg.tools.xmsg.federation.certFile != null;
