@@ -25,6 +25,8 @@ test:
     python3 tests/test_agent_retry.py
     python3 tests/test_eval_pi_loop.py
     python3 tests/test_eval_pi_loop_live.py
+    python3 tests/test_rex_control_bridge.py
+    python3 tests/test_rex_coordinator.py
     node --test tests/agent-retry.test.mjs tests/workhorse-guard.test.mjs tests/aven-context.test.mjs tests/local-extensions.test.mjs tests/pi-multi-skills.test.mjs tests/limit-handoff.test.mjs
 
 # The public guard alone. gitleaks comes from the dev shell, or from Nix when
