@@ -243,3 +243,33 @@ Hosts consume `agents.fn` through `hjemModules.default`, `nixosModules.default`,
   `~/.config/xmsg/{fed.crt,fed.key,peers.json}`). Keep keys and `peers.json`
   outside Git and `/nix/store`, and validate `peers.json` with
   `xmsg check-peers` before enabling the service flag.
+
+## Rex and xmsg together
+
+Rex owns terminals, panes, and remote hosts; `xmsg` lets live Claude, Codex,
+and Antigravity sessions exchange messages without manual copy-paste. Together
+they cover four solo laptop-plus-VPS patterns:
+
+- **Cross-model review:** Open a second harness beside your builder with
+  `rex split -b "$REX_BLOCK" --split=right -- codex` (or `agy`). Find its
+  address with `xmsg list`, send the branch and review brief with
+  `xmsg send <address> "Review branch X against main"`, and read the reply with
+  `xmsg replies <message-id> --wait 60` (or via the harness's `xmsg` MCP tools).
+- **Use the subscription with quota left:** When one provider hits a limit,
+  check live sessions with `xmsg list --status live` (or tag sessions with
+  `xmsg tag add <tag>` and filter with `xmsg list --tag <tag>`). If none is
+  open, launch another harness in a background tab with
+  `rex run -c "$PWD" --focus=false -- claude` (or `codex` / `agy`), then route
+  the next slice with `xmsg send <address> "<task>"`.
+- **Run a long job on the VPS:** Check connectivity with `rex hosts check`,
+  start a remote session with `rex -S vps new work --json`, and launch the job
+  with `rex -S vps run -s "$S" --label tests --keep-open --focus=false -- sh -c 'cd "$HOME/repo" && exec just test'`.
+  Watch or inspect it after reconnecting with `rex -S vps wait "$B" --for 10m`
+  and `rex -S vps capture -s "$S" -b "$B" --trim`. With `xmsg` federation
+  enabled, list remote agents with `xmsg list --node vps` and message them via
+  `xmsg send <id>@vps "<task>"`.
+- **Hand off a session with spent context:** Save state, checks, and the next
+  step to `.local/handoff/<slug>.md` (`handoff-write`), open a fresh harness
+  pane with `rex split -b "$REX_BLOCK" --split=right -c "$PWD" -- claude` (or
+  `codex` / `agy`), and pass the brief path with
+  `xmsg send <address> "Read .local/handoff/<slug>.md with handoff-read and continue."`.
