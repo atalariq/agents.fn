@@ -188,7 +188,12 @@
             nativeBuildInputs = [ pkgs.jq ];
           }
           ''
-            jq -s '${mergeHooksJq}' \
+            # Only these two xmsg events can emit the misleading resume notice.
+            # Rewrite the overlay before merging so the Rex hook stays untouched.
+            jq -s --arg adapter "${pkgs.python3}/bin/python3 -I ${../scripts/codex-xmsg-hook.py} ${xmsgPkg}/bin/xmsg" '
+              .[1].hooks.SessionStart[0].hooks[0].command = ($adapter + " SessionStart")
+              | .[1].hooks.UserPromptSubmit[0].hooks[0].command = ($adapter + " UserPromptSubmit")
+              | ${mergeHooksJq}' \
               ${../config/codex/hooks.json} \
               ${../config/codex/hooks-xmsg.json} > "$out"
           '';

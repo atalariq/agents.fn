@@ -16,7 +16,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-root = Path(sys.argv[1])
+root = Path(sys.argv[1]).resolve()
 script = root / "scripts/sync-agent-harnesses.py"
 
 with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
@@ -277,6 +277,56 @@ with tempfile.TemporaryDirectory(prefix="agents-harness-sync-") as tmp:
     )
     assert rejected.returncode != 0 and "unrelated Codex setting" in rejected.stderr
     assert target.read_text(encoding="utf-8") == original
+
+# Only the exact synthetic warning may be removed. A real message can quote it.
+adapter = root / "scripts/codex-xmsg-hook.py"
+note = "xmsg unavailable for this thread (resumed); start a fresh thread to use xmsg"
+with tempfile.TemporaryDirectory() as tmp:
+    binary = Path(tmp) / "xmsg"
+    binary.write_text("""#!/bin/sh
+set -eu
+printf '%s\\n' "$*" >> calls
+cat >> payloads
+if [ -f transient ]; then
+    mv transient attempted
+    echo 'xmsg register codex notice: failed to connect to agent socket at test: Connection refused' >&2
+    cat notice
+else
+    cat output
+    cat error >&2
+fi
+""")
+    binary.chmod(0o700)
+
+    def check(event, output, error=b"", retry=False):
+        for path, data in [("calls", b""), ("payloads", b""), ("output", output), ("error", error)]:
+            (binary.parent / path).write_bytes(data)
+        if retry:
+            (binary.parent / "transient").touch()
+        result = subprocess.run(
+            [sys.executable, "-I", str(adapter), str(binary), event], cwd=tmp,
+            input=b'{"session_id":"test"}', capture_output=True, check=True, timeout=3,
+        )
+        assert result.stderr == error
+        count = 2 if retry else 1
+        assert (binary.parent / "calls").read_text().splitlines() == [f"register codex --hook --event {event}"] * count
+        assert (binary.parent / "payloads").read_bytes() == b'{"session_id":"test"}' * count
+        return result.stdout
+
+    for event in ("SessionStart", "UserPromptSubmit"):
+        context = {"hookEventName": event, "additionalContext": note}
+        warning = json.dumps({"hookSpecificOutput": context, "systemMessage": note}).encode()
+        (binary.parent / "notice").write_bytes(warning)
+        assert check(event, warning, b"not recipient: revoked") == b""
+        assert check(event, b"") == b""
+        incoming = json.dumps({"hookSpecificOutput": context}).encode()
+        assert check(event, incoming) == incoming
+        assert check(event, incoming, retry=True) == incoming
+        assert check(event, b"invalid JSON") == b"invalid JSON"
+        other = json.dumps({**json.loads(warning), "extra": "keep"}).encode()
+        assert check(event, other) == other
+        denied = b"xmsg register codex notice: failed to connect to agent socket at test: Permission denied"
+        assert check(event, warning, denied) == b""
 
 print("harness sync tests: ok")
 PY
