@@ -2,7 +2,7 @@
 // Compile locally with: typst compile docs/workflow-deck.typ
 // Tooling is intentionally not pinned or packaged in this repository.
 
-// Wana Sietch Light (fn/wana/wana-light.json): canonical tokens only.
+// Wana Sietch Light (palette/wana-light.json in atalariq/wana): canonical tokens only.
 #let ink = rgb("#1f1915") // text
 #let paper = rgb("#f4f0e7") // bg
 #let card = rgb("#e6e1d7") // surface
