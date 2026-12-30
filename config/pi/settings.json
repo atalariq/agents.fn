@@ -31,7 +31,8 @@
     "npm:pi-web-access@0.49.0",
     "npm:@opencode/console@0.1.18",
     "npm:pi-blackhole@0.6.2",
-    "npm:@ff-labs/pi-fff@0.12.1"
+    "npm:@ff-labs/pi-fff@0.12.1",
+    "git:github.com/PathGuided/modulator@836c4d4c775d30ad53a435333069a2600e2366db"
   ],
   "quietStartup": "header",
   "terminal": {
@@ -46,11 +47,11 @@
     "-builtin:mcp"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-agent-browser-native@0.9.93\",\"scope\":\"user\"}": "0.9.93",
-    "{\"source\":\"npm:pi-lens@4.8.0\",\"scope\":\"user\"}": "4.8.0",
+    "{\"source\":\"npm:pi-agent-browser-native@0.9.98\",\"scope\":\"user\"}": "0.9.98",
+    "{\"source\":\"npm:pi-lens@4.9.0\",\"scope\":\"user\"}": "4.9.0",
     "{\"source\":\"npm:pi-web-access@0.49.0\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"npm:pi-blackhole@0.6.0\",\"scope\":\"user\"}": "0.6.0",
+    "{\"source\":\"npm:pi-blackhole@0.6.2\",\"scope\":\"user\"}": "0.6.2",
     "{\"source\":\"npm:pi-subagents@0.91.0\",\"scope\":\"user\"}": "0.91.0"
   },
   "showHardwareCursor": true,
@@ -104,7 +105,7 @@
       }
     }
   },
-  "lastChangelogVersion": "1.11.0",
+  "lastChangelogVersion": "1.12.0",
   "hideThinkingBlock": false,
   "nextPrompt": {
     "enabled": true

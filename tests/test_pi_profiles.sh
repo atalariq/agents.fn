@@ -41,10 +41,23 @@ settings = json.loads((agent / "settings.json").read_text())
 assert settings["compaction"]["enabled"] is True
 assert settings["subagents"]["disableBuiltins"] is True
 assert "agentOverrides" not in settings["subagents"]
-pin = re.compile(r"npm:(?:@[^/]+/)?[^@]+@[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$")
+npm_pin = re.compile(r"npm:(?:@[^/]+/)?[^@]+@[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$")
+git_pin = re.compile(r"git:[A-Za-z0-9.-]+(?:/[A-Za-z0-9._-]+){2,}@[0-9a-f]{40}$")
+modulator_pin = re.compile(r"git:github\.com/PathGuided/modulator@[0-9a-f]{40}$")
 assert settings["packages"]
+assert any(modulator_pin.fullmatch(package) for package in settings["packages"])
 for package in settings["packages"]:
-    assert pin.fullmatch(package), f"package is not pinned to an exact npm version: {package}"
+    assert npm_pin.fullmatch(package) or git_pin.fullmatch(package), (
+        f"package is not pinned to an exact npm version or full git commit SHA: {package}"
+    )
+for bad in (
+    "git:github.com/PathGuided/modulator",
+    "git:github.com/PathGuided/modulator@main",
+    "git:github.com/PathGuided/modulator@v1.0.0",
+    "git:github.com/PathGuided/modulator@836c4d4c",
+    "https://github.com/PathGuided/modulator",
+):
+    assert not (npm_pin.fullmatch(bad) or git_pin.fullmatch(bad)), f"unpinned source must fail: {bad}"
 limits = json.loads((agent / "extensions/subagent/config.json").read_text())
 assert limits["globalConcurrencyLimit"] == 3
 assert limits["maxSubagentSpawnsPerRun"] == 8
@@ -76,10 +89,12 @@ path.write_text(json.dumps({
 PY2
 run_pi --version >/dev/null
 python3 - "$agent/settings.json" <<'PY3'
-import json, pathlib, sys
+import json, pathlib, re, sys
 settings = json.loads(pathlib.Path(sys.argv[1]).read_text())
 assert settings["custom"] == "keep-me"
 assert "npm:@ff-labs/pi-fff@0.12.1" in settings["packages"]
+modulator_pin = re.compile(r"git:github\.com/PathGuided/modulator@[0-9a-f]{40}$")
+assert any(modulator_pin.fullmatch(package) for package in settings["packages"])
 assert "npm:pi-custom@1.0.0" in settings["packages"]
 assert "npm:pi-warden-extra@1.0.0" in settings["packages"]
 assert "npm:@custom/pi-tasklist@1.0.0" in settings["packages"]

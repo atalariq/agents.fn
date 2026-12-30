@@ -119,13 +119,30 @@ test("goal lifecycle holds the inhibitor through checks and releases it on pause
 test("settings packages are pinned and unique", async () => {
   const settings = JSON.parse(await readFile(join(root, "config/pi/settings.json"), "utf8"));
   assert.ok(Array.isArray(settings.packages));
+  const npmPin = /^npm:(?:@[^/]+\/)?[^@]+@\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
+  const gitPin = /^git:[A-Za-z0-9.-]+(?:\/[A-Za-z0-9._-]+){2,}@[0-9a-f]{40}$/;
+  const isPinned = (spec) => npmPin.test(spec) || gitPin.test(spec);
+  const packageName = (spec) => {
+    const rawName = spec.slice(0, spec.lastIndexOf("@"));
+    if (!spec.startsWith("git:")) return rawName;
+    return rawName.toLowerCase().replace(/\.git$/, "");
+  };
   const names = new Set();
   for (const entry of settings.packages) {
     assert.equal(typeof entry, "string");
-    assert.match(entry, /^npm:(?:@[^/]+\/)?[^@]+@\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/);
-    const name = entry.slice(0, entry.lastIndexOf("@"));
+    assert.ok(isPinned(entry), `package is not pinned to an exact npm version or full git commit SHA: ${entry}`);
+    const name = packageName(entry);
     assert.ok(!names.has(name), `duplicate package: ${name}`);
     names.add(name);
+  }
+  for (const unpinned of [
+    "git:github.com/PathGuided/modulator",
+    "git:github.com/PathGuided/modulator@main",
+    "git:github.com/PathGuided/modulator@v1.0.0",
+    "git:github.com/PathGuided/modulator@836c4d4c",
+    "https://github.com/PathGuided/modulator",
+  ]) {
+    assert.equal(isPinned(unpinned), false, `unpinned source must be rejected: ${unpinned}`);
   }
 });
 

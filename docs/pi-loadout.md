@@ -18,6 +18,7 @@ auth, project trust, and npm caches stay in the profile that owns them.
 | `@opencode/console@0.1.18` | Console integration, inactive until a profile signs in to a workspace. |
 | `pi-blackhole@0.6.2` | Deterministic compaction, observational memory, and recall for long sessions. |
 | `@ff-labs/pi-fff@0.12.1` | SIMD fuzzy file and content search; `override` mode replaces `grep`/`find` and adds `multi_grep`; native binding verified on this host. |
+| `@pathguided/modulator` (`git:github.com/PathGuided/modulator@836c4d4c775d30ad53a435333069a2600e2366db`) | Event-driven runtime rules, completion gates, and isolated review checks for Pi 1.12+; pinned to a full commit SHA via Pi's `git:` package spec. |
 
 Local extensions under `config/pi/extensions/` replace the former packages:
 `ui.ts` (pi-open-tui base with telemetry kept and a compact tool-call renderer),
@@ -266,10 +267,12 @@ packages. Commands marked TUI need the interactive terminal.
 
 ## Adding or removing extensions
 
-npm packages are owned by the `packages` array in `config/pi/settings.json`. Add
-or remove one exact-version entry (or use `pi install npm:name@version` and
-review the resulting diff), then restart Pi. The ThinkPad links that file from
-the checkout, so no Hjem or test change is needed for an ordinary package swap.
+External packages are owned by the `packages` array in `config/pi/settings.json`.
+Add or remove one pinned entry—either an exact npm version (`npm:name@x.y.z`) or
+a `git:` source pinned to a full 40-character commit SHA
+(`git:host/owner/repo@<40-hex-sha>`)—then restart Pi. The ThinkPad links that
+file from the checkout, so no Hjem mapping or test change is needed for an
+ordinary package swap or pinned version bump.
 
 Local extension files and their config folders belong under
 `config/pi/extensions/`; the whole directory is linked and packaged, so a new
