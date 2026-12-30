@@ -2,5 +2,9 @@
   "provider": "duckduckgo",
   "shortcuts": {
     "activity": "ctrl+alt+a"
+  },
+  "allowBrowserCookies": true,
+  "browserCookies": {
+    "browser": "chrome"
   }
 }
