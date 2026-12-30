@@ -33,6 +33,7 @@ separate license file.
 | `skills/product/product-discovery/` | [cookiy-ai/user-research-skill](https://github.com/cookiy-ai/user-research-skill) | MIT, © 2026 Cookiy AI | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/engineering/implement/`, `skills/engineering/review-diff/` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT, © 2026 DietrichGebert | rules folded in; no license file shipped, credited in `README.md` |
 | `skills/workflow/herdr-core/` | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | Apache-2.0 | rewritten here in repo voice; no license file shipped, credited in `README.md` |
+| `packages/explainer.nix` | [earendil-works/explainer](https://github.com/earendil-works/explainer) | MIT | fetched at a pinned commit and linked unmodified; upstream license included |
 | `config/pi/extensions/ui/`, `config/pi/extensions/licenses/pi-open-tui.LICENSE` | [OldSuns/pi-open-tui](https://github.com/OldSuns/pi-open-tui) | MIT, © 2026 pi-open-tui contributors | UI shell adapted in-tree; license shipped |
 | `config/pi/extensions/ui/tool-calls.ts`, `config/pi/extensions/licenses/pi-tidy.LICENSE` | [Andy8647/pi-tidy](https://github.com/Andy8647/pi-tidy) | MIT, © 2026 Andy8647 | presentational tool-call core adapted; license shipped |
 | `config/pi/extensions/heads-up.ts`, `config/pi/extensions/licenses/pi-heads-up.LICENSE` | [Pringled/pi-extensions](https://github.com/Pringled/pi-extensions) | MIT, © 2026 Thomas van Dongen | heads-up adapted in-tree; license shipped |

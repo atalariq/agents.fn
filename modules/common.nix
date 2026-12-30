@@ -115,6 +115,7 @@
       agentRetryPkg = packages.agent-retry or null;
       codexPkg = packages.codex or null;
       agyPkg = packages.antigravity-cli or null;
+      explainerPkg = packages.explainer or null;
       selfStore = "${../.}";
       base = if cfg.live != null then cfg.live else selfStore;
       sourceFor = relative: "${base}/${relative}";
@@ -320,6 +321,12 @@
               )
             )
         )
+        // lib.optionalAttrs (explainerPkg != null) {
+          ".agents/skills/explainer" = {
+            source = "${explainerPkg}";
+            clobber = false;
+          };
+        }
         // lib.optionalAttrs xmsgEnabled {
           ".agents/skills/xmsg" = {
             source = "${xmsg}/assets/claude/xmsg";

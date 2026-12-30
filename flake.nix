@@ -75,6 +75,7 @@
               cp -R ${configTree}/. "$out/"
             '';
             aven = pkgs.callPackage ./packages/aven.nix { };
+            explainer = pkgs.callPackage ./packages/explainer.nix { };
             xmsg = xmsg.packages.${system}.default;
             agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
               builtins.readFile ./scripts/agents-doctor.sh
