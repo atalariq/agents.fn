@@ -10,13 +10,13 @@ auth, project trust, and npm caches stay in the profile that owns them.
 
 | Package | Why it is here |
 | --- | --- |
-| `pi-lens@4.6.0` | LSP, diagnostics, structural rules, formatters, and type checks. |
+| `pi-lens@4.9.0` | LSP, diagnostics, structural rules, formatters, and type checks. |
 | `pi-mcp-adapter@7.0.1` | The only MCP client. Shared `.mcp.json` files work with Claude Code; built-in MCP stays disabled. |
-| `pi-web-access@0.48.0` | Web search, source fetching, and evidence collection. |
-| `pi-subagents@0.90.0` | Background delegation and worktree isolation for the native Pi roles. |
-| `pi-agent-browser-native@0.9.65` | Native browser tool with a shared isolated profile instead of the MCP server. |
+| `pi-web-access@0.49.0` | Web search, source fetching, and evidence collection. |
+| `pi-subagents@0.91.0` | Background delegation and worktree isolation for the native Pi roles. |
+| `pi-agent-browser-native@0.9.98` | Native browser tool with a shared isolated profile instead of the MCP server. |
 | `@opencode/console@0.1.18` | Console integration, inactive until a profile signs in to a workspace. |
-| `pi-blackhole@0.6.0` | Deterministic compaction, observational memory, and recall for long sessions. |
+| `pi-blackhole@0.6.2` | Deterministic compaction, observational memory, and recall for long sessions. |
 | `@ff-labs/pi-fff@0.12.1` | SIMD fuzzy file and content search; `override` mode replaces `grep`/`find` and adds `multi_grep`; native binding verified on this host. |
 
 Local extensions under `config/pi/extensions/` replace the former packages:
