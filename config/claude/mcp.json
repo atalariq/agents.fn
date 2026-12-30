@@ -21,6 +21,10 @@
       },
       "type": "http",
       "url": "https://mcp.context7.com/mcp"
+    },
+    "penpot": {
+      "type": "http",
+      "url": "https://design.penpot.app/mcp/stream"
     }
   }
 }

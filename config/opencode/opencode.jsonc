@@ -27,6 +27,10 @@
         "oauth": false,
         "type": "remote",
         "url": "https://mcp.context7.com/mcp"
+      },
+      "penpot": {
+        "type": "remote",
+        "url": "https://design.penpot.app/mcp/stream"
       }
     }
   },
