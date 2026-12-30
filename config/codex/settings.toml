@@ -3,6 +3,8 @@
 # by activation; copy a key here when it should become a documented default.
 web_search = "cached"
 model = "gpt-6.2-sol"
+# Nix pins the version.
+check_for_update_on_startup = false
 
 [tui]
 vim_mode_default = false
