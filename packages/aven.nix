@@ -26,7 +26,7 @@
 
 let
   pname = "aven";
-  version = "0.1.58";
+  version = "0.1.61";
 
   arch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
 
@@ -35,7 +35,7 @@ let
     owner = "raine";
     repo = "aven";
     tag = "v${version}";
-    hash = "sha256-8Us1Kdg+BTiZqH+qRTxFMm6KMTlDVQUncjDE+TIzxMM=";
+    hash = "sha256-J79N1ldDyViYkcHmx99STc2lbmegCu0EUo7J1vnhBso=";
   };
 
   meta = {
@@ -55,9 +55,9 @@ if stdenv.hostPlatform.isLinux then
       url = "https://github.com/raine/aven/releases/download/v${version}/${pname}-linux-${arch}.tar.gz";
       hash =
         if arch == "arm64" then
-          "sha256-gdMoYDDZkJDiyrOlysCgX1w6lyOcDSGX2oUJjQxgqFk="
+          "sha256-nZGpUYJHFCVEQFwc1pMbLb8pdIdUwSHse8xXJjagM5g="
         else
-          "sha256-+Jid+Xceh1B7c+5AIwtniqOA8y9FehdUH2Md4qUdZYU=";
+          "sha256-qStsuxi3NHtNsjKRN8wz5AGnJY/hMDpygWcqEFOgqfs=";
     };
 
     # The tarball holds `aven` at its root, with no directory to call a source
@@ -82,7 +82,7 @@ else
 
     src = upstream;
 
-    cargoHash = "sha256-pyOxHreqeO4fDI7pL6UjctOZhLayYQuCDpKIV5H4ILo=";
+    cargoHash = "sha256-FvsWRQOeOGmLYMl+MDck/0nqkUW8x54/7GTq4ws1NNc=";
 
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
