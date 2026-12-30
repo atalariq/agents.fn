@@ -261,10 +261,11 @@ they cover four solo laptop-plus-VPS patterns:
   open, launch another harness in a background tab with
   `rex run -c "$PWD" --focus=false -- claude` (or `codex` / `agy`), then route
   the next slice with `xmsg send <address> "<task>"`.
-- **Run a long job on the VPS:** Check connectivity with `rex hosts check`,
-  start a remote session with `rex -S vps new work --json`, and launch the job
+- **Run a long job on the VPS:** Register it once with
+  `rex hosts add vps ssh://<host>` and check it with `rex hosts check`. Start a
+  remote session with `rex -S vps new work --json`, save its `.session_id` as `$S`, and launch the job
   with `rex -S vps run -s "$S" --label tests --keep-open --focus=false -- sh -c 'cd "$HOME/repo" && exec just test'`.
-  Watch or inspect it after reconnecting with `rex -S vps wait "$B" --for 10m`
+  `run` prints the pane's `.block_ids[0]`; save it as `$B`. Watch or inspect it after reconnecting with `rex -S vps wait "$B" --for 10m`
   and `rex -S vps capture -s "$S" -b "$B" --trim`. With `xmsg` federation
   enabled, list remote agents with `xmsg list --node vps` and message them via
   `xmsg send <id>@vps "<task>"`.
