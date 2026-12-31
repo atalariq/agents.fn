@@ -32,6 +32,7 @@
     "npm:@opencode/console@0.1.18",
     "npm:pi-blackhole@0.6.2",
     "npm:@ff-labs/pi-fff@0.12.1",
+    "npm:pi-claude-bridge@0.13.4",
     "git:github.com/PathGuided/modulator@836c4d4c775d30ad53a435333069a2600e2366db"
   ],
   "quietStartup": "header",

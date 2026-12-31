@@ -19,6 +19,7 @@ auth, project trust, and npm caches stay in the profile that owns them.
 | `pi-blackhole@0.6.2` | Deterministic compaction, observational memory, and recall for long sessions. |
 | `@ff-labs/pi-fff@0.12.1` | SIMD fuzzy file and content search; `override` mode replaces `grep`/`find` and adds `multi_grep`; native binding verified on this host. |
 | `@pathguided/modulator` (`git:github.com/PathGuided/modulator@836c4d4c775d30ad53a435333069a2600e2366db`) | Event-driven runtime rules, completion gates, and isolated review checks for Pi 1.12+; pinned to a full commit SHA via Pi's `git:` package spec. |
+| `pi-claude-bridge@0.13.4` | Claude models on a Claude subscription, through the official Agent SDK. Opt-in per session; see below. |
 
 Local extensions under `config/pi/extensions/` replace the former packages:
 `ui.ts` (pi-open-tui base with telemetry kept and a compact tool-call renderer),
@@ -69,6 +70,27 @@ guards (zero tokens added on healthy turns):
 - `block-root-traversal`: refuses `find`/`ls`/`grep`/`multi_grep` calls targeting `/`, `$HOME`, or escaping outside the repository root.
 - `edit-mismatch` recovery: when an `edit` fails to match target text, appends a bounded numbered excerpt around the closest matching lines so the next turn recovers cleanly.
 - `offload-large-output`: writes tool outputs larger than 16 KiB to `${XDG_STATE_HOME:-~/.local/state}/pi/offload/` (mode `0600`, outside the checkout) and returns a compact error-preserving head/error/tail summary with the offload path.
+
+## Claude subscription models
+
+`pi-claude-bridge` adds `claude-bridge/<model>` entries to `/model`. It uses the
+Claude Code login (`claude auth login`), not Pi's `/login`. The `anthropic/...`
+entries are Pi's own provider and bill an API key. No role or default uses the
+bridge, so the plan quota is spent only when you pick one of its models.
+
+When the Pi and Claude harnesses are both enabled, the Nix module writes
+`~/.pi/agent/claude-bridge.json`. It points the bridge at the packaged `claude`
+instead of the copy bundled with the SDK, which is a different version and needs
+`nix-ld` on NixOS. It also sets `userSettings: false`, so Claude Code hooks and plugins do not run on top of
+Pi's extensions. The standalone profile leaves the package out.
+
+- Claude Code permission rules do not apply here. Pi runs the tools, and
+  `guard.ts` only advises.
+- Users report that Agent SDK traffic drains the 5-hour quota about twice as
+  fast as interactive Claude Code
+  ([claude-code#97074](https://github.com/anthropics/claude-code/issues/97074)).
+- An exported `ANTHROPIC_API_KEY` or `ANTHROPIC_BASE_URL` overrides the login.
+- The npm install takes about 360 MB, mostly the SDK's unused binary.
 
 ## Tools, context, and caching
 

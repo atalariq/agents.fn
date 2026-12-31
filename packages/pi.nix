@@ -23,7 +23,10 @@ let
         nativeBuildInputs = [ jq ];
       }
       ''
-        jq 'del(.subagents.agentOverrides, .deviceId)' ${configTree}/pi/settings.json > "$out"
+        # The Claude bridge needs a subscription login and a host-specific
+        # path, so the seeded profile leaves it out.
+        jq 'del(.subagents.agentOverrides, .deviceId)
+          | .packages |= map(select(startswith("npm:pi-claude-bridge@") | not))' ${configTree}/pi/settings.json > "$out"
       '';
   defaults = runCommand "pi-defaults" { } ''
     mkdir -p "$out"

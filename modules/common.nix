@@ -230,6 +230,22 @@
         ".pi-lens/config.json".source = sourceFor "config/pi-lens/config.json";
       };
 
+      # Use the packaged Claude Code, not the SDK's bundled copy, which is another
+      # version and needs nix-ld on NixOS. Its hooks and plugins stay out of
+      # bridge turns because Pi already has its own.
+      piClaudeBridge =
+        lib.optionalAttrs (cfg.harnesses.pi.enable && cfg.harnesses.claude.enable && packages ? claude)
+          {
+            ".pi/agent/claude-bridge.json".source = pkgs.writeText "claude-bridge.json" (
+              builtins.toJSON {
+                provider = {
+                  pathToClaudeCodeExecutable = "${packages.claude}/bin/claude";
+                  userSettings = false;
+                };
+              }
+            );
+          };
+
       opencodeFiles = lib.optionalAttrs cfg.harnesses.opencode.enable {
         ".config/opencode/AGENTS.md".source = sourceFor "config/opencode/AGENTS.md";
         ".config/opencode/cli.json".source = sourceFor "config/opencode/cli.json";
@@ -446,7 +462,15 @@
         xmsgPromoteArgs
         syncArgs
         ;
-      files = piFiles // opencodeFiles // retryPlugin // claudeFiles // codexFiles // agyFiles // skills;
+      files =
+        piFiles
+        // piClaudeBridge
+        // opencodeFiles
+        // retryPlugin
+        // claudeFiles
+        // codexFiles
+        // agyFiles
+        // skills;
       packages = selectedPackages;
     };
 }
