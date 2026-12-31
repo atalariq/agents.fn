@@ -56,8 +56,8 @@ nix run github:atalariq/agents.fn#aven -- --version
 | Output | What it is |
 |---|---|
 | `suite` | combined environment of all harnesses and workflow CLIs available for the host platform |
-| `pi` | Pi 1.11.0 launcher with a separate standalone profile seeded from packaged defaults |
-| `pi-runtime` | the raw Pi 1.11.0 binary with PATH tools, used for the daily profile |
+| `pi` | Pi launcher with a separate standalone profile seeded from packaged defaults |
+| `pi-runtime` | the raw Pi binary with PATH tools, used for the daily profile |
 | `opencode`, `codex`, `claude`, `antigravity-cli` | harness binaries from pinned official Linux releases |
 | `rtk`, `codegraph`, `agent-browser`, `anymd` | workflow CLIs from pinned official Linux releases |
 | `aven` | the local task queue, from the `raine/aven` release binary |
