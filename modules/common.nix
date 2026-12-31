@@ -350,7 +350,8 @@
         ++ maybePkg cfg.tools.anymd.enable (packages.anymd or null)
         ++ maybePkg cfg.tools.doctor.enable (packages.agents-doctor or null)
         ++ maybePkg cfg.tools.agentRetry.enable agentRetryPkg
-        ++ maybePkg xmsgEnabled xmsgPkg;
+        ++ maybePkg xmsgEnabled xmsgPkg
+        ++ maybePkg fedEnabled xmsgFederationPkg;
 
       fed = cfg.tools.xmsg.federation;
       fedEnabled = xmsgEnabled && fed.enable;
@@ -369,47 +370,47 @@
         "${cfg.homeDirectory}/.codex"
       ];
 
+      # Built from the host's nixpkgs so it shares the host's Python.
+      xmsgFederationPkg = pkgs.callPackage ../packages/xmsg-federation.nix { xmsg = xmsgPkg; };
+      fedDynamic = fedEnabled && fed.tailscale.enable && fed.listen == null;
+      fedFileArgs = [
+        "--port"
+        (toString fed.tailscale.port)
+        "--cert-file"
+        fed.certFile
+        "--key-file"
+        fed.keyFile
+        "--peers-file"
+        fed.peersFile
+      ];
+
       xmsgServeArgs =
-        if fedEnabled && fed.tailscale.enable && fed.listen == null then
+        lib.optionals fedDynamic (
           [
-            "${pkgs.python3}/bin/python3"
-            "${../scripts/xmsg-federation-launch.py}"
-            "--xmsg-bin"
-            "${xmsgPkg}/bin/xmsg"
-            "--port"
-            (toString fed.tailscale.port)
-            "--cert"
-            fed.certFile
-            "--key"
-            fed.keyFile
-            "--peers"
-            fed.peersFile
-            "--"
+            "${xmsgFederationPkg}/bin/xmsg-federation"
+            "launch"
           ]
-          ++ xmsgBaseServeArgs
-        else
-          [
-            "${xmsgPkg}/bin/xmsg"
-          ]
-          ++ xmsgBaseServeArgs
-          ++ lib.optionals fedEnabled (
-            lib.optionals (fed.listen != null) [
-              "--fed-listen"
-              fed.listen
-            ]
-            ++ lib.optionals (fed.certFile != null) [
-              "--fed-cert"
-              fed.certFile
-            ]
-            ++ lib.optionals (fed.keyFile != null) [
-              "--fed-key"
-              fed.keyFile
-            ]
-            ++ lib.optionals (fed.peersFile != null) [
-              "--peers-file"
-              fed.peersFile
-            ]
-          );
+          ++ fedFileArgs
+          ++ [ "--" ]
+        )
+        ++ [ "${xmsgPkg}/bin/xmsg" ]
+        ++ xmsgBaseServeArgs
+        ++ lib.optionals (fedEnabled && fed.listen != null) [
+          "--fed-listen"
+          fed.listen
+          "--fed-cert"
+          fed.certFile
+          "--fed-key"
+          fed.keyFile
+          "--peers-file"
+          fed.peersFile
+        ];
+
+      xmsgPromoteArgs = [
+        "${xmsgFederationPkg}/bin/xmsg-federation"
+        "promote"
+      ]
+      ++ fedFileArgs;
 
       syncArgs = [
         "${pkgs.python3}/bin/python3"
@@ -436,11 +437,13 @@
       inherit
         xmsgEnabled
         fedEnabled
+        fedDynamic
         xmsgPkg
         agentRetryPkg
         codexPkg
         agyPkg
         xmsgServeArgs
+        xmsgPromoteArgs
         syncArgs
         ;
       files = piFiles // opencodeFiles // retryPlugin // claudeFiles // codexFiles // agyFiles // skills;

@@ -236,13 +236,42 @@ Hosts consume `agents.fn` through `hjemModules.default`, `nixosModules.default`,
   overwriting local user preferences (`statusLine`, `theme`, `model`, plugins,
   or custom hooks). Set `syncMutableConfigs.enable = false` to fall back to a
   read-only declarative symlink for `~/.claude/settings.json`.
-- **Cross-host `xmsg` federation:** Local Unix sockets are the default. To
-  enable mTLS federation across hosts, set `programs.agents-fn.tools.xmsg.federation`
-  (`enable = true`, `listen = "<ip>:7788"`, plus optional overrides for
-  `certFile`, `keyFile`, and `peersFile`, which default to
-  `~/.config/xmsg/{fed.crt,fed.key,peers.json}`). Keep keys and `peers.json`
-  outside Git and `/nix/store`, and validate `peers.json` with
-  `xmsg check-peers` before enabling the service flag.
+- **Cross-host `xmsg` federation:** Local Unix sockets are the default. See
+  the next section to connect hosts.
+
+### Pair hosts for `xmsg` federation
+
+On every host, set:
+
+```nix
+programs.agents-fn.tools.xmsg.federation = {
+  enable = true;
+  tailscale.enable = true;
+};
+```
+
+The service then binds `<tailscale-ip>:7788` over mutual TLS once the keys,
+at least one peer, and a `100.64.0.0/10` address exist. Until then it serves
+local sessions only. On NixOS it restarts by itself when those files change,
+and a timer retries every minute while Tailscale is down. On macOS, restart the
+LaunchAgent yourself. Open TCP 7788 on the Tailscale interface only.
+
+1. On each host, create its key and print its pin:
+
+   ```sh
+   xmsg-federation init --node laptop
+   ```
+
+   The output ends with the `xmsg-federation peer ...` command for that host.
+2. Run that command on every other host. It accepts Tailscale addresses only
+   and checks the result with `xmsg check-peers` before replacing `peers.json`.
+3. Confirm with `xmsg-federation status` and `xmsg list --node <peer>`.
+
+`status` also prints why a host is still local-only. To rotate a key, run
+`init --force` and register the new pin on every peer; `remove-peer` drops one.
+Keys and `peers.json` live in `~/.config/xmsg/`; keep them out of Git and the
+Nix store. For a fixed address without Tailscale, set
+`listen = "<ip>:7788"` instead of `tailscale.enable`.
 
 ## Rex and xmsg together
 

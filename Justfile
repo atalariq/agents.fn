@@ -23,6 +23,7 @@ test:
     bash tests/test_package_updates.sh
     bash tests/test_model_bench.sh
     python3 tests/test_agent_retry.py
+    python3 tests/test_xmsg_federation.py
     python3 tests/test_eval_pi_loop.py
     python3 tests/test_eval_pi_loop_live.py
     python3 tests/test_rex_control_bridge.py

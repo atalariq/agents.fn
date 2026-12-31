@@ -97,8 +97,8 @@ The flake exports three composable modules under `programs.agents-fn`:
     live = "/home/alice/Repos/agents.fn";
     # Optional: opt-in Tailscale/LAN mTLS federation for xmsg serve.
     tools.xmsg.federation = {
-      enable = false;
-      listen = "100.64.0.10:7788";
+      enable = true;
+      tailscale.enable = true; # or a fixed `listen = "100.64.0.10:7788";`
       # Defaults to ~/.config/xmsg/{fed.crt,fed.key,peers.json}
     };
   };
@@ -119,8 +119,11 @@ Key behaviors:
   while preserving local user preferences (`statusLine`, `theme`, `editorMode`,
   `model`, plugins, auth, and project trust).
 - **Opt-in `xmsg` federation (`tools.xmsg.federation`):** Disabled by default
-  (local Unix sockets only, with `XMSG_FED_LISTEN` unset). Enabling it passes
-  `--fed-listen`, `--fed-cert`, `--fed-key`, and `--peers-file` to `xmsg serve`.
+  (local Unix sockets only, with `XMSG_FED_LISTEN` unset). With
+  `tailscale.enable`, the service finds the host's Tailscale address and stays
+  local-only until keys, peers, and Tailscale are ready. Pair hosts with
+  `xmsg-federation`; see
+  [the how-to](docs/how-to.md#pair-hosts-for-xmsg-federation).
 
 ## Skills
 

@@ -13,6 +13,8 @@ let
   common = import ./common.nix { inherit self xmsg; };
   cfg = config.programs.agents-fn;
   spec = common.mkSpec { inherit lib pkgs cfg; };
+  fed = cfg.tools.xmsg.federation;
+  xmsgService = spec.xmsgEnabled && cfg.tools.xmsg.service.enable && spec.xmsgPkg != null;
 in
 {
   imports = [ (import ./hjem.nix { inherit self xmsg; }) ];
@@ -31,68 +33,81 @@ in
           '';
         };
 
-    systemd.user.services.xmsg =
-      lib.mkIf (spec.xmsgEnabled && cfg.tools.xmsg.service.enable && spec.xmsgPkg != null)
-        {
-          description = "Local agent messaging";
-          wantedBy = [ "default.target" ];
-          path = [
-            spec.xmsgPkg
-          ]
-          ++ lib.optional (cfg.harnesses.agy.enable && spec.agyPkg != null) spec.agyPkg
-          ++ lib.optional (cfg.harnesses.codex.enable && spec.codexPkg != null) spec.codexPkg;
-          unitConfig.ConditionUser = cfg.user;
-          serviceConfig = {
-            ExecStart = lib.escapeShellArgs spec.xmsgServeArgs;
-            Restart = "on-failure";
-            RestartSec = "10s";
-            UnsetEnvironment = [
-              "XMSG_LISTEN"
-              "XMSG_ENROLL_LISTEN"
-            ]
-            ++ lib.optional (!spec.fedEnabled) "XMSG_FED_LISTEN";
-          };
-        };
+    systemd.user.services.xmsg = lib.mkIf xmsgService {
+      description = "Local agent messaging";
+      wantedBy = [ "default.target" ];
+      path = [
+        spec.xmsgPkg
+      ]
+      ++ lib.optional (cfg.harnesses.agy.enable && spec.agyPkg != null) spec.agyPkg
+      ++ lib.optional (cfg.harnesses.codex.enable && spec.codexPkg != null) spec.codexPkg;
+      environment.TMPDIR = "%t/xmsg-tmp";
+      unitConfig.ConditionUser = cfg.user;
+      serviceConfig = {
+        ExecStart = lib.escapeShellArgs spec.xmsgServeArgs;
+        Restart = "on-failure";
+        RestartSec = "10s";
+        UMask = "0077";
+        NoNewPrivileges = true;
+        # PrivateTmp would give xmsg its own user namespace, and it could then
+        # no longer read the /proc entries that identify an Antigravity session.
+        PrivateTmp = false;
+        RuntimeDirectory = "xmsg-tmp";
+        RuntimeDirectoryMode = "0700";
+        UnsetEnvironment = [
+          "XMSG_LISTEN"
+          "XMSG_ENROLL_LISTEN"
+        ]
+        ++ lib.optional (!spec.fedEnabled || spec.fedDynamic) "XMSG_FED_LISTEN";
+      };
+    };
 
-    systemd.user.paths.xmsg-federation =
-      lib.mkIf
-        (
-          spec.fedEnabled
-          && cfg.tools.xmsg.service.enable
-          && spec.xmsgPkg != null
-          && cfg.tools.xmsg.federation.peersFile != null
-          && cfg.tools.xmsg.federation.certFile != null
-        )
-        {
-          description = "Watch xmsg federation credentials for provisioning or peer updates";
-          wantedBy = [ "default.target" ];
-          unitConfig.ConditionUser = cfg.user;
-          pathConfig = {
-            PathChanged = [
-              cfg.tools.xmsg.federation.peersFile
-              cfg.tools.xmsg.federation.certFile
-            ];
-            Unit = "xmsg-federation-reload.service";
-          };
-        };
+    systemd.user.paths.xmsg-federation = lib.mkIf (xmsgService && spec.fedEnabled) {
+      description = "Watch xmsg federation credentials for provisioning or peer updates";
+      wantedBy = [ "default.target" ];
+      unitConfig.ConditionUser = cfg.user;
+      pathConfig = {
+        PathChanged = [
+          fed.peersFile
+          fed.certFile
+          fed.keyFile
+        ];
+        Unit = "xmsg-federation-reload.service";
+      };
+    };
 
-    systemd.user.services.xmsg-federation-reload =
-      lib.mkIf
-        (
-          spec.fedEnabled
-          && cfg.tools.xmsg.service.enable
-          && spec.xmsgPkg != null
-          && cfg.tools.xmsg.federation.peersFile != null
-          && cfg.tools.xmsg.federation.certFile != null
-        )
-        {
-          description = "Reload xmsg after federation credentials change";
-          unitConfig.ConditionUser = cfg.user;
-          serviceConfig = {
-            Type = "oneshot";
-            ExecStart = "${pkgs.systemd}/bin/systemctl --user try-restart xmsg.service";
-          };
-        };
+    systemd.user.services.xmsg-federation-reload = lib.mkIf (xmsgService && spec.fedEnabled) {
+      description = "Restart xmsg after federation credentials change";
+      unitConfig.ConditionUser = cfg.user;
+      serviceConfig = {
+        Type = "oneshot";
+        NoNewPrivileges = true;
+        ExecStart = "${pkgs.systemd}/bin/systemctl --user try-restart xmsg.service";
+      };
+    };
+
+    # Tailscale can come up long after login, and nothing in the user manager
+    # reports that, so a local-only bus is retried on a timer.
+    systemd.user.timers.xmsg-federation-promote = lib.mkIf (xmsgService && spec.fedDynamic) {
+      description = "Retry xmsg federation until Tailscale is online";
+      wantedBy = [ "timers.target" ];
+      unitConfig.ConditionUser = cfg.user;
+      timerConfig = {
+        OnStartupSec = "30s";
+        OnUnitActiveSec = "1min";
+        AccuracySec = "5s";
+      };
+    };
+
+    systemd.user.services.xmsg-federation-promote = lib.mkIf (xmsgService && spec.fedDynamic) {
+      description = "Move a local-only xmsg to federation when it is ready";
+      unitConfig.ConditionUser = cfg.user;
+      serviceConfig = {
+        Type = "oneshot";
+        NoNewPrivileges = true;
+        ExecStart = lib.escapeShellArgs spec.xmsgPromoteArgs;
+      };
+    };
 
     systemd.user.services.agent-retry =
       lib.mkIf

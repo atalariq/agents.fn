@@ -77,6 +77,9 @@
             aven = pkgs.callPackage ./packages/aven.nix { };
             explainer = pkgs.callPackage ./packages/explainer.nix { };
             xmsg = xmsg.packages.${system}.default;
+            xmsg-federation = pkgs.callPackage ./packages/xmsg-federation.nix {
+              xmsg = xmsg.packages.${system}.default;
+            };
             agents-doctor = pkgs.writeShellScriptBin "agents-doctor" (
               builtins.readFile ./scripts/agents-doctor.sh
             );
