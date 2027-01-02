@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wana Dune Dark statusline for Claude Code.
+# Wana Dark statusline for Claude Code.
 # Reads the statusline JSON on stdin and prints one line:
 #   pwd  git-branch[*]  model·effort  context bar pct  5h/7d limits | session cost
 # Every field is optional: a missing value drops its segment instead of failing.
@@ -25,7 +25,7 @@ IFS=$'\x1f' read -r cwd model effort ctx_pct ctx_size five seven cost < <(
   ] | map(if . == "null" then "" else . end) | join("\u001f")' <<<"$input" 2>/dev/null
 )
 
-# Wana Dune Dark tokens (truecolor).
+# Wana Dark tokens (truecolor).
 fg() { printf '\033[38;2;%d;%d;%dm' "0x${1:0:2}" "0x${1:2:2}" "0x${1:4:2}"; }
 BOLD=$'\033[1m'
 RESET=$'\033[0m'
