@@ -6,17 +6,17 @@
   autoPatchelfHook,
 }:
 let
-  version = "1.6.5";
-  buildId = "6498778992214016";
+  version = "1.6.8";
+  buildId = "6591656015822848";
   wholeVersion = "${version}-${buildId}";
   assets = {
     x86_64-linux = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha512-K5RWxG3SvnoYzy4rr4DWB3KgW2nT7WUwNRzGmBRxwCfcuT5vduqF2V6pDb9mMQFT9TDeEgeKKT8fiamh4e9AFQ==";
+      hash = "sha512-sNRTTi3ZBGz5VGPdgyLyyeqlKsF+XK+imZwZDHIq08YX02n6xAJe6OliyEjqXJzwgdi+QeuFelnm54q+Y0E+Pw==";
     };
     aarch64-linux = {
       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha512-wjXFCoVvxQQ1CBBov+sks092u5U35GdWsPszzl0Qn+50SID0qIC2Pu7A9ICfRjWtHRc8PN3nCnWJW0Xr5rwbRg==";
+      hash = "sha512-0NUGPHh+2IXLzB3YajOm+YJOkyvMwNXwSPEwYZjnye++QvsVV/Yf4236OQBDb7CJ6TQ2kPQZESbrXEcgc76k7A==";
     };
   };
   asset =
